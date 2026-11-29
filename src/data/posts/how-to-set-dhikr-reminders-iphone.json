@@ -4,8 +4,8 @@
     "description": "Learn how to set dhikr reminders on iPhone that stick — lock-screen verses, timed Reminders, and Focus modes for daily remembrance.",
     "date": "June 21, 2026",
     "datePublished": "2026-06-21",
-    "dateModified": "2026-11-17",
-    "readTime": "5 min read",
+    "dateModified": "2026-11-29",
+    "readTime": "9 min read",
     "image": "/blog-thumbnails/how-to-set-dhikr-reminders-iphone-cover.jpg",
     "keywords": [
       "how to set dhikr reminders iphone",
@@ -20,22 +20,30 @@
   "sections": [
     {
       "type": "callout",
-      "icon": "zap",
-      "title": "Quick Answer",
-      "content": "To set dhikr reminders on iPhone, stack three layers: an ayah on your Lock Screen that you see all day, a few timed Reminders for morning and evening adhkar, and a Focus mode for prayer times. QuranWall covers the first layer, putting an ayah on your Lock Screen wallpaper and Home Screen widget."
+      "content": "To set a daily dhikr reminder on iPhone, open the Reminders app, add a reminder such as *Morning adhkar*, tap the Edit Details button, turn on Date or Time, tap Repeat and choose Daily. Add a Clock alarm if you need a sound, and keep an ayah on your Lock Screen with QuranWall, an iPhone app that puts a Quran ayah on the Lock Screen wallpaper and in a widget."
     },
     {
       "type": "paragraph",
-      "text": "You never forget to check your phone. You forget to remember Allah — not from a lack of love, but because the day is loud and the screen is louder. If you have searched **how to set dhikr reminders iphone** guides before, you know the trap: notifications get swiped away and good intentions fade by Tuesday. Most people typing **how to set dhikr reminders iphone** into Google want one outcome — more remembrance, less willpower. This guide gives you three layers that deliver exactly that."
+      "text": "A daily dhikr reminder on iPhone works best in two layers. The first is a timed nudge that iOS already gives you: a repeating reminder in Reminders, an alarm in Clock, a Shortcuts automation or a scheduled Focus. The second is a passive cue that needs no notification at all, such as an ayah on the Lock Screen you see every time you pick up the phone. Notifications get swiped away; a Lock Screen is read without trying. The sections below take each iOS tool in turn, with the steps from Apple's own iPhone User Guide and Shortcuts User Guide, read on 29 November 2026."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Why reminders beat willpower"
+      "text": "Which iPhone tool should you use for a dhikr reminder?"
     },
     {
       "type": "paragraph",
-      "text": "Here is the uncomfortable math. You pick up your phone many times a day, and each one is a moment your attention is already on the glass. The question is not whether you will look — it is what meets you when you do. A dhikr reminder works when it rides on a habit you already have, instead of asking for a brand-new one. That is also why a [Quran verse on your lock screen](/blog/quran-verse-iphone-lock-screen) tends to outlast a counter app you have to remember to open."
+      "text": "Use Reminders for a quiet daily nudge you can tick off, a Clock alarm when you need a sound that comes through Silent mode, a Shortcuts automation when you want something to run at a set time without asking, and a Focus when you want a calmer phone during a set window. An ayah on the Lock Screen sits underneath all of them."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Reminders app:** a reminder at a date and time that can repeat daily, with an optional early reminder or a location. Best for morning and evening adhkar you want to mark as done.",
+        "**Clock app:** an alarm with a label and repeat days. Apple's guide says your alarm sounds even when you turn on Silent mode or Do Not Disturb (or another Focus).",
+        "**Shortcuts app:** a Time of Day automation that runs a shortcut you build. Apple lists Time of Day among the automations that can run without asking.",
+        "**Focus:** a schedule that turns a Focus on at set times, and a Lock Screen that switches in while it is on.",
+        "**A Lock Screen ayah:** no notification at all. QuranWall puts an ayah on the Lock Screen wallpaper and in a Home Screen or Lock Screen widget."
+      ]
     },
     {
       "type": "heading",
@@ -44,43 +52,114 @@
     },
     {
       "type": "paragraph",
-      "text": "The most durable answer to **how to set dhikr reminders iphone** is to stop thinking in notifications and start thinking in surfaces. Your lock screen is the surface you see before any app or feed. Place a short dhikr or ayah there — *SubhanAllah*, *Alhamdulillah*, a line of the Quran — and remembrance becomes passive. You do not have to act; you simply read what is already in front of you. QuranWall covers the ayah half of this idea: it carries a verse onto the most-seen surface of your phone, and the widget can show a new ayah every day if you turn on auto-rotate, so it doesn't go stale. If you are still choosing an app, see our [best dhikr app for iPhone](/blog/best-dhikr-app-for-iphone) ranking."
+      "text": "The most lasting dhikr reminder is one you never have to dismiss: an ayah on your iPhone Lock Screen. You see it before any app or feed, every time you pick up the phone, so remembrance meets you without a notification. QuranWall does this part; the timed reminders in the methods below do the rest."
+    },
+    {
+      "type": "paragraph",
+      "text": "QuranWall shows each ayah in one edition, Uthmani Arabic or a translation, on your wallpaper and in a widget. The wallpaper keeps the ayah you chose until you pick another one in the app and tap **Make It Mine**; Apple's Shortcuts app then sets it. The widget can show a new ayah daily, every 8 hours or hourly, but only after you turn on **Auto-rotate ayahs**, which is off at first. QuranWall installs on iOS 15.0 or later, and the wallpaper and Lock Screen widgets need iOS 16. The full walkthrough is in our guide to putting a [Quran verse on your iPhone Lock Screen](/blog/quran-verse-iphone-lock-screen)."
+    },
+    {
+      "type": "paragraph",
+      "text": "QuranWall has no dhikr or tasbih widget and no counter, so the words of your dhikr live in the timed reminders below, not in the app. If you want a counter app as well, see our [best dhikr app for iPhone](/blog/best-dhikr-app-for-iphone) ranking."
     },
     {
       "type": "tip",
-      "content": "Pair the verse with one short dhikr you are working on this month. Seeing *Astaghfirullah* fifty times a day does more than a single buzzing reminder ever will."
+      "content": "Pair the ayah with one short dhikr you are working on this month, such as *Astaghfirullah*, and say it each time the ayah meets you on the Lock Screen."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Method 2: Set time-based dhikr reminders in iOS"
+      "text": "Method 2: Set a repeating dhikr reminder in the Reminders app"
     },
     {
       "type": "paragraph",
-      "text": "For morning and evening adhkar, a scheduled nudge genuinely helps. The built-in Reminders app can fire at a set time on a daily repeat, so the after-Fajr and after-Maghrib windows never slip by unnoticed. Keep the wording specific — *Morning adhkar*, not just *dhikr* — so the cue tells you exactly what to do."
+      "text": "To set a dhikr reminder that repeats every day, use the built-in Reminders app: add the reminder, give it a date and time, then set Repeat to Daily. It fires at the same clock time each day and stays in your list until you mark it done, which suits morning and evening adhkar."
+    },
+    {
+      "type": "paragraph",
+      "text": "Apple's iPhone User Guide page \"Add details in Reminders on iPhone\" gives the repeat step in one line: tap the Edit Details button, turn on Date or Time, then \"tap Repeat, then choose the frequency.\" The same page notes that all the Reminders features it describes are available when you use updated reminders in iCloud, and that some are not available with other accounts."
     },
     {
       "type": "steps",
       "items": [
-        "Open the **Reminders** app and create a new list called **Adhkar**.",
-        "Add a reminder such as *Morning adhkar* and tap the **info (i)** button.",
-        "Turn on **At a Time**, set it just after your Fajr window, and choose **Repeat > Daily**.",
-        "Add a second reminder for evening adhkar after Maghrib, on the same daily repeat.",
-        "Optionally tap **At a Location** so a dua reminder fires when you leave home."
+        "Go to the **Reminders** app and create a list called **Adhkar**, so these reminders stay apart from your errands.",
+        "Add a reminder with a specific name, such as *Morning adhkar*, and tap it.",
+        "Tap the **Edit Details** button and turn on **Date** or **Time**, then set the time you have chosen.",
+        "Tap **Repeat** and choose **Daily**.",
+        "Optional: tap **Early Reminder** to get a nudge a few minutes before, or tap the **Location** button to be reminded when you arrive home.",
+        "Tap **Done**, then repeat the steps for *Evening adhkar*."
       ]
     },
     {
-      "type": "highlight",
-      "content": "Keep timed reminders few. Two or three a day get honored; ten a day get ignored — and then switched off entirely."
+      "type": "heading",
+      "level": 3,
+      "text": "What should a dhikr reminder say?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Name the action, not the idea. *Morning adhkar* or *Say Astaghfirullah* tells you what to do the moment it appears; a reminder that only says *dhikr* turns into noise within a week. If you use location, keep that reminder short, because it arrives while you are on the move."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Will a fixed-time reminder follow Fajr and Maghrib?"
+    },
+    {
+      "type": "paragraph",
+      "text": "No. Reminders and Clock alarms repeat at the clock time you set, while Fajr and Maghrib move through the year. Check the time every few weeks, or set it a little after the latest the prayer falls this month. Reminders tied to the adhan come from a prayer-times app; QuranWall has no prayer times."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Method 3: Anchor dhikr to a Focus mode"
+      "text": "Method 3: Use a Clock alarm when a silent reminder is not enough"
     },
     {
       "type": "paragraph",
-      "text": "A Focus mode quiets the noise and can swap your lock screen at set times (lock screens linked to a Focus need iOS 16 or later) — ideal for tying remembrance to salah. Build a Prayer or Quiet Time Focus that hides distracting apps and shows a dhikr wallpaper during prayer windows. The full walkthrough lives in our guide to setting up a [Quran Focus mode on iPhone](/blog/quran-focus-mode-iphone). For a whole morning built around it, see our [Muslim morning routine on iPhone](/blog/muslim-morning-routine-iphone) setup."
+      "text": "If reminder banners slip past you, set a labelled alarm in the Clock app instead. An alarm repeats on the weekdays you pick and, according to Apple, still sounds when your iPhone is on Silent or in a Focus, so it is the firmest nudge iOS offers for a set dhikr time."
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Go to the **Clock** app and tap **Alarms**, then tap the **Add** button.",
+        "Set the time.",
+        "Tap **Repeat** and choose the days of the week you want the alarm to repeat.",
+        "Tap **Label** and name it, for example *Evening adhkar*.",
+        "Choose a gentle **Sound**, then tap **Done**."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Apple's page \"Set an alarm in Clock on iPhone\" lists when the alarm still sounds: when you turn on Silent mode, when you turn on Do Not Disturb (or another Focus), and when headphones are connected. That is useful for adhkar, and also a reason to keep alarms few: a loud cue you hear ten times a day soon gets switched off."
+    },
+    {
+      "type": "highlight",
+      "content": "Keep timed reminders few. Two or three a day get honoured; ten a day get ignored, and then switched off entirely."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Method 4: Run a dhikr reminder from a Shortcuts automation"
+    },
+    {
+      "type": "paragraph",
+      "text": "A Shortcuts automation runs a shortcut at a time you choose, which suits a reminder that should open your adhkar rather than just show a banner. Build the shortcut first, then add a Time of Day trigger to it in the Shortcuts app; Apple lists Time of Day among the triggers that can run without asking."
+    },
+    {
+      "type": "paragraph",
+      "text": "Apple's Shortcuts User Guide page \"Add automations to Shortcuts on iPhone or iPad\" gives the trigger step as \"Tap Edit, then Automation. Choose a trigger, such as Time of Day or Arrive.\" To let it run on its own, the same page says to tap Edit, then the Info button, tap Privacy and turn on **Allow Running When Locked**. It also warns: \"The automation will not notify you when it’s triggered.\" So the shortcut itself must put the words in front of you, for example by opening the note where you keep your adhkar. If you use QuranWall's wallpaper, you will have seen the Shortcuts app already: Make It Mine sets the wallpaper through it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Method 5: Anchor dhikr to a Focus"
+    },
+    {
+      "type": "paragraph",
+      "text": "A Focus quiets the phone at set times and can switch in its own Lock Screen while it is on, so a scheduled Focus can bring your ayah Lock Screen forward during a quiet hour or after salah. You set it up once in Settings; linking a Lock Screen to a Focus needs iOS 16 or later."
+    },
+    {
+      "type": "paragraph",
+      "text": "Apple's iPhone User Guide page \"Set up a Focus on iPhone\" starts in **Settings > Focus**, where you tap a Focus and then, to have it start by itself, \"Tap Add Schedule.\" The same page lets you choose a customized Lock Screen or Home Screen page to switch to while the Focus is on. The full walkthrough lives in our guide to setting up a [Quran Focus mode on iPhone](/blog/quran-focus-mode-iphone). For a whole morning built around it, see our [Muslim morning routine on iPhone](/blog/muslim-morning-routine-iphone) setup."
     },
     {
       "type": "verse",
@@ -94,7 +173,57 @@
     },
     {
       "type": "paragraph",
-      "text": "Two things quietly break every dhikr-reminder setup. The first is fatigue: a notification you have seen a hundred times turns invisible, and you start swiping it away without reading a word. The second is upkeep — re-making and re-setting a dhikr wallpaper image is its own small chore, and by week two you have stopped. That is the whole trick to **how to set dhikr reminders iphone** that survive: lean on the passive lock-screen layer, and make changing the words as light as you can. QuranWall handles that for the verse: you pick the ayah in the app and it takes a few taps, with no image to make, and the widget can show a new ayah every day if you turn on auto-rotate. QuranWall can also send an optional daily reminder notification, which you turn on yourself in the app."
+      "text": "Two things quietly break most dhikr-reminder setups. The first is fatigue: a notification you have seen a hundred times turns invisible, and you start swiping it away without reading a word. The second is upkeep: re-making and re-setting a dhikr wallpaper image is its own small chore, and by week two you have stopped. A setup that survives leans on the passive Lock Screen layer and makes changing the words as light as possible. QuranWall handles that for the ayah: you pick it in the app and it takes a few taps, with no image to make, and the widget can show a new ayah every day if you turn on auto-rotate. QuranWall can also send an optional daily reminder notification, which you turn on yourself in the app."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Questions people ask about dhikr reminders on iPhone"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Can I set a dhikr reminder that repeats every day?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Yes. In Reminders, turn on Date or Time for the reminder, tap Repeat and choose the frequency, such as Daily. In Clock, an alarm's Repeat setting lets you pick the days of the week. Both are built into iOS and need no extra app."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Can QuranWall count my dhikr for me?"
+    },
+    {
+      "type": "paragraph",
+      "text": "No. QuranWall shows a Quran ayah on your Lock Screen wallpaper and in a Home Screen or Lock Screen widget. It has no dhikr or tasbih widget and no counter, so pair it with Reminders or Clock for the dhikr itself."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Will the ayah on my Lock Screen change by itself?"
+    },
+    {
+      "type": "paragraph",
+      "text": "The wallpaper does not: it keeps the ayah you chose until you pick a new one in QuranWall and tap Make It Mine. The widget can change its ayah daily, every 8 hours or hourly, once you turn on Auto-rotate ayahs."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Will a dhikr alarm sound if my iPhone is on Silent?"
+    },
+    {
+      "type": "paragraph",
+      "text": "A Clock alarm will. Apple's guide says your alarm sounds even when Silent mode or a Focus such as Do Not Disturb is on. A reminder from the Reminders app arrives as a notification instead, so it follows your notification and Focus settings."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Which iPhones can run this setup?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reminders, Clock, Shortcuts and Focus are part of iOS. QuranWall installs on iOS 15.0 or later; its Lock Screen wallpaper and Lock Screen widgets need iOS 16, and the Home Screen widget works on iOS 15."
     },
     {
       "type": "heading",
@@ -104,15 +233,15 @@
     {
       "type": "list",
       "items": [
-        "**Stack, do not scatter.** One passive lock-screen layer plus two timed reminders beats a dozen notifications.",
-        "**Tie each cue to an existing habit** — after a prayer, on every unlock, when you walk out the door.",
+        "**Stack, do not scatter.** One passive Lock Screen layer plus two timed reminders beats a dozen notifications.",
+        "**Tie each cue to an existing habit**: after a prayer, on every unlock, when you walk out the door.",
         "**Rotate the words** so they never fade into the background. Fresh text gets read; stale text gets ignored.",
         "**Start small.** One dhikr you actually notice is worth more than a perfect system you abandon."
       ]
     },
     {
       "type": "paragraph",
-      "text": "QuranWall is made by [Karol Billik](/about/karol-billik), an indie iOS maker, on a simple bet: the Quran belongs on the surface you already check many times a day — not behind another icon you have to remember to tap."
+      "text": "QuranWall is made by [Karol Billik](/about/karol-billik), an indie iOS maker, on a simple bet: the Quran belongs on the surface you already check many times a day, not behind another icon you have to remember to tap."
     },
     {
       "type": "cta",
