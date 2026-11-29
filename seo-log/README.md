@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-11-28)
-Merge gate 11 merged p23 (`b6a5648`). The Muslim morning routine post now has a visible checklist section: a direct answer, a six-item checklist and two H3 question-and-answer passages, one of them sourced to Apple's Focus guide. All gates passed, and 17:78 was re-checked against quran.com. No branch is waiting, so the autopilot runs tomorrow. Three queue items are eligible (p25 depth pass, p19 and p16 new posts). The next refresh runs Monday 2026-11-30.
+## Status (2026-11-29)
+Merge gate 12 merged p25 (`f87d0ab`). The dhikr reminders post now opens answer-first and has Apple-sourced steps for Reminders, Clock, Shortcuts and Focus, plus a visible FAQ block. All gates passed, 13:28 verified, the Apple quotes were checked. One WARN: the post's Quick Answer callout lost its title and icon keys (restore on the next touch). No branch is waiting, so the autopilot runs tomorrow. p19 and p16 (new posts) are eligible. The next refresh runs Monday 2026-11-30.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -21,3 +21,4 @@ Merge gate 11 merged p23 (`b6a5648`). The Muslim morning routine post now has a 
 - [09 - Merge gate, 2026-11-26](09-merge-gate-2026-11-26.md): p22 widget/wallpaper-not-updating section merged (`d507c4b`), all gates passed, 51:55 verified, Apple quotes checked
 - [10 - Merge gate, 2026-11-27](10-merge-gate-2026-11-27.md): p24 best-dhikr-app roundup depth pass merged (`28f48ab`), all gates passed, 13:28 verified, seven listings re-checked
 - [11 - Merge gate, 2026-11-28](11-merge-gate-2026-11-28.md): p23 morning-routine checklist section merged (`b6a5648`), all gates passed, 17:78 verified, Apple Focus quote checked
+- [12 - Merge gate, 2026-11-29](12-merge-gate-2026-11-29.md): p25 dhikr reminders depth pass merged (`f87d0ab`), all gates passed, 13:28 verified, Apple quotes checked, Quick Answer title WARN
