@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-11-29)
-Merge gate 12 merged p25 (`f87d0ab`). The dhikr reminders post now opens answer-first and has Apple-sourced steps for Reminders, Clock, Shortcuts and Focus, plus a visible FAQ block. All gates passed, 13:28 verified, the Apple quotes were checked. One WARN: the post's Quick Answer callout lost its title and icon keys (restore on the next touch). No branch is waiting, so the autopilot runs tomorrow. p19 and p16 (new posts) are eligible. The next refresh runs Monday 2026-11-30.
+## Status (2026-11-30)
+Merge gate 13 merged p19 (`3ae1e62`): the new post `/blog/quran-transliteration-iphone-lock-screen` (the optional romanized line on the Lock Screen wallpaper) is live and linked from two older posts. All gates passed, 54:17 verified, the Pew statistic checked. Karol has a device check for the romanized line in TODO-KAROL.md. The entry-12 WARN (Quick Answer title on the dhikr reminders post) is still open. No branch is waiting, so the autopilot runs tomorrow; p16 (new post) is eligible. The weekly refresh runs today at 11:45.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -22,3 +22,4 @@ Merge gate 12 merged p25 (`f87d0ab`). The dhikr reminders post now opens answer-
 - [10 - Merge gate, 2026-11-27](10-merge-gate-2026-11-27.md): p24 best-dhikr-app roundup depth pass merged (`28f48ab`), all gates passed, 13:28 verified, seven listings re-checked
 - [11 - Merge gate, 2026-11-28](11-merge-gate-2026-11-28.md): p23 morning-routine checklist section merged (`b6a5648`), all gates passed, 17:78 verified, Apple Focus quote checked
 - [12 - Merge gate, 2026-11-29](12-merge-gate-2026-11-29.md): p25 dhikr reminders depth pass merged (`f87d0ab`), all gates passed, 13:28 verified, Apple quotes checked, Quick Answer title WARN
+- [13 - Merge gate, 2026-11-30](13-merge-gate-2026-11-30.md): p19 transliteration post merged (`3ae1e62`), all gates passed, 54:17 verified, Pew statistic checked
