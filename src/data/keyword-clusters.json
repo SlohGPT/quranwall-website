@@ -380,8 +380,8 @@
       ],
       "intent": "informational",
       "content_type": "blog",
-      "target_url": null,
-      "decision": "new-post",
+      "target_url": "/blog/quran-transliteration-iphone-lock-screen",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "autocomplete",
@@ -390,7 +390,7 @@
         }
       ],
       "queue_id": "p19",
-      "notes": "Queued as p19 for /blog/quran-transliteration-iphone-lock-screen, not live yet; eligible from 2026-11-23. Ships only through the demand test and the section 7 overlap check. Never name a transliteration source or translators on the page."
+      "notes": "Live as /blog/quran-transliteration-iphone-lock-screen (p19, 2026-11-30, local autopilot). SERP-overlap check 2026-11-30: 0 shared top-10 URLs with the quran-verse-iphone-lock-screen phrasing. Never name a transliteration source or translators on the page."
     },
     {
       "id": "best-dhikr-app",

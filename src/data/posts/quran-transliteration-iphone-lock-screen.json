@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "title": "Quran Transliteration App iPhone Setup: Romanized Ayah on the Lock Screen",
+    "description": "A Quran transliteration app iPhone setup that skips the reading app: turn on QuranWall's romanized line and keep one ayah readable aloud on your Lock Screen.",
+    "date": "November 30, 2026",
+    "datePublished": "2026-11-30",
+    "dateModified": "2026-11-30",
+    "readTime": "6 min read",
+    "image": "/blog-thumbnails/quran-transliteration-iphone-lock-screen-cover.jpg",
+    "keywords": [
+      "quran transliteration app iphone",
+      "quran in english letters app",
+      "quran reading in english letters",
+      "quran verses in english letters",
+      "romanized quran lock screen",
+      "quran transliteration lock screen",
+      "quranwall"
+    ],
+    "cluster": "daily-quran-lock-screen"
+  },
+  "sections": [
+    {
+      "type": "callout",
+      "icon": "zap",
+      "title": "Quick Answer",
+      "content": "Reading apps keep transliteration inside the app. QuranWall puts it on your iPhone Lock Screen: open Settings, go to Text Style, turn on **Show transliteration**, then tap Update Wallpaper Now. A romanized line appears under your ayah on the wallpaper (iOS 16 or later)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Most results for a **Quran transliteration app iPhone** search are reading apps: a full mushaf with a line of English letters under the Arabic, opened when you sit down to read. That works for study. It does nothing for the many other moments you pick up your phone. QuranWall does a different job. It puts one ayah you chose on your Lock Screen wallpaper, and it can add a romanized pronunciation line under it, so the ayah is ready to read aloud every time the screen lights up."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What does Quran transliteration look like on the Lock Screen?"
+    },
+    {
+      "type": "paragraph",
+      "text": "QuranWall draws the wallpaper itself as one image, and its wallpaper code stacks three parts from top to bottom. The ayah comes first, in the edition you picked. The romanized line sits under it, drawn at about 60% of the ayah's text size in a slightly softer shade of the same colour, so it reads as a guide rather than a second verse. The surah and ayah reference closes the block. Your background stays behind all three."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**The ayah**, in Uthmani Arabic or one translation. Each ayah shows in one edition at a time, never Arabic and a translation together.",
+        "**The romanized line**, smaller and softer, directly under the ayah.",
+        "**The reference**, the surah name and ayah number, so you always know where the words come from."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "If you have never set a Quran wallpaper before, start with [how to put a Quran verse on your iPhone Lock Screen](/blog/quran-verse-iphone-lock-screen), which covers the wallpaper, the Home Screen widget and the Lock Screen widgets. This post covers only the romanized line."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to turn on the romanized line in QuranWall"
+    },
+    {
+      "type": "paragraph",
+      "text": "Transliteration is a text-style setting that stays off until you switch it on. Like a new font or colour, it reaches your Lock Screen only after you update the wallpaper. The steps below use the labels exactly as the app's English interface shows them, so you can follow them word for word."
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Install QuranWall and choose Lock Screen Wallpaper as your setup. The app installs on iOS 15.0 or later; the wallpaper needs iOS 16 or later.",
+        "Pick your ayah: browse a surah, or search by surah, ayah or keyword, then tap Make It Mine.",
+        "Open the app's Settings tab and scroll to the Text Style section.",
+        "Turn on Show transliteration. Its caption reads: \"Adds a romanized pronunciation line under each ayah, so you can read it aloud even without Arabic.\"",
+        "Tap Update Wallpaper Now. The Text Style section says it plainly: after changing styles, tap Update Wallpaper Now to apply.",
+        "Lock your iPhone and look at the Lock Screen. To turn the line off, switch the toggle off and update the wallpaper again."
+      ]
+    },
+    {
+      "type": "tip",
+      "content": "Setting up the app in English with an English translation? Setup offers a **Show transliteration on my wallpaper** option early on, so the line is there from your first wallpaper. You can change it any time in Settings."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Who a romanized line helps, and what it cannot do"
+    },
+    {
+      "type": "paragraph",
+      "text": "A romanized line helps anyone who knows the sound of the Quran better than its script. Most Muslims do not grow up speaking Arabic: Pew Research Center's study of how the global religious landscape changed between 2010 and 2020 found that the Asia-Pacific region is home to 59% of all Muslims."
+    },
+    {
+      "type": "paragraph",
+      "text": "For many of those readers, a line in English letters is a bridge: reverts learning their first short surahs, parents saying an ayah aloud with their children, or anyone who has heard a verse many times but still reads the Arabic slowly. Seeing the ayah and its sound together each time you pick up your phone keeps that bridge in front of you."
+    },
+    {
+      "type": "important",
+      "content": "Transliteration is a reading aid, not a tajweed lesson. Latin letters have no exact match for several Arabic sounds, so a romanized line can only approximate how an ayah is recited. Use it alongside a teacher or a recitation, and keep learning the Arabic script if that is your goal. QuranWall does not teach tajweed or memorisation."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Hear it, then read it: recitation with the romanized line"
+    },
+    {
+      "type": "paragraph",
+      "text": "The romanized line shows you the words; recitation lets you hear them. QuranWall has read-along recitation for each ayah by Mishary Alafasy. When your edition is a translation, the player shows a romanized transcript while the Arabic plays, with three speeds (Slow, 0.75x and Normal) and a repeat toggle. The first play of each ayah needs internet; the Quran text itself works offline. It is recitation per ayah, not a full-surah player."
+    },
+    {
+      "type": "paragraph",
+      "text": "For daily reading through whole surahs, a reading app is still the right tool, and our guide to a [Quran reading plan app on iPhone](/blog/quran-reading-plan-app-iphone) covers that job. QuranWall's job is the ayah you see before you have opened anything."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Which ayah should you start with?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Start short. The Lock Screen has limited room, and QuranWall fits the whole block to the screen, so a long ayah with a romanized line under it is drawn smaller. A short ayah, or one you already hear often, gives you large, clear text and a line you can say in one breath. Here is one to start with:"
+    },
+    {
+      "type": "verse",
+      "reference": "Quran 54:17 (Sahih International)",
+      "text": "And We have certainly made the Qur'an easy for remembrance, so is there any who will remember?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Keep the same ayah for a week or two. Say the romanized line aloud each time you unlock your iPhone, then check yourself against the recitation. When it feels familiar, pick the next ayah in the app and tap Make It Mine again. Your wallpaper never changes on its own; it stays on the ayah you chose until you pick another."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Where this gets hard without a Lock Screen app"
+    },
+    {
+      "type": "paragraph",
+      "text": "The usual workaround is a screenshot: open a **Quran transliteration app iPhone** reader, capture the page and save it as your wallpaper. A reading-app page is not designed for the Lock Screen. The clock covers the top lines, the Arabic, the transliteration and the translation crowd each other in small type, and changing the ayah means another screenshot and another trip to the Photos picker."
+    },
+    {
+      "type": "paragraph",
+      "text": "The second problem is choosing. Picking the right ayah for where you are means already knowing the Quran well. QuranWall puts all 114 surahs a search away, by surah, ayah or keyword, and draws whatever you choose for the Lock Screen surface: your background, font and colours, the ayah, the romanized line and the reference. If you are weighing it against other verse apps, our [ranked roundup of Islamic Lock Screen apps](/blog/best-islamic-lock-screen-app-iphone) compares them from their live listings."
+    },
+    {
+      "type": "highlight",
+      "content": "A **Quran transliteration app iPhone** reader is for sitting down with the Quran. QuranWall is for the moments in between: one ayah, its romanized line and its reference, on the screen you already look at most."
+    },
+    {
+      "type": "cta",
+      "title": "Read the ayah aloud from your Lock Screen",
+      "description": "QuranWall puts one ayah on your Lock Screen wallpaper, with an optional romanized line under it. No ads, and the Quran text works offline.",
+      "buttonText": "Download QuranWall",
+      "buttonUrl": "https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080?pt=128303795&ct=qw-web-blog&mt=8"
+    }
+  ]
+}
