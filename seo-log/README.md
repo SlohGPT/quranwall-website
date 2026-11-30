@@ -7,7 +7,7 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
 ## Status (2026-11-30)
-Merge gate 13 merged p19 (`3ae1e62`): the new post `/blog/quran-transliteration-iphone-lock-screen` (the optional romanized line on the Lock Screen wallpaper) is live and linked from two older posts. All gates passed, 54:17 verified, the Pew statistic checked. Karol has a device check for the romanized line in TODO-KAROL.md. The entry-12 WARN (Quick Answer title on the dhikr reminders post) is still open. No branch is waiting, so the autopilot runs tomorrow; p16 (new post) is eligible. The weekly refresh runs today at 11:45.
+Weekly refresh 14 ran after merge gate 13 (p19, the transliteration post, is live and still unknown to Google on day one). Search Console shows the first query rows, all on the lock-screen roundup (an English-verse request and an app-blocker query). The November core update finished, and a December core update is pre-announced. The refresh queued p27 (recitation, romanized line and search on /features and llms.txt) and three depth passes (p28 product post languages, p29 Focus post, p30 reading-plan post). Five items are eligible today; p26 joins on 2026-12-08 and p17 on 2026-12-15. The dhikr-reminders post is still crawled, not indexed. The entry-12 WARN (Quick Answer title on that post) is still open.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -23,3 +23,4 @@ Merge gate 13 merged p19 (`3ae1e62`): the new post `/blog/quran-transliteration-
 - [11 - Merge gate, 2026-11-28](11-merge-gate-2026-11-28.md): p23 morning-routine checklist section merged (`b6a5648`), all gates passed, 17:78 verified, Apple Focus quote checked
 - [12 - Merge gate, 2026-11-29](12-merge-gate-2026-11-29.md): p25 dhikr reminders depth pass merged (`f87d0ab`), all gates passed, 13:28 verified, Apple quotes checked, Quick Answer title WARN
 - [13 - Merge gate, 2026-11-30](13-merge-gate-2026-11-30.md): p19 transliteration post merged (`3ae1e62`), all gates passed, 54:17 verified, Pew statistic checked
+- [14 - Weekly SEO refresh, 2026-11-30](14-weekly-seo-refresh-2026-11-30.md): first query rows, November update done, December pre-announced, p27-p30 queued, five eligible

@@ -6,7 +6,7 @@
   {"keyword": "ayah of the day lock screen iphone", "cluster": "daily-quran-lock-screen"},
   {"keyword": "quran wallpaper for iphone free", "cluster": "daily-quran-lock-screen"},
   {"keyword": "calming quran verses for phone background", "cluster": "daily-quran-lock-screen"},
-  {"keyword": "ayatul kursi wallpaper iphone", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "ayatul kursi wallpaper iphone", "cluster": "daily-quran-lock-screen", "reason": "a section in the wallpaper post (queue p16): SERP-overlap 2026-11-30 shares 2 top results with quran wallpaper iphone; one H2 there instead of a separate URL (consolidation)."},
   {"keyword": "surah yaseen wallpaper iphone", "cluster": "daily-quran-lock-screen"},
   {"keyword": "minimalist islamic wallpaper iphone", "cluster": "daily-quran-lock-screen"},
   {"keyword": "quran verse home screen widget iphone", "cluster": "daily-quran-lock-screen"},
@@ -25,9 +25,9 @@
   {"keyword": "best dhikr app for iphone", "cluster": "dua-and-dhikr-iphone", "blocked": true, "used_by": "best-dhikr-app-for-iphone"},
   {"keyword": "muslim morning routine iphone", "cluster": "muslim-productivity-iphone", "blocked": true, "used_by": "muslim-morning-routine-iphone"},
   {"keyword": "islamic habit tracker iphone", "cluster": "muslim-productivity-iphone"},
-  {"keyword": "prayer focus mode iphone setup", "cluster": "muslim-productivity-iphone"},
+  {"keyword": "prayer focus mode iphone setup", "cluster": "muslim-productivity-iphone", "reason": "covered inside quran-focus-mode-iphone (queue p29): SERP-overlap 2026-11-30 shares 0 top results with quran focus mode iphone, but its editorial how-to intent is the Focus post’s own job; no new URL."},
   {"keyword": "ramadan productivity iphone setup", "cluster": "muslim-productivity-iphone"},
-  {"keyword": "quran reading habit tracker iphone", "cluster": "muslim-productivity-iphone"},
+  {"keyword": "quran reading habit tracker iphone", "cluster": "muslim-productivity-iphone", "reason": "answered inside quran-reading-plan-app-iphone (queue p30): SERP-overlap 2026-11-30 shares 2 top results with quran reading plan app iphone. QuranWall has no tracker, so never target it as a QuranWall feature."},
   {"keyword": "islamic daily checklist app", "cluster": "muslim-productivity-iphone"},
   {"keyword": "phone detox islamic guide", "cluster": "muslim-productivity-iphone"},
   {"keyword": "salah reminder focus mode iphone", "cluster": "muslim-productivity-iphone"},
@@ -52,7 +52,7 @@
   {"keyword": "best islamic lock screen app iphone", "cluster": "muslim-app-comparisons", "blocked": true, "used_by": "best-islamic-lock-screen-app-iphone"},
   {"keyword": "best dua app for iphone", "cluster": "muslim-app-comparisons"},
   {"keyword": "best free islamic app iphone", "cluster": "muslim-app-comparisons"},
-  {"keyword": "best app for daily quran verse", "cluster": "muslim-app-comparisons"},
+  {"keyword": "best app for daily quran verse", "cluster": "muslim-app-comparisons", "reason": "at most one line inside best-islamic-lock-screen-app-iphone (queue p26): the 2026-11-30 SERP is daily-notification apps and shares no top results with best muslim app for iphone 2026; no new roundup (section 9)."},
   {"keyword": "best islamic wallpaper app iphone", "cluster": "muslim-app-comparisons"},
   {"keyword": "muslim pro vs quran.com", "cluster": "muslim-app-comparisons", "blocked": true, "reason": "per-competitor page: SEO-STRATEGY section 7 allows no per-competitor page farm; competitor brand queries are handled inside the roundups (best-islamic-lock-screen-app-iphone, best-muslim-app-for-iphone-2026)."},
   {"keyword": "quran majeed vs muslim pro", "cluster": "muslim-app-comparisons", "blocked": true, "reason": "per-competitor page: SEO-STRATEGY section 7 allows no per-competitor page farm; competitor brand queries are handled inside the roundups (best-islamic-lock-screen-app-iphone, best-muslim-app-for-iphone-2026)."},
@@ -76,5 +76,7 @@
   {"keyword": "islamic wallpaper iphone", "cluster": "daily-quran-lock-screen", "reason": "same page as quran wallpaper iphone (queue p16): autocomplete 2026-11-23; SERP-overlap 2026-11-23 shares 0 URLs with quran wallpaper iphone (the same wallpaper app leads both) and 0 with quran verse iphone lock screen."},
   {"keyword": "ayah of the day widget", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "quran-verse-iphone-lock-screen", "reason": "answered on quran-verse-iphone-lock-screen (queue p22): autocomplete 2026-11-23; SERP-overlap 2026-11-23 shares 1 top result with quran verse iphone lock screen, the rest are WordPress plugin pages."},
   {"keyword": "quran widget not updating iphone", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "quran-verse-iphone-lock-screen", "reason": "troubleshooting section on quran-verse-iphone-lock-screen (queue p22): AI-answer gap 2026-11-23 (no Quran-specific editorial answer); SERP-overlap 2026-11-23 shares 5 top results with quran verse iphone lock screen."},
-  {"keyword": "daily dhikr reminder iphone", "cluster": "dua-and-dhikr-iphone", "reason": "same page as how to set dhikr reminders iphone (queue p25): SERP-overlap 2026-11-23 shares 6 top results; both SERPs are App Store listings only."}
+  {"keyword": "daily dhikr reminder iphone", "cluster": "dua-and-dhikr-iphone", "reason": "same page as how to set dhikr reminders iphone (queue p25): SERP-overlap 2026-11-23 shares 6 top results; both SERPs are App Store listings only."},
+  {"keyword": "quran verse lock screen in english", "cluster": "daily-quran-lock-screen", "reason": "same page as quran verse iphone lock screen (queue p28): SERP-overlap 2026-11-30 shares 7+ top results with the product query (7+ rule), so the product post gets a languages section."},
+  {"keyword": "best app blocker with quran", "cluster": "muslim-productivity-iphone", "blocked": true, "reason": "QuranWall blocks no apps (docs/app-knowledge). Seen 2026-11-30 as a query reaching the lock-screen roundup; answered only as an honest disambiguation in the Focus post (queue p29), never targeted as a QuranWall feature."}
 ]
