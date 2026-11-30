@@ -42,6 +42,7 @@ No tafsir, hifz tools, prayer times or qibla. There is no full-surah audio playe
 
 ### Daily Quran on your Lock Screen
 
+- Quran Transliteration App iPhone Setup: Romanized Ayah on the Lock Screen — A Quran transliteration app iPhone setup that skips the reading app: turn on QuranWall's romanized line and keep one ayah readable aloud on your Lock Screen. — https://quranwall.com/blog/quran-transliteration-iphone-lock-screen
 - How to Put a Quran Verse on Your iPhone Lock Screen — How to put a Quran verse on your iPhone Lock Screen as a wallpaper or a widget, where each one shows, and what QuranWall shows. — https://quranwall.com/blog/quran-verse-iphone-lock-screen
 - How to Set Up a Quran Focus Mode on Your iPhone — Use an iOS Focus mode to turn prayer and quiet time into a calm, distraction-free moment with the Quran on your iPhone. A step-by-step setup using Focus lock screens. — https://quranwall.com/blog/quran-focus-mode-iphone
 

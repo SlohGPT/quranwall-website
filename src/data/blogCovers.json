@@ -121,6 +121,20 @@
       "layout": "closeup",
       "file": "/blog-thumbnails/quran-verse-iphone-lock-screen-cover.jpg",
       "alt": "iPhone lock screen with Quran 51:55 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "quran-transliteration-iphone-lock-screen",
+      "wallpaper": "dusk",
+      "ayah": {
+        "key": "54:17",
+        "text": "And We have certainly made the Qur'an easy for remembrance, so is there any who will remember?"
+      },
+      "hook": "Read the ayah *aloud*",
+      "tag": "Transliteration",
+      "icon": "Languages",
+      "layout": "fan",
+      "file": "/blog-thumbnails/quran-transliteration-iphone-lock-screen-cover.jpg",
+      "alt": "iPhone lock screen with Quran 54:17 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }
