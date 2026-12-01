@@ -16,11 +16,11 @@
 
 - Puts an ayah on the iPhone Lock Screen wallpaper and on a Home Screen widget
 - Shows each ayah in one edition at a time, Uthmani Arabic or a translation (11 editions, 10 languages in all), never both together
-- Optional romanized line under the ayah
-- Read-along recitation per ayah (Mishary Alafasy, with word highlight, speed and repeat); the first play of each ayah needs internet
+- Optional romanized (transliteration) line under the ayah on the wallpaper, off by default (Settings > Text Style > Show transliteration, then Update Wallpaper Now)
+- Read-along recitation per ayah by Mishary Alafasy (the speaker icon on the saved ayah, or Listen in Arabic): the Arabic words highlight in sync, a romanized transcript shows for non-Arabic editions, three speeds (Slow, 0.75x, Normal) and a repeat toggle. The audio comes from Quran.com and is cached, so the first play of each ayah needs internet
 - The Lock Screen wallpaper keeps the ayah you chose until you pick another; the widget can switch to a new ayah every day, every 8 hours or every hour once you turn on auto-rotate
 - Lets you choose your own background (a preset or your own photo), font and colours
-- All 114 surahs are searchable by surah, ayah or keyword
+- All 114 surahs are searchable by a reference such as Al-Baqarah 255, by surah name, or by a keyword in the selected edition; you pick one ayah at a time (no ranges)
 - No ads and no account or sign-in. The Quran text in every edition ships inside the app, so browsing, search and the widget work offline
 
 ## What it does not do

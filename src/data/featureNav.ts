@@ -17,6 +17,8 @@ export interface AppFeature {
   description: string;
   /** Concrete specifics, rendered as a checklist */
   points: string[];
+  /** Optional in-body link to a guide, shown under the description (features page only) */
+  link?: { to: string; label: string };
 }
 
 export const featureNav: AppFeature[] = [
@@ -42,9 +44,37 @@ export const featureNav: AppFeature[] = [
       'Read each ayah in Uthmani Arabic or in a translation, and you can search all 114 surahs to find the ayah you want.',
     points: [
       'Arabic plus translations in 9 more languages (11 editions)',
-      'All 114 surahs searchable by surah, ayah or keyword',
+      'Search all 114 surahs by a reference such as Al-Baqarah 255, by surah name or by a keyword in your edition, then pick one ayah (no ranges)',
       'Uthmani Arabic text',
     ],
+  },
+  {
+    id: 'recitation',
+    label: 'Read-Along Recitation',
+    eyebrow: 'Hear the ayah',
+    title: 'Read-along recitation by Mishary Alafasy',
+    description:
+      'Tap the speaker icon on your saved ayah, or Listen in Arabic in the ayah review sheet, to hear it recited by Mishary Alafasy. The Arabic words highlight as he recites, and with a translation edition a romanized transcript also shows.',
+    points: [
+      'Recited by Mishary Alafasy, one ayah at a time (not a full-surah player)',
+      'Arabic words highlight in sync with the recitation',
+      'Three speeds (Slow, 0.75x and Normal) and a repeat toggle',
+      'Audio comes from Quran.com and is cached on your iPhone, so the first play of each ayah needs internet',
+    ],
+  },
+  {
+    id: 'transliteration',
+    label: 'Romanized Line',
+    eyebrow: 'Read it aloud',
+    title: 'An optional romanized line under your ayah',
+    description:
+      'Turn on Show transliteration and the wallpaper adds a romanized (transliterated) line under the ayah, so you can read the Arabic aloud in Latin letters. It is off until you switch it on.',
+    points: [
+      'Settings, then Text Style, then turn on Show transliteration',
+      'Tap Update Wallpaper Now to apply it to your Lock Screen wallpaper',
+      'Off by default',
+    ],
+    link: { to: '/blog/quran-transliteration-iphone-lock-screen', label: 'How to set up the romanized line on your Lock Screen' },
   },
   {
     id: 'widgets',
