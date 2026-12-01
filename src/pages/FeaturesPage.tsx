@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import Reveal from '../components/ui/Reveal';
-import { Sparkles, BookOpen, Smartphone, Heart, ShieldCheck, Check, type LucideIcon } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Sparkles, BookOpen, Smartphone, Heart, ShieldCheck, Check, Headphones, Languages, type LucideIcon } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
@@ -22,6 +23,8 @@ const APP_STORE = appStoreUrl(CAMPAIGNS.features);
 const ICONS: Record<string, LucideIcon> = {
   'daily-verses': Sparkles,
   translations: BookOpen,
+  recitation: Headphones,
+  transliteration: Languages,
   widgets: Smartphone,
   customise: Heart,
   'no-ads': ShieldCheck,
@@ -146,6 +149,13 @@ export default function FeaturesPage() {
                     <p className="mt-4 text-lg text-white/60 leading-relaxed max-w-2xl">
                       {feature.description}
                     </p>
+                    {feature.link && (
+                      <p className="mt-3 text-lg leading-relaxed max-w-2xl">
+                        <Link to={feature.link.to} className="text-brand underline underline-offset-4 hover:text-white transition-colors">
+                          {feature.link.label}
+                        </Link>
+                      </p>
+                    )}
                     <ul className="mt-6 space-y-3">
                       {feature.points.map((point) => (
                         <li key={point} className="flex items-start gap-3">
