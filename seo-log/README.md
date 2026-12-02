@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-01)
-Merge gate 15 landed p27: `/features` and `llms.txt` now list read-along recitation, the optional romanized line (linking the p19 post) and search by reference; all gates passed and IndexNow (all URLs) was accepted. Four items are eligible: p28, p29, p30 (depth passes) and p16 (new post); p26 joins on 2026-12-08 and p17 on 2026-12-15. A December core update is pre-announced. Open from earlier entries: the dhikr-reminders post is crawled, not indexed, its Quick Answer title WARN (entry 12) is still open, and Karol's romanized-line device check (entry 13) is pending.
+## Status (2026-12-02)
+Merge gate 16 landed p28: the lock-screen post now names the eleven editions, says how to switch to English, adds a find-a-specific-ayah step and an English FAQ; all gates passed and IndexNow was accepted. Three items are eligible: p29, p30 (depth passes) and p16 (new post); p26 joins on 2026-12-08 and p17 on 2026-12-15. A December core update is pre-announced. Open from earlier entries: the dhikr-reminders post is crawled, not indexed, its Quick Answer title WARN (entry 12) is still open, and Karol's romanized-line device check (entry 13) is pending.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -25,3 +25,4 @@ Merge gate 15 landed p27: `/features` and `llms.txt` now list read-along recitat
 - [13 - Merge gate, 2026-11-30](13-merge-gate-2026-11-30.md): p19 transliteration post merged (`3ae1e62`), all gates passed, 54:17 verified, Pew statistic checked
 - [14 - Weekly SEO refresh, 2026-11-30](14-weekly-seo-refresh-2026-11-30.md): first query rows, November update done, December pre-announced, p27-p30 queued, five eligible
 - [15 - Merge gate, 2026-12-01](15-merge-gate-2026-12-01.md): p27 recitation, romanized line and search by reference on /features and llms.txt merged (`d2ce47c`), all gates passed, no verses touched
+- [16 - Merge gate, 2026-12-02](16-merge-gate-2026-12-02.md): p28 lock-screen post names the 11 editions, English FAQ and find-a-specific-ayah step merged (`d45a3b2`), all gates passed, 51:55 unchanged and verified
