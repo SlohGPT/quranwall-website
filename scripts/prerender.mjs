@@ -18,7 +18,7 @@ const root = join(__dirname, '..');
 const distDir = join(root, 'dist');
 const ssrEntry = join(root, 'dist-ssr', 'entry-server.js');
 
-const STATIC_ROUTES = ['/', '/features', '/support', '/privacy-policy', '/terms-of-use', '/eula', '/about/karol-billik', '/blog'];
+const STATIC_ROUTES = ['/', '/features', '/support', '/privacy-policy', '/terms-of-use', '/eula', '/about/karol-billik', '/blog', '/random-quran-verse'];
 // Topic-hub (pillar) and competitor-comparison routes are added back here once
 // pillars.json / comparisons.json are populated. Empty for the initial launch.
 const PILLARS = [];
@@ -37,6 +37,7 @@ const ROUTE_PAGE = {
   '/eula': 'src/pages/EULA.tsx',
   '/about/karol-billik': 'src/pages/AuthorKarol.tsx',
   '/blog': 'src/pages/Blog.tsx',
+  '/random-quran-verse': 'src/pages/RandomAyah.tsx',
 };
 const POST_PAGE = 'src/pages/BlogPost.tsx';
 

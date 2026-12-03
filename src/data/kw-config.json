@@ -9,7 +9,7 @@
   "repo_robots_path": "public/robots.txt",
   "priorities_file": "src/data/seo-priorities.json",
   "readonly_json": ["src/data/seo-keywords.json", "src/data/seo-priorities.json"],
-  "tool_pages": [],
+  "tool_pages": ["/random-quran-verse"],
   "gsc": {
     "property": "sc-domain:quranwall.com",
     "regex_families": [
@@ -23,7 +23,8 @@
       { "id": "islamic-practice", "pattern": "islam|muslim|\\bduas?\\b|dhikr|zikr|adhkar|azkar|tasbih|istighfar|salawat|salah (?:times?|tracker|reminders?|app|widget)|(?:fajr|dhuhr|zuhr|asr|maghrib|isha|daily|five) salah|fajr|tahajjud|ramadan|sabr" },
       { "id": "mood", "pattern": "for (anxiety|anxious|fear|stress|grief|depress|lonel|sad|anger|hope|strength|patience|peace|sleep|healing|comfort|worry|gratitude)|when (you|i) (feel|are)|verses? about" },
       { "id": "compare", "pattern": " vs |versus|alternative|best .*app|apps? like|top .*apps?" },
-      { "id": "daily-verse", "pattern": "daily|of the day|every day|each day|today|rotating" }
+      { "id": "daily-verse", "pattern": "daily|of the day|every day|each day|today|rotating" },
+      { "id": "random-generator", "pattern": "random|generator|randomi[sz]er|picker|shuffle" }
     ]
   },
   "autocomplete": {

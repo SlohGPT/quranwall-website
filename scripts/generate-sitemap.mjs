@@ -19,6 +19,7 @@ const STATIC_ROUTES = [
   { path: '/features', lastmod: '2026-12-01', changefreq: 'monthly', priority: '0.8' },
   { path: '/support', lastmod: '2026-11-16', changefreq: 'monthly', priority: '0.5' },
   { path: '/blog', lastmod: '2026-11-17', changefreq: 'weekly', priority: '0.9' },
+  { path: '/random-quran-verse', lastmod: '2026-12-03', changefreq: 'monthly', priority: '0.8' },
   { path: '/about/karol-billik', lastmod: '2026-11-17', changefreq: 'monthly', priority: '0.5' },
   { path: '/privacy-policy', lastmod: '2026-11-16', changefreq: 'monthly', priority: '0.3' },
   { path: '/terms-of-use', lastmod: '2026-11-16', changefreq: 'monthly', priority: '0.3' },

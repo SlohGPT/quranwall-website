@@ -14,6 +14,7 @@ const footerLinks = {
   ],
   resources: [
     { name: 'Blog', href: '/blog' },
+    { name: 'Random Quran verse', href: '/random-quran-verse' },
     { name: 'How it works', href: '/#how-it-works' },
     { name: 'FAQ', href: '/support#faq' },
   ],
