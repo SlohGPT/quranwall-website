@@ -104,6 +104,10 @@
       ]
     },
     {
+      "type": "paragraph",
+      "text": "Not sure where to start? Our [random Quran verse generator](/random-quran-verse) shows one ayah at a time from all 6,236, in Arabic with Pickthall's English translation. When you find one you want to keep, search its reference in QuranWall."
+    },
+    {
       "type": "heading",
       "level": 2,
       "text": "How to add a Quran widget to your Lock Screen or Home Screen"

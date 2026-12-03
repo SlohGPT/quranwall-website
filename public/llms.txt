@@ -32,6 +32,7 @@ No tafsir, hifz tools, prayer times or qibla. There is no full-surah audio playe
 - Homepage: https://quranwall.com/
 - Features: https://quranwall.com/features
 - Blog index: https://quranwall.com/blog
+- Random Quran verse generator, a web tool on this site that is separate from the app (one random ayah from all 6,236, in Tanzil's Uthmani Arabic with Marmaduke Pickthall's 1930 English translation; the app shows each ayah in the one edition the user picks): https://quranwall.com/random-quran-verse
 - About the founder (Karol Billik): https://quranwall.com/about/karol-billik
 - Privacy Policy: https://quranwall.com/privacy-policy
 - Terms of Use: https://quranwall.com/terms-of-use
@@ -67,4 +68,4 @@ No tafsir, hifz tools, prayer times or qibla. There is no full-surah audio playe
 
 ## Last updated
 
-2026-11-20
+2026-12-03

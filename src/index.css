@@ -63,6 +63,16 @@
   font-display: swap;
   src: url('/fonts/amiri-quran-subset.woff2') format('woff2');
 }
+/* Random Quran verse tool (/random-quran-verse): Amiri Quran (OFL) subset to every character of the Tanzil Uthmani
+   text and the Arabic surah names, so any of the 6,236 ayahs renders in the app's type. Only that page uses it, so only
+   that page downloads it. Rebuild with pyftsubset (journal 08) if public/quran is rebuilt. */
+@font-face {
+  font-family: 'Amiri Quran Tool';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/amiri-quran-tool.woff2') format('woff2');
+}
 @font-face {
   font-family: 'QW Verse Serif';
   font-style: normal;

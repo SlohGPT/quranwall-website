@@ -14,6 +14,7 @@ const EULA = lazy(() => import('./pages/EULA'));
 const AuthorKarol = lazy(() => import('./pages/AuthorKarol'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
+const RandomAyah = lazy(() => import('./pages/RandomAyah'));
 // NOTE: Pillar and Compare page components remain in src/pages for when topic
 // hubs and competitor-comparison pages are added back. Wire their routes here
 // (with the matching entries in scripts/prerender.mjs + generate-sitemap.mjs)
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/terms-of-use" element={page(<TermsOfUse />)} />
         <Route path="/eula" element={page(<EULA />)} />
         <Route path="/about/karol-billik" element={page(<AuthorKarol />)} />
+        <Route path="/random-quran-verse" element={page(<RandomAyah />)} />
         <Route path="/blog" element={page(<Blog />)} />
         <Route path="/blog/:slug" element={page(<BlogPost />)} />
         <Route path="*" element={<NotFound />} />
