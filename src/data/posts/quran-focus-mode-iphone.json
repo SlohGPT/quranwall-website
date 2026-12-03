@@ -1,25 +1,29 @@
 {
   "meta": {
     "title": "How to Set Up a Quran Focus Mode on Your iPhone",
-    "description": "Use an iOS Focus mode to turn prayer and quiet time into a calm, distraction-free moment with the Quran on your iPhone. A step-by-step setup using Focus lock screens (iOS 16 or later).",
+    "description": "Set up a Quran or prayer Focus on iPhone: silence notifications, link a Lock Screen with an ayah and schedule it by time. Plus the honest answer on Focus mode versus Quran app blockers (iOS 16 or later).",
     "date": "June 19, 2026",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-11-19",
-    "readTime": "7 min read",
+    "dateModified": "2026-12-03",
+    "readTime": "10 min read",
     "image": "/blog-thumbnails/quran-focus-mode-iphone-cover.jpg",
     "keywords": [
       "Quran Focus mode iPhone",
-      "prayer Focus mode iPhone",
-      "iOS Quiet Time prayer",
+      "prayer Focus mode iPhone setup",
+      "Quran app blocker iPhone",
       "iPhone Focus Quran",
-      "reduce phone distractions prayer"
+      "salah Focus mode iPhone"
     ],
     "cluster": "daily-quran-lock-screen"
   },
   "sections": [
     {
       "type": "paragraph",
-      "text": "To set up a Quran Focus mode on your iPhone, create a custom Focus, link a Lock Screen showing a Quran verse (QuranWall puts an ayah on your Lock Screen wallpaper and widget), and schedule it before each prayer. When it turns on, notifications go quiet and the verse fills the screen. Focus lock screens need iOS 16 or later."
+      "text": "A Quran Focus mode on iPhone is a custom Focus, made in Settings > Focus, that silences notifications at the times you choose and switches to a Lock Screen showing an ayah of the Quran. QuranWall, our iPhone app, puts an ayah on the Lock Screen wallpaper and in a Lock Screen widget, and you can link that Lock Screen to a Focus. Linking a Lock Screen to a Focus needs iOS 16 or later."
+    },
+    {
+      "type": "paragraph",
+      "text": "A Focus does not block apps, and neither does QuranWall. If you want apps kept closed until you have read, that is a different tool: Apple's Screen Time can put time limits on apps, and separate Quran app-blocker apps lock the apps you choose until you read or recite a verse. The section on app blockers below explains which one fits."
     },
     {
       "type": "heading",
@@ -28,11 +32,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Focus is Apple's built-in tool for controlling which notifications reach you and which lock screen you see. You can create a Focus for almost anything: Work, Sleep, Driving, or in this case prayer and quiet time. Each Focus can be tied to its own lock screen, so turning it on changes both what interrupts you and what you look at."
+      "text": "A Focus decides which notifications reach you and which Lock Screen and Home Screen page you see while it is on. Apple's iPhone User Guide (\"Set up a Focus on iPhone\") describes it as \"a feature that helps you concentrate on a task by minimizing distractions,\" one that can \"temporarily silence all notifications, or allow only specific notifications.\" You can customize Work, Personal or Sleep, or create your own Focus for prayer and quiet time."
     },
     {
       "type": "highlight",
-      "content": "This is the key idea: a Focus does not just silence your phone, it swaps your lock screen. Pair it with a Quran verse and the moment you reach for your phone during Quiet Time, you meet the Quran instead of a feed."
+      "content": "The key idea: a Focus does not just silence your phone, it can swap your Lock Screen. Link it to a Lock Screen with an ayah, and when you reach for your phone during Quiet Time you see the Quran instead of a feed."
     },
     {
       "type": "verse",
@@ -42,15 +46,49 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Focus mode or a Quran app blocker?"
+    },
+    {
+      "type": "paragraph",
+      "text": "A Focus filters notifications and switches screens, but every app still opens. To cap how long you use an app, Apple has Screen Time. To keep apps locked until you read a verse, you need a separate app-blocker app. QuranWall is neither: it puts an ayah on your Lock Screen and widget. Here is what each tool does."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**QuranWall**: an ayah on your Lock Screen wallpaper and in Home Screen and Lock Screen widgets, in Uthmani Arabic or a translation (one edition at a time). It locks no apps. QuranWall is our app, so it is listed first; this is the honest case.",
+        "**Focus** (Settings > Focus): silences notifications from the people and apps you have not allowed, and can switch to a linked Lock Screen or Home Screen page while it is on.",
+        "**Screen Time** (Settings > Screen Time): Apple's iPhone User Guide for iOS 26 says \"You can set time limits for certain apps or app categories—like Messages or Games\" (App Limits; the iOS 27 guide calls this Time Allowances).",
+        "**A Quran app blocker**: a third-party app that locks the apps you pick until you read or recite a verse inside it."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Three Quran app blockers, as their US App Store listings describe them on 3 December 2026 (features only; check the listing before you install):"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Quran Focus**: blocks the apps you choose until you read a verse from the Quran, then unlocks them for a set period. iPhone, iOS 17 or later.",
+        "**Quran Screen: Time Blocker**: asks you to recite for 30 seconds when you open a blocked app, then unlocks your selected apps for the day. iPhone, iOS 17 or later.",
+        "**Quran Lock: Muslim Focus**: locks the apps you choose when your daily Quran reading schedule starts and unlocks them after you read in the app. iPhone, iOS 15.1 or later."
+      ]
+    },
+    {
+      "type": "tip",
+      "content": "The tools combine. A Focus keeps the notifications quiet, Screen Time or an app blocker keeps the distracting apps closed, and an ayah on the Lock Screen is the first thing you see when you pick up the phone."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "What you need before you start"
     },
     {
       "type": "list",
       "items": [
-        "An iPhone on **iOS 16 or later** (per-Focus lock screens arrived in iOS 16).",
-        "A Quran verse lock screen — [QuranWall](/) puts an ayah on your Lock Screen wallpaper and Home Screen widget.",
-        "Your local prayer times, if you want the Focus to follow them: our [honest ranking of Muslim apps for iPhone](/blog/best-muslim-app-for-iphone-2026) covers the prayer-time apps.",
-        "A little time to create the Focus and set its schedule."
+        "An iPhone on **iOS 16 or later** to link a Lock Screen to a Focus (Focus itself arrived in iOS 15).",
+        "A Quran Lock Screen: [QuranWall](/) puts an ayah on your Lock Screen wallpaper and in Home Screen and Lock Screen widgets. The app installs on iOS 15.0 or later; the wallpaper and Lock Screen widgets need iOS 16.",
+        "Your local prayer times, if you want the Focus to follow them: QuranWall does not show prayer times, and our [honest ranking of Muslim apps for iPhone](/blog/best-muslim-app-for-iphone-2026) covers the prayer-time apps.",
+        "A few minutes to create the Focus and set its schedule."
       ]
     },
     {
@@ -59,31 +97,43 @@
       "text": "Step 1: Create your Quiet Time Focus"
     },
     {
+      "type": "paragraph",
+      "text": "A custom Focus is one you name yourself, such as Quiet Time or Prayer, separate from Apple's Work, Personal and Sleep. The steps below follow Apple's iPhone User Guide, \"Set up a Focus on iPhone\", read on 3 December 2026; button names can differ slightly between iOS versions."
+    },
+    {
       "type": "steps",
       "items": [
-        "Open **Settings > Focus**.",
-        "Tap the **+** in the top right, then choose **Custom**.",
-        "Name it something that fits, such as **Quiet Time** or **Prayer**, pick a color and icon, and tap **Next**, then **Customize Focus**.",
-        "Under **Silence Notifications**, allow only the people and apps you truly need so the rest stays quiet while the Focus is on."
+        "Go to the **Settings** app and tap **Focus**.",
+        "Tap the **+** button, then tap **Custom**.",
+        "Enter a name such as **Quiet Time** or **Prayer**, choose a color and an icon, then tap **Next**.",
+        "Tap **Customize Focus**, then tap **People** and **Apps** to choose who and which apps can still notify you while the Focus is on."
       ]
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Step 2: Give it a Quran lock screen"
+      "text": "Step 2: Give it a Quran Lock Screen"
     },
     {
       "type": "paragraph",
-      "text": "Now connect a Quran verse lock screen to the Focus so it appears automatically whenever the Focus is active."
+      "text": "Linking a Lock Screen to your Focus makes the ayah appear whenever the Focus is on. In Apple's words, \"that Lock Screen appears whenever that Focus is on\" (\"Create a custom iPhone Lock Screen\", section \"Link a Focus to your Lock Screen\"). You need a Lock Screen with an ayah first, then the link."
     },
     {
       "type": "steps",
       "items": [
-        "In **QuranWall**, choose a verse wallpaper or set up the verse widget, following the [lock-screen setup guide](/blog/quran-verse-iphone-lock-screen).",
-        "Touch and hold your lock screen, then swipe to the wallpaper you want to use for Quiet Time.",
-        "In **Settings > Focus**, open your Quiet Time Focus and tap the lock screen preview under **Customize Screens**.",
-        "Select your QuranWall lock screen and tap **Done**. That screen now shows whenever the Focus is on."
+        "In **QuranWall**, pick an ayah and tap **Make It Mine**; the Shortcuts app sets it as your Lock Screen wallpaper. You can also add the QuranWall Lock Screen widget when you customize a Lock Screen. The [lock-screen setup guide](/blog/quran-verse-iphone-lock-screen) walks through both.",
+        "Press the side button, then touch and hold the Lock Screen until the **Customize** button appears.",
+        "Swipe to the Lock Screen with your ayah, tap **Focus** near the bottom of the wallpaper, select your Quiet Time Focus, then tap the close button.",
+        "Or start in **Settings > Focus**: tap your Focus, then choose the Lock Screen under the screen previews."
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Apple adds one detail worth knowing: \"switching from that Lock Screen to another also switches your Focus.\" So swiping to your everyday Lock Screen also ends Quiet Time."
+    },
+    {
+      "type": "paragraph",
+      "text": "The ayah on the wallpaper stays the same until you choose another one in QuranWall and tap Make It Mine again; it never changes by itself. If you want a fresh ayah on its own, the QuranWall widget can rotate daily, every 8 hours or hourly once you turn on **Auto-rotate ayahs** (it is off by default)."
     },
     {
       "type": "tip",
@@ -92,33 +142,37 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Step 3: Schedule it so it runs on its own"
+      "text": "Step 3: Schedule a prayer Focus by time of day"
     },
     {
       "type": "paragraph",
-      "text": "A Focus is most useful when you do not have to remember it. iOS can turn yours on by time, location, or app. A morning window pairs well with a [Muslim morning routine on iPhone](/blog/muslim-morning-routine-iphone)."
+      "text": "iPhone has no built-in prayer Focus, so a prayer Focus is a custom Focus with a schedule. Apple's guide (\"Turn on or schedule a Focus on iPhone\") says you can schedule a Focus \"to turn on at certain times, when you're at a particular location, or when you open a specific app.\" QuranWall does not know prayer times, so the times come from you."
     },
     {
       "type": "list",
       "items": [
-        "**By time**: set a daily schedule, for example 5 to 6 a.m. for a morning Quran window, or short blocks around your prayer times.",
-        "**By location**: have it switch on when you arrive at the masjid or at home.",
-        "**Smart Activation**: let iOS turn it on automatically based on your routines."
+        "**By time**: one schedule per window, for example an early-morning Quran window, or short blocks around your prayer times.",
+        "**By location**: have it turn on when you arrive at the masjid or at home.",
+        "**By app**: have it turn on when you open a Quran reading app."
       ]
     },
     {
       "type": "steps",
       "items": [
-        "Open your Quiet Time Focus in **Settings > Focus**.",
-        "Under **Set a Schedule**, tap **Add Schedule**.",
-        "Choose **Time**, **Location**, or **App**, set the details, and save."
+        "Go to **Settings > Focus** and tap your Quiet Time Focus.",
+        "Tap **Add Schedule**, then set the times, a location or an app that should turn the Focus on.",
+        "Repeat for each window you want, and update the times as prayer times move through the year."
       ]
     },
     {
       "type": "callout",
       "icon": "lightbulb",
       "title": "Pair it with prayer",
-      "content": "Set short Focus windows a few minutes before each prayer. As the notifications fall away and a verse fills the screen, the transition into salah gets a little easier, and your phone stops competing for the moment. If you are working through a khatm, a [Quran reading plan app for iPhone](/blog/quran-reading-plan-app-iphone) can set the pages for that quiet window."
+      "content": "Set short Focus windows a few minutes before each prayer, using the times from your masjid or a prayer-time app. As the notifications fall away and an ayah fills the screen, your phone stops competing for the moment. If you are working through a khatm, a [Quran reading plan app for iPhone](/blog/quran-reading-plan-app-iphone) can set the pages for that quiet window."
+    },
+    {
+      "type": "paragraph",
+      "text": "A morning window also fits a [Muslim morning routine on iPhone](/blog/muslim-morning-routine-iphone)."
     },
     {
       "type": "heading",
@@ -128,16 +182,44 @@
     {
       "type": "list",
       "items": [
-        "**The lock screen does not change** when the Focus turns on: reopen the Focus and confirm the right lock screen is linked under Customize Screens.",
-        "**The Focus will not schedule**: make sure the schedule is toggled on, not just added.",
-        "**Notifications still come through**: check the allowed people and apps list inside the Focus.",
-        "**No Focus options at all**: update to **iOS 16 or later** in Settings > General > Software Update."
+        "**The Lock Screen does not change** when the Focus turns on: open the Focus in Settings > Focus and check that the right Lock Screen is linked.",
+        "**The Focus does not turn on by itself**: check that the schedule is switched on, not only added.",
+        "**Notifications still come through**: check the People and Apps lists inside the Focus.",
+        "**No Focus button when you customize the Lock Screen**: linking a Lock Screen to a Focus needs **iOS 16 or later**; update in Settings > General > Software Update.",
+        "**The ayah on the wallpaper did not change**: the wallpaper changes only when you pick an ayah in QuranWall and tap Make It Mine; only the widget can rotate on its own."
       ]
     },
     {
       "type": "heading",
       "level": 2,
       "text": "Frequently asked questions"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Is QuranWall an app blocker?"
+    },
+    {
+      "type": "paragraph",
+      "text": "No. QuranWall puts an ayah on your iPhone Lock Screen wallpaper and in Home Screen and Lock Screen widgets, in Arabic or one of its translations. It does not lock, hide or time-limit other apps. If you want apps kept closed until you read, use Screen Time or a separate Quran app-blocker app alongside it."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Does a Focus block apps?"
+    },
+    {
+      "type": "paragraph",
+      "text": "No. A Focus silences notifications from the people and apps you have not allowed and can switch your Lock Screen and Home Screen page, but every app still opens. Apple's tool for limiting apps is Screen Time: App Limits in iOS 26, called Time Allowances in Apple's iOS 27 guide."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Can a Focus remind me when it is time to pray?"
+    },
+    {
+      "type": "paragraph",
+      "text": "No. A Focus quiets notifications; it does not send an alert when salah is due, and QuranWall does not show prayer times either. For a reminder, use a prayer-time app's notifications and add that app to the allowed Apps list of your Focus so its alerts still come through."
     },
     {
       "type": "heading",
@@ -161,7 +243,7 @@
       "type": "callout",
       "icon": "sparkles",
       "title": "The short version",
-      "content": "Create a custom **Quiet Time** or **Prayer** Focus in Settings, attach a **Quran verse lock screen** to it, and **schedule it** by time or location. When it turns on, your phone quiets down and the Quran takes the screen. Works on iOS 16 or later."
+      "content": "Create a custom **Quiet Time** or **Prayer** Focus in Settings, link a **Lock Screen with an ayah** to it, and **schedule it** by time, location or app. When it turns on, your phone quiets down and the Quran takes the screen. A Focus does not block apps; for that, use Screen Time or an app blocker. Linking a Lock Screen to a Focus needs iOS 16 or later."
     },
     {
       "type": "cta",
