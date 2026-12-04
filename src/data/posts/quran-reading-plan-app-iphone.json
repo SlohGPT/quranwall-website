@@ -4,8 +4,8 @@
     "description": "Choosing a quran reading plan app iphone setup that survives past week two — how to pick a pace, track your streak, and keep it visible on your iPhone.",
     "date": "July 02, 2026",
     "datePublished": "2026-07-02",
-    "dateModified": "2026-11-17",
-    "readTime": "6 min read",
+    "dateModified": "2026-12-04",
+    "readTime": "10 min read",
     "image": "/blog-thumbnails/quran-reading-plan-app-iphone-cover.jpg",
     "keywords": [
       "quran reading plan app iphone",
@@ -13,6 +13,8 @@
       "how to read quran daily iphone",
       "khatm plan iphone",
       "quran study tools ios",
+      "quran reading plan app",
+      "quran reading habit tracker iphone",
       "quranwall"
     ],
     "cluster": "quran-study-tools-ios"
@@ -22,11 +24,63 @@
       "type": "callout",
       "icon": "zap",
       "title": "Quick Answer",
-      "content": "A good **Quran reading plan app for iPhone** gives you small daily portions (a juz, a page or ten minutes), a visible streak, and a cue outside the app so you remember to open it. QuranWall is not a reading-plan tracker; it supplies that cue by putting an ayah on your Lock Screen wallpaper and Home Screen widget."
+      "content": "To plan reading the whole Quran on iPhone, pick a finish date and divide the Quran by the days you have: 30 juz, or the 604 pages of the Madinah mushaf. A juz a day takes about 30 days, about ten pages a day takes 60, and under two pages a day takes a year. A **Quran reading plan app for iPhone** such as Wird, Khatmah or QuranPlanner tracks the portions. QuranWall is not a plan app: it keeps one ayah on your Lock Screen or in a widget as the daily prompt."
     },
     {
       "type": "paragraph",
-      "text": "You have probably downloaded a **quran reading plan app iphone** before. You picked a khatm goal, maybe for Ramadan or just to finish the whole Quran by year's end, set a daily page count, and felt good about it for about eleven days. Then a busy week hit, the app's badge got buried under forty others, and the plan quietly stopped. This isn't a willpower problem. It's a design problem — the plan lived entirely inside an app icon you had to remember to tap, and the icon lost."
+      "text": "A **Quran reading plan app iphone** search usually means one question: how do I split the whole Quran into portions I can finish? The structure is fixed. The Quran has **114 surahs, 6,236 ayahs and 30 juz**, and the Madinah mushaf that Quran.com's page reader uses runs to **604 pages** (all four counts checked against Quran.com on 4 December 2026). A plan is those numbers divided by your days; an app adds the bookmark, the reminder and the streak."
+    },
+    {
+      "type": "paragraph",
+      "text": "Pace decides the rest. A juz a day finishes in about 30 days, the pace many choose in Ramadan. Half a juz, about ten pages, finishes in about 60 days. A year needs only about 1.7 pages a day. Pages are the steadiest unit to plan with, because ayahs vary a great deal in length, and the honest test of any plan is whether it survives the first busy week."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How much should you read each day to finish the Quran?"
+    },
+    {
+      "type": "paragraph",
+      "text": "To finish the Quran in a set number of days, divide its 604 pages, 30 juz or 6,236 ayahs by those days. The figures below are that division, rounded, for the Madinah mushaf: about 20 pages a day for 30 days, about 10 for 60, and under two for a year. Pick the row you could still keep on a tired day."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**30 days, a juz a day:** about 20 pages, or about 208 ayahs, each day. The pace many choose for a Ramadan khatm; in a 29-day month it is closer to 21 pages.",
+        "**60 days, half a juz a day:** about 10 pages, or about 104 ayahs, each day.",
+        "**90 days, a juz every three days:** about 6.7 pages, or about 69 ayahs, each day.",
+        "**365 days, a year:** about 1.7 pages, or about 17 ayahs, each day: one juz roughly every 12 days."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ayah counts are averages and can mislead. Page 48 of the Madinah mushaf holds a single ayah, 2:282, while page 604 holds three whole surahs, Al-Ikhlas, Al-Falaq and An-Nas (both checked on Quran.com). Other prints of the mushaf have a different page count, so if you read from a printed copy, divide by its own last page number instead of 604."
+    },
+    {
+      "type": "tip",
+      "content": "Round your daily target down, not up. A plan that asks for less than you can give gets finished. A plan that asks for exactly what a perfect day allows gets abandoned the first imperfect one."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Which apps build a Quran reading plan on iPhone?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dedicated plan apps split the Quran into daily portions, open today's portion, remember where you stopped and remind you. The four below were read from their live US App Store listings on 4 December 2026, features only. QuranWall is our app, but it is not a reading-plan app, so it is not in this list."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Wird: Quran Reading Plan:** named plans (a juz a day, a page a day, a khatmah in a month, a Ramadan khatmah) or your own; daily portions stop at ruku', surah, juz' or page boundaries; grace days, so a missed day is not carried forward as a debt; optional reminders. Its listing asks for iOS 15.0 or later.",
+        "**Khatmah: Quran Reading Plan:** 30-, 60- or 90-day khatmah plans; opens the current portion in its Arabic reader, continues from your last position, bookmarks ayahs and offers an optional daily reminder, with no account. Its listing asks for iOS 16.4 or later.",
+        "**QuranPlanner: Reading Plan:** builds a plan from your goal (reading, study or memorization) and your daily time, with streaks, daily goals, reminders, transliteration and a verse-by-verse audio player. Its listing asks for iOS 13.0 or later.",
+        "**Qalil: Quran Habit Tracker:** a daily-time habit app rather than a khatmah planner: it uses Apple's Screen Time to keep the apps you choose paused until you have read for your set time, and follows your progress juz by juz. Its listing asks for iOS 18.0 or later."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Choose by how you think about the goal. If you start from a finish date, Wird and Khatmah are built around khatmah plans. If you start from minutes a day, QuranPlanner plans from your daily time. If the problem is your phone pulling you away, Qalil puts the reading before your other apps. Listings change, so check the current one before you install."
     },
     {
       "type": "heading",
@@ -59,14 +113,10 @@
       "type": "steps",
       "items": [
         "Decide your **finish window** — 30 days for a Ramadan khatm, or a full year for a slower, steadier read.",
-        "Divide 604 pages by your window in days to get a **daily page count**. For a year, that's about **two pages a day**.",
+        "Divide 604 pages by your window in days to get a **daily page count**. For a year, that is a little under **two pages a day** (about 1.7).",
         "Pick a **fixed time slot** — after Fajr, on your commute, before Isha — rather than 'whenever I have a free moment.'",
-        "Choose or build your tracker: a reading-plan app, a habit tracker, or even a simple checklist works if you actually open it."
+        "Choose your tracker: one of the plan apps above, a habit tracker, or a simple checklist, as long as you actually open it."
       ]
-    },
-    {
-      "type": "tip",
-      "content": "Round your daily target down, not up. A plan that asks for less than you can give gets finished. A plan that asks for exactly what a perfect day allows gets abandoned the first imperfect one."
     },
     {
       "type": "heading",
@@ -79,7 +129,7 @@
     },
     {
       "type": "paragraph",
-      "text": "This is where **QuranWall** earns its place next to a reading-plan app rather than instead of one. It puts a [Quran verse on your iPhone lock screen](/blog/quran-verse-iphone-lock-screen) — the one screen you check before opening any app — so the Quran is already in front of you before you've even decided whether today is a reading day. Pair it with a **Quiet Time Focus mode**, and the moment you sit down to read, your phone is already quiet and already pointed at the Quran. The full walkthrough is in our guide to [building a Quran Focus mode on iPhone](/blog/quran-focus-mode-iphone)."
+      "text": "This is where **QuranWall** earns its place next to a reading-plan app rather than instead of one. It puts a [Quran verse on your iPhone lock screen](/blog/quran-verse-iphone-lock-screen), the one screen you check before opening any app: you pick the ayah in the app and set it as your wallpaper with Make It Mine, through the Shortcuts app. Its Home Screen and Lock Screen widgets can show a different ayah daily, every 8 hours or hourly once you turn on auto-rotate. It has no plan, tracker, streak or bookmark: it is the prompt, and the plan app is the plan. Pair it with a **Quiet Time Focus mode**, and the moment you sit down to read, your phone is already quiet. The full walkthrough is in our guide to [building a Quran Focus mode on iPhone](/blog/quran-focus-mode-iphone)."
     },
     {
       "type": "verse",
@@ -88,7 +138,7 @@
     },
     {
       "type": "highlight",
-      "content": "The Quran itself was revealed gradually, over years, not in one sitting. A reading plan that respects the same rhythm — small, steady, repeated — is not a shortcut. It is the pattern."
+      "content": "Small, steady portions are how most reading plans are built: a page or a juz at a time, repeated daily, rather than the whole Quran in one sitting."
     },
     {
       "type": "heading",
@@ -97,7 +147,11 @@
     },
     {
       "type": "paragraph",
-      "text": "New habits take a median of 66 days to become automatic, according to a University College London study on habit formation — with some habits taking as long as eight months. Almost no **quran reading plan app iphone** setup gives itself two months of runway before judging itself a failure. The second trap is the all-or-nothing reset: miss three days, and it feels easier to restart the whole khatm from page one than to just pick up where you left off. Don't restart. A reading plan with a gap in it still finished more Quran than the one you deleted in week two."
+      "text": "Most people have tried a plan before. You pick a khatm goal, maybe for Ramadan or to finish by the end of the year, set a daily page count, and it holds for about eleven days. Then a busy week hits, the app's badge gets buried under forty others, and the plan quietly stops. That is less a willpower problem than a design problem: the plan lived entirely inside an app icon you had to remember to tap."
+    },
+    {
+      "type": "paragraph",
+      "text": "New habits took a median of 66 days to become automatic in a University College London study (Lally and colleagues, European Journal of Social Psychology, 2010), with some taking as long as eight months. Almost no **quran reading plan app iphone** setup gives itself two months of runway before judging itself a failure. The second trap is the all-or-nothing reset: miss three days, and it feels easier to restart the whole khatm from page one than to pick up where you left off. Don't restart. A reading plan with a gap in it still finished more Quran than the one you deleted in week two."
     },
     {
       "type": "heading",
@@ -122,13 +176,45 @@
       "content": "A reading plan you finish slowly beats a reading plan you abandon quickly. There is no prize for pace — only for pages actually read."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Questions about Quran reading plans on iPhone"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Is there a Quran reading habit tracker for iPhone?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Yes. Qalil: Quran Habit Tracker describes itself as one and tracks daily reading time and progress juz by juz; Wird charts your reading against your plan; QuranPlanner shows streaks and daily goals (all per their US listings on 4 December 2026). QuranWall does not log your reading or keep a streak. It keeps an ayah in view so you remember to open the tracker you chose."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "How many pages a day finish the Quran in Ramadan?"
+    },
+    {
+      "type": "paragraph",
+      "text": "About 20 pages a day, a juz, finishes the 604-page Madinah mushaf in 30 days. Ramadan lasts 29 or 30 days depending on the moon sighting, so in a 29-day month the pace is closer to 21 pages a day. That is a pace, not a requirement: a slower plan you keep is still Quran read."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Does QuranWall have a reading plan or bookmarks?"
+    },
+    {
+      "type": "paragraph",
+      "text": "No. QuranWall shows one ayah at a time on the iPhone Lock Screen wallpaper and in Home Screen and Lock Screen widgets, in Uthmani Arabic or one of its translations (one edition at a time). All 114 surahs are searchable by surah, ayah or keyword, and each ayah has read-along recitation by Mishary Alafasy (the first play needs internet). It installs on iOS 15.0 or later; the wallpaper and Lock Screen widgets need iOS 16."
+    },
+    {
       "type": "paragraph",
       "text": "QuranWall is built by [Karol Billik](/about/karol-billik), an indie iOS maker, on the idea that the hardest part of any Quran habit isn't finding the right app — it's staying visible to yourself on the days you're not trying very hard."
     },
     {
       "type": "cta",
-      "title": "Stop choosing the reminder yourself",
-      "description": "QuranWall puts an ayah on your lock screen, in Uthmani Arabic or a translation, so your reading plan has a daily cue you see without opening an app.",
+      "title": "Keep an ayah in view between readings",
+      "description": "QuranWall puts the ayah you choose on your Lock Screen, in Uthmani Arabic or a translation, so your reading plan has a cue you see before you open any app.",
       "buttonText": "Download QuranWall",
       "buttonUrl": "https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080?pt=128303795&ct=qw-web-blog&mt=8"
     }
