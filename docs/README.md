@@ -2,7 +2,9 @@
 
 Public repo: qualitative only, never raw Search Console numbers.
 
-## Status (2026-12-03)
+## Status (2026-12-04)
+**2026-12-04 (journal 09):** Karol keeps `/random-quran-verse`. It was requested in Search Console and submitted in Bing the same morning. Mood pages stay held until a meanings reviewer is named.
+
 **2026-12-03 (journal 08):** the site's first free web tool is live: https://quranwall.com/random-quran-verse (merge `ec06cf6`, Vercel Production, IndexNow 200). It shows one random ayah of all 6,236, or from one surah, in Tanzil's Uthmani Arabic (CC BY 3.0, credited, notice in every data file) with Pickthall's 1930 English (public domain). The data is generated and checked only by `node scripts/quran-data.mjs build|check [--online]`; never type Arabic by hand. Queue p31, cluster `random-quran-verse`, `tool_pages` in kw-config. It is the one exception to the tool-page hold, and Karol's confirm line is in TODO-KAROL.
 
 **2026-11-20 (journal 07):** the app knowledge base is in `docs/app-knowledge/`, read from the iOS source and verify-passed. It is the product truth for the site and the machine. The seven TODO-KAROL questions are answered from the code, and the site, rules, lint, legal-page facts and both task prompts are aligned. Recitation exists. The wallpaper needs iOS 16. Never write "no tracking". p19 (a transliteration post) is queued for 11-24.
@@ -51,3 +53,4 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [06 — Generated covers, picture ratio and a cleaner /blog, 2026-11-18](journal/06-blog-covers-picture-ratio-2026-11-18.md): covers skill and engine, Unsplash dropped, picture ratio, Lock Screen verse figures, `/blog` topic map and dividers removed, download card facts row as a list (lint), App Store badge install card, leadItems escape; live checks (`6ff366e`, `b79c308`).
 - [07 — App knowledge base from the iOS source, site aligned, 2026-11-20](journal/07-app-knowledge-base-2026-11-20.md): `docs/app-knowledge/`, seven answers, facts and lint, legal fixes, p19.
 - [08 — Random Quran verse generator, a free web tool, 2026-12-03](journal/08-random-quran-verse-tool-2026-12-03.md): demand evidence and scorecard, licence basis (Tanzil CC BY 3.0, Pickthall 1930 public domain, checked against the 1930 scan), `/random-quran-verse` with `scripts/quran-data.mjs`, checks, live as `ec06cf6`, IndexNow.
+- [09 — Random Quran verse page kept, 2026-12-04](journal/09-random-verse-kept-2026-12-04.md): Karol keeps the tool; indexing requested in Google and Bing; mood pages still held
