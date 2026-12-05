@@ -135,6 +135,20 @@
       "layout": "fan",
       "file": "/blog-thumbnails/quran-transliteration-iphone-lock-screen-cover.jpg",
       "alt": "iPhone lock screen with Quran 54:17 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "quran-wallpaper-iphone",
+      "wallpaper": "night",
+      "ayah": {
+        "key": "2:255",
+        "text": "Allāh - there is no deity except Him, the Ever-Living"
+      },
+      "hook": "Your wallpaper, your *ayah*",
+      "tag": "Wallpaper",
+      "icon": "Image",
+      "layout": "closeup",
+      "file": "/blog-thumbnails/quran-wallpaper-iphone-cover.jpg",
+      "alt": "iPhone lock screen with Quran 2:255 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }
