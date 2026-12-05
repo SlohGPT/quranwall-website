@@ -121,8 +121,8 @@
       ],
       "intent": "informational",
       "content_type": "blog",
-      "target_url": null,
-      "decision": "new-post",
+      "target_url": "/blog/quran-wallpaper-iphone",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "autocomplete",
@@ -136,7 +136,7 @@
         }
       ],
       "queue_id": "p16",
-      "notes": "Queued as p16 for /blog/quran-wallpaper-iphone, eligible from 2026-11-23. One wallpaper post owns the quran and islamic phrasings. It ships through the demand test and first checks whether the product post already answers the wallpaper intent."
+      "notes": "Live as /blog/quran-wallpaper-iphone (p16, 2026-12-05, local autopilot). SERP-overlap check 2026-12-05: 0 shared top-10 URLs with the quran-verse-iphone-lock-screen phrasing (queries: quran wallpaper iphone, quran verse iphone lock screen). One wallpaper post owns the quran and islamic phrasings and carries the Ayatul Kursi H2."
     },
     {
       "id": "islamic-lock-screen-wallpaper",

@@ -228,6 +228,7 @@ Secondary — trust and setup content that feeds the primary pages; read for ind
 - `/blog/muslim-morning-routine-iphone`
 - `/blog/quran-reading-plan-app-iphone`
 - `/blog/quran-transliteration-iphone-lock-screen` (p19, 2026-11-30)
+- `/blog/quran-wallpaper-iphone` (p16, 2026-12-05)
 
 New pages join this list in the same commit that ships them.
 
