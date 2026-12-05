@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-04)
-Merge gate 18 landed p30: the reading-plan post now opens answer-first with the plan arithmetic (30, 60, 90 and 365 days from the 604-page Madinah mushaf), names four plan apps from their live listings and answers the habit-tracker and Ramadan-pace questions; all gates passed and IndexNow was accepted. One item is eligible: p16 (new post); p26 joins on 2026-12-08 and p17 on 2026-12-15. Open from earlier entries: the dhikr-reminders Quick Answer title WARN (entry 12), Karol's romanized-line device check (entry 13) and the Focus-post device check (entry 17).
+## Status (2026-12-05)
+Merge gate 19 landed p16: the new post `/blog/quran-wallpaper-iphone` is live (Apple's Settings route, what a verse wallpaper must get right, an Ayatul Kursi section with the opening words of 2:255, when an app beats a saved image); all gates passed and IndexNow was accepted. No queue item is eligible until p26 joins on 2026-12-08 (p17 on 2026-12-15), so two quiet days are expected. Open: Karol's device check for the wallpaper post and a wording note on "listed as free" (entry 19), `sharp` missing from `node_modules` (entry 19), the dhikr-reminders Quick Answer title WARN (entry 12), the romanized-line device check (entry 13) and the Focus-post device check (entry 17).
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -28,3 +28,4 @@ Merge gate 18 landed p30: the reading-plan post now opens answer-first with the 
 - [16 - Merge gate, 2026-12-02](16-merge-gate-2026-12-02.md): p28 lock-screen post names the 11 editions, English FAQ and find-a-specific-ayah step merged (`d45a3b2`), all gates passed, 51:55 unchanged and verified
 - [17 - Merge gate, 2026-12-03](17-merge-gate-2026-12-03.md): p29 Focus post depth pass (app-blocker answer, prayer Focus schedule, Apple-sourced steps) merged (`c114e11`), all gates passed, 13:28 unchanged and verified, listings and Apple quotes checked
 - [18 - Merge gate, 2026-12-04](18-merge-gate-2026-12-04.md): p30 reading-plan post depth pass (plan arithmetic, four plan apps, FAQ) merged (`34432f9`), all gates passed, 17:106 unchanged and verified, Quran counts and listings checked
+- [19 - Merge gate, 2026-12-05](19-merge-gate-2026-12-05.md): p16 new post `/blog/quran-wallpaper-iphone` merged (`08daee3`), all gates passed, 2:255 opening words verified against quran.com, Apple quotes and the Pew statistic checked at the source, IndexNow `--all` accepted.
