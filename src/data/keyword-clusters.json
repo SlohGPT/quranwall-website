@@ -1,7 +1,7 @@
 {
   "engine_version": "1.0.0",
   "site": "quranwall.com",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "clusters": [
     {
       "id": "quran-lock-screen-app",
@@ -136,7 +136,7 @@
         }
       ],
       "queue_id": "p16",
-      "notes": "Live as /blog/quran-wallpaper-iphone (p16, 2026-12-05, local autopilot). SERP-overlap check 2026-12-05: 0 shared top-10 URLs with the quran-verse-iphone-lock-screen phrasing (queries: quran wallpaper iphone, quran verse iphone lock screen). One wallpaper post owns the quran and islamic phrasings and carries the Ayatul Kursi H2."
+      "notes": "Live as /blog/quran-wallpaper-iphone (p16, 2026-12-05). SERP-overlap check 2026-12-05: 0 shared top-10 URLs between quran wallpaper iphone and quran verse iphone lock screen. One wallpaper post owns the quran and islamic phrasings and carries the Ayatul Kursi H2."
     },
     {
       "id": "islamic-lock-screen-wallpaper",
@@ -522,6 +522,256 @@
       ],
       "queue_id": "p31",
       "notes": "Live SERP 2026-12-03: a GitHub Pages one-button site, repos, packages, Chrome extensions and small apps, no editorial web tool. Built 2026-12-03 (docs/journal/08): Tanzil Arabic plus Pickthall 1930 English, verbatim, no meanings claimed. The 'for me today' phrasings are left out on purpose."
+    },
+    {
+      "id": "ramadan-lock-screen",
+      "name": "Ramadan Lock Screen on iPhone",
+      "head_keyword": "ramadan lock screen wallpaper iphone",
+      "members": [
+        "ramadan lock screen wallpaper iphone",
+        "ramadan lock screen wallpaper",
+        "ramadan lock screen",
+        "lock screen ramadan wallpaper iphone",
+        "ramadan wallpaper 4k iphone",
+        "ramadan wallpaper 4k phone"
+      ],
+      "intent": "how-to",
+      "content_type": "blog",
+      "target_url": "/blog/ramadan-lock-screen-iphone",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-06",
+          "note": "Seeds ramadan lock screen and ramadan wallpaper returned lock screen, iphone and 4k phone phrasings, plus a lock screen timer question (us)"
+        }
+      ],
+      "queue_id": "p32",
+      "notes": "SERP 2026-12-06: App Store wallpaper apps and a live-wallpaper site, no editorial guide; one shared top-10 URL with the quran wallpaper iphone results. Seasonal: Ramadan 1448 is expected about 8 February 2027. The p17 passages link here."
+    },
+    {
+      "id": "short-quran-verses",
+      "name": "Short Quran verses",
+      "head_keyword": "short quran verses",
+      "members": [
+        "short quran verses",
+        "short quran verses in arabic",
+        "short quran verses with english translation",
+        "short quran verses in arabic with english translation"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/short-quran-verses",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-06",
+          "note": "Seed short quran verses returned arabic and english translation phrasings; the bio, marriage and salah forms are left out (us)"
+        }
+      ],
+      "queue_id": "p33",
+      "notes": "Original-data page: ayah lengths computed from the Tanzil Arabic the site ships, against the widget length band. SERP 2026-12-06: PDFs, archive pages and a tafsir page; nothing sorts ayahs by length. Pick by length only, never by mood."
+    },
+    {
+      "id": "islamic-widgets-iphone",
+      "name": "Islamic widgets for iPhone",
+      "head_keyword": "islamic widgets iphone",
+      "members": [
+        "islamic widgets iphone",
+        "islamic widgets ios",
+        "best islamic widgets for iphone",
+        "islamic widgets app"
+      ],
+      "intent": "app-install",
+      "content_type": "blog",
+      "target_url": "/blog/islamic-widgets-iphone",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-06",
+          "note": "Seed islamic widgets returned iphone, ios, best for iphone and app phrasings; the pc, android, mac and notion forms are out of scope (us)"
+        }
+      ],
+      "queue_id": "p34",
+      "notes": "SERP 2026-12-06: App Store widget apps, no editorial guide; one shared top-10 URL with the islamic lock screen roundup results. A map of widget jobs and sizes, not a ranked list; the roundup names the apps."
+    },
+    {
+      "id": "finish-quran-in-ramadan",
+      "name": "Finish the Quran in Ramadan",
+      "head_keyword": "finish quran in ramadan schedule",
+      "members": [
+        "finish quran in ramadan schedule",
+        "finish quran in ramadan",
+        "plan to finish quran in ramadan",
+        "completing quran in ramadan"
+      ],
+      "intent": "how-to",
+      "content_type": "blog",
+      "target_url": "/blog/finish-quran-in-ramadan",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-06",
+          "note": "Seed finish quran in ramadan returned schedule, plan and completing phrasings; the reward and hadith forms are not targeted (us)"
+        }
+      ],
+      "queue_id": "p35",
+      "notes": "SERP 2026-12-06: editorial schedules (IslamicFinder, GTAF, Yaqeen) and an old shared schedule. The reading-plan post answers this in one FAQ only; that FAQ links here on day one."
+    },
+    {
+      "id": "dua-wallpaper",
+      "name": "Dua wallpaper",
+      "head_keyword": "dua wallpaper",
+      "members": [
+        "dua wallpaper",
+        "dua wallpaper for mobile",
+        "dua wallpaper in arabic",
+        "dua wallpaper hd",
+        "dua widget iphone"
+      ],
+      "intent": "how-to",
+      "content_type": "blog",
+      "target_url": "/blog/dua-wallpaper-iphone",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-06",
+          "note": "Seed dua wallpaper returned mobile, arabic and hd phrasings; the urdu, laptop and pc forms are out of scope (us)"
+        },
+        {
+          "type": "autocomplete",
+          "fetched": "2026-11-23",
+          "note": "dua widget iphone came back with the widget seeds"
+        }
+      ],
+      "queue_id": "p36",
+      "notes": "SERP 2026-12-06: wallpaper apps and unrelated pages, no guide; one shared top-10 URL with the quran wallpaper iphone results. Scope: duas that are ayahs of the Quran, because the app shows ayahs only."
+    },
+    {
+      "id": "laylatul-qadr-wallpaper",
+      "name": "Laylatul Qadr wallpaper",
+      "head_keyword": "laylatul qadr wallpaper",
+      "members": [
+        "laylatul qadr wallpaper",
+        "laylatul qadr dua wallpaper",
+        "laylatul qadr hd wallpaper"
+      ],
+      "intent": "how-to",
+      "content_type": "blog",
+      "target_url": "/blog/laylatul-qadr-wallpaper",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-06",
+          "note": "Seed laylatul qadr wallpaper returned dua and hd phrasings (us)"
+        }
+      ],
+      "queue_id": "p37",
+      "notes": "SERP 2026-12-06: greeting images, reference pages and wallpaper apps; no Lock Screen guide. Seasonal: the last ten nights are expected from about 27 February 2027. The best-known dua is from the hadith, so the app cannot show it."
+    },
+    {
+      "id": "arabic-quran-wallpaper",
+      "name": "Arabic Quran wallpaper",
+      "head_keyword": "arabic quran wallpaper",
+      "members": [
+        "arabic quran wallpaper",
+        "arabic quotes from quran wallpaper",
+        "arabic quran images",
+        "arabic islam wallpaper"
+      ],
+      "intent": "how-to",
+      "content_type": "blog",
+      "target_url": "/blog/arabic-quran-wallpaper",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-06",
+          "note": "Seed arabic quran wallpaper returned quotes, images and islam phrasings (us)"
+        }
+      ],
+      "queue_id": "p38",
+      "notes": "SERP 2026-12-06: wallpaper sites and apps; no shared top-10 URL with the quran wallpaper iphone results, though two apps appear there on other hosts. Angle: legible Uthmani Arabic and the four Arabic fonts."
+    },
+    {
+      "id": "fajr-wake-up",
+      "name": "Waking up for Fajr",
+      "head_keyword": "how to wake up for fajr",
+      "members": [
+        "how to wake up for fajr",
+        "how to wake up for fajr easily",
+        "how to wake up for fajr on time",
+        "how to wake up for fajr in winter",
+        "how to wake up for fajr everyday"
+      ],
+      "intent": "how-to",
+      "content_type": "blog",
+      "target_url": "/blog/how-to-wake-up-for-fajr",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-06",
+          "note": "Seed how to wake up for fajr returned easily, on time, everyday and winter phrasings (us)"
+        }
+      ],
+      "queue_id": "p39",
+      "notes": "SERP 2026-12-06: Islamic advice sites, none iPhone-specific. Angle: the iPhone side only (alarm drift against Fajr, Sleep Focus). Weakest fit of the batch. Re-check the overlap with the morning-routine post at execution."
+    },
+    {
+      "id": "quran-verse-photo",
+      "name": "Quran verse photos and pictures",
+      "head_keyword": "quran verse photo",
+      "members": [
+        "quran verse photo",
+        "quran verse picture",
+        "quran verse cover photo",
+        "quran quotes photos",
+        "quran verse photo frame"
+      ],
+      "intent": "informational",
+      "content_type": "none",
+      "target_url": null,
+      "decision": "hold",
+      "hold_reason": "image and stock intent; revisit with the image pages of machine v4 wave 2",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-03",
+          "note": "Seed quran verse image returned picture, photo frame and background image phrasings (us)"
+        },
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-06",
+          "note": "Seed quran verse on photo returned photo, cover photo and photo frame phrasings (us)"
+        }
+      ],
+      "notes": "SERP 2026-12-06: stock, print and image-maker sites, no guide. A how-to page would not match what searchers want today; the wave-2 image pages may."
+    },
+    {
+      "id": "quran-recitation-app-iphone",
+      "name": "Quran recitation app for iPhone",
+      "head_keyword": "quran recitation app for iphone",
+      "members": [
+        "quran recitation app for iphone"
+      ],
+      "intent": "app-install",
+      "content_type": "none",
+      "target_url": null,
+      "decision": "monitor",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-11-20",
+          "note": "Seed quran recitation iphone returned a recitation app for iphone phrasing (us)"
+        }
+      ],
+      "notes": "SERP 2026-12-06: App Store listings of full recitation players (Minbar, MP3Quran, Majeed, iQuran). QuranWall recites one ayah at a time, so no page targets this; a line in existing posts at most."
     }
   ]
 }
