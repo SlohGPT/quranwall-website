@@ -29,7 +29,7 @@ You are writing ONE blog post for quranwall.com. The site is a Vite + React SPA 
 ## What success looks like
 
 After running this skill end-to-end:
-1. A new file `src/data/posts/{slug}.json` exists, ~800–1100 words, validates as JSON, follows the section template below.
+1. A new file `src/data/posts/{slug}.json` exists, ~800–1100 words, validates as JSON, follows the section template below, and its SERP brief `src/data/briefs/{slug}.json` exists (Step 2b).
 2. A generated cover is set (Step 3, the quranwall-covers skill): `public/blog-thumbnails/{slug}-cover.jpg` in `meta.image` and the registry `thumbnail`, no `imageAttribution`. Cloud runs without Chrome use `/og-image.png` until the next local run.
 3. The new post is inserted at **index 0** of `src/data/blogPosts.json`.
    Also set `"blocked": true, "used_by": "{slug}"` on the keyword's entry in `src/data/seo-keywords.json` (add the entry first if the keyword came from the user), in the same commit.
@@ -59,9 +59,39 @@ Generate the slug from the keyword. Confirm it doesn't already exist in `src/dat
 Sketch (don't write yet):
 - **Target reader**: one sentence — who searches this keyword and why.
 - **Angle**: a specific point of view, not "ultimate guide".
-- **Outline**: 5–7 H2 sections, each moving the reader forward.
+- **Outline**: pick one of the **Outline templates** below that differs from the last three posts, then write 5–7 H2 sections in your own words, each moving the reader forward. At least two H2s answer the brief's `sub_questions` (Step 2b).
 - **Semantic keyword sidebar**: 8–12 related terms to weave in naturally. Examples for "daily ayah wallpaper iphone": *Quran*, *ayah*, *surah*, *lock screen widget*, *lock screen wallpaper*, *home screen widget*, *Sahih International*, *dhikr*, *reminder*, *Ayatul Kursi*, *Ramadan*.
 - **Internal links**: pick 2–3 existing post slugs from `blogPosts.json` to link by keyword overlap. If the only other post is the seed, link to the **homepage `/`** instead. **Do NOT link to `/{cluster}` topic-hub URLs or `/compare/...` URLs — those pages are not routed yet and would 404.** Internal links must be relative paths that start with `/` (e.g. `/blog/other-slug`, `/`, `/about/karol-billik`).
+
+### Step 2b — The SERP brief (before you write; SEO machine v4, 2026-12-06)
+
+Look at what already ranks before you outline. Save the result as `src/data/briefs/{slug}.json` and commit it with the post. If the queue item's notes carry a BRIEF, start from it and check it against today's results.
+
+1. **Search:** WebSearch the exact keyword. Note which kinds of pages rank (App Store listings, editorial guides, forums, wallpaper sites, PDFs, reference pages).
+2. **Read:** WebFetch the top 3–5 results that are not App Store listings. Note their headings and the questions they answer. Do not copy their text and do not count their words.
+3. **Questions:** take the phrasings in the item's cluster record (`src/data/keyword-clusters.json`, members and evidence) and any "People also ask" questions the search shows. Never script Google, autocomplete or chat apps yourself; the keyword engine runs only in the weekly refresh.
+4. **Write the brief:**
+
+```json
+{
+  "slug": "{slug}",
+  "query": "the exact keyword",
+  "checked": "YYYY-MM-DD",
+  "page_types": ["the kinds of pages that rank, in plain words"],
+  "must_answer": ["questions that most ranking pages answer"],
+  "sub_questions": ["3-5 questions this post answers, in the searcher's words"],
+  "gap": "what no ranking page gives, which this post will give",
+  "app_fact": "the QuranWall fact that answers the search, from docs/app-knowledge/",
+  "outline": "the template id from Outline templates (H1, H2, E1, D1, S1 or C1)",
+  "sources": ["https://... (read YYYY-MM-DD)"]
+}
+```
+
+Brief rules:
+- No word counts or averages, no copied sentences, no Search Console numbers (this repo is public).
+- Dates in the file are the days you read things, 2026 or later (the merge gate rejects 2024 and 2025 in added lines, so never copy a page's own publish date).
+- `npm run lint-facts` reads this file too: `app_fact` must hold up against docs/app-knowledge/, and other apps are described by page type, never by their features next to the QuranWall name.
+- Then write: the title holds the query's main words, at least two H2s answer `sub_questions`, and the Quick Answer gives the answer in the first 60 words.
 
 ### Step 3 — The cover (generated, the quranwall-covers skill)
 
@@ -115,6 +145,21 @@ Vary the final CTA title + description by post type. Examples:
 
 Never ship a generic "Download QuranWall" title alone.
 
+#### Outline templates (vary them)
+
+Google and the v4 duplicate check both notice when every post has the same skeleton. Pick the template that fits the post type and differs from the last three posts, record its id in the brief (`outline`), and write the H2s in your own words. Every template opens with the Quick Answer callout and keeps the mandatory "Where this gets hard" section and the CTA at the end.
+
+To see the last three skeletons:
+`node -e 'const b=require("./src/data/blogPosts.json");for(const p of b.slice(0,3)){const s=require("./src/data/posts/"+p.slug+".json").sections;console.log(p.slug+": "+s.filter(x=>x.type==="heading"&&x.level===2).map(x=>x.text).join(" | "))}'`
+(Older posts have no brief; compare their H2 order by eye.)
+
+- **H1, how-to, steps first:** what you need (iPhone, iOS version) → the steps (`steps` block) → choosing what to show (which ayah, which style) → where this gets hard → what QuranWall adds → CTA.
+- **H2, how-to, problem first:** the problem in the reader's words → why the usual fix falls short → the fix, step by step → one worked example (one ayah, one setting) → where this gets hard → CTA.
+- **E1, explainer:** the short answer, expanded → the background (the Quran passage or the iOS feature) → one H2 per brief sub-question → where this gets hard → putting it on your Lock Screen → CTA.
+- **D1, data page:** the main finding → how it was counted (method and source, in plain words) → the findings, one H2 each (`list` blocks; there is no table block) → what it means on a Lock Screen → where this gets hard (the limits of the data) → CTA.
+- **S1, seasonal:** when it is (dates written as expected) → what to set and why (the ayah, with its reference) → setting it before the day → keeping it through the season → where this gets hard → CTA.
+- **C1, comparison or map:** the jobs each kind of app or widget does → how to choose → QuranWall first, plainly called ours (ranked posts only) → the others, described fairly → where this gets hard → CTA.
+
 #### Structure
 
 Create `src/data/posts/{slug}.json` matching this exact shape (reference [src/data/posts/quran-verse-iphone-lock-screen.json](../../../src/data/posts/quran-verse-iphone-lock-screen.json) for the canonical example):
@@ -141,7 +186,7 @@ Create `src/data/posts/{slug}.json` matching this exact shape (reference [src/da
 
 - **800–1100 words total** across all `paragraph` / list `text` content.
 - **Exact-match keyword** appears in: `meta.title`, the first `paragraph` (within the first 100 words), and bolded with `**...**` 3–5 times in the body.
-- **First content section MUST be** a Quick-Answer callout — snippet bait, a 1–3 sentence direct answer:
+- **First content section MUST be** a Quick-Answer callout, the first block after the H1: a direct answer of **at most 60 words** (1–3 sentences) that can be quoted on its own and names QuranWall plainly when QuranWall is part of the answer:
   `{ "type": "callout", "icon": "zap", "title": "Quick Answer", "content": "..." }`
 - **One cited statistic** — real, attributable, source named in-text (e.g. a 2026 phone-pickup figure with the report named in the sentence; check the number at the source the same day). Use 2026 stats. Don't fabricate.
 - **One `verse` block** — a real Quran ayah in a reputable English translation (Sahih International preferred), with the surah:ayah reference. Treat the Quran with reverence; the English is a translation of the meaning, never altered. Format:
@@ -183,7 +228,8 @@ Run this checklist on your generated JSON **before** writing it:
 - [ ] No `2024` or `2025` strings anywhere.
 - [ ] No `[link]`, `TODO`, `lorem`, `...`, or other placeholders.
 - [ ] Exact keyword in title + first paragraph + 3–5 bolds.
-- [ ] First section is the Quick Answer callout (`icon: "zap"`).
+- [ ] First section is the Quick Answer callout (`icon: "zap"`), at most 60 words.
+- [ ] The brief `src/data/briefs/{slug}.json` exists; the title holds the query's main words; at least two H2s answer its `sub_questions`; the outline template differs from the last three posts.
 - [ ] Last section is the App Store CTA with the exact `qw-web-blog` URL (`?pt=128303795&ct=qw-web-blog&mt=8`).
 - [ ] At least one `verse` block with a correct surah:ayah reference.
 - [ ] At least one cited statistic with the source named.
@@ -235,11 +281,11 @@ This rewrites `public/sitemap.xml` from `blogPosts.json` so the new URL is inclu
 Commit and push at the end — that's the Vercel deploy trigger. Stage exactly what changed (the cover files are missing on a cloud run; drop them then):
 
 ```bash
-git add src/data/posts/{slug}.json src/data/blogPosts.json src/data/seo-keywords.json public/sitemap.xml src/data/blogCovers.json src/data/cover-sizes.json public/blog-thumbnails/{slug}-cover*
+git add src/data/posts/{slug}.json src/data/briefs/{slug}.json src/data/blogPosts.json src/data/seo-keywords.json public/sitemap.xml src/data/blogCovers.json src/data/cover-sizes.json public/blog-thumbnails/{slug}-cover*
 git commit -m "$(cat <<'EOF'
 blog: {title}
 
-Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 EOF
 )"
 git push

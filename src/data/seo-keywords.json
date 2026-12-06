@@ -81,5 +81,13 @@
   {"keyword": "best app blocker with quran", "cluster": "muslim-productivity-iphone", "blocked": true, "reason": "QuranWall blocks no apps (docs/app-knowledge). Seen 2026-11-30 as a query reaching the lock-screen roundup; answered only as an honest disambiguation in the Focus post (queue p29), never targeted as a QuranWall feature."},
   {"keyword": "random quran verse generator", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "random-quran-verse", "reason": "tool page /random-quran-verse (queue p31, docs/journal/08, 2026-12-03); autocomplete 2026-12-03. Not a blog keyword: posts link to the tool instead."},
   {"keyword": "random ayah generator", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "random-quran-verse", "reason": "tool page /random-quran-verse (queue p31, docs/journal/08, 2026-12-03); autocomplete 2026-12-03. Not a blog keyword: posts link to the tool instead."},
-  {"keyword": "random quran verse with translation", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "random-quran-verse", "reason": "tool page /random-quran-verse (queue p31, docs/journal/08, 2026-12-03); autocomplete 2026-12-03. Not a blog keyword: posts link to the tool instead."}
+  {"keyword": "random quran verse with translation", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "random-quran-verse", "reason": "tool page /random-quran-verse (queue p31, docs/journal/08, 2026-12-03); autocomplete 2026-12-03. Not a blog keyword: posts link to the tool instead."},
+  {"keyword": "ramadan lock screen wallpaper iphone", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "short quran verses", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "islamic widgets iphone", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "finish quran in ramadan schedule", "cluster": "quran-study-tools-ios"},
+  {"keyword": "dua wallpaper", "cluster": "dua-and-dhikr-iphone"},
+  {"keyword": "laylatul qadr wallpaper", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "arabic quran wallpaper", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "how to wake up for fajr", "cluster": "muslim-productivity-iphone"}
 ]
