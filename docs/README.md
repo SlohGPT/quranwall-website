@@ -2,7 +2,9 @@
 
 Public repo: qualitative only, never raw Search Console numbers.
 
-## Status (2026-12-04)
+## Status (2026-12-06)
+**2026-12-06 (journal 10):** SEO machine v4, wave 1, is on main (merge `6829abb`). The blog skill now starts every new post from a SERP brief saved as `src/data/briefs/<slug>.json`, opens with a quick answer of at most 60 words and varies its outline (`e4b8522`). The queue has eight new-post items that pass the demand test, p32–p39: three seasonal for Ramadan 1448 (expected about 8 February 2027) and five evergreen, one of them an original-data page. Their not_before dates keep new posts at two a week until the wave-2 governor (`d2d26bf`). Breadcrumbs were already live. Wave 2 (shared engines, cover kit, governor, prompt changes) waits for FaithWall's engine hashes; the prompt lines it will touch are listed in the entry.
+
 **2026-12-04 (journal 09):** Karol keeps `/random-quran-verse`. It was requested in Search Console and submitted in Bing the same morning. Mood pages stay held until a meanings reviewer is named.
 
 **2026-12-03 (journal 08):** the site's first free web tool is live: https://quranwall.com/random-quran-verse (merge `ec06cf6`, Vercel Production, IndexNow 200). It shows one random ayah of all 6,236, or from one surah, in Tanzil's Uthmani Arabic (CC BY 3.0, credited, notice in every data file) with Pickthall's 1930 English (public domain). The data is generated and checked only by `node scripts/quran-data.mjs build|check [--online]`; never type Arabic by hand. Queue p31, cluster `random-quran-verse`, `tool_pages` in kw-config. It is the one exception to the tool-page hold, and Karol's confirm line is in TODO-KAROL.
@@ -54,3 +56,4 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [07 — App knowledge base from the iOS source, site aligned, 2026-11-20](journal/07-app-knowledge-base-2026-11-20.md): `docs/app-knowledge/`, seven answers, facts and lint, legal fixes, p19.
 - [08 — Random Quran verse generator, a free web tool, 2026-12-03](journal/08-random-quran-verse-tool-2026-12-03.md): demand evidence and scorecard, licence basis (Tanzil CC BY 3.0, Pickthall 1930 public domain, checked against the 1930 scan), `/random-quran-verse` with `scripts/quran-data.mjs`, checks, live as `ec06cf6`, IndexNow.
 - [09 — Random Quran verse page kept, 2026-12-04](journal/09-random-verse-kept-2026-12-04.md): Karol keeps the tool; indexing requested in Google and Bing; mood pages still held
+- [10 — SEO machine v4, wave 1, 2026-12-06](journal/10-seo-v4-wave1-2026-12-06.md): breadcrumbs checked live; SERP brief step, 60-word quick answer and outline templates in the blog skill (`e4b8522`); queue p32–p39 with briefs, two new posts a week (`d2d26bf`); the refresh's 8-eligible guard; the prompt lines wave 2 will change; merge `6829abb`.
