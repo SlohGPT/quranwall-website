@@ -63,35 +63,39 @@ Sketch (don't write yet):
 - **Semantic keyword sidebar**: 8–12 related terms to weave in naturally. Examples for "daily ayah wallpaper iphone": *Quran*, *ayah*, *surah*, *lock screen widget*, *lock screen wallpaper*, *home screen widget*, *Sahih International*, *dhikr*, *reminder*, *Ayatul Kursi*, *Ramadan*.
 - **Internal links**: pick 2–3 existing post slugs from `blogPosts.json` to link by keyword overlap. If the only other post is the seed, link to the **homepage `/`** instead. **Do NOT link to `/{cluster}` topic-hub URLs or `/compare/...` URLs — those pages are not routed yet and would 404.** Internal links must be relative paths that start with `/` (e.g. `/blog/other-slug`, `/`, `/about/karol-billik`).
 
-### Step 2b — The SERP brief (before you write; SEO machine v4, 2026-12-06)
+### Step 2b — The SERP brief (before you write; SEO machine v4, 2026-12-06, one format on every site since wave 2)
 
-Look at what already ranks before you outline. Save the result as `src/data/briefs/{slug}.json` and commit it with the post. If the queue item's notes carry a BRIEF, start from it and check it against today's results.
+Look at what already ranks before you outline. Save the result as `src/data/briefs/{slug}.json` and commit it with the post. If the queue item's notes carry a BRIEF, start from it and check it against today's results. The format is the one FaithWall uses, on all six sites: `scripts/page-checks.mjs` (a byte copy of FaithWall's engine) rejects unknown keys, and it FAILs a new post that has no brief.
 
-1. **Search:** WebSearch the exact keyword. Note which kinds of pages rank (App Store listings, editorial guides, forums, wallpaper sites, PDFs, reference pages).
+1. **Search:** WebSearch the exact keyword. Note which kinds of pages rank.
 2. **Read:** WebFetch the top 3–5 results that are not App Store listings. Note their headings and the questions they answer. Do not copy their text and do not count their words.
-3. **Questions:** take the phrasings in the item's cluster record (`src/data/keyword-clusters.json`, members and evidence) and any "People also ask" questions the search shows. Never script Google, autocomplete or chat apps yourself; the keyword engine runs only in the weekly refresh.
-4. **Write the brief:**
+3. **Questions:** take the phrasings in the item's cluster record (`src/data/keyword-clusters.json`, members and evidence), the queue item's notes and any "People also ask" questions the search shows. Never script Google result pages, autocomplete or chat apps yourself (their terms forbid it); the WebSearch and WebFetch tools are fine. The daily autopilot never runs the keyword engine; in a manual session you may add `npm run kw -- expand "<query>"` (the only way to call autocomplete; it keeps the daily allowance).
+4. **Write `src/data/briefs/{slug}.json` with exactly these keys:**
 
 ```json
 {
-  "slug": "{slug}",
   "query": "the exact keyword",
-  "checked": "YYYY-MM-DD",
-  "page_types": ["the kinds of pages that rank, in plain words"],
-  "must_answer": ["questions that most ranking pages answer"],
-  "sub_questions": ["3-5 questions this post answers, in the searcher's words"],
-  "gap": "what no ranking page gives, which this post will give",
-  "app_fact": "the QuranWall fact that answers the search, from docs/app-knowledge/",
-  "outline": "the template id from Outline templates (H1, H2, E1, D1, S1 or C1)",
-  "sources": ["https://... (read YYYY-MM-DD)"]
+  "page_types": ["guide", "help"],
+  "must_answer": ["a question every ranking page answers"],
+  "sub_questions": ["3 to 5 questions the post's headings answer, in the searcher's words"],
+  "gap": "the one thing no top page gives: our named information gain (SEO-STRATEGY.md §5 (d))",
+  "app_fact": "the QuranWall fact from docs/app-knowledge/ (the app code) or our own data that the post uses",
+  "written": "YYYY-MM-DD",
+  "sources": [{ "url": "https://...", "title": "..." }]
 }
 ```
 
 Brief rules:
-- No word counts or averages, no copied sentences, no Search Console numbers (this repo is public).
-- Dates in the file are the days you read things, 2026 or later (the merge gate rejects 2024 and 2025 in added lines, so never copy a page's own publish date).
-- `npm run lint-facts` reads this file too: `app_fact` must hold up against docs/app-knowledge/, and other apps are described by page type, never by their features next to the QuranWall name.
-- Then write: the title holds the query's main words, at least two H2s answer `sub_questions`, and the Quick Answer gives the answer in the first 60 words.
+- Keys: `query`, `page_types`, `must_answer`, `sub_questions`, `gap`, `app_fact` and `written` are required; `sources` is optional. Any other key FAILs the page checks. There is no `slug` key (the file name is the slug).
+- `page_types` takes only these values: help, guide, video, forum, list, comparison, tool, news, product, other. An App Store listing is `product`, an Apple Support page is `help`, a "best apps" roundup is `list`, a wallpaper gallery or a Quran reference page is `other`.
+- `must_answer`: at least 1. `sub_questions`: 3 to 5. `sources`: at most 5, each `{ "url", "title" }`, the pages you read.
+- `written` is the day you wrote the brief. Dates are 2026 or later (the merge gate rejects 2024 and 2025 in added lines, so never copy a page's own publish date).
+- What does not fit these keys stays out of the brief: the outline template id, the SERP-overlap count, variants and other notes go in the queue item's EXECUTED line (on a manual run, in the commit message body).
+- No word counts or averages, no copied sentences, no Search Console numbers (this repo is public). A post stitched from the top results is a rewrite, and at scale that counts as scaled-content abuse.
+- `npm run lint-facts` reads this file too (it lints everything under `src/`): `app_fact` must hold up against docs/app-knowledge/, and other apps are described by page type, never by their features next to the QuranWall name.
+- Then write to the brief: the title holds every main word of the query, at least two H2s answer `sub_questions` (use each sub-question's key words in the heading), and the Quick Answer gives the answer in at most 60 words. The `gap` is the part of the post no other page has.
+
+If you can't name a gap (the top pages already say everything we would), don't write the post: note why on the queue item and take an improvement item instead.
 
 ### Step 3 — The cover (generated, the quranwall-covers skill)
 
@@ -147,11 +151,11 @@ Never ship a generic "Download QuranWall" title alone.
 
 #### Outline templates (vary them)
 
-Google and the v4 duplicate check both notice when every post has the same skeleton. Pick the template that fits the post type and differs from the last three posts, record its id in the brief (`outline`), and write the H2s in your own words. Every template opens with the Quick Answer callout and keeps the mandatory "Where this gets hard" section and the CTA at the end.
+Google and the v4 duplicate check both notice when every post has the same skeleton (`scripts/dedupe-check.mjs` FAILs a post whose H2 outline matches one of the last 20 posts on this site or the last 50 across our sites). Pick the template that fits the post type and differs from the last three posts, record its id in the queue item's EXECUTED line (`outline E1`; on a manual run, in the commit message body; never in the brief, whose keys are fixed), and write the H2s in your own words, built from the brief's sub-questions. Every template opens with the Quick Answer callout and keeps the mandatory "Where this gets hard" section and the CTA at the end.
 
 To see the last three skeletons:
 `node -e 'const b=require("./src/data/blogPosts.json");for(const p of b.slice(0,3)){const s=require("./src/data/posts/"+p.slug+".json").sections;console.log(p.slug+": "+s.filter(x=>x.type==="heading"&&x.level===2).map(x=>x.text).join(" | "))}'`
-(Older posts have no brief; compare their H2 order by eye.)
+(Compare the H2 order by eye; the duplicate check in Step 8 measures it.)
 
 - **H1, how-to, steps first:** what you need (iPhone, iOS version) → the steps (`steps` block) → choosing what to show (which ayah, which style) → where this gets hard → what QuranWall adds → CTA.
 - **H2, how-to, problem first:** the problem in the reader's words → why the usual fix falls short → the fix, step by step → one worked example (one ayah, one setting) → where this gets hard → CTA.
@@ -229,7 +233,7 @@ Run this checklist on your generated JSON **before** writing it:
 - [ ] No `[link]`, `TODO`, `lorem`, `...`, or other placeholders.
 - [ ] Exact keyword in title + first paragraph + 3–5 bolds.
 - [ ] First section is the Quick Answer callout (`icon: "zap"`), at most 60 words.
-- [ ] The brief `src/data/briefs/{slug}.json` exists; the title holds the query's main words; at least two H2s answer its `sub_questions`; the outline template differs from the last three posts.
+- [ ] The brief `src/data/briefs/{slug}.json` exists in the Step 2b format (the seven required keys, optional `sources`, nothing else) with a real gap and the app fact; the title holds the query's main words; at least two H2s answer its `sub_questions`; the outline template differs from the last three posts.
 - [ ] Last section is the App Store CTA with the exact `qw-web-blog` URL (`?pt=128303795&ct=qw-web-blog&mt=8`).
 - [ ] At least one `verse` block with a correct surah:ayah reference.
 - [ ] At least one cited statistic with the source named.
@@ -277,6 +281,20 @@ npm run generate-sitemap
 This rewrites `public/sitemap.xml` from `blogPosts.json` so the new URL is included.
 
 ### Step 8 — Commit and push
+
+First run the facts gate on your uncommitted work and fix every FAIL it prints (the merge gate runs the same check):
+
+```bash
+npm run -s lint-facts -- --diff origin/main --worktree
+```
+
+Then build and run the machine v4 quality gates (SEO-STRATEGY.md §5; the merge gate runs the same). `corpus:export` refreshes the private corpus of live posts (`~/.claude/seo-corpus/quranwall.jsonl`, outside the repo), so the checks compare with what is live now. `npm run gates` runs the duplicate check and the page checks on `dist`: exit 0 = pass; exit 1 = a FAIL (a repeated topic, a copied passage, a repeated outline, a missing or broken brief, a Quick Answer over 60 words, a dishonest date, missing schema or alt text): fix the content, never `scripts/index-governor.mjs`, `scripts/dedupe-check.mjs` or `scripts/page-checks.mjs` (byte copies of FaithWall's engines); exit 2 = a check could not run: say so in the report.
+
+```bash
+npm run build
+npm run corpus:export
+npm run gates
+```
 
 Commit and push at the end — that's the Vercel deploy trigger. Stage exactly what changed (the cover files are missing on a cloud run; drop them then):
 
