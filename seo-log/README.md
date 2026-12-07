@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-05)
-Merge gate 19 landed p16: the new post `/blog/quran-wallpaper-iphone` is live (Apple's Settings route, what a verse wallpaper must get right, an Ayatul Kursi section with the opening words of 2:255, when an app beats a saved image); all gates passed and IndexNow was accepted. No queue item is eligible until p26 joins on 2026-12-08 (p17 on 2026-12-15), so two quiet days are expected. Open: Karol's device check for the wallpaper post and a wording note on "listed as free" (entry 19), `sharp` missing from `node_modules` (entry 19), the dhikr-reminders Quick Answer title WARN (entry 12), the romanized-line device check (entry 13) and the Focus-post device check (entry 17).
+## Status (2026-12-07)
+Merge gate 20 quarantined p34 (new post `/blog/islamic-widgets-iphone`): `lint-facts --dist` flagged one `wallpaper-automatic` line, most likely a false positive from bold-led list items (same blind spot as entry 04); every other gate passed and 33:41 verified. Tag `rejected/islamic-widgets-iphone-3277102` holds the work; p34 stays pending with a gate note, and no branch is unmerged, so the autopilot is not stalled. Open: Karol's lint call (entry 20), the device check and "listed as free" note (entry 19), `sharp` missing from `node_modules` (entry 19), the dhikr-reminders Quick Answer WARN (entry 12), the romanized-line device check (entry 13) and the Focus-post device check (entry 17).
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -29,3 +29,4 @@ Merge gate 19 landed p16: the new post `/blog/quran-wallpaper-iphone` is live (A
 - [17 - Merge gate, 2026-12-03](17-merge-gate-2026-12-03.md): p29 Focus post depth pass (app-blocker answer, prayer Focus schedule, Apple-sourced steps) merged (`c114e11`), all gates passed, 13:28 unchanged and verified, listings and Apple quotes checked
 - [18 - Merge gate, 2026-12-04](18-merge-gate-2026-12-04.md): p30 reading-plan post depth pass (plan arithmetic, four plan apps, FAQ) merged (`34432f9`), all gates passed, 17:106 unchanged and verified, Quran counts and listings checked
 - [19 - Merge gate, 2026-12-05](19-merge-gate-2026-12-05.md): p16 new post `/blog/quran-wallpaper-iphone` merged (`08daee3`), all gates passed, 2:255 opening words verified against quran.com, Apple quotes and the Pew statistic checked at the source, IndexNow `--all` accepted.
+- [20 - Merge gate, 2026-12-07](20-merge-gate-2026-12-07.md): p34 new post `/blog/islamic-widgets-iphone` quarantined (`lint-facts --dist` wallpaper-automatic on a bold-led list item), all other gates passed, 33:41 verified, queue gate note added
