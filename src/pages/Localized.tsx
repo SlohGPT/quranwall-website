@@ -9,11 +9,15 @@ import { useLocation } from 'react-router-dom';
 import Home from './Home';
 import LocalPillar from './LocalPillar';
 import NotFound from './NotFound';
+import { lazyPage } from '../lib/chunk-fallback';
 import { languages as siteLanguages } from '../data/i18n/site.json';
 import type { LangSite } from '../i18n/langs';
 import { liveTwins, pageCampaign, pageOfPath, pagePath, pageType, type PageType } from '../i18n/routes';
 import { LangProvider } from '../i18n/LangContext';
 import { readCopy } from '../i18n/bundles';
+
+// The tool is its own chunk (scripts/prerender.mjs preloads it for a generator page), so the other translated pages stay light.
+const RandomAyah = lazyPage(() => import('./RandomAyah'));
 
 const SITES = siteLanguages as Record<string, LangSite>;
 
@@ -24,6 +28,9 @@ function namespaces(type: PageType, id: string): string[] {
       return ['ui', 'home'];
     case 'pillar':
       return ['ui', 'article', `pillar-${id}`];
+    case 'generator':
+      // The page's text file is named after its id: random-verse -> random-verse.json.
+      return ['ui', id];
     default:
       return ['ui'];
   }
@@ -59,6 +66,7 @@ export default function Localized() {
       </Helmet>
       {type === 'home' && <Home />}
       {type === 'pillar' && <LocalPillar id={hit.id} />}
+      {type === 'generator' && <RandomAyah />}
     </LangProvider>
   );
 }

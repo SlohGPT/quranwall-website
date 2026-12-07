@@ -1,0 +1,101 @@
+{
+  "$note": "Text of the random Quran verse tool (src/pages/RandomAyah.tsx), English page and every translated page of routes.json page `random-verse`. Placeholders: {total} (6,236 in the language's number style), {shortMax}, {brand}, {name} (surah name; Arabic name on the Arabic page), {s} {a} (surah and ayah number), {ayahs} (ayahs in the surah), {edition} (the edition's name from site.json), {text} (the translation, or the Arabic on the Arabic page). Keys that start with $ are for the English page only and stay exactly as written in every language (check-i18n). `defaultAyah` is the prerendered ayah: never typed, written by `node scripts/i18n-verses.mjs fill` (English: `node scripts/quran-editions.mjs sync-default`). The Arabic page shows Arabic only: its {text} is the Arabic ayah and it has no translation line. `credit` must name the language's edition (site.json) and keep the Tanzil link; *x* is the title of a work.",
+  "meta": {
+    "title": "Verset du Coran au hasard : un verset aléatoire en arabe et en français",
+    "description": "Obtenez un verset au hasard parmi les {total} versets du Coran, ou dans une seule sourate, en arabe avec la traduction de Hamidullah. Copiez-le, partagez-le ou lisez-le dans son contexte."
+  },
+  "crumbHome": "Accueil",
+  "crumb": "Verset du Coran au hasard",
+  "schema": {
+    "name": "Générateur de verset du Coran au hasard",
+    "description": "Affiche un verset au hasard parmi les {total} versets du Coran, ou dans une sourate choisie, en arabe (graphie othmanienne, Tanzil) avec la traduction française de Hamidullah.",
+    "browserRequirements": "Nécessite JavaScript"
+  },
+  "h1": "Verset du Coran au hasard",
+  "intro": "Un verset à la fois, tiré au hasard parmi les {total} versets du Coran ou dans la sourate de votre choix, en arabe (graphie othmanienne) avec la traduction de Hamidullah.",
+  "tool": {
+    "label": "Verset au hasard",
+    "drawFrom": "Tirer dans",
+    "anySurah": "Toutes les sourates (les {total} versets)",
+    "surahOption": "{n}. {name}, {ayahs} versets",
+    "$surahOptionMeaning": "{n}. {name} ({meaning}), {ayahs} ayahs",
+    "shortOnly": "Versets courts uniquement",
+    "surahLine": "Sourate {name} · {s}:{a}",
+    "ayahLine": "verset {a} sur {ayahs}",
+    "$ayahLineMeaning": "{meaning} · ayah {a} of {ayahs}",
+    "reference": "Coran {s}:{a} ({edition})",
+    "liveRegion": "Sourate {name}, verset {a}",
+    "next": "Nouveau verset",
+    "previous": "Précédent",
+    "copy": "Copier",
+    "copied": "Copié",
+    "share": "Partager",
+    "context": "Lire dans son contexte",
+    "noShort": "Cette sourate n'a aucun verset court ; le tirage se fait donc dans toute la sourate.",
+    "shortFailed": "La liste des versets courts n'a pas pu être chargée ; le tirage se fait donc parmi tous les versets.",
+    "loadFailed": "Le verset n'a pas pu être chargé. Vérifiez votre connexion et appuyez de nouveau sur Nouveau verset.",
+    "copyFailed": "La copie n'a pas fonctionné dans ce navigateur. Sélectionnez le texte et copiez-le à la main.",
+    "copyRef": "Coran {s}:{a}, sourate {name} (traduction : Hamidullah ; arabe : tanzil.net)",
+    "shareTitle": "Coran {s}:{a}",
+    "shareText": "{text} (Coran {s}:{a}, Hamidullah)"
+  },
+  "credit": "Arabe : Tanzil Quran Text (graphie othmanienne, version 1.1) de [[https://tanzil.net|tanzil.net]], Creative Commons Attribution 3.0, affiché sans modification. Traduction : Hamidullah, l'édition que QuranWall affiche en français. Numérotation des versets : Hafs, {total} versets.",
+  "what": {
+    "heading": "Ce que fait ce générateur",
+    "text": "Ce générateur de verset du Coran au hasard tire un verset parmi les {total} versets du Coran et l'affiche en arabe (graphie othmanienne) avec la traduction de Hamidullah, le nom de la sourate et la référence. Chaque verset a la même chance. Vous pouvez limiter le tirage à une sourate ou aux versets courts, revenir au verset précédent, le copier, partager un lien vers lui ou l'ouvrir sur quran.com pour lire les versets qui l'entourent. Il fonctionne dans votre navigateur, sans inscription."
+  },
+  "install": {
+    "heading": "Gardez un verset sur votre écran verrouillé",
+    "text": "Vous avez trouvé un verset que vous aimeriez voir chaque fois que vous prenez votre iPhone ? {brand} fait du verset que vous choisissez le fond d'écran de votre écran verrouillé, en arabe (graphie othmanienne) ou dans l'une de ses traductions, et son widget peut apporter un nouveau verset chaque jour une fois la rotation automatique activée.",
+    "line": "Téléchargement gratuit."
+  },
+  "faqHeading": "Questions sur le générateur",
+  "faq": [
+    {
+      "q": "Chaque verset a-t-il la même chance de sortir ?",
+      "a": "Oui. Avec « Toutes les sourates », le générateur tire un nombre de 1 à {total} avec le générateur aléatoire cryptographique de votre navigateur et affiche le verset à cette position ; chaque verset a donc la même chance, quelle que soit sa sourate. Il n'affiche jamais deux fois de suite le même verset et ne garde aucune trace de ce que vous avez vu."
+    },
+    {
+      "q": "Puis-je obtenir un verset au hasard dans une seule sourate ?",
+      "a": "Oui. Choisissez une sourate dans la liste : chaque appui sur Nouveau verset reste dans cette sourate. Activez « Versets courts uniquement » pour vous limiter aux versets dont la traduction compte {shortMax} caractères ou moins, plus faciles à lire d'un coup d'œil. Certaines sourates n'ont aucun verset court ; le générateur le signale alors et tire dans toute la sourate."
+    },
+    {
+      "q": "De quelle traduction s'agit-il ?",
+      "a": "Le texte français est la traduction de Muhammad Hamidullah, la même édition que celle que l'app QuranWall affiche en français. Le lien quran.com sous chaque verset l'ouvre dans son contexte, où vous pouvez passer à d'autres traductions."
+    },
+    {
+      "q": "D'où vient le texte arabe ?",
+      "a": "L'arabe est le texte en graphie othmanienne du projet Tanzil (version 1.1), affiché exactement tel que Tanzil le publie sous licence Creative Commons Attribution 3.0. Dans chaque sourate sauf Al-Fatiha et At-Tawba, le verset 1 commence par la basmala, et la page affiche la basmala sur une ligne à part, au-dessus du reste du verset. Les versets sont numérotés selon le décompte courant de Hafs, soit {total} versets."
+    },
+    {
+      "q": "Le verset que j'obtiens porte-t-il un message qui m'est destiné ?",
+      "a": "Le tirage est aléatoire et cette page ne prétend rien sur ce qu'un verset signifie pour vous. Pour comprendre un verset, lisez-le avec les versets qui l'entourent (le lien quran.com ouvre toute la sourate) et, pour les questions de sens ou de pratique, adressez-vous à un savant qualifié."
+    },
+    {
+      "q": "Puis-je copier ou partager le verset ?",
+      "a": "Oui. Copier place l'arabe, la traduction et la référence dans votre presse-papiers, et Partager envoie un lien qui ouvre cette page sur le même verset. Merci de laisser la référence et le nom du traducteur avec le texte quand vous le transmettez."
+    },
+    {
+      "q": "Comment mettre un verset sur l'écran verrouillé de mon iPhone ?",
+      "a": "QuranWall, notre app iPhone, fait du verset que vous choisissez le fond d'écran de votre écran verrouillé. Cherchez sa référence (par exemple 2:255) ou parcourez les sourates, touchez L'adopter, et l'app Raccourcis d'Apple définit le fond d'écran. Le verset s'affiche dans l'édition que vous choisissez dans l'app : l'arabe ou une seule traduction. QuranWall s'installe sur iOS 15.0 ou version ultérieure ; le fond d'écran et les widgets de l'écran verrouillé nécessitent iOS 16 ou version ultérieure."
+    }
+  ],
+  "more": {
+    "lead": "Côté écran verrouillé :",
+    "lockScreen": "comment mettre un verset du Coran sur l'écran verrouillé de votre iPhone",
+    "translit": "une ligne en phonétique sous l'arabe",
+    "features": "tout ce que fait {brand}",
+    "comma": ",",
+    "and": "et",
+    "end": "."
+  },
+  "defaultAyah": {
+    "$v": "13:28",
+    "key": "13:28",
+    "surah": "Ar-Ra'd",
+    "surahNameAr": "الرعد",
+    "arabic": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ",
+    "translation": "ceux qui ont cru, et dont les cœurs se tranquillisent à l'évocation d'Allah». Certes, c'est par l'évocation d'Allah que les cœurs se tranquillisent",
+    "translationName": "Hamidullah"
+  }
+}

@@ -36,6 +36,13 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/random-quran-verse"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar/ayah-ashwaiya"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr/verset-coran-au-hasard"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de/zufaelliger-koranvers"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr/rastgele-ayet"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id/ayat-al-quran-random"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/random-quran-verse"/>
   </url>
   <url>
     <loc>https://quranwall.com/about/karol-billik</loc>
@@ -161,6 +168,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/blog/ayatul-kursi"/>
   </url>
   <url>
+    <loc>https://quranwall.com/ar/ayah-ashwaiya</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/random-quran-verse"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar/ayah-ashwaiya"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr/verset-coran-au-hasard"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de/zufaelliger-koranvers"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr/rastgele-ayet"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id/ayat-al-quran-random"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/random-quran-verse"/>
+  </url>
+  <url>
     <loc>https://quranwall.com/fr</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -185,6 +205,19 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr/ayetel-kursi"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id/ayat-kursi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/blog/ayatul-kursi"/>
+  </url>
+  <url>
+    <loc>https://quranwall.com/fr/verset-coran-au-hasard</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/random-quran-verse"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar/ayah-ashwaiya"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr/verset-coran-au-hasard"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de/zufaelliger-koranvers"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr/rastgele-ayet"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id/ayat-al-quran-random"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/random-quran-verse"/>
   </url>
   <url>
     <loc>https://quranwall.com/de</loc>
@@ -213,6 +246,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/blog/ayatul-kursi"/>
   </url>
   <url>
+    <loc>https://quranwall.com/de/zufaelliger-koranvers</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/random-quran-verse"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar/ayah-ashwaiya"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr/verset-coran-au-hasard"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de/zufaelliger-koranvers"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr/rastgele-ayet"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id/ayat-al-quran-random"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/random-quran-verse"/>
+  </url>
+  <url>
     <loc>https://quranwall.com/tr</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -239,6 +285,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/blog/ayatul-kursi"/>
   </url>
   <url>
+    <loc>https://quranwall.com/tr/rastgele-ayet</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/random-quran-verse"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar/ayah-ashwaiya"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr/verset-coran-au-hasard"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de/zufaelliger-koranvers"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr/rastgele-ayet"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id/ayat-al-quran-random"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/random-quran-verse"/>
+  </url>
+  <url>
     <loc>https://quranwall.com/id</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -263,5 +322,18 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr/ayetel-kursi"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id/ayat-kursi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/blog/ayatul-kursi"/>
+  </url>
+  <url>
+    <loc>https://quranwall.com/id/ayat-al-quran-random</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/random-quran-verse"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar/ayah-ashwaiya"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr/verset-coran-au-hasard"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de/zufaelliger-koranvers"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr/rastgele-ayet"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id/ayat-al-quran-random"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/random-quran-verse"/>
   </url>
 </urlset>
