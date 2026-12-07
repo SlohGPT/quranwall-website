@@ -1,0 +1,77 @@
+{
+  "_note": "The site's language list: the one place that says which languages the site has. The shared SEO engines (scripts/seo-lang.mjs and the engines that import it) read `defaultLang`, `translations` and, per language, `code`, `path`, `hreflang`, `htmlLang` and `wordSplit`; the site also reads `ogLocale`, `name` (the language's own name, for the language links), `dir` (`rtl` for Arabic: the prerender writes it on <html>) and `status` (`live` or `held`: a held language is not routed, built or linked; under Karol's rule of 2026-12-07 a live language is never set back to held). `code` is lower-case and is the folder name under src/data/i18n/ and the suffix of App Store campaign tokens. `path` is the URL prefix (empty for the default language). `translations`: how many translated posts the index governor allows per day, per language and over all languages. Site facts per language (App Store storefront, Quran edition, number format) live in site.json next to this file.",
+  "defaultLang": "en",
+  "translations": {
+    "_note": "Pace for translated posts (twins of English posts). The index governor reads these caps; each language also gets its own tier from its own indexing rate.",
+    "maxPerDayPerLanguage": 1,
+    "maxPerDayAllLanguages": 5
+  },
+  "languages": [
+    {
+      "code": "en",
+      "path": "",
+      "hreflang": "en",
+      "htmlLang": "en",
+      "ogLocale": "en_US",
+      "name": "English",
+      "dir": "ltr",
+      "wordSplit": "space",
+      "status": "live"
+    },
+    {
+      "code": "ar",
+      "path": "/ar",
+      "hreflang": "ar",
+      "htmlLang": "ar",
+      "ogLocale": "ar_AR",
+      "name": "العربية",
+      "dir": "rtl",
+      "wordSplit": "space",
+      "status": "held"
+    },
+    {
+      "code": "fr",
+      "path": "/fr",
+      "hreflang": "fr",
+      "htmlLang": "fr",
+      "ogLocale": "fr_FR",
+      "name": "Français",
+      "dir": "ltr",
+      "wordSplit": "space",
+      "status": "held"
+    },
+    {
+      "code": "de",
+      "path": "/de",
+      "hreflang": "de",
+      "htmlLang": "de",
+      "ogLocale": "de_DE",
+      "name": "Deutsch",
+      "dir": "ltr",
+      "wordSplit": "space",
+      "status": "held"
+    },
+    {
+      "code": "tr",
+      "path": "/tr",
+      "hreflang": "tr",
+      "htmlLang": "tr",
+      "ogLocale": "tr_TR",
+      "name": "Türkçe",
+      "dir": "ltr",
+      "wordSplit": "space",
+      "status": "held"
+    },
+    {
+      "code": "id",
+      "path": "/id",
+      "hreflang": "id",
+      "htmlLang": "id",
+      "ogLocale": "id_ID",
+      "name": "Bahasa Indonesia",
+      "dir": "ltr",
+      "wordSplit": "space",
+      "status": "held"
+    }
+  ]
+}

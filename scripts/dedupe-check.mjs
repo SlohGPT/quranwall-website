@@ -1,12 +1,22 @@
 #!/usr/bin/env node
 /**
- * dedupe-check 1.0.0 - local duplicate gate for blog posts (no network APIs, no embeddings).
+ * dedupe-check 1.1.0 - local duplicate gate for blog posts (no network APIs, no embeddings).
  *
  * Shared engine: this file is copied byte-for-byte to every app site. Nothing here is
- * site-specific. Identity comes from src/data/kw-config.json (site, origin, private_dir);
- * everything else comes from flags.
+ * site-specific. Identity comes from src/data/kw-config.json (site, origin, private_dir), the
+ * language list from src/data/i18n/languages.json (read through ./seo-lang.mjs, which must sit
+ * next to this file); everything else comes from flags.
  *
  * It also holds the shared page extraction (extractPage) that scripts/page-checks.mjs imports.
+ *
+ * Languages (1.1.0): every page and corpus line has a language, from the URL's language prefix
+ * (languages.json), else from <html lang>. A post is a page whose path, without the language
+ * prefix, starts with the post prefix, so /es/blog/x is a Spanish post. Posts are compared only
+ * with posts of the same language (IDF and boilerplate are built per language) and never with
+ * their own hreflang twins. The default language is tokenized exactly as in 1.0.0; the other
+ * languages use the stopwords, stems and word splitting of seo-lang. A site without
+ * languages.json has one language and behaves as 1.0.0 did. The thresholds were calibrated on
+ * English posts; a calibration per language is still open.
  *
  * Measures (all local text maths):
  *   topic    TF-IDF cosine between posts of the same site (same topic).
@@ -25,6 +35,7 @@
  *
  * Common: --allow <file> (default src/data/dedupe-allow.json, {"pairs":[[urlA,urlB,reason]]})
  *   skips the listed pairs. --t-topic / --t-run / --t-contain / --t-skel override the thresholds.
+ *   --languages-file <file> (default src/data/i18n/languages.json; a missing file = one language).
  *
  * Private data: corpus files live in ~/.claude/seo-corpus/<site>.jsonl (never in the repo).
  *
@@ -35,8 +46,20 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import {
+  baseLang,
+  fold as langFold,
+  langOfPath,
+  loadLanguages,
+  noLanguages,
+  stem as langStem,
+  stopwords as langStopwords,
+  stripLangPath,
+  tokens as langTokens,
+  words as langWords,
+} from './seo-lang.mjs';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export const ENGINE = `dedupe-check ${VERSION}`;
 
 // ---------------------------------------------------------------------------
@@ -194,6 +217,84 @@ export function contentTokens(text) {
     out.push(stem(t));
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Languages
+// ---------------------------------------------------------------------------
+/** The site's language list. A missing file gives one default language; a broken file throws. */
+export function loadLangs(file) {
+  return file ? loadLanguages(expandHome(file)) : loadLanguages();
+}
+
+const LEGACY_MODE = Object.freeze({ key: '', legacy: true, code: null, wordSplit: undefined });
+const recMode = new WeakMap();
+
+function computeMode(rec, langs) {
+  const def = langs ? langs.defaultLang : null;
+  const code = rec && rec.lang ? String(rec.lang) : def;
+  if (!code) return LEGACY_MODE;
+  // The default language keeps the 1.0.0 tokenizer. Without a language list, English does.
+  const legacy = baseLang(code) === baseLang(def || 'en');
+  const entry = langs ? langs.languages.find((l) => l.code.toLowerCase() === code.toLowerCase()) : null;
+  return { key: baseLang(code), legacy, code, wordSplit: entry ? entry.wordSplit : undefined };
+}
+
+/** How a record is tokenized and which records it may be compared with (same key). */
+export function modeOf(rec) {
+  let m = recMode.get(rec);
+  if (!m) recMode.set(rec, (m = computeMode(rec, null)));
+  return m;
+}
+
+/** Set the language mode of records from the site's language list. Lines without lang count as the default language. */
+export function tagRecords(recs, langs) {
+  for (const rec of recs) {
+    const m = computeMode(rec, langs);
+    const old = recMode.get(rec);
+    if (old && (old.key !== m.key || old.legacy !== m.legacy || old.code !== m.code || old.wordSplit !== m.wordSplit)) prepCache.delete(rec);
+    recMode.set(rec, m);
+  }
+  return recs;
+}
+
+/** Same-language test for two records (after tagRecords). */
+export function sameLanguage(a, b) {
+  return modeOf(a).key === modeOf(b).key;
+}
+
+function modeTokens(text, m) {
+  return m.legacy ? contentTokens(text) : langTokens(text || '', m.code, { wordSplit: m.wordSplit });
+}
+
+function modeWords(text, m) {
+  return m.legacy ? tokenize(text) : langWords(text || '', m.code, { wordSplit: m.wordSplit });
+}
+
+/**
+ * The language code of a page: the URL's language prefix when it names a non-default language,
+ * else <html lang> when it names a language of the list, else the default language.
+ */
+export function resolvePageLang(url, htmlLang, langs) {
+  if (!langs) return null;
+  let p = null;
+  try {
+    p = new URL(url).pathname;
+  } catch {
+    /* no usable URL */
+  }
+  if (p !== null) {
+    const byPath = langOfPath(p, langs);
+    if (byPath.code !== langs.defaultLang) return byPath.code;
+  }
+  const h = String(htmlLang || '').trim().toLowerCase();
+  if (h) {
+    const exact = langs.languages.find((l) => [l.htmlLang, l.hreflang, l.code].some((v) => String(v).toLowerCase() === h));
+    if (exact) return exact.code;
+    const sameBase = langs.languages.filter((l) => baseLang(l.code) === baseLang(h));
+    if (sameBase.length === 1) return sameBase[0].code;
+  }
+  return langs.defaultLang;
 }
 
 // ---------------------------------------------------------------------------
@@ -713,14 +814,78 @@ function containsNode(root, target) {
   return false;
 }
 
+const BLOCK_TEXT_TAGS = new Set('p li h1 h2 h3 h4 h5 h6 td th figcaption blockquote summary label button'.split(' '));
+const BLOCK_SKIP_TAGS = new Set('script style code pre svg noscript template'.split(' '));
+
+/**
+ * Text blocks of the main content, for the untranslated check of page-checks: [{tag, text}].
+ * Blocks: p, li, h1-h6, td, th, figcaption, blockquote, summary, label, button, and the text of a
+ * link of 4+ words that sits outside those. Skipped: script, style, code, pre, [translate="no"] and
+ * any element whose own lang attribute names another language than the page (a marked quote).
+ */
+export function textBlocks(root, pageLang) {
+  const main = findFirst(root, (el) => el.tag === 'main') || findFirst(root, (el) => el.tag === 'body') || root;
+  const base = baseLang(pageLang || '');
+  const skip = (el) =>
+    BLOCK_SKIP_TAGS.has(el.tag) ||
+    (el.attrs.translate || '').trim().toLowerCase() === 'no' ||
+    (!!base && hasAttr(el, 'lang') && !!el.attrs.lang.trim() && baseLang(el.attrs.lang) !== base);
+  const ownText = (el) => {
+    const parts = [];
+    const rec = (n) => {
+      for (const c of n.children) {
+        if (c.type === 'text') parts.push(c.text);
+        else if (isEl(c)) {
+          if (skip(c) || BLOCK_TEXT_TAGS.has(c.tag)) {
+            parts.push(' ');
+            continue;
+          }
+          const b = BLOCK_TAGS.has(c.tag);
+          if (b) parts.push(' ');
+          rec(c);
+          if (b) parts.push(' ');
+        }
+      }
+    };
+    rec(el);
+    return collapse(parts.join(''));
+  };
+  const out = [];
+  const visit = (node, inBlock) => {
+    for (const c of node.children) {
+      if (!isEl(c) || skip(c)) continue;
+      if (BLOCK_TEXT_TAGS.has(c.tag)) {
+        const t = ownText(c);
+        if (t) out.push({ tag: c.tag, text: t });
+        visit(c, true);
+      } else if (c.tag === 'a' && !inBlock) {
+        const t = ownText(c);
+        if (t && t.split(' ').length >= 4) out.push({ tag: 'a', text: t });
+        visit(c, true);
+      } else visit(c, inBlock);
+    }
+  };
+  visit(main, false);
+  return out;
+}
+
 /**
  * Extract everything the gates need from one HTML page.
  * @param {string} html
- * @param {{url?: string}} [opts]
+ * @param {{url?: string, langs?: object, blocks?: boolean}} [opts] langs: the loadLangs() result,
+ *   sets `lang`; blocks: also return the text blocks of the main content
  */
 export function extractPage(html, opts = {}) {
   const root = parseHtml(html);
   const metas = metaMap(root);
+  const htmlEl = findFirst(root, (el) => el.tag === 'html');
+  const htmlLang = htmlEl && hasAttr(htmlEl, 'lang') ? collapse(htmlEl.attrs.lang) : '';
+  const hreflang = [];
+  walkEls(root, (el) => {
+    if (el.tag === 'link' && /(^|\s)alternate(\s|$)/i.test(el.attrs.rel || '') && hasAttr(el, 'hreflang')) {
+      hreflang.push({ code: collapse(el.attrs.hreflang), href: collapse(el.attrs.href || '') });
+    }
+  });
   const canonicalEl = findFirst(root, (el) => el.tag === 'link' && /(^|\s)canonical(\s|$)/i.test(el.attrs.rel || '') && el.attrs.href);
   const canonical = canonicalEl ? collapse(canonicalEl.attrs.href) : null;
   const titleEl = findFirst(root, (el) => el.tag === 'title' && !ancestorOrSelf(el, (n) => n.tag === 'svg'));
@@ -807,12 +972,29 @@ export function extractPage(html, opts = {}) {
 
   const quickAnswer = findQuickAnswer(scope, h1El);
   const normText = collapse(text);
-  const words = countWords(normText);
+  let words = countWords(normText);
+
+  // Language: only when the caller passes the site's language list
+  const lang = opts.langs ? resolvePageLang(opts.url || canonical || '', htmlLang, opts.langs) : null;
+  if (lang) {
+    const entry = opts.langs.languages.find((l) => l.code === lang);
+    if (entry && entry.wordSplit === 'segmenter') {
+      // languages written without spaces: count words with the segmenter
+      const count = (s) => langWords(s, lang, { wordSplit: 'segmenter' }).length;
+      words = count(normText);
+      if (quickAnswer) quickAnswer.words = count(quickAnswer.text);
+    }
+  }
 
   return {
     url: normUrl(canonical || opts.url || ''),
     pageUrl: opts.url ? normUrl(opts.url) : null,
     canonical: canonical ? normUrl(canonical) : null,
+    lang,
+    htmlLang,
+    hreflang,
+    description: metaContent(metas, 'description', 'name') || '',
+    blocks: opts.blocks ? textBlocks(root, lang || htmlLang) : null,
     title,
     h1,
     h1Count: h1s.length,
@@ -890,13 +1072,15 @@ export function listCorpusFiles(dir) {
     .map((f) => ({ site: f.replace(/\.jsonl$/, ''), file: path.join(d, f) }));
 }
 
-export function isPostUrl(url, prefix = '/blog/') {
+/** A post: the path, without its language prefix (when langs is given), is <prefix><slug>. */
+export function isPostUrl(url, prefix = '/blog/', langs = null) {
   let p;
   try {
     p = new URL(url, 'https://x.invalid').pathname;
   } catch {
     return false;
   }
+  if (langs) p = stripLangPath(p, langs);
   p = p.replace(/\/+$/, '');
   const pre = prefix.replace(/\/+$/, '') + '/';
   if (!p.startsWith(pre)) return false;
@@ -937,6 +1121,7 @@ export function toRecord(page, site) {
   return {
     url: page.url,
     site,
+    ...(page.lang ? { lang: page.lang } : {}),
     title: page.title,
     h1: page.h1,
     headings: page.headings,
@@ -952,17 +1137,22 @@ export function toRecord(page, site) {
   };
 }
 
-/** Post records from a built dist folder. */
-export function readDistPosts(dist, { origin, site, prefix }) {
+/** The URLs of a page's hreflang twins (its own URL included). */
+export function twinUrls(page) {
+  return (page.hreflang || []).map((h) => normUrl(h.href)).filter(Boolean);
+}
+
+/** Post records from a built dist folder. langs: the site's language list (posts of every language). */
+export function readDistPosts(dist, { origin, site, prefix, langs = null }) {
   const posts = [];
   for (const file of listHtmlFiles(dist)) {
     const p = distFileToPath(file, dist);
-    if (!isPostUrl(p, prefix)) continue;
+    if (!isPostUrl(p, prefix, langs)) continue;
     const url = origin.replace(/\/+$/, '') + p;
     const html = fs.readFileSync(file, 'utf8');
     if (/<meta[^>]+http-equiv=["']?refresh/i.test(html)) continue;
-    const page = extractPage(html, { url });
-    posts.push({ ...toRecord(page, site), _page: page });
+    const page = extractPage(html, { url, langs });
+    posts.push({ ...toRecord(page, site), _page: page, _twins: twinUrls(page) });
   }
   return posts;
 }
@@ -1072,9 +1262,10 @@ const prepCache = new WeakMap();
 export function prep(rec) {
   let p = prepCache.get(rec);
   if (p) return p;
+  const m = modeOf(rec);
   const tf = new Map();
-  for (const t of contentTokens(rec.text || '')) tf.set(t, (tf.get(t) || 0) + 1);
-  const words = tokenize(rec.shingle_text || '');
+  for (const t of modeTokens(rec.text || '', m)) tf.set(t, (tf.get(t) || 0) + 1);
+  const words = modeWords(rec.shingle_text || '', m);
   const list = [];
   for (let i = 0; i + SHINGLE <= words.length; i++) list.push(words.slice(i, i + SHINGLE).join(' '));
   p = { tf, shingleList: list, shingleSet: new Set(list), vec: null, skel: null, time: rec.date_published ? Date.parse(rec.date_published) || 0 : 0 };
@@ -1169,18 +1360,43 @@ export function copyScore(a, b, boilA = new Set(), boilB = new Set()) {
   return { run: best > 0 ? best + SHINGLE - 1 : 0, containment: min > 0 ? shared / min : 0, shared, start };
 }
 
+function decodedSlug(url) {
+  const s = slugOf(url);
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
+
 export function topicStems(rec) {
+  const m = modeOf(rec);
   const set = new Set();
-  for (const src of [rec.title, rec.h1, slugOf(rec.url).replace(/-/g, ' ')]) for (const t of contentTokens(src || '')) set.add(t);
+  const slug = m.legacy ? slugOf(rec.url) : decodedSlug(rec.url);
+  for (const src of [rec.title, rec.h1, slug.replace(/-/g, ' ')]) for (const t of modeTokens(src || '', m)) set.add(t);
   return set;
 }
 
-/** One heading to a set of normalized tokens (topic words removed, digits -> #, stemmed). */
-export function normalizeHeading(text, topic) {
+/**
+ * One heading to a set of normalized tokens (topic words removed, digits -> #, stemmed).
+ * mode: the record's language mode (modeOf); without it the 1.0.0 English rules apply.
+ */
+export function normalizeHeading(text, topic, mode = LEGACY_MODE) {
   const out = new Set();
-  for (const raw of tokenize(text)) {
-    if (STOPWORDS.has(raw)) continue;
-    const t = stem(raw.replace(/\d+/g, '#'));
+  if (mode.legacy) {
+    for (const raw of tokenize(text)) {
+      if (STOPWORDS.has(raw)) continue;
+      const t = stem(raw.replace(/\d+/g, '#'));
+      if (topic && topic.has(t)) continue;
+      out.add(t);
+    }
+    return out;
+  }
+  const stop = langStopwords(mode.code);
+  for (const raw of langWords(text || '', mode.code, { wordSplit: mode.wordSplit })) {
+    const f = langFold(raw, mode.code);
+    if (stop.has(raw) || stop.has(f)) continue;
+    const t = langStem(f.replace(/\d+/g, '#'), mode.code);
     if (topic && topic.has(t)) continue;
     out.add(t);
   }
@@ -1191,9 +1407,10 @@ export function skeletonOf(rec) {
   const p = prep(rec);
   if (p.skel) return p.skel;
   const topic = topicStems(rec);
+  const m = modeOf(rec);
   p.skel = (rec.headings || [])
     .filter((h) => h.level === 2)
-    .map((h) => ({ raw: collapse(h.text).toLowerCase(), tokens: normalizeHeading(h.text, topic) }));
+    .map((h) => ({ raw: collapse(h.text).toLowerCase(), tokens: normalizeHeading(h.text, topic, m) }));
   return p.skel;
 }
 
@@ -1260,23 +1477,48 @@ function newest(recs, n) {
   return [...recs].sort((a, b) => prep(b).time - prep(a).time || (a.url < b.url ? -1 : 1)).slice(0, n);
 }
 
+function groupByLanguage(recs) {
+  const m = new Map();
+  for (const r of recs) {
+    const k = modeOf(r).key;
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(r);
+  }
+  return m;
+}
+
 /**
- * Compare candidates against the site's posts and other sites' corpora.
+ * Compare candidates against the site's posts and other sites' corpora. A candidate is compared
+ * only with posts of its own language, and never with its hreflang twins (cand._twins).
  * @param {object[]} candidates records (corpus-line shape)
- * @param {{sitePosts: object[], otherSites: Map<string, object[]>, site: string, allow?: Set<string>, thresholds?: object}} ctx
+ * @param {{sitePosts: object[], otherSites: Map<string, object[]>, site: string, allow?: Set<string>, thresholds?: object, langs?: object}} ctx
  */
 export function analyze(candidates, ctx) {
   const T = ctx.thresholds || defaultThresholds();
   const allow = ctx.allow || new Set();
+  const langs = ctx.langs || noLanguages();
   const sitePool = [...ctx.sitePosts];
   for (const c of candidates) if (!sitePool.some((r) => r.url === c.url)) sitePool.push(c);
-  const idf = buildIdf(sitePool);
+  tagRecords(sitePool, langs);
+  tagRecords(candidates, langs);
+  for (const recs of ctx.otherSites.values()) tagRecords(recs, langs);
+  // IDF and boilerplate per language (one language: exactly the 1.0.0 numbers)
+  const idfs = new Map();
+  const boilSite = new Map();
+  for (const [k, recs] of groupByLanguage(sitePool)) {
+    idfs.set(k, buildIdf(recs));
+    boilSite.set(k, boilerplateSet(recs));
+  }
+  const noIdf = buildIdf([]);
+  const noBoil = new Set();
   const vecs = new Map();
-  const vecOf = (r) => vecs.get(r) ?? vecs.set(r, tfidfVector(r, idf)).get(r);
-  const boil = new Map([[ctx.site, boilerplateSet(sitePool)]]);
-  for (const [s, recs] of ctx.otherSites) boil.set(s, boilerplateSet(recs));
+  const vecOf = (r) => vecs.get(r) ?? vecs.set(r, tfidfVector(r, idfs.get(modeOf(r).key) || noIdf)).get(r);
+  const boilOther = new Map();
   const otherAll = [];
-  for (const [s, recs] of ctx.otherSites) for (const r of recs) otherAll.push({ r, s });
+  for (const [s, recs] of ctx.otherSites) {
+    for (const [k, group] of groupByLanguage(recs)) boilOther.set(`${s}\n${k}`, boilerplateSet(group));
+    for (const r of recs) otherAll.push({ r, s });
+  }
 
   const results = [];
   for (const cand of candidates) {
@@ -1285,25 +1527,29 @@ export function analyze(candidates, ctx) {
     const upd = (k, score, other, extra = {}) => {
       if (!best[k] || score > best[k].score) best[k] = { score, url: other.url, ...extra };
     };
-    const sameOthers = sitePool.filter((r) => r.url !== cand.url && !allow.has(pairKey(cand.url, r.url)));
+    const key = modeOf(cand).key;
+    const twins = new Set((cand._twins || []).map(normUrl));
+    const comparable = (r) => r.url !== cand.url && modeOf(r).key === key && !twins.has(normUrl(r.url)) && !allow.has(pairKey(cand.url, r.url));
+    const ownBoil = boilSite.get(key) || noBoil;
+    const sameOthers = sitePool.filter(comparable);
     const cv = vecOf(cand);
     for (const o of sameOthers) {
       const cos = cosine(cv, vecOf(o));
       upd('topic', cos, o);
-      const cp = copyScore(cand, o, boil.get(ctx.site), boil.get(ctx.site));
+      const cp = copyScore(cand, o, ownBoil, ownBoil);
       upd('run', cp.run, o, { start: cp.start });
       upd('contain', cp.containment, o);
     }
     for (const { r: o, s } of otherAll) {
-      if (o.url === cand.url || allow.has(pairKey(cand.url, o.url))) continue;
-      const cp = copyScore(cand, o, boil.get(ctx.site), boil.get(s));
+      if (!comparable(o)) continue;
+      const cp = copyScore(cand, o, ownBoil, boilOther.get(`${s}\n${key}`) || noBoil);
       upd('run', cp.run, o, { start: cp.start });
       upd('contain', cp.containment, o);
     }
     // skeletons: 20 newest same-site, 50 newest other-site posts
     const sk = [];
     for (const o of newest(sameOthers, SKEL_SAME_SITE)) sk.push(o);
-    const otherPool = otherAll.filter(({ r }) => r.url !== cand.url && !allow.has(pairKey(cand.url, r.url))).map(({ r }) => r);
+    const otherPool = otherAll.filter(({ r }) => comparable(r)).map(({ r }) => r);
     for (const o of newest(otherPool, SKEL_OTHER_SITES)) sk.push(o);
     for (const o of sk) {
       const s = skeletonSimilarity(cand, o);
@@ -1340,25 +1586,29 @@ export function loadAllCorpora(dir) {
   return bySite;
 }
 
-/** All pair sets that mirror the gate. */
-export function calibrationPairs(bySite, allow = new Set()) {
+/** All pair sets that mirror the gate: pairs of the same language only. */
+export function calibrationPairs(bySite, allow = new Set(), langs = noLanguages()) {
   const topic = []; // {a,b,score,group}
   const run = [];
   const contain = [];
   const skel = [];
   const boil = new Map();
   const all = [];
+  const noBoil = new Set();
+  const boilOf = (x) => boil.get(`${x.site}\n${modeOf(x.r).key}`) || noBoil;
   for (const [site, recs] of bySite) {
-    boil.set(site, boilerplateSet(recs));
+    tagRecords(recs, langs);
+    for (const [k, group] of groupByLanguage(recs)) boil.set(`${site}\n${k}`, boilerplateSet(group));
     for (const r of recs) all.push({ r, site });
   }
   // topic: same-site pairs
   for (const [site, recs] of bySite) {
-    const idf = buildIdf(recs);
-    const vs = recs.map((r) => tfidfVector(r, idf));
+    const idfs = new Map();
+    for (const [k, group] of groupByLanguage(recs)) idfs.set(k, buildIdf(group));
+    const vs = recs.map((r) => tfidfVector(r, idfs.get(modeOf(r).key)));
     for (let i = 0; i < recs.length; i++)
       for (let j = i + 1; j < recs.length; j++) {
-        if (recs[i].url === recs[j].url || allow.has(pairKey(recs[i].url, recs[j].url))) continue;
+        if (recs[i].url === recs[j].url || !sameLanguage(recs[i], recs[j]) || allow.has(pairKey(recs[i].url, recs[j].url))) continue;
         topic.push({ a: recs[i].url, b: recs[j].url, score: cosine(vs[i], vs[j]), group: site });
       }
   }
@@ -1367,8 +1617,8 @@ export function calibrationPairs(bySite, allow = new Set()) {
     for (let j = i + 1; j < all.length; j++) {
       const x = all[i];
       const y = all[j];
-      if (x.r.url === y.r.url || allow.has(pairKey(x.r.url, y.r.url))) continue;
-      const cp = copyScore(x.r, y.r, boil.get(x.site), boil.get(y.site));
+      if (x.r.url === y.r.url || !sameLanguage(x.r, y.r) || allow.has(pairKey(x.r.url, y.r.url))) continue;
+      const cp = copyScore(x.r, y.r, boilOf(x), boilOf(y));
       const group = x.site === y.site ? x.site : 'cross-site';
       run.push({ a: x.r.url, b: y.r.url, score: cp.run, group });
       contain.push({ a: x.r.url, b: y.r.url, score: cp.containment, group });
@@ -1379,8 +1629,8 @@ export function calibrationPairs(bySite, allow = new Set()) {
   for (const d of sorted) {
     const idx = sorted.indexOf(d);
     const before = sorted.slice(0, idx);
-    const same = before.filter((o) => o.site === d.site).slice(-SKEL_SAME_SITE);
-    const other = before.filter((o) => o.site !== d.site).slice(-SKEL_OTHER_SITES);
+    const same = before.filter((o) => o.site === d.site && sameLanguage(o.r, d.r)).slice(-SKEL_SAME_SITE);
+    const other = before.filter((o) => o.site !== d.site && sameLanguage(o.r, d.r)).slice(-SKEL_OTHER_SITES);
     for (const o of [...same, ...other]) {
       if (o.r.url === d.r.url || allow.has(pairKey(o.r.url, d.r.url))) continue;
       const s = skeletonSimilarity(d.r, o.r);
@@ -1460,11 +1710,13 @@ const HELP = `dedupe-check ${VERSION}
   --check <file.html|url> ... [--dist <dir>] [--config <file>]
   --calibrate [--corpus-dir ~/.claude/seo-corpus]
   common: --corpus-dir <dir> --allow <file> --verbose --t-topic N --t-run N --t-contain N --t-skel N
+          --languages-file <file> (default src/data/i18n/languages.json; a missing file = one language)
+  posts are compared only with posts of the same language, never with their hreflang twins
   exit codes: 0 pass, 1 FAIL, 2 could not run, 64 bad usage`;
 
 const SPEC = {
   bool: ['export', 'gate', 'check', 'calibrate', 'help', 'version', 'verbose'],
-  value: ['dist', 'live', 'site', 'config', 'post-prefix', 'out', 'corpus-dir', 'allow', 't-topic', 't-run', 't-contain', 't-skel'],
+  value: ['dist', 'live', 'site', 'config', 'post-prefix', 'out', 'corpus-dir', 'allow', 't-topic', 't-run', 't-contain', 't-skel', 'languages-file'],
 };
 
 function thresholdsFromFlags(flags) {
@@ -1487,14 +1739,20 @@ function identity(flags, { needOrigin = false } = {}) {
   if (!site) throw new UsageError('no site name: pass --site or a config with private_dir');
   const origin = (flags.live || (cfg && cfg.origin) || '').replace(/\/+$/, '');
   if (needOrigin && !origin) throw new UsageError('no origin: pass --live <origin> or a config with origin');
-  return { cfg, site, origin, prefix: flags['post-prefix'] || '/blog/' };
+  let langs;
+  try {
+    langs = loadLangs(flags['languages-file']);
+  } catch (e) {
+    throw new CouldNotRun(e.message);
+  }
+  return { cfg, site, origin, prefix: flags['post-prefix'] || '/blog/', langs };
 }
 
 async function cmdExport(flags, log) {
-  const { site, origin, prefix } = identity(flags, { needOrigin: true });
+  const { site, origin, prefix, langs } = identity(flags, { needOrigin: true });
   let records = [];
   if (flags.live) {
-    const urls = (await listSitemapUrls(origin)).filter((u) => isPostUrl(u, prefix));
+    const urls = (await listSitemapUrls(origin)).filter((u) => isPostUrl(u, prefix, langs));
     log(`INFO ${site}: ${urls.length} post URLs in the sitemap`);
     const pages = await mapLimit(urls, async (u) => {
       const r = await fetchUrl(u);
@@ -1502,13 +1760,13 @@ async function cmdExport(flags, log) {
         log(`WARN export ${u}: HTTP ${r.status}`);
         return null;
       }
-      return extractPage(r.text, { url: u });
+      return extractPage(r.text, { url: u, langs });
     });
     records = pages.filter(Boolean).map((p) => toRecord(p, site));
   } else {
     const dist = path.resolve(flags.dist || 'dist');
     if (!fs.existsSync(dist)) throw new CouldNotRun(`dist folder not found: ${dist}`);
-    records = readDistPosts(dist, { origin, site, prefix }).map(({ _page, ...r }) => r);
+    records = readDistPosts(dist, { origin, site, prefix, langs }).map(({ _page, _twins, ...r }) => r);
   }
   records.sort((a, b) => (a.url < b.url ? -1 : 1));
   const out = flags.out ? path.resolve(expandHome(flags.out)) : corpusPath(site, flags['corpus-dir'] || defaultCorpusDir());
@@ -1541,7 +1799,7 @@ function report(results, log, verbose) {
 }
 
 async function cmdGate(flags, log) {
-  const { site, origin, prefix } = identity(flags, { needOrigin: true });
+  const { site, origin, prefix, langs } = identity(flags, { needOrigin: true });
   const dir = flags['corpus-dir'] || defaultCorpusDir();
   const dist = path.resolve(flags.dist || 'dist');
   if (!fs.existsSync(dist)) throw new CouldNotRun(`dist folder not found: ${dist}`);
@@ -1551,7 +1809,7 @@ async function cmdGate(flags, log) {
     log('dedupe-check gate: 0 candidates, 0 FAIL, 1 WARN');
     return 0;
   }
-  const posts = readDistPosts(dist, { origin, site, prefix });
+  const posts = readDistPosts(dist, { origin, site, prefix, langs });
   if (!posts.length) throw new CouldNotRun(`no posts found under ${prefix} in ${dist}`);
   const ownMap = new Map(own.map((r) => [normUrl(r.url), r]));
   const candidates = posts.filter((p) => {
@@ -1564,6 +1822,7 @@ async function cmdGate(flags, log) {
     otherSites: otherSitesFromDir(dir, site),
     allow: loadAllow(flags.allow),
     thresholds: thresholdsFromFlags(flags),
+    langs,
   });
   for (const c of candidates) {
     const o = ownMap.get(normUrl(c.url));
@@ -1576,16 +1835,16 @@ async function cmdGate(flags, log) {
 
 async function cmdCheck(flags, targets, log) {
   if (!targets.length) throw new UsageError('--check needs at least one file or URL');
-  const { site, origin, prefix } = identity(flags, { needOrigin: false });
+  const { site, origin, prefix, langs } = identity(flags, { needOrigin: false });
   const dir = flags['corpus-dir'] || defaultCorpusDir();
   const pool = new Map();
   for (const r of readCorpusFile(corpusPath(site, dir)) || []) pool.set(normUrl(r.url), r);
   if (flags.dist) {
     const dist = path.resolve(flags.dist);
     if (!fs.existsSync(dist)) throw new CouldNotRun(`dist folder not found: ${dist}`);
-    for (const r of readDistPosts(dist, { origin: origin || 'https://x.invalid', site, prefix })) pool.set(normUrl(r.url), r);
+    for (const r of readDistPosts(dist, { origin: origin || 'https://x.invalid', site, prefix, langs })) pool.set(normUrl(r.url), r);
   } else if (!pool.size && fs.existsSync(path.resolve('dist'))) {
-    for (const r of readDistPosts(path.resolve('dist'), { origin: origin || 'https://x.invalid', site, prefix })) pool.set(normUrl(r.url), r);
+    for (const r of readDistPosts(path.resolve('dist'), { origin: origin || 'https://x.invalid', site, prefix, langs })) pool.set(normUrl(r.url), r);
   }
   if (!pool.size) log(`WARN check: no corpus for ${site} and no dist, same-site comparisons skipped`);
   const cands = [];
@@ -1602,8 +1861,8 @@ async function cmdCheck(flags, targets, log) {
       html = fs.readFileSync(t, 'utf8');
       url = `file://${path.resolve(t)}`;
     }
-    const page = extractPage(html, { url });
-    cands.push(toRecord(page, site));
+    const page = extractPage(html, { url, langs });
+    cands.push({ ...toRecord(page, site), _twins: twinUrls(page) });
   }
   const results = analyze(cands, {
     site,
@@ -1611,6 +1870,7 @@ async function cmdCheck(flags, targets, log) {
     otherSites: otherSitesFromDir(dir, site),
     allow: loadAllow(flags.allow),
     thresholds: thresholdsFromFlags(flags),
+    langs,
   });
   const fails = report(results, log, true);
   log(`dedupe-check check: ${cands.length} pages, ${fails} FAIL`);
@@ -1623,7 +1883,13 @@ async function cmdCalibrate(flags, log) {
   const total = [...bySite.values()].reduce((n, r) => n + r.length, 0);
   if (!total) throw new CouldNotRun(`no corpus files in ${expandHome(dir)}`);
   log(`dedupe-check calibrate: ${[...bySite].map(([s, r]) => `${s} ${r.length}`).join(', ')}`);
-  const pairs = calibrationPairs(bySite, loadAllow(flags.allow));
+  let langs;
+  try {
+    langs = loadLangs(flags['languages-file']);
+  } catch (e) {
+    throw new CouldNotRun(e.message);
+  }
+  const pairs = calibrationPairs(bySite, loadAllow(flags.allow), langs);
   const ok = calibrationReport(pairs, defaultThresholds(), log);
   log(`\ndedupe-check calibrate: constants ${ok ? 'PASS' : 'FAIL'}`);
   return ok ? 0 : 1;

@@ -1,0 +1,79 @@
+{
+  "defaultLang": "en",
+  "translations": {
+    "maxPerDayPerLanguage": 1,
+    "maxPerDayAllLanguages": 9
+  },
+  "languages": [
+    {
+      "code": "en",
+      "path": "",
+      "hreflang": "en",
+      "htmlLang": "en",
+      "wordSplit": "space"
+    },
+    {
+      "code": "es",
+      "path": "/es",
+      "hreflang": "es",
+      "htmlLang": "es",
+      "wordSplit": "space"
+    },
+    {
+      "code": "pt",
+      "path": "/pt",
+      "hreflang": "pt-BR",
+      "htmlLang": "pt-BR",
+      "wordSplit": "space"
+    },
+    {
+      "code": "fr",
+      "path": "/fr",
+      "hreflang": "fr",
+      "htmlLang": "fr",
+      "wordSplit": "space"
+    },
+    {
+      "code": "de",
+      "path": "/de",
+      "hreflang": "de",
+      "htmlLang": "de",
+      "wordSplit": "space"
+    },
+    {
+      "code": "it",
+      "path": "/it",
+      "hreflang": "it",
+      "htmlLang": "it",
+      "wordSplit": "space"
+    },
+    {
+      "code": "ru",
+      "path": "/ru",
+      "hreflang": "ru",
+      "htmlLang": "ru",
+      "wordSplit": "space"
+    },
+    {
+      "code": "zh-hans",
+      "path": "/zh-hans",
+      "hreflang": "zh-Hans",
+      "htmlLang": "zh-Hans",
+      "wordSplit": "segmenter"
+    },
+    {
+      "code": "pl",
+      "path": "/pl",
+      "hreflang": "pl",
+      "htmlLang": "pl",
+      "wordSplit": "space"
+    },
+    {
+      "code": "ko",
+      "path": "/ko",
+      "hreflang": "ko",
+      "htmlLang": "ko",
+      "wordSplit": "space"
+    }
+  ]
+}

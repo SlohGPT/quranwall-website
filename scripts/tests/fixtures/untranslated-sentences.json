@@ -1,0 +1,101 @@
+{
+  "_note": "Real sentences for the untranslated check of page-checks. `native`: text a translated page of that language carries, with the short everyday words that look like English ones (Spanish no/me/has, German was/will/also/in, Polish a/i/to/do/on/my, Italian come/a/i, French on/a/an/or, Portuguese for/do/as/no). None may be read as English. `english`: sentences that must be read as English inside a page of every language.",
+  "native": {
+    "es": [
+      "Tu teléfono es lo primero que miras cada mañana, antes incluso de levantarte.",
+      "Pon un versículo de la Biblia en la pantalla de bloqueo y léelo cada vez que desbloqueas el móvil.",
+      "No me has dicho a qué hora son las reuniones de oración.",
+      "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito.",
+      "Elige un versículo, ajusta el tamaño de la letra y guarda el fondo de pantalla.",
+      "Jehová es mi pastor; nada me faltará.",
+      "Descarga la aplicación gratis en el iPhone",
+      "Preguntas frecuentes sobre los fondos de pantalla"
+    ],
+    "pt": [
+      "Seu celular é a primeira coisa que você pega de manhã, antes mesmo de sair da cama.",
+      "Coloque um versículo da Bíblia na tela de bloqueio e leia toda vez que pegar o celular.",
+      "Se for preciso, a gente faz as coisas do jeito certo, no tempo certo.",
+      "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito.",
+      "Escolha um versículo, ajuste o tamanho da letra e salve o papel de parede.",
+      "O Senhor é o meu pastor; nada me faltará.",
+      "Baixe o aplicativo grátis no iPhone",
+      "Perguntas frequentes sobre os papéis de parede"
+    ],
+    "fr": [
+      "Ton téléphone est la première chose que tu regardes chaque matin, avant même de te lever.",
+      "Mets un verset de la Bible sur l'écran verrouillé et relis-le chaque fois que tu prends ton téléphone.",
+      "On a un an pour le faire, or il me dit que ce n'est pas possible.",
+      "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      "Choisis un verset, règle la taille du texte et enregistre le fond d'écran.",
+      "L'Éternel est mon berger : je ne manquerai de rien.",
+      "Télécharge l'application gratuitement sur iPhone",
+      "Questions fréquentes sur les fonds d'écran"
+    ],
+    "de": [
+      "Dein Handy ist das Erste, wonach du morgens greifst, noch bevor du aufstehst.",
+      "Setze einen Bibelvers auf den Sperrbildschirm und lies ihn jedes Mal, wenn du dein Handy entsperrst.",
+      "Was will er also in dem Garten an so einem Tag, wenn alle anderen in der Not sind?",
+      "Denn Gott hat die Welt so geliebt, dass er seinen eingeborenen Sohn gab.",
+      "Wähle einen Vers, stelle die Schriftgröße ein und speichere das Hintergrundbild.",
+      "Der Herr ist mein Hirte; mir wird nichts mangeln.",
+      "Lade die App kostenlos auf dein iPhone",
+      "Häufige Fragen zu den Hintergrundbildern"
+    ],
+    "it": [
+      "Il telefono è la prima cosa che guardi ogni mattina, ancora prima di alzarti.",
+      "Metti un versetto della Bibbia sulla schermata di blocco e rileggilo ogni volta che prendi il telefono.",
+      "Come si fa a mettere i versetti in tutte le schermate, all'inizio e alla fine?",
+      "Poiché Dio ha tanto amato il mondo, che ha dato il suo unigenito Figliuolo.",
+      "Scegli un versetto, regola la dimensione del testo e salva lo sfondo.",
+      "L'Eterno è il mio pastore, nulla mi mancherà.",
+      "Scarica l'app gratis sul tuo iPhone",
+      "Domande frequenti sugli sfondi con versetti"
+    ],
+    "ru": [
+      "Телефон — это первое, что вы берёте в руки каждое утро, ещё не встав с постели.",
+      "Поставьте стих из Библии на экран блокировки и перечитывайте его каждый раз, когда берёте телефон.",
+      "Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного.",
+      "Выберите стих, настройте размер текста и сохраните обои.",
+      "Господь — Пастырь мой; я ни в чём не буду нуждаться.",
+      "Приложение FaithWall для iPhone можно загрузить в App Store бесплатно.",
+      "Частые вопросы об обоях со стихами"
+    ],
+    "zh-hans": [
+      "手机是你每天早上最先拿起的东西，甚至在起床之前。",
+      "把一节圣经经文放在锁屏上，每次拿起手机都能读到它。",
+      "神爱世人，甚至将他的独生子赐给他们，叫一切信他的，不至灭亡，反得永生。",
+      "选择一节经文，调整文字大小，然后保存壁纸。",
+      "耶和华是我的牧者，我必不至缺乏。",
+      "FaithWall 可以在 App Store 免费下载到 iPhone。",
+      "关于经文壁纸的常见问题"
+    ],
+    "pl": [
+      "Telefon to pierwsza rzecz, po którą sięgasz każdego ranka, jeszcze zanim wstaniesz z łóżka.",
+      "Ustaw werset z Biblii na ekranie blokady i czytaj go za każdym razem, gdy bierzesz telefon do ręki.",
+      "A to on do was mówi, i my też by tak chcieli, no ale nie teraz.",
+      "Tak bowiem Bóg umiłował świat, że dał swego jednorodzonego Syna.",
+      "Wybierz werset, ustaw rozmiar tekstu i zapisz tapetę.",
+      "Pan jest moim pasterzem, niczego mi nie zabraknie.",
+      "Pobierz aplikację za darmo na iPhone'a",
+      "Najczęstsze pytania o tapety z wersetami"
+    ],
+    "ko": [
+      "휴대폰은 매일 아침 일어나기도 전에 가장 먼저 손에 잡는 물건입니다.",
+      "잠금화면에 성경 구절을 올려 두고 휴대폰을 볼 때마다 다시 읽어 보세요.",
+      "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라.",
+      "구절을 고르고 글자 크기를 조정한 다음 배경화면을 저장하세요.",
+      "여호와는 나의 목자시니 내게 부족함이 없으리로다.",
+      "FaithWall 앱은 App Store에서 iPhone용으로 무료로 받을 수 있습니다.",
+      "말씀 배경화면에 대해 자주 묻는 질문"
+    ]
+  },
+  "english": [
+    "Put a Bible verse on your lock screen in two minutes.",
+    "The app picks one verse and shows it every time you look at your phone.",
+    "How do I set a Bible verse as my wallpaper?",
+    "Download the app today and start with the verse you love.",
+    "This page is still waiting for a translation.",
+    "For God so loved the world, that he gave his only begotten Son.",
+    "Your phone is the first thing you reach for in the morning, and the last thing you see at night."
+  ]
+}

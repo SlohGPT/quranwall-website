@@ -1,0 +1,91 @@
+{
+  "_note": "Site facts per language that are not part of the shared language list. `store`: the App Store storefront of the language (`url` without campaign parameters; Apple answers an old slug with a 301 and keeps pt and ct, checked 2026-12-07 for all five; `name` = the listing title in that language, from the App Store Connect metadata of 2026-12-07). `edition`: the Quran edition the app ships for the language (docs/app-knowledge/content-and-translations.md): `id` = the edition code of scripts/ayah-data.mjs, `name` = how the page names it. `number` = how the language writes a number: `group` = the sign between thousands, `decimal` = the decimal sign. English has none and keeps its own formatting. Arabic pages keep Western digits. Read by src/pages/Localized.tsx (translated pages only) and the Node scripts.",
+  "languages": {
+    "en": {
+      "store": {
+        "country": "us",
+        "url": "https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080",
+        "name": "Quran Widget: QuranWall"
+      },
+      "edition": {
+        "id": "en",
+        "name": "Saheeh International"
+      }
+    },
+    "ar": {
+      "store": {
+        "country": "sa",
+        "url": "https://apps.apple.com/sa/app/quran-widget-quranwall/id6781802080",
+        "name": "خلفيات قرآن وآيات: QuranWall"
+      },
+      "edition": {
+        "id": "ar",
+        "name": "الرسم العثماني"
+      },
+      "number": {
+        "group": ",",
+        "decimal": "."
+      }
+    },
+    "fr": {
+      "store": {
+        "country": "fr",
+        "url": "https://apps.apple.com/fr/app/coran-islam-quranwall/id6781802080",
+        "name": "Coran & Islam: QuranWall"
+      },
+      "edition": {
+        "id": "fr",
+        "name": "Hamidullah"
+      },
+      "number": {
+        "group": " ",
+        "decimal": ","
+      }
+    },
+    "de": {
+      "store": {
+        "country": "de",
+        "url": "https://apps.apple.com/de/app/quran-widget-quranwall/id6781802080",
+        "name": "Quran Widget: QuranWall"
+      },
+      "edition": {
+        "id": "de",
+        "name": "Bubenheim und Elyas"
+      },
+      "number": {
+        "group": ".",
+        "decimal": ","
+      }
+    },
+    "tr": {
+      "store": {
+        "country": "tr",
+        "url": "https://apps.apple.com/tr/app/quran-widget-quranwall/id6781802080",
+        "name": "Kuran, Ayet & Dua: QuranWall"
+      },
+      "edition": {
+        "id": "tr",
+        "name": "Diyanet"
+      },
+      "number": {
+        "group": ".",
+        "decimal": ","
+      }
+    },
+    "id": {
+      "store": {
+        "country": "id",
+        "url": "https://apps.apple.com/id/app/quran-widget-quranwall/id6781802080",
+        "name": "Al Quran & Ayat: QuranWall"
+      },
+      "edition": {
+        "id": "id",
+        "name": "Kemenag"
+      },
+      "number": {
+        "group": ".",
+        "decimal": ","
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "_note": "Optional App Store custom product page ids (ppid) for App Store links, by language and by page. Empty or missing = no ppid in the link. `languages.<code>` is the default for every link on pages of that language; `pages.<pageId>.<code>` wins for one page. Values come from the ASO session's register: never invent one. Read by src/lib/app-store.ts.",
+  "languages": {},
+  "pages": {}
+}
