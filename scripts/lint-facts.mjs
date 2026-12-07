@@ -10,7 +10,8 @@
  *                               `git diff <base>...HEAD -U0`; --worktree adds uncommitted and untracked work
  *   --dist [dir]                check the built site (default dist/): App Store links, JSON-LD, NUL bytes,
  *                               404, sitemap, Smart App Banner, public/llms.txt vs facts.json
- *                               plus the visible text of every built page (same prose rules) and the email check
+ *                               plus the visible text of every built page (same prose rules) and the email check;
+ *                               on post pages a list item that opens with a bold label is read as in the sources
  *   --prompts [files...]        lint ~/.claude/scheduled-tasks/quranwall-* /SKILL.md (read-only) and
  *                               .claude/skills/quranwall-blog/SKILL.md, plus any extra files given
  *   --self-test                 run the embedded table of probes (must-FAIL and must-PASS) through the same code paths
@@ -860,17 +861,50 @@ function checkMachineFiles() {
   }
 }
 
-/** Built HTML to lines of visible text. Tags become a space (so adjacent stat elements concatenate); closing
- *  block tags end a line so unrelated paragraphs do not run into one sentence. */
-function htmlToText(html) {
+// ---- Bold-led list items of a built post (2026-12-07).
+// In the sources a list item that opens with a bold label ("**Muslim Pro:** ...") and never names QuranWall is skipped
+// by the bare-phrase rules (OTHER_APP_ITEM in lintText). The built page has no "**", so --dist read the same item as
+// plain prose and failed posts that --diff had passed (p12 on 2026-11-21, p34 on 2026-12-07). postListLeads() writes
+// the label back in source form, at the start of a line of its own, for the two shapes BlogRenderer builds:
+//   icon rows (a 'list' whose items open with a bold label: leadItems in src/lib/postIcons.ts)
+//     <ul class="post-keylist ..."><li ...><span aria-hidden>icon</span><div ...>
+//       <div class="... font-bold ..."><p ...>Label</p></div><div ...><p ...>Text</p></div></div></li>
+//   a kept <strong> (a plain 'list' item, a nested markdown list, or 'steps', where a number badge comes first)
+//     <li ...><p ...><strong ...>Label:</strong> text</p></li>
+// Only on post pages (dist/blog/<slug>/index.html): "**" exists only in post JSON, so every other built page is read
+// as before. An item that does not match one of these shapes exactly is left alone and read as plain prose, which is
+// the strict side. A bold-led paragraph (not a list item) is also still read as plain prose here.
+const POST_PAGE = /^dist\/blog\/[^/]+\/index\.html$/;
+const classHas = (name) => String.raw`\bclass="(?:[^"]*\s)?${name}(?:\s[^"]*)?"`;
+const KEYLIST = new RegExp(String.raw`<ul\b[^>]*${classHas('post-keylist')}[^>]*>[\s\S]*?<\/ul>`, 'gi');
+// Between <li> and the label: tags and white space only, no text and no paragraph.
+const KEYLIST_LABEL = new RegExp(String.raw`<li\b[^>]*>(?:\s|<(?!\/?(?:li|ul|ol|p|strong|b)\b)[^>]*>)*<div\b[^>]*${classHas('font-bold')}[^>]*>\s*<p\b[^>]*>([^<*]{2,80})<\/p>\s*<\/div>`, 'gi');
+// Between <li> and <strong>: tags and white space only, plus the number badge of a 'steps' item.
+const STRONG_LEAD = /<li\b[^>]*>(?:\s|<span\b[^>]*>\d{1,2}<\/span>|<(?!\/?(?:li|ul|ol|strong|b)\b)[^>]*>)*<(strong|b)\b[^>]*>([^<*]{2,80})<\/\1>/gi;
+const keylistLabels = (html) => (html.match(KEYLIST) || []).reduce((n, ul) => n + (ul.match(KEYLIST_LABEL) || []).length, 0);
+function postListLeads(html) {
   return html
+    .replace(KEYLIST, (ul) => ul.replace(KEYLIST_LABEL, (_m, label) => `\n**${label}** `))
+    .replace(STRONG_LEAD, (_m, _tag, label) => `\n**${label}** `);
+}
+
+/** Built HTML to lines of visible text. Tags become a space (so adjacent stat elements concatenate); closing
+ *  block tags end a line so unrelated paragraphs do not run into one sentence. postLists: see postListLeads(). */
+function htmlToText(html, { postLists = false } = {}) {
+  const visible = html
     .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  return (postLists ? postListLeads(visible) : visible)
     .replace(/<\/(?:title|p|li|h[1-6]|section|article|header|footer|nav|tr|ul|ol|blockquote|details|summary|figcaption)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&(?:#x27|#39|apos);/g, "'")
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
     .split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n');
+}
+
+/** The --dist prose pass for one built page (r = its dist/ path): the same rules as the sources, on its visible text. */
+function lintDistHtml(html, r, found) {
+  for (const line of htmlToText(html, { postLists: POST_PAGE.test(r) }).split('\n')) lintText(line, found, { relPath: r });
 }
 
 function runDist(distArg) {
@@ -883,6 +917,8 @@ function runDist(distArg) {
   const bannerMissing = [];
   const bannerWrongCt = [];
   let linkCount = 0;
+  let keylists = 0; // icon lists on post pages, and how many of their labels postListLeads() can read
+  let keylistLeads = 0;
 
   for (const abs of htmlFiles) {
     const r = dl(abs);
@@ -894,8 +930,9 @@ function runDist(distArg) {
     // Visible text: the same prose rules as the sources, on tag-stripped text (a stat reads "60s Seconds to ...")
     // and the email check on the raw HTML (mailto: links, JSON-LD).
     const found = [];
-    for (const line of htmlToText(html).split('\n')) lintText(line, found, { relPath: r });
+    lintDistHtml(html, r, found);
     for (const h of found) emit(h, r);
+    if (POST_PAGE.test(r)) { keylists += (html.match(KEYLIST) || []).length; keylistLeads += keylistLabels(html); }
     checkEmailText(html, r);
 
     // App Store links (anchors only; structured data keeps the plain listing URL on purpose)
@@ -940,6 +977,12 @@ function runDist(distArg) {
   }
   if (bannerWrongCt.length) {
     warn('dist-smart-banner', 'dist/', `${bannerWrongCt.length} page(s) have an apple-itunes-app meta without pt=${PT} and ct=${CAMPAIGNS.smartBanner}: ${bannerWrongCt.slice(0, 3).join(', ')}${bannerWrongCt.length > 3 ? ', ...' : ''}`);
+  }
+
+  // The posts have icon lists but not one label could be read: BlogRenderer's markup changed. Nothing unsafe passes
+  // (the items are read as plain prose), but a post can then fail here on text that --diff allowed.
+  if (keylists && !keylistLeads) {
+    warn('dist-keylist-shape', 'dist/blog/', `${keylists} icon list(s) on post pages, no label matched: update postListLeads() in scripts/lint-facts.mjs to the list markup BlogRenderer builds now`);
   }
 
   // One MobileApplication node site-wide, on the home page only.
@@ -987,8 +1030,22 @@ function runDist(distArg) {
  * --self-test: a table of probes run through the same code paths as the real modes. kind 'site' = a prose string in site
  * content (walkJson: per-clause NEG), 'stat' = a stat object (walkJson + lintStat), 'tsx' = one source line
  * (lintSourceLine: JSX tag stripping and stat objects written inline), 'prompt' = lines of a prompt/skill file
- * (lintPromptLines: whole-sentence NEG). expect FAIL = at least one non-WARN hit (and one with id "rule" when given), WARN = only WARN-level hits (id "rule"), PASS = no hit.
+ * (lintPromptLines: whole-sentence NEG), 'dist' = built HTML of one page (lintDistHtml, as --dist reads it; the page is a
+ * post unless a fifth field gives another dist/ path). expect FAIL = at least one non-WARN hit (and one with id "rule" when given), WARN = only WARN-level hits (id "rule"), PASS = no hit.
  */
+// Built markup of post lists for the 'dist' probes, as BlogRenderer writes it (classes copied from
+// dist/blog/islamic-widgets-iphone/index.html on 2026-12-07; see postListLeads()).
+const D_ICON = '<span aria-hidden="true" class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-inset ring-brand/30"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open h-5 w-5"><path d="M12 7v14"></path></svg></span>';
+const D_P = (text) => `<p class="text-white/80">${text}</p>`;
+const D_B = (label) => `<strong class="font-semibold text-white">${label}</strong>`;
+/** One icon row; label '' = a row without a bold label. */
+const dRow = (label, text) => `<li class="flex gap-4 border-t border-white/[0.07] p-4 first:border-t-0 md:gap-5 md:px-6 md:py-5">${D_ICON}<div class="min-w-0 flex-1">${label ? `<div class="text-[17px] font-bold leading-snug text-white md:text-[18px] [&amp;_strong]:font-bold">${D_P(label)}</div>` : ''}<div class="${label ? 'mt-1 ' : ''}text-[16px] leading-[1.6] text-white/75 md:text-[17px]">${D_P(text)}</div></div></li>`;
+const D_ROW2 = dRow('Dhikr and tasbih', 'A phrase of remembrance, or a counter you tap.');
+const dRows = (...rows) => `${D_P('Islamic widgets on iPhone do four jobs.')}<ul class="post-keylist my-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">${rows.join('')}</ul>`;
+const dList = (...items) => `<ul class="my-4 space-y-2 list-disc list-outside pl-6 marker:text-brand">${items.map((i) => `<li class="text-white/85 text-[18px] leading-[1.7] pl-1">${D_P(i)}</li>`).join('')}</ul>`;
+const dStep = (n, item) => `<ol class="my-4 list-none pl-0"><li class="relative flex items-start gap-4 pb-5 last:pb-0"><span aria-hidden="true" class="absolute bottom-0 left-4 top-9 -ml-px w-0.5 rounded-full bg-brand/45"></span><span class="relative z-[1] flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-ink">${n}</span><div class="text-white/85 text-[18px] leading-[1.7] pt-0.5 flex-1 min-w-0">${D_P(item)}</div></li></ol>`;
+const P34_TEXT = 'ne verse in Arabic or a translation, kept for days or changed on a schedule.'; // without its first letter: the icon row capitalises it
+
 const SELF_TEST = [
   // must FAIL: items 1-6 of the peer review
   ['FAIL', 'site', 'Set it up in under a minute.', 'setup-time'],
@@ -1411,6 +1468,37 @@ const SELF_TEST = [
   ['PASS', 'site', 'Take a free moment to read the ayah.'],
   ['PASS', 'site', 'Spend a free minute on the ayah.'],
   ['PASS', 'site', 'A premium wallpaper look suits a Lock Screen.'],
+  // --dist, list items of a built post that open with a bold label (2026-12-07): read as in the sources.
+  // The item the merge gate failed on 2026-12-07 (p34): its source form, then the three shapes a built page can give it.
+  ['PASS', 'site', `**An ayah of the Quran:** o${P34_TEXT}`],
+  ['PASS', 'dist', dRows(dRow('An ayah of the Quran', `O${P34_TEXT}`), D_ROW2)],
+  ['PASS', 'dist', dList(`${D_B('An ayah of the Quran:')} o${P34_TEXT}`)],
+  ['PASS', 'dist', dStep(2, `${D_B('An ayah of the Quran:')} o${P34_TEXT}`)],
+  // The same words without a bold label, outside a list item, or on a page that is not a post: FAIL, as before.
+  ['FAIL', 'dist', dList(`O${P34_TEXT}`), 'wallpaper-automatic'],
+  ['FAIL', 'dist', dRows(dRow('', `O${P34_TEXT}`), D_ROW2), 'wallpaper-automatic'],
+  ['FAIL', 'dist', D_P(`${D_B('An ayah of the Quran:')} o${P34_TEXT}`), 'wallpaper-automatic'],
+  ['FAIL', 'dist', dList(`${D_B('An ayah of the Quran:')} o${P34_TEXT}`), 'wallpaper-automatic', 'dist/features/index.html'],
+  ['FAIL', 'dist', dRows(dRow('An ayah of the Quran', `O${P34_TEXT}`), D_ROW2), 'wallpaper-automatic', 'dist/index.html'],
+  // A real wallpaper claim FAILs in every shape: plain prose, a plain item, and a bold-led item that names QuranWall.
+  ['FAIL', 'dist', D_P('Your wallpaper changes every day.'), 'wallpaper-automatic'],
+  ['FAIL', 'dist', dList('Your wallpaper changes every day.'), 'wallpaper-automatic'],
+  ['FAIL', 'dist', dRows(dRow('', 'Your wallpaper changes every day.'), D_ROW2), 'wallpaper-automatic'],
+  ['FAIL', 'dist', dRows(dRow('QuranWall', 'A new ayah on your Lock Screen each day.'), D_ROW2), 'wallpaper-automatic'],
+  ['FAIL', 'dist', dRows(dRow('An ayah of the Quran', 'QuranWall changes your wallpaper every morning.'), D_ROW2), 'wallpaper-automatic'],
+  ['FAIL', 'dist', dList(`${D_B('QuranWall:')} a new ayah each day.`), 'wallpaper-automatic'],
+  ['FAIL', 'dist', dStep(1, `${D_B('Set it once:')} QuranWall changes your wallpaper every morning.`), 'wallpaper-automatic'],
+  ['FAIL', 'site', '**QuranWall:** a new ayah each day.', 'wallpaper-automatic'],
+  ['FAIL', 'site', '**Set it once:** QuranWall changes your wallpaper every morning.', 'wallpaper-automatic'],
+  // The second paragraph of a list item is a line of its own in the built page, so it is read as plain prose.
+  ['FAIL', 'dist', dList(`${D_B('An ayah of the Quran:')} one verse.</p>${D_P('Your wallpaper changes every day.').replace(/<\/p>$/, '')}`), 'wallpaper-automatic'],
+  // The 2026-11-21 kind (p12): a head count in an item about another app. Every bare-phrase rule follows the same skip.
+  ['FAIL', 'site', 'Example App is used by over 2 million people.', 'social-proof'],
+  ['PASS', 'site', '**Example App** is used by over 2 million people.'],
+  ['FAIL', 'dist', dList('Example App is used by over 2 million people.'), 'social-proof'],
+  ['PASS', 'dist', dList(`${D_B('Example App')} is used by over 2 million people.`)],
+  ['PASS', 'dist', dRows(dRow('Example App', 'Used by over 2 million people.'), D_ROW2)],
+  ['FAIL', 'dist', dRows(dRow('Example App', 'Used by over 2 million people, and by QuranWall readers too.'), D_ROW2), 'social-proof'],
 ];
 
 function runSelfTest() {
@@ -1421,6 +1509,7 @@ function runSelfTest() {
     else if (kind === 'stat') walkJson(input, '', join(ROOT, 'src/data/selftest.json'), found);
     else if (kind === 'tsx') found.push(...lintSourceLine(input, join(ROOT, 'src/components/SelfTest.tsx')));
     else if (kind === 'prompt') found.push(...lintPromptLines(input));
+    else if (kind === 'dist') lintDistHtml(input, path || 'dist/blog/selftest/index.html', found);
     const got = found.some((h) => !WARN_RULES.has(h.id)) ? 'FAIL' : found.length ? 'WARN' : 'PASS';
     const ruleOk = !rule || expect === 'PASS' || found.some((h) => h.id === rule);
     const ok = got === expect && ruleOk;
