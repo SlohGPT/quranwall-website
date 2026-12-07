@@ -89,5 +89,18 @@
   {"keyword": "dua wallpaper", "cluster": "dua-and-dhikr-iphone"},
   {"keyword": "laylatul qadr wallpaper", "cluster": "daily-quran-lock-screen"},
   {"keyword": "arabic quran wallpaper", "cluster": "daily-quran-lock-screen"},
-  {"keyword": "how to wake up for fajr", "cluster": "muslim-productivity-iphone"}
+  {"keyword": "how to wake up for fajr", "cluster": "muslim-productivity-iphone"},
+  {"keyword": "ayatul kursi in english", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "verse page /blog/ayatul-kursi (queue p44, docs/journal/12, 2026-12-07): the whole ayah in Arabic, the romanized line and English from the app data. Keyword Planner 2026-12-07, bands only."},
+  {"keyword": "ayatul kursi english translation", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "verse page /blog/ayatul-kursi (queue p44, docs/journal/12, 2026-12-07): the whole ayah in Arabic, the romanized line and English from the app data. Keyword Planner 2026-12-07, bands only."},
+  {"keyword": "ayatul kursi transliteration", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "verse page /blog/ayatul-kursi (queue p44, docs/journal/12, 2026-12-07): the whole ayah in Arabic, the romanized line and English from the app data. Keyword Planner 2026-12-07, bands only."},
+  {"keyword": "ayat al kursi in english", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "verse page /blog/ayatul-kursi (queue p44, docs/journal/12, 2026-12-07): the whole ayah in Arabic, the romanized line and English from the app data. Keyword Planner 2026-12-07, bands only."},
+  {"keyword": "ayatul kursi meaning", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "verse page /blog/ayatul-kursi (queue p44, docs/journal/12, 2026-12-07): the whole ayah in Arabic, the romanized line and English from the app data. Keyword Planner 2026-12-07, bands only."},
+  {"keyword": "last 2 ayat of surah baqarah", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "first 10 ayat of surah kahf", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "surah mulk english", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "quran verses about ramadan", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "surah fatiha in english", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "surah rahman in english", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "surah 4 qul", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "surah duha english", "cluster": "daily-quran-lock-screen"}
 ]

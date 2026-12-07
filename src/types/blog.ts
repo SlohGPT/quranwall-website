@@ -26,6 +26,14 @@ export interface BlogPostMeta {
   cluster: BlogCluster;
 }
 
+/** One ayah of an `ayat` block: Tanzil Uthmani Arabic, and the QuranWall app's own romanized line and translation. */
+export interface AyatRow {
+  n: number;
+  arabic: string;
+  transliteration?: string;
+  translation?: string;
+}
+
 export type BlogSection =
   | { type: 'callout'; icon?: string; title?: string; content: string }
   | { type: 'heading'; level: 2 | 3; text: string }
@@ -37,6 +45,9 @@ export type BlogSection =
   | { type: 'highlight'; content: string }
   | { type: 'important'; content: string }
   | { type: 'verse'; reference: string; text: string }
+  // An ayah or a run of ayahs with Arabic, romanized line and one translation. ref, edition, title and translit are
+  // written by the author; editionName, basmala and rows are filled by scripts/ayah-data.mjs (never typed by hand).
+  | { type: 'ayat'; ref: string; edition: string; title: string; translit?: boolean; editionName: string; basmala?: string; rows: AyatRow[] }
   // buttonText and buttonUrl are not rendered: the end card and the guide-page button build their App Store URL
   // in code (src/lib/app-store.ts). Older posts still carry them; new posts may leave them out.
   | { type: 'cta'; title: string; description: string; buttonText?: string; buttonUrl?: string };

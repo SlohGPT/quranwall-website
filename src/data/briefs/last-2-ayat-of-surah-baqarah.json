@@ -1,0 +1,46 @@
+{
+  "query": "last 2 ayat of surah baqarah",
+  "page_types": [
+    "guide",
+    "other",
+    "video",
+    "news"
+  ],
+  "must_answer": [
+    "What are the last two ayat of Surah Al-Baqarah in Arabic, transliteration and English?",
+    "What does the hadith say about reciting them at night?",
+    "When do people recite them?"
+  ],
+  "sub_questions": [
+    "what are the last 2 ayat of surah baqarah in english and transliteration",
+    "which hadith is about reciting the last 2 ayat of surah baqarah at night",
+    "what does it mean that they suffice him",
+    "do you have to memorize the last 2 ayat of surah baqarah or can you read them",
+    "how to keep the last 2 ayat of surah baqarah on your iphone lock screen"
+  ],
+  "gap": "The pages that rank give the two ayat with no translation named, and several cite the wrong hadith number for the night report. This page shows both ayat in one named English translation, with the romanized line and the Arabic text above it, copied by script and checked on every build; it gives the night report with its exact numbers and says what the sound reports do not say.",
+  "app_fact": "QuranWall shows one ayah at a time, in one edition at a time (Uthmani Arabic or a translation such as Saheeh International), with an optional romanized line: 2:285 and 2:286 are two picks, so choose the one you want to see (search \"2:285\" or \"2:286\") and tap Make It Mine. The wallpaper needs iOS 16 or later.",
+  "written": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://www.fiveprayer.app/blog/last-two-ayahs-baqarah",
+      "title": "The Last Two Ayahs of Al-Baqarah: Text, Meaning and Virtues"
+    },
+    {
+      "url": "https://quranacademy.io/blog/benefits-of-the-last-two-ayats-of-surah-baqarah/",
+      "title": "Benefits of the Last Two Ayats of Surah Baqarah"
+    },
+    {
+      "url": "https://equranekareem.com/last-two-ayats-of-surah-baqarah",
+      "title": "Last Two Ayats of Surah Baqarah: Powerful Defense for Muslims"
+    },
+    {
+      "url": "https://www.tauhiderdak.com/en/surah-baqarah-last-2-ayat",
+      "title": "Last 2 Ayat of Surah Baqarah in Arabic & English with benefits"
+    },
+    {
+      "url": "https://islamkazikr.com/last-2-ayat-of-surah-baqarah-in-english/",
+      "title": "Last 2 Ayat of Surah Baqarah Benefits & Meaning in English"
+    }
+  ]
+}

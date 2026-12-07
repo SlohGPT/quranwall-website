@@ -1,0 +1,46 @@
+{
+  "query": "first 10 ayat of surah kahf",
+  "page_types": [
+    "guide",
+    "other",
+    "help",
+    "news"
+  ],
+  "must_answer": [
+    "What are the first ten ayat of Surah Al-Kahf in Arabic, transliteration and English?",
+    "What does the hadith about the Dajjal say, and is it the first ten or the last ten?",
+    "What is reported about reading Al-Kahf on Friday?"
+  ],
+  "sub_questions": [
+    "what are the first 10 ayat of surah kahf in english and transliteration",
+    "what are the last 10 ayat of surah kahf",
+    "is the dajjal hadith about the first 10 or the last 10 ayat of surah kahf",
+    "do you have to memorize the first 10 ayat of surah kahf",
+    "when do people read surah kahf on friday"
+  ],
+  "gap": "No page read gives both 18:1-10 and 18:101-110 with their text and says plainly that the last ten is a narrator wording inside the same Sahih Muslim report, that the report says memorize, and that the Friday report sits outside the six books. This page shows both sets in one named English translation, with the romanized line and the Arabic text above it, copied by script and checked on every build.",
+  "app_fact": "QuranWall shows one ayah at a time, in one edition at a time (Uthmani Arabic or a translation such as Saheeh International), with an optional romanized line, and it has read-along recitation for each ayah by Mishary Alafasy (the first play needs internet). To learn ten ayat, set 18:1 (search \"18:1\", tap Make It Mine) and move to the next ayah yourself when you know it. The wallpaper needs iOS 16 or later.",
+  "written": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://equranekareem.com/surah-kahf-first-10-verses",
+      "title": "Surah Kahf First 10 Verses"
+    },
+    {
+      "url": "https://abuaminaelias.com/ten-ayat-surah-kahf-dajjal/",
+      "title": "Ten verses of Surat al-Kahf to protect from Dajjal"
+    },
+    {
+      "url": "https://arabic-om.com/?p=1162",
+      "title": "Surah Al Kahf & Last 10 Verses: Kahf Surah Transliteration"
+    },
+    {
+      "url": "https://islamqa.info/en/answers/10700",
+      "title": "Reading Surat al-Kahf on Friday (IslamQA 10700)"
+    },
+    {
+      "url": "https://quranfinal.pages.dev/first-ten-ayat-kahf",
+      "title": "First 10 Ayat of Surah Al-Kahf"
+    }
+  ]
+}

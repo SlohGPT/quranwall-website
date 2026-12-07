@@ -4,7 +4,7 @@
     "description": "Set up a Quran or prayer Focus on iPhone: silence notifications, link a Lock Screen with an ayah and schedule it by time. Plus the honest answer on Focus mode versus Quran app blockers (iOS 16 or later).",
     "date": "June 19, 2026",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-12-03",
+    "dateModified": "2026-12-07",
     "readTime": "10 min read",
     "image": "/blog-thumbnails/quran-focus-mode-iphone-cover.jpg",
     "keywords": [
@@ -86,7 +86,8 @@
       "type": "list",
       "items": [
         "An iPhone on **iOS 16 or later** to link a Lock Screen to a Focus (Focus itself arrived in iOS 15).",
-        "A Quran Lock Screen: [QuranWall](/) puts an ayah on your Lock Screen wallpaper and in Home Screen and Lock Screen widgets. The app installs on iOS 15.0 or later; the wallpaper and Lock Screen widgets need iOS 16.",
+        "A Quran Lock Screen: QuranWall puts an ayah on your Lock Screen wallpaper and in Home Screen and Lock Screen widgets. The app installs on iOS 15.0 or later; the wallpaper and Lock Screen widgets need iOS 16.",
+        "An ayah to show: any ayah you choose. If you want a well-known one, [Ayatul Kursi (Quran 2:255)](/blog/ayatul-kursi) is on one page here in Arabic, English and transliteration.",
         "Your local prayer times, if you want the Focus to follow them: QuranWall does not show prayer times, and our [honest ranking of Muslim apps for iPhone](/blog/best-muslim-app-for-iphone-2026) covers the prayer-time apps.",
         "A few minutes to create the Focus and set its schedule."
       ]

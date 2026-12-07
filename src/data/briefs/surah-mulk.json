@@ -1,0 +1,46 @@
+{
+  "query": "surah mulk english",
+  "page_types": [
+    "other",
+    "help",
+    "guide",
+    "news"
+  ],
+  "must_answer": [
+    "What does Surah Al-Mulk say in English, with the Arabic and a transliteration?",
+    "What do the hadith say about it, and how are they graded?",
+    "When do people read it?"
+  ],
+  "sub_questions": [
+    "what is surah mulk in english with arabic and transliteration",
+    "is reading surah mulk before sleeping authentic",
+    "can you listen to surah mulk instead of reading it",
+    "does surah mulk protect from the punishment of the grave",
+    "how to keep an ayah of surah mulk on your iphone lock screen"
+  ],
+  "gap": "The text pages give 30 ayat with no hadith, and the answer pages give gradings with no text. This page shows the whole surah in one named English translation, with the romanized line and the Arabic text above it, copied by script and checked on every build, and it says next to each bedtime claim which collection holds it and how it is graded, including where the graders disagree.",
+  "app_fact": "QuranWall shows one ayah at a time, in one edition at a time (Uthmani Arabic or a translation such as Saheeh International), with an optional romanized line. The Lock Screen holds one ayah, not a surah: pick one ayah of Al-Mulk (search \"67:1\", or any ayah up to \"67:30\") and tap Make It Mine. The wallpaper needs iOS 16 or later.",
+  "written": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://islamqa.info/en/answers/228366",
+      "title": "Listening to Surat al-Mulk before sleep (IslamQA 228366)"
+    },
+    {
+      "url": "https://makkahlive.net/en/quran/al-mulk",
+      "title": "Surah Al-Mulk: Full Text in Clear Arabic Script"
+    },
+    {
+      "url": "https://seekersguidance.org/answers/quran/what-are-some-of-the-virtues-of-reciting-surat-al-mulk/",
+      "title": "What Are Some of the Virtues of Reciting Surat al-Mulk?"
+    },
+    {
+      "url": "https://surahquran.com/surah-67-en.html",
+      "title": "Surah Al-Mulk with English meaning (Sahih International)"
+    },
+    {
+      "url": "https://quran.com/67/info",
+      "title": "Surah Al-Mulk, surah info (Quran.com)"
+    }
+  ]
+}

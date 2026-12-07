@@ -1,7 +1,7 @@
 {
   "engine_version": "1.0.0",
   "site": "quranwall.com",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "clusters": [
     {
       "id": "quran-lock-screen-app",
@@ -188,6 +188,38 @@
       ],
       "notes": "One famous ayah wanted as an image. Decided 2026-11-30: one section in the wallpaper post (p16), not its own thin page; the SERP is wallpaper-app listings.",
       "queue_id": "p16"
+    },
+    {
+      "id": "ayatul-kursi-english",
+      "name": "Ayatul Kursi in English, Arabic and transliteration",
+      "head_keyword": "ayatul kursi in english",
+      "members": [
+        "ayatul kursi in english",
+        "ayatul kursi",
+        "ayat al kursi",
+        "ayatul kursi english",
+        "ayat al kursi in english",
+        "ayatul kursi in arabic",
+        "ayat al kursi meaning",
+        "ayat al kursi translation",
+        "ayatul kursi transliteration",
+        "ayat al kursi roman english"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/ayatul-kursi",
+      "decision": "monitor",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "The name of the ayah sits in the top demand band; the in english, in arabic, meaning and translation phrasings sit one band lower"
+        }
+      ],
+      "volume_band": "1k-10k",
+      "queue_id": "p44",
+      "notes": "Live as /blog/ayatul-kursi (p44, 2026-12-07, docs/journal/12). First verse page: the ayat block shows the app text from src/data/appAyahs.json. The wallpaper phrasings stay in ayatul-kursi-wallpaper."
     },
     {
       "id": "daily-quran-verse-app",
@@ -533,7 +565,10 @@
         "ramadan lock screen",
         "lock screen ramadan wallpaper iphone",
         "ramadan wallpaper 4k iphone",
-        "ramadan wallpaper 4k phone"
+        "ramadan wallpaper 4k phone",
+        "ramadan wallpapers",
+        "cute ramadan wallpaper",
+        "ramadan mubarak wallpapers"
       ],
       "intent": "how-to",
       "content_type": "blog",
@@ -544,10 +579,17 @@
           "type": "autocomplete",
           "fetched": "2026-12-06",
           "note": "Seeds ramadan lock screen and ramadan wallpaper returned lock screen, iphone and 4k phone phrasings, plus a lock screen timer question (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "ramadan wallpapers sits in the second demand band; cute ramadan wallpaper and ramadan mubarak wallpapers sit one band lower"
         }
       ],
       "queue_id": "p32",
-      "notes": "SERP 2026-12-06: App Store wallpaper apps and a live-wallpaper site, no editorial guide; one shared top-10 URL with the quran wallpaper iphone results. Seasonal: Ramadan 1448 is expected about 8 February 2027. The p17 passages link here."
+      "notes": "SERP 2026-12-06: App Store wallpaper apps and a live-wallpaper site, no editorial guide; one shared top-10 URL with the quran wallpaper iphone results. Seasonal: Ramadan 1448 is expected about 8 February 2027. The p17 passages link here.",
+      "volume_band": "1k-10k"
     },
     {
       "id": "short-quran-verses",
@@ -772,6 +814,290 @@
         }
       ],
       "notes": "SERP 2026-12-06: App Store listings of full recitation players (Minbar, MP3Quran, Majeed, iQuran). QuranWall recites one ayah at a time, so no page targets this; a line in existing posts at most."
+    },
+    {
+      "id": "last-two-ayat-baqarah",
+      "name": "Last two ayat of Surah Al-Baqarah (2:285-286)",
+      "head_keyword": "last 2 ayat of surah baqarah",
+      "members": [
+        "last 2 ayat of surah baqarah",
+        "last 2 ayat of surah al baqarah",
+        "last two ayat of surah baqarah",
+        "last two verses of surah baqarah",
+        "surah baqarah last 2 verses",
+        "last 2 verses of surah al baqarah",
+        "amana rasul surah"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/last-2-ayat-of-surah-baqarah",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "The phrase and its spellings (last two ayat, last 2 verses) sit in the top demand band; several more spellings sit one band lower"
+        }
+      ],
+      "volume_band": "10k+",
+      "queue_id": "p45",
+      "notes": "Verse page queued as p45 (v4 wave 3, docs/journal/12); brief in src/data/briefs/last-2-ayat-of-surah-baqarah.json; ayahs 2:285-286 in src/data/appAyahs.json."
+    },
+    {
+      "id": "surah-kahf-first-last-ten",
+      "name": "First and last ten ayat of Surah Al-Kahf",
+      "head_keyword": "first 10 ayat of surah kahf",
+      "members": [
+        "first 10 ayat of surah kahf",
+        "first 10 verses of surah kahf",
+        "first ten ayat of surah kahf",
+        "last 10 ayat of surah kahf",
+        "last 10 verses of surah kahf",
+        "last ten ayat of surah kahf",
+        "surah al kahf friday",
+        "surah kahf"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/first-10-ayat-of-surah-kahf",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "The first 10 and last 10 phrasings each sit in the second band in four spellings; the bare surah name sits in the top band and is full-text intent"
+        }
+      ],
+      "volume_band": "1k-10k",
+      "queue_id": "p46",
+      "notes": "Verse page queued as p46 (v4 wave 3, docs/journal/12); brief in src/data/briefs/first-10-ayat-of-surah-kahf.json; ayahs 18:1-10, 18:101-110 in src/data/appAyahs.json."
+    },
+    {
+      "id": "surah-mulk-before-sleep",
+      "name": "Surah Al-Mulk in English and before sleep",
+      "head_keyword": "surah mulk english",
+      "members": [
+        "surah mulk english",
+        "surah al mulk english",
+        "surah mulk",
+        "surah al mulk",
+        "meaning of surah mulk",
+        "english translation of surah mulk",
+        "surah al mulk arabic"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/surah-mulk",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "The bare surah name sits in the top demand band; the english, al mulk and full phrasings sit one band lower, the meaning phrasings one more"
+        }
+      ],
+      "volume_band": "1k-10k",
+      "queue_id": "p47",
+      "notes": "Verse page queued as p47 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-mulk.json; ayahs 67 in src/data/appAyahs.json."
+    },
+    {
+      "id": "quran-verses-about-ramadan",
+      "name": "Quran verses about Ramadan",
+      "head_keyword": "quran verses about ramadan",
+      "members": [
+        "quran verses about ramadan",
+        "quran verse about ramadan",
+        "ramadan ayat in quran",
+        "ramadan verses in quran",
+        "where is ramadan mentioned in the quran"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/quran-verses-about-ramadan",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "Two phrasings, quran verse about ramadan and ramadan ayat in quran, sit in the third demand band; seasonal, so the yearly average hides the peak"
+        }
+      ],
+      "volume_band": "100-1k",
+      "queue_id": "p48",
+      "notes": "Verse page queued as p48 (v4 wave 3, docs/journal/12); brief in src/data/briefs/quran-verses-about-ramadan.json; ayahs 2:183-187, 97:1-5 in src/data/appAyahs.json. Seasonal: live by 2027-01-11."
+    },
+    {
+      "id": "surah-fatiha-english",
+      "name": "Surah Al-Fatiha in English, ayah by ayah",
+      "head_keyword": "surah fatiha in english",
+      "members": [
+        "surah fatiha in english",
+        "surah al fatiha in english",
+        "surah al fatiha",
+        "meaning of surah fatiha",
+        "surah al fatihah translation",
+        "surah fatiha english translation",
+        "surah fatiha in arabic"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/surah-fatiha-in-english",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "The in english, bare name, meaning and translation phrasings all sit in the second demand band"
+        }
+      ],
+      "volume_band": "1k-10k",
+      "queue_id": "p49",
+      "notes": "Verse page queued as p49 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-fatiha-in-english.json; ayahs 1 in src/data/appAyahs.json."
+    },
+    {
+      "id": "surah-rahman-refrain",
+      "name": "Surah Ar-Rahman in English and its refrain (55:13)",
+      "head_keyword": "surah rahman in english",
+      "members": [
+        "surah rahman in english",
+        "ar rahman surah in english",
+        "surah rahman",
+        "surah al rahman",
+        "surah rahman english translation",
+        "fabi ayyi ala i rabbikuma tukazziban meaning"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/surah-rahman-in-english",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "The bare surah name sits in the top demand band in four spellings; the in english phrasings sit one band lower; the refrain phrasing was not in the pull"
+        }
+      ],
+      "volume_band": "1k-10k",
+      "queue_id": "p50",
+      "notes": "Verse page queued as p50 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-rahman-in-english.json; ayahs 55 in src/data/appAyahs.json."
+    },
+    {
+      "id": "four-qul",
+      "name": "The four Qul surahs (109, 112, 113, 114)",
+      "head_keyword": "surah 4 qul",
+      "members": [
+        "surah 4 qul",
+        "qul surah 4",
+        "surah ikhlas in english",
+        "al falaq surah in english",
+        "al ikhlas surah in english",
+        "4 qul and ayatul kursi",
+        "ayatul kursi 4 qul"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/surah-4-qul",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "surah 4 qul and qul surah 4 sit in the second demand band, as do the in english phrasings of al-Ikhlas and al-Falaq; the pairings with ayatul kursi sit one band lower"
+        }
+      ],
+      "volume_band": "1k-10k",
+      "queue_id": "p51",
+      "notes": "Verse page queued as p51 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-4-qul.json; ayahs 109, 112, 113, 114 in src/data/appAyahs.json."
+    },
+    {
+      "id": "surah-duha-english",
+      "name": "Surah Ad-Duha in English",
+      "head_keyword": "surah duha english",
+      "members": [
+        "surah duha english",
+        "ad duha surah in english",
+        "surah ad duha english",
+        "surah al duha english",
+        "surah duha translation",
+        "surah al duha translation",
+        "meaning of surah duha"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/blog/surah-duha-in-english",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "Six spellings of the english and translation phrasings sit in the second demand band; the meaning phrasing sits one band lower"
+        }
+      ],
+      "volume_band": "1k-10k",
+      "queue_id": "p52",
+      "notes": "Verse page queued as p52 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-duha-in-english.json; ayahs 93 in src/data/appAyahs.json."
+    },
+    {
+      "id": "surah-yasin",
+      "name": "Surah Yasin",
+      "head_keyword": "yasin surah quran",
+      "members": [
+        "yasin surah quran",
+        "quran surah yaseen",
+        "surah yaseen with english translation",
+        "meaning of surah yaseen",
+        "surah yasin audio"
+      ],
+      "intent": "informational",
+      "content_type": "none",
+      "target_url": null,
+      "decision": "hold",
+      "hold_reason": "Searchers want all 83 ayat, audio or a PDF, which a short page and this app do not serve; the well-known benefit reports are graded weak where a grade is shown.",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "The surah name sits in the top demand band; the english translation, meaning and audio phrasings sit two bands lower"
+        }
+      ],
+      "volume_band": "10k+",
+      "notes": "Held 2026-12-07 (docs/journal/12). Honest way in later: a single-ayah page on 36:82 or 36:58, each with its own brief. The heart of the Quran report is Jami` at-Tirmidhi 2887, graded da'if (Darussalam)."
+    },
+    {
+      "id": "surah-waqiah",
+      "name": "Surah Al-Waqiah",
+      "head_keyword": "surah al waqiah in english",
+      "members": [
+        "surah al waqiah in english",
+        "surah waqiah english",
+        "surah waqiah translation",
+        "surah waqiah full",
+        "surah al waqiah meaning"
+      ],
+      "intent": "informational",
+      "content_type": "none",
+      "target_url": null,
+      "decision": "hold",
+      "hold_reason": "Searchers want all 96 ayat or audio and the promise about provision; the reports behind that promise are graded weak by most graders, and no single ayah of it has its own results.",
+      "evidence": [
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Ads Keyword Planner",
+          "note": "The in english and translation phrasings sit in the second demand band; the full and meaning phrasings one band lower"
+        }
+      ],
+      "volume_band": "1k-10k",
+      "notes": "Held 2026-12-07 (docs/journal/12). Look again only if the weekly refresh finds a query for one ayah of it. Sound mention that is not a benefit claim: Jami` at-Tirmidhi 3297."
     }
   ]
 }

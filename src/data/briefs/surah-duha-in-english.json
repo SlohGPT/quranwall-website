@@ -1,0 +1,43 @@
+{
+  "query": "surah duha english",
+  "page_types": [
+    "other",
+    "guide"
+  ],
+  "must_answer": [
+    "What does Surah Ad-Duha say in English?",
+    "Why was it revealed?"
+  ],
+  "sub_questions": [
+    "why was surah duha revealed",
+    "what does ma wadda'aka rabbuka wa ma qala mean",
+    "what does wa la sawfa yu'tika rabbuka fa tarda mean",
+    "what is the transliteration of surah duha",
+    "is there a hadith about the benefits of reciting surah duha"
+  ],
+  "gap": "The reference pages give 11 ayat with no context and the info pages give context with no text. This page shows the surah in one named English translation, with the romanized line and the Arabic text above it, copied by script and checked on every build, lifts out 93:3 and 93:5, gives the numbered reports of why it was revealed and says plainly that no sound hadith read promises a set benefit for reciting it.",
+  "app_fact": "QuranWall shows one ayah at a time, in one edition at a time (Uthmani Arabic or a translation such as Saheeh International), with an optional romanized line. Search \"93:3\" or \"93:5\" and tap Make It Mine to keep that ayah on the Lock Screen. The wallpaper needs iOS 16 or later.",
+  "written": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://surahquran.com/surah-93-en.html",
+      "title": "Surah Ad-Duha with English meaning (Sahih International)"
+    },
+    {
+      "url": "https://en.tohed.com/tafsir/quran/93/",
+      "title": "Surah Ad-Duha: English Translation, Tafsir and Virtues"
+    },
+    {
+      "url": "https://quran.com/ad-duhaa/info",
+      "title": "Surah Ad-Duhaa info - Quran.com"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ad-Dhuha",
+      "title": "Ad-Dhuha (Wikipedia)"
+    },
+    {
+      "url": "https://sunnah.com/bukhari:4950",
+      "title": "Sahih al-Bukhari 4950"
+    }
+  ]
+}

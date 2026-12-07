@@ -149,6 +149,20 @@
       "layout": "closeup",
       "file": "/blog-thumbnails/quran-wallpaper-iphone-cover.jpg",
       "alt": "iPhone lock screen with Quran 2:255 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "ayatul-kursi",
+      "wallpaper": "emerald",
+      "ayah": {
+        "key": "2:255",
+        "text": "Neither drowsiness overtakes Him nor sleep."
+      },
+      "hook": "Ayatul Kursi, *word for word*",
+      "tag": "Quran 2:255",
+      "icon": "BookOpen",
+      "layout": "left",
+      "file": "/blog-thumbnails/ayatul-kursi-cover.jpg",
+      "alt": "iPhone lock screen with Quran 2:255 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }

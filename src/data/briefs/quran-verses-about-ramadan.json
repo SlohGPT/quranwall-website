@@ -1,0 +1,46 @@
+{
+  "query": "quran verses about ramadan",
+  "page_types": [
+    "list",
+    "guide",
+    "other",
+    "tool"
+  ],
+  "must_answer": [
+    "Which verses of the Quran are about Ramadan and fasting?",
+    "What do they say in English, with the Arabic and a transliteration?",
+    "Why is Ramadan tied to the Quran?"
+  ],
+  "sub_questions": [
+    "where is ramadan mentioned in the quran",
+    "how many times is ramadan mentioned in the quran",
+    "what are the quran verses about ramadan in arabic and english",
+    "which ayah is about dua in ramadan",
+    "which quran verses about ramadan fit an iphone lock screen"
+  ],
+  "gap": "The lists that rank show no transliteration, name no translation and mostly leave out 2:186. This page shows 2:183 to 2:187 and Surah Al-Qadr in one named English translation, with the romanized line and the Arabic text above it, copied by script and checked on every build, set out by the part of the month each one fits.",
+  "app_fact": "QuranWall shows one ayah at a time, in one edition at a time (Uthmani Arabic or a translation such as Saheeh International), with an optional romanized line. Search \"2:185\" (or \"2:183\", \"2:186\") in the app and tap Make It Mine to keep that ayah on the Lock Screen through the month; the wallpaper stays on the ayah you set. The wallpaper needs iOS 16 or later.",
+  "written": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://explore-islam.com/hadiths-and-quran-verses-about-ramadan",
+      "title": "Hadiths and Quran Verses about Ramadan, in Arabic and English"
+    },
+    {
+      "url": "https://kalimah-center.com/quran-verses-and-hadiths-about-ramadan/",
+      "title": "Quran Verses And Hadiths About Ramadan in Arabic and English"
+    },
+    {
+      "url": "https://www.zakat.org/3-quran-verses-about-ramadan",
+      "title": "3 Quran Verses About Ramadan"
+    },
+    {
+      "url": "https://surahquran.com/ayat_Topic-800-en.html",
+      "title": "The Month of Ramadan in the Holy Quran"
+    },
+    {
+      "url": "https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/",
+      "title": "Ramadan 2027 UAE dates (The National)"
+    }
+  ]
+}

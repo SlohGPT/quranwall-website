@@ -1,0 +1,45 @@
+{
+  "query": "ayatul kursi in english",
+  "page_types": [
+    "other",
+    "guide",
+    "video"
+  ],
+  "must_answer": [
+    "What is Ayatul Kursi in English, with the Arabic text and a transliteration?",
+    "What does Ayatul Kursi mean, and which surah is it in?",
+    "When do people read Ayatul Kursi?"
+  ],
+  "sub_questions": [
+    "what is ayatul kursi in english with arabic and transliteration",
+    "which surah is ayatul kursi in",
+    "what does ayatul kursi mean",
+    "when do people read ayatul kursi",
+    "how to put ayatul kursi on your iphone lock screen"
+  ],
+  "gap": "The pages that rank give the English with no translation named and cite hadith by collection without numbers, and none shows the verse the way a phone shows it. This page shows the whole ayah in one named English translation, with the romanized line and the Arabic text above it, all copied by script and checked on every build; it gives the hadith with their numbers and ends with the Lock Screen steps.",
+  "app_fact": "QuranWall puts one ayah on the iPhone Lock Screen wallpaper in one edition at a time (Uthmani Arabic or a translation such as Saheeh International), with an optional romanized line: search \"2:255\", tap Make It Mine. The wallpaper needs iOS 16 or later.",
+  "written": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://quran.com/2/255",
+      "title": "Surah Al-Baqarah - Ayatul Kursi - Quran.com"
+    },
+    {
+      "url": "https://muslim.sg/articles/ayatul-kursi-unveiling-the-quran-s-greatest-verse-as-a-mercy-and-blessing-to-humankind-including-transliteration-and-translation-in-english",
+      "title": "Ayatul Kursi: Unveiling the Quran's Greatest Verse (Muslim.Sg)"
+    },
+    {
+      "url": "https://alhamdlilah.com/islam/ayatul-kursi-in-english-arabic",
+      "title": "Ayatul Kursi in English & Arabic"
+    },
+    {
+      "url": "https://corpus.quran.com/translation.jsp?chapter=2&verse=255",
+      "title": "Quranic Arabic Corpus: translations of 2:255"
+    },
+    {
+      "url": "https://wikipedia.com/wiki/Throne_Verse",
+      "title": "Throne Verse (Wikipedia)"
+    }
+  ]
+}

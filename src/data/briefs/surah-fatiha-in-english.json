@@ -1,0 +1,44 @@
+{
+  "query": "surah fatiha in english",
+  "page_types": [
+    "other",
+    "guide"
+  ],
+  "must_answer": [
+    "What does Surah Al-Fatiha say in English, ayah by ayah?",
+    "How is it read (transliteration)?",
+    "Why is it recited in every prayer?"
+  ],
+  "sub_questions": [
+    "what is surah fatiha in english ayah by ayah",
+    "what is the transliteration of surah fatiha",
+    "what is the meaning of surah fatiha",
+    "how many verses are in surah fatiha and is bismillah one of them",
+    "why is surah fatiha recited in every prayer"
+  ],
+  "gap": "The reference pages skip the transliteration and the guides skip the hadith numbers. This page shows the seven ayat one by one in one named English translation, with the romanized line and the Arabic text above it, copied by script and checked on every build, and ties each well-known saying about the surah to its collection and number.",
+  "app_fact": "QuranWall shows one ayah at a time, in one edition at a time (Uthmani Arabic or a translation such as Saheeh International), with an optional romanized line. Each ayah of Al-Fatiha is its own pick: search \"1:5\" (or any ayah from \"1:1\" to \"1:7\") and tap Make It Mine. The wallpaper needs iOS 16 or later.",
+  "written": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://surahquran.com/surah-1-en.html",
+      "title": "Surah Al-Fatihah with English meaning (Sahih International)"
+    },
+    {
+      "url": "https://quran.com/1",
+      "title": "Surah Al-Fatihah (The Opener) - Quran.com"
+    },
+    {
+      "url": "https://mishkahacademy.com/surah-fatiha-transliteration-and-translation/",
+      "title": "Surah Fatiha Transliteration and Translation"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Al-Fatiha",
+      "title": "Al-Fatiha (Wikipedia)"
+    },
+    {
+      "url": "https://sunnah.com/bukhari:4474",
+      "title": "Sahih al-Bukhari 4474"
+    }
+  ]
+}

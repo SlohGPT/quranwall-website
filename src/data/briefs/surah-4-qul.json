@@ -1,0 +1,44 @@
+{
+  "query": "surah 4 qul",
+  "page_types": [
+    "guide",
+    "other",
+    "product"
+  ],
+  "must_answer": [
+    "Which four surahs are the 4 Qul, with their text?",
+    "When and how are they recited (morning and evening, before sleep, after prayer)?"
+  ],
+  "sub_questions": [
+    "which surahs are the 4 qul",
+    "what is the difference between the 3 quls and the 4 qul",
+    "how many times are the 3 quls recited before sleeping",
+    "is surah ikhlas equal to one third of the quran",
+    "which surahs are al-mu'awwidhatayn"
+  ],
+  "gap": "No ranking page separates what the sound hadith cover (al-Ikhlas, al-Falaq and an-Nas for sleep, morning and evening; al-Kafirun on its own before sleep) from 4 Qul as a name people use, with the grade next to each claim. This page shows the four surahs in one named English translation, with the romanized line and the Arabic text above it, copied by script and checked on every build, then a short which Qul, when list with numbers and grades.",
+  "app_fact": "QuranWall shows one ayah at a time, in one edition at a time (Uthmani Arabic or a translation such as Saheeh International), with an optional romanized line. Each ayah is its own pick: search \"112:1\", \"113:1\" or \"114:1\" and tap Make It Mine. The wallpaper needs iOS 16 or later.",
+  "written": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://islamtics.com/4-qul-shareef-char-quls/",
+      "title": "The 4 Quls (Char Quls): Arabic, English Translation & Hadith Benefits"
+    },
+    {
+      "url": "https://quranforkids.com/4-quls/",
+      "title": "4 Quls Importance and Reciting Benefits, 4 Qul (Chaar Qul)"
+    },
+    {
+      "url": "https://www.fiveprayer.app/blog/three-quls-ikhlas-falaq-nas",
+      "title": "The Three Quls: Your Daily Shield of Protection"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Four_Quls",
+      "title": "Four Quls (Wikipedia)"
+    },
+    {
+      "url": "https://sunnah.com/bukhari:5017",
+      "title": "Sahih al-Bukhari 5017"
+    }
+  ]
+}
