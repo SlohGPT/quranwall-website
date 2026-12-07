@@ -80,3 +80,21 @@ A job from the hub session on the evening of 2026-12-07. Karol had said: "contin
 - **`sharp` is missing in the main checkout** (see "What was found"). For the hub.
 - The device check for the p34 post is in `TODO-KAROL.md` once the branch lands (the autopilot's own line).
 - The app's 97:1 text and the search-by-name check went to the App Store session.
+
+## Later the same evening: `sharp` is back in the main checkout
+Karol answered the open point above with "up to you boss", so it was done.
+
+**What was found**
+- `sharp` 0.35.5 is in `package.json` and in `package-lock.json`. Only the main checkout's `node_modules` lacked it: that folder was last installed before `sharp` was added.
+- The same folder still held 97 packages that the lock no longer lists. npm does not name them. Most likely they are what was left of the markdown renderer packages dropped in `92a9692`; nothing in `src/` or `scripts/` imports those.
+
+**What was done**
+- `npm install` in the main checkout, about 21:45 CET, outside the machine's windows. It added 6 packages (`sharp` and its parts) and removed the 97. No tracked file changed.
+- npm 11 did not run the install scripts of `esbuild` and `fsevents`; it asks for approval first. Both work without them, and nothing was approved.
+
+**How it was verified**
+- The main checkout now holds the same 309 packages at the same versions as this session's worktree, which built and passed every gate today.
+- In the main checkout: typecheck exit 0; build exit 0 with 20 of 20 pages; `git status` clean; `sharp` loads (libvips 8.18.7) and resizes a cover to WebP in memory; all 7 package imports in `scripts/` resolve.
+- This matters for 2026-12-08: the 11:15 gate builds in the main checkout before it merges p34.
+
+**Still open:** nothing from this point. The line "`sharp` is missing in the main checkout" in the list above is closed.
