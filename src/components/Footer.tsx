@@ -1,33 +1,69 @@
 import { Link } from 'react-router-dom';
 import AppStoreButton from './AppStoreButton';
-import { appStoreUrl, CAMPAIGNS } from '../lib/app-store';
+import { CAMPAIGNS } from '../lib/app-store';
 import { CLUSTER_HEADING, clusterHref, listingsByCluster } from '../lib/clusters';
+import ui from '../data/i18n/en/ui.json';
+import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
+import { useRtl } from './copyVars';
 
 const guideGroups = listingsByCluster();
 
-const footerLinks = {
-  about: [
-    { name: 'Start here', href: clusterHref('daily-quran-lock-screen') },
-    { name: 'Features', href: '/features' },
-    { name: 'Download', href: appStoreUrl(CAMPAIGNS.footer) },
-    { name: 'Support', href: '/support' },
-  ],
-  resources: [
-    { name: 'Blog', href: '/blog' },
-    { name: 'Random Quran verse', href: '/random-quran-verse' },
-    { name: 'How it works', href: '/#how-it-works' },
-    { name: 'FAQ', href: '/support#faq' },
-  ],
-  company: [
-    { name: 'About Karol', href: '/about/karol-billik' },
-    { name: 'Privacy Policy', href: '/privacy-policy' },
-    { name: 'Terms of Use', href: '/terms-of-use' },
-    { name: 'EULA', href: '/eula' },
-    { name: 'Contact', href: 'mailto:iosnotewall@gmail.com' },
-  ],
-};
+type FooterLink = { name: string; href: string; hrefLang?: string };
 
 export default function Footer() {
+  const t = useCopy('ui', ui).footer;
+  const store = useAppStoreUrl();
+  const localized = useIsLocalized();
+  const pagePath = usePagePath();
+  const rtl = useRtl();
+  const downloadHref = store(CAMPAIGNS.footer);
+
+  // English pages keep their own links. A translated page links only to pages that exist in its language
+  // (the home page anchors and the optional localized pages) plus the legal and support pages, which stay in English.
+  const home = pagePath('home') ?? '/';
+  const kursi = pagePath('ayatul-kursi');
+  const randomVerse = pagePath('random-verse');
+  const footerLinks: { about: FooterLink[]; resources: FooterLink[]; company: FooterLink[] } = localized
+    ? {
+        about: [
+          { name: t.download, href: downloadHref },
+          { name: t.support, href: '/support', hrefLang: 'en' },
+        ],
+        resources: [
+          { name: t.howItWorks, href: `${home}#how-it-works` },
+          { name: t.faq, href: `${home}#faq` },
+          ...(kursi ? [{ name: t.ayatulKursi, href: kursi }] : []),
+          ...(randomVerse ? [{ name: t.randomVerse, href: randomVerse }] : []),
+        ],
+        company: [
+          { name: t.privacy, href: '/privacy-policy', hrefLang: 'en' },
+          { name: t.terms, href: '/terms-of-use', hrefLang: 'en' },
+          { name: t.eula, href: '/eula', hrefLang: 'en' },
+          { name: t.contact, href: 'mailto:iosnotewall@gmail.com' },
+        ],
+      }
+    : {
+        about: [
+          { name: t.startHere, href: clusterHref('daily-quran-lock-screen') },
+          { name: t.features, href: '/features' },
+          { name: t.download, href: downloadHref },
+          { name: t.support, href: '/support' },
+        ],
+        resources: [
+          { name: t.blog, href: '/blog' },
+          { name: t.randomVerse, href: '/random-quran-verse' },
+          { name: t.howItWorks, href: '/#how-it-works' },
+          { name: t.faq, href: '/support#faq' },
+        ],
+        company: [
+          { name: t.aboutKarol, href: '/about/karol-billik' },
+          { name: t.privacy, href: '/privacy-policy' },
+          { name: t.terms, href: '/terms-of-use' },
+          { name: t.eula, href: '/eula' },
+          { name: t.contact, href: 'mailto:iosnotewall@gmail.com' },
+        ],
+      };
+
   return (
     <footer data-site-footer className="bg-surface border-t border-surface-border relative">
       <div className="container-main py-16">
@@ -47,22 +83,23 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-white/65 text-sm leading-relaxed max-w-xs">
-              An ayah of the Quran on your iPhone Lock Screen.
+              {t.tagline}
             </p>
 
             <div className="mt-6">
-              <AppStoreButton href={appStoreUrl(CAMPAIGNS.footer)} />
+              <AppStoreButton href={downloadHref} />
             </div>
           </div>
 
-          <nav aria-label="Footer: About">
-            <p className="font-semibold text-white mb-4">About</p>
+          <nav aria-label={t.aboutLabel}>
+            <p className="font-semibold text-white mb-4">{t.aboutHeading}</p>
             <ul className="space-y-3">
               {footerLinks.about.map((link) => (
                 <li key={link.name}>
                   {link.href.startsWith('/') ? (
                     <Link
                       to={link.href}
+                      hrefLang={link.hrefLang}
                       className="text-white/65 hover:text-white transition-colors text-sm"
                     >
                       {link.name}
@@ -82,13 +119,14 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Footer: Resources">
-            <p className="font-semibold text-white mb-4">Resources</p>
+          <nav aria-label={t.resourcesLabel}>
+            <p className="font-semibold text-white mb-4">{t.resourcesHeading}</p>
             <ul className="space-y-3">
               {footerLinks.resources.map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.href}
+                    hrefLang={link.hrefLang}
                     className="text-white/65 hover:text-white transition-colors text-sm"
                   >
                     {link.name}
@@ -98,14 +136,15 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Footer: Company">
-            <p className="font-semibold text-white mb-4">Company</p>
+          <nav aria-label={t.companyLabel}>
+            <p className="font-semibold text-white mb-4">{t.companyHeading}</p>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
                   {link.href.startsWith('/') ? (
                     <Link
                       to={link.href}
+                      hrefLang={link.hrefLang}
                       className="text-white/65 hover:text-white transition-colors text-sm"
                     >
                       {link.name}
@@ -124,7 +163,8 @@ export default function Footer() {
           </nav>
         </div>
 
-        <nav aria-label="Guides" className="mb-16 pt-12 border-t border-surface-border">
+        {!localized && (
+        <nav aria-label={t.guidesLabel} className="mb-16 pt-12 border-t border-surface-border">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10">
             {guideGroups.map(({ cluster, posts }) => (
               <div key={cluster}>
@@ -149,6 +189,7 @@ export default function Footer() {
             ))}
           </div>
         </nav>
+        )}
 
         <div className="w-full overflow-hidden flex items-center justify-center">
           <div className="text-[14vw] sm:text-[12vw] lg:text-[10vw] font-black text-white leading-none tracking-[-0.08em] select-none whitespace-nowrap text-center" style={{ letterSpacing: '-0.04em' }}>
@@ -156,16 +197,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-8 text-center md:text-left text-white/65 text-xs leading-relaxed">
-          Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.
+        <p className={`mt-8 text-center ${rtl ? 'md:text-right' : 'md:text-left'} text-white/65 text-xs leading-relaxed`}>
+          {t.trademark}
         </p>
 
         <div className="pt-6 border-t border-surface-border mt-6 flex flex-col md:flex-row md:justify-between md:items-center gap-3">
-          <p className="text-white/65 text-sm text-center md:text-left">
-            &copy; 2026 QuranWall. Made with love for Allah.
+          <p className={`text-white/65 text-sm text-center ${rtl ? 'md:text-right' : 'md:text-left'}`}>
+            {t.copyright}
           </p>
           <div className="flex items-baseline justify-center md:justify-end gap-2 sm:gap-3">
-            <span className="text-white/65 font-light text-2xl sm:text-3xl lg:text-4xl tracking-tight">Built by</span>
+            <span className="text-white/65 font-light text-2xl sm:text-3xl lg:text-4xl tracking-tight">{t.builtBy}</span>
             <a
               href="https://www.karchi.xyz/"
               target="_blank"

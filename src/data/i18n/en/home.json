@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "title": "QuranWall: Quran Verse on Your iPhone Lock Screen",
+    "description": "Choose any ayah of the Quran and set it as your iPhone Lock Screen wallpaper, in Arabic or a translation in 10 languages. Add the widget to your Home Screen. No ads.",
+    "ogImageAlt": "QuranWall: Quran Verse on Your iPhone Lock Screen"
+  },
+  "schema": {
+    "howToName": "How to put a Quran ayah on your iPhone Lock Screen",
+    "howToDescription": "Choose an ayah in QuranWall and set it as your iPhone Lock Screen wallpaper, then add the widget.",
+    "howToTool": "iPhone running iOS {minIOS} or later",
+    "appDescription": "QuranWall is an iPhone app that puts an ayah of the Quran on the Lock Screen wallpaper and Home Screen widget, in Arabic or a translation in 10 languages."
+  },
+  "whatIs": {
+    "heading": "What is QuranWall?",
+    "text": "{brand} (listed on the App Store as {storeName}) is an iPhone app that puts an ayah of the Quran on your Lock Screen wallpaper and Home Screen widget. Search all 114 surahs by surah, ayah or keyword, and read the ayah in Uthmani Arabic or a translation, 10 languages in all. It shows no ads, and the Quran text works offline."
+  },
+  "hero": {
+    "trusted": "Trusted by {downloads} believers",
+    "titleLine1": "The Quran",
+    "titleLine2": "On Your Lock Screen",
+    "sub": "With QuranWall, pick any ayah, tap Make It Mine, and it becomes your iPhone Lock Screen wallpaper. Change it whenever you like.",
+    "cta": "Get Started",
+    "chips": ["Lock Screen + widget", "10 languages", "All 114 surahs"],
+    "steps": ["Pick an ayah", "Tap Make It Mine", "Set on your Lock Screen"],
+    "stepsReduced": "Pick an ayah, tap Make It Mine",
+    "stageLabel": "QuranWall example: the Make It Mine screen of the app and an iPhone Lock Screen that shows the chosen ayah in Arabic or a translation"
+  },
+  "socialProof": {
+    "label": "QuranWall in numbers",
+    "stats": [
+      { "label": "Early users feel closer to Allah", "suffix": "%" },
+      { "label": "Believers using QuranWall", "suffix": "+" },
+      { "label": "Surahs, all searchable", "suffix": "" }
+    ]
+  },
+  "features": {
+    "eyebrow": "Features",
+    "titleLine1": "Made for the screen",
+    "titleLine2": "you see most",
+    "lock": {
+      "title": "The Quran on your Lock Screen",
+      "description": "The ayah you choose, as your iPhone Lock Screen wallpaper.",
+      "artLabel": "The top of an iPhone Lock Screen with the clock and {reference} in the {edition} translation"
+    },
+    "widget": {
+      "title": "A Home Screen widget",
+      "description": "Add the widget to your Home Screen or Lock Screen.",
+      "artLabel": "The QuranWall widget on an iPhone Home Screen, in a medium and a small size, each showing one ayah and its reference"
+    },
+    "languages": {
+      "title": "Ten languages",
+      "description": "Read it in Arabic or a translation: 10 languages.",
+      "listLabel": "The ten languages in the app: Arabic and nine translation languages",
+      "uthmani": "Uthmani",
+      "names": ["Arabic", "English", "French", "German", "Turkish", "Indonesian", "Malay", "Urdu", "Bengali", "Persian"]
+    },
+    "search": {
+      "title": "All 114 surahs, searchable",
+      "description": "Search all 114 surahs by surah, ayah or keyword.",
+      "artLabel": "The search field of the QuranWall Choose Your Ayah screen, with ayah results showing a reference and one text each: {reference1} and {reference2}"
+    },
+    "customise": {
+      "title": "Your background, font and colours",
+      "description": "Pick a plain white or grey background, one of 15 Islamic images or your own photo, then choose the font, colours, size and alignment.",
+      "artLabel": "Preview of a Lock Screen showing {reference} in the {edition} translation, with an example background, font and colour",
+      "background": "Background",
+      "font": "Font",
+      "colour": "Colour",
+      "backgroundOption": "Background: {name}",
+      "fontOption": "Font: {name}",
+      "colourOption": "Example text colour {number}",
+      "backgrounds": ["Dark", "Green", "Violet", "Your photo"],
+      "fonts": ["Serif", "Sans"],
+      "sample": "Aa"
+    },
+    "offline": {
+      "title": "No ads. Offline browsing.",
+      "description": "QuranWall shows no ads. Browse and search all 114 surahs offline.",
+      "artLabel": "Airplane mode switched on and Wi-Fi off, with a QuranWall widget still showing one ayah, and a No ads badge",
+      "noAds": "No ads",
+      "airplaneMode": "Airplane Mode",
+      "wifi": "Wi-Fi",
+      "off": "Off"
+    }
+  },
+  "how": {
+    "eyebrow": "How It Works",
+    "title": "From the App Store",
+    "muted": "to your Lock Screen",
+    "intro": "Here is what happens in the app, screen by screen.",
+    "listLabel": "How QuranWall works, step by step",
+    "editionLanguage": "English",
+    "steps": [
+      {
+        "title": "Get QuranWall",
+        "description": "Get QuranWall from the App Store. The first time, the app walks you through adding the QuranWall shortcut to Apple's Shortcuts app. You do this once.",
+        "label": "An illustration of the QuranWall App Store page, listing the app as {storeName}"
+      },
+      {
+        "title": "Choose your ayah",
+        "description": "Search all 114 surahs by surah, ayah or keyword, then read it in Arabic or in a translation.",
+        "label": "The QuranWall \"Choose Your Ayah\" screen with the Search tab open and {reference} selected"
+      },
+      {
+        "title": "Make it yours",
+        "description": "Edit the text, pick a font and a colour, check the preview, then tap Make It Mine.",
+        "label": "The QuranWall review screen with the ayah text, styling options and the Make It Mine button"
+      },
+      {
+        "title": "It's on your Lock Screen",
+        "description": "The Shortcuts app sets it as your Lock Screen wallpaper and brings you back to QuranWall. Change it whenever you like.",
+        "label": "An iPhone Lock Screen showing Quran {key} in {language} under the clock"
+      }
+    ],
+    "widget": {
+      "eyebrow": "Then",
+      "title": "Add the widget",
+      "text": "Add the QuranWall widget to your Home Screen or Lock Screen. It shows your ayah, and with auto-rotate on it brings a new one every day, every 8 hours or every hour.",
+      "label": "The QuranWall widget on a Home Screen, in a medium and a small size, each showing a Quran ayah and its reference"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "Loved by believers",
+    "muted": "everywhere",
+    "quoteOpen": "\"",
+    "quoteClose": "\"",
+    "items": [
+      {
+        "quote": "QuranWall has transformed my morning routine. Instead of checking social media, I start with the Quran.",
+        "author": "Aisha M.",
+        "role": "First Waitlist Member"
+      },
+      {
+        "quote": "As a busy mom, I needed something simple. Every time I check my phone, I'm reminded of Allah's promises.",
+        "author": "Fatima K.",
+        "role": "First Waitlist Member"
+      },
+      {
+        "quote": "I've tried many Islamic apps, but this is different. It meets me where I am, on my lock screen.",
+        "author": "Yusuf L.",
+        "role": "First Waitlist Member"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Common questions",
+    "items": [
+      {
+        "question": "What is QuranWall?",
+        "answer": "QuranWall is an iPhone app that puts an ayah of the Quran on your Lock Screen wallpaper and Home Screen widget, in Arabic or a translation. It installs on iOS 15.0 or later; the wallpaper and the Lock Screen widget need iOS 16 or later."
+      },
+      {
+        "question": "How does QuranWall work?",
+        "answer": "Search all 114 surahs and pick an ayah, in Uthmani Arabic or in a translation (10 languages). Edit the text, choose a font and colour, then tap Make It Mine. The Shortcuts app sets it as your Lock Screen wallpaper and brings you back to QuranWall. The first time, the app walks you through adding the QuranWall shortcut to Apple's Shortcuts app. The widget shows your ayah on the Home Screen or Lock Screen. For the background, use a preset or your own photo."
+      },
+      {
+        "question": "Which iPhones does QuranWall work on?",
+        "answer": "QuranWall installs on iPhones running iOS 15.0 or later. The Lock Screen wallpaper and the Lock Screen widget need iOS 16 or later; on iOS 15 you get the Home Screen widget and the in-app Quran."
+      },
+      {
+        "question": "Does QuranWall show ads or need internet?",
+        "answer": "QuranWall shows no ads. The Quran text works offline: browsing, search and the widget need no connection. Playing an ayah's recitation for the first time needs internet."
+      },
+      {
+        "question": "Does the wallpaper change by itself?",
+        "answer": "No. Your Lock Screen keeps the ayah you chose until you pick another one in QuranWall, which takes a few taps. The widget can change on its own: turn on auto-rotate and it shows a new ayah every day, every 8 hours or every hour."
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Learn more",
+    "title": "Before you download",
+    "items": [
+      {
+        "anchor": "Everything QuranWall does",
+        "body": "The Lock Screen wallpaper, the Home Screen widget, translations in 10 languages and how you can customise the look."
+      },
+      {
+        "anchor": "How to put a Quran verse on your iPhone Lock Screen",
+        "body": "A guide to getting an ayah onto the screen you see most."
+      },
+      {
+        "anchor": "The best Islamic lock screen app for iPhone",
+        "body": "A ranking of the apps that put Islamic content on your Lock Screen."
+      },
+      {
+        "anchor": "The best Muslim app for iPhone in 2026",
+        "body": "An honest ranking of Muslim apps, and what each one is good for."
+      }
+    ]
+  },
+  "finalCta": {
+    "titleLine1": "Start every day",
+    "titleLine2": "with purpose",
+    "sub": "Choose an ayah for your Lock Screen and see it every time you pick up your phone.",
+    "join": "Join {downloads} believers",
+    "iconAlt": "QuranWall app icon"
+  },
+  "app": {
+    "lockDate": "Friday, 20 June",
+    "storeCategory": "Lifestyle",
+    "get": "Get",
+    "chooseTitle": "Choose Your Ayah",
+    "tabs": ["Explore", "Search", "Write"],
+    "searchPlaceholder": "Search ayahs or reference (e.g. 'mercy', 'Al-Baqarah 255')",
+    "language": "Language",
+    "cancel": "Cancel",
+    "editAyahText": "Edit Ayah Text",
+    "makeItMine": "Make It Mine",
+    "editionArabic": "Arabic — Uthmani"
+  },
+  "verses": [
+    {
+      "$v": "94:6",
+      "key": "94:6",
+      "surah": "Ash-Sharh",
+      "surahNameAr": "الشَّرۡحِ",
+      "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation": "Indeed, with hardship [will be] ease.",
+      "translationName": "Saheeh International"
+    },
+    {
+      "$v": "13:28",
+      "key": "13:28",
+      "surah": "Ar-Ra'd",
+      "surahNameAr": "الرَّعۡدِ",
+      "arabic": "أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ",
+      "translation": "Unquestionably, by the remembrance of Allāh hearts are assured.",
+      "translationName": "Saheeh International"
+    },
+    {
+      "$v": "2:152",
+      "key": "2:152",
+      "surah": "Al-Baqarah",
+      "surahNameAr": "البَقَرَةِ",
+      "arabic": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ",
+      "translation": "So remember Me; I will remember you. And be grateful to Me and do not deny Me.",
+      "translationName": "Saheeh International"
+    },
+    {
+      "$v": "65:3",
+      "key": "65:3",
+      "surah": "At-Talaq",
+      "surahNameAr": "الطَّلَاقِ",
+      "arabic": "وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ",
+      "translation": "And whoever relies upon Allāh - then He is sufficient for him.",
+      "translationName": "Saheeh International"
+    },
+    {
+      "$v": "2:286",
+      "key": "2:286",
+      "surah": "Al-Baqarah",
+      "surahNameAr": "البَقَرَةِ",
+      "arabic": "لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+      "translation": "Allāh does not charge a soul except [with that within] its capacity.",
+      "translationName": "Saheeh International"
+    }
+  ]
+}

@@ -5,6 +5,10 @@ import { referenceOf, refDir } from './QuranWidget';
 import Wallpaper, { type WallpaperVariant } from './Wallpaper';
 import { useLayers, usePrefersReducedMotion } from './utils';
 import FadeLayer from './FadeLayer';
+import en from '../../data/i18n/en/home.json';
+import { useCopy, useLangSite } from '../../i18n/LangContext';
+import { useMockupEdition } from '../../i18n/verses';
+import { useRtl } from '../copyVars';
 
 // Coded mini versions of the QuranWall app screens for the How it works storyboard. Purely presentational:
 // no focusable elements, no motion, every size in container-query units so they scale with the phone they
@@ -15,15 +19,18 @@ const GOLD = '#E3C46B';
 const GOLD_DEEP = '#D9B968';
 const APP_BG = '#191738';
 const ELEV = '#2D2B66'; // the app's elevated surface (search bar, tab track, editor box)
-const VERSE = SHOWCASE_VERSES[0]; // 94:6
 
 const root: CSSProperties = { containerType: 'inline-size' };
 const sans: CSSProperties = { fontFamily: 'system-ui,-apple-system,sans-serif' };
 
+/** Offset from the start edge of the screen: the left one on a left-to-right page, the right one on an Arabic page (the app mirrors). */
+const startAt = (rtl: boolean, v: string): CSSProperties => (rtl ? { right: v } : { left: v });
+
 function Screen({ background, children }: { background: string; children: ReactNode }) {
+  const rtl = useRtl();
   return (
     <div className="absolute inset-0 overflow-hidden text-white" style={{ ...root, background, ...sans }}>
-      <div className="absolute inset-x-0 flex items-center justify-between" style={{ top: '4.2cqw', height: '6cqw', padding: '0 8.5cqw 0 9.5cqw' }} aria-hidden="true">
+      <div className="absolute inset-x-0 flex items-center justify-between" style={{ top: '4.2cqw', height: '6cqw', padding: '0 8.5cqw 0 9.5cqw' }} aria-hidden="true" dir={rtl ? 'ltr' : undefined}>
         <span />
         <StatusBarIcons />
       </div>
@@ -38,7 +45,10 @@ function Screen({ background, children }: { background: string; children: ReactN
 }
 
 /* 1. The App Store page */
-export function AppStoreScreen() {
+export function AppStoreScreen({ verse = SHOWCASE_VERSES[0] }: { verse?: ShowcaseVerse }) {
+  const t = useCopy('home', en).app;
+  const storeName = useLangSite().store.name;
+  const rtl = useRtl();
   return (
     <Screen background="#0b0b13">
       <div className="absolute flex items-center" style={{ top: '17cqw', left: '5.5cqw', right: '5.5cqw', gap: '4cqw' }}>
@@ -53,14 +63,14 @@ export function AppStoreScreen() {
           style={{ width: '25cqw', height: '25cqw', borderRadius: '5.6cqw', boxShadow: '0 1cqw 3cqw rgba(0,0,0,0.5)' }}
         />
         <div className="min-w-0">
-          <p className="font-bold" style={{ fontSize: '5.6cqw', lineHeight: 1.15 }}>Quran Widget: QuranWall</p>
-          <p style={{ fontSize: '3.9cqw', lineHeight: 1.3, marginTop: '1cqw', color: 'rgba(255,255,255,0.55)' }}>Lifestyle</p>
+          <p className="font-bold" style={{ fontSize: '5.6cqw', lineHeight: 1.15 }}>{storeName}</p>
+          <p style={{ fontSize: '3.9cqw', lineHeight: 1.3, marginTop: '1cqw', color: 'rgba(255,255,255,0.55)' }}>{t.storeCategory}</p>
         </div>
       </div>
 
       <div className="absolute flex items-center justify-between" style={{ top: '49cqw', left: '5.5cqw', right: '5.5cqw' }}>
         <span className="font-bold uppercase" style={{ fontSize: '4.4cqw', letterSpacing: '0.04em', padding: '2cqw 7.5cqw', borderRadius: '9cqw', background: 'rgba(255,255,255,0.14)', color: '#4da3ff' }}>
-          Get
+          {t.get}
         </span>
         <svg viewBox="0 0 24 24" style={{ width: '6cqw', height: '6cqw' }} fill="none" stroke="#4da3ff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 15V4M8 7.5 12 3.5l4 4" />
@@ -69,15 +79,15 @@ export function AppStoreScreen() {
       </div>
 
       {/* screenshot strip: two Lock Screens, the second cut by the edge like on the real page */}
-      <div className="absolute flex" style={{ top: '95cqw', left: '5.5cqw', gap: '3.5cqw' }} aria-hidden="true">
+      <div className="absolute flex" style={{ top: '95cqw', ...startAt(rtl, '5.5cqw'), gap: '3.5cqw' }} aria-hidden="true">
         {(['night', 'emerald'] as const).map((variant) => (
           <div key={variant} className="relative shrink-0 overflow-hidden" style={{ width: '50cqw', height: '104cqw', borderRadius: '5cqw', boxShadow: 'inset 0 0 0 0.3cqw rgba(255,255,255,0.14)' }}>
             <Wallpaper variant={variant} />
             <p className="absolute inset-x-0 text-center font-semibold" style={{ top: '16cqw', fontSize: '11cqw', lineHeight: 1, letterSpacing: '-0.04em', color: 'rgba(255,255,255,0.9)' }}>9:41</p>
             <p lang="ar" dir="rtl" className="absolute inset-x-0 text-center font-quran" style={{ top: '40cqw', padding: '0 4cqw', fontSize: '5.8cqw', lineHeight: 1.8, color: GOLD }}>
-              {VERSE.arabic}
+              {verse.arabic}
             </p>
-            <p {...refDir(true)} className="absolute inset-x-0 text-center font-quran" style={{ top: '62cqw', fontSize: '4.5cqw', lineHeight: 1.6, color: GOLD, opacity: 0.78 }}>{appRef(VERSE, true)}</p>
+            <p {...refDir(true)} className="absolute inset-x-0 text-center font-quran" style={{ top: '62cqw', fontSize: '4.5cqw', lineHeight: 1.6, color: GOLD, opacity: 0.78 }}>{appRef(verse, true)}</p>
           </div>
         ))}
       </div>
@@ -90,26 +100,30 @@ function appRef(v: ShowcaseVerse, arabic = false) {
   return referenceOf(v, arabic);
 }
 
-const SEARCH_PLACEHOLDER = "Search ayahs or reference (e.g. 'mercy', 'Al-Baqarah 255')";
-
 /* 2. Choose an ayah: the picker (Explore / Search / Write), search field, language button, results */
-export function ChooseAyahScreen() {
-  const tabs = ['Explore', 'Search', 'Write'];
-  const picked = SHOWCASE_VERSES[0]; // 94:6, one edition: the translation
-  const others = [SHOWCASE_VERSES[1], SHOWCASE_VERSES[2]];
+export function ChooseAyahScreen({ verses = SHOWCASE_VERSES }: { verses?: ShowcaseVerse[] }) {
+  const t = useCopy('home', en).app;
+  const rtl = useRtl();
+  // The Arabic site has no translation: the picked ayah and the others show the Arabic text.
+  const arabicSite = useMockupEdition('translation') === 'arabic';
+  const tabs = t.tabs;
+  const picked = verses[0]; // 94:6, one edition: the translation
+  const others = [verses[1], verses[2]];
+  const textOf = (v: ShowcaseVerse) => (arabicSite ? v.arabic : v.translation);
+  const textProps = arabicSite ? ({ lang: 'ar', dir: 'rtl' } as const) : {};
   return (
     <Screen background={APP_BG}>
-      <p className="absolute font-bold" style={{ top: '15cqw', left: '5.5cqw', fontSize: '7cqw', lineHeight: 1.1 }}>
-        Choose Your Ayah
+      <p className="absolute font-bold" style={{ top: '15cqw', ...startAt(rtl, '5.5cqw'), fontSize: '7cqw', lineHeight: 1.1 }}>
+        {t.chooseTitle}
       </p>
 
       {/* Explore / Search / Write capsule, gold pill on the selected segment */}
       <div className="absolute flex" style={{ top: '28cqw', left: '5.5cqw', right: '5.5cqw', padding: '1cqw', gap: '1cqw', borderRadius: '9cqw', background: ELEV }}>
-        {tabs.map((t) => {
-          const on = t === 'Search';
+        {tabs.map((tab, ti) => {
+          const on = ti === 1;
           return (
-            <span key={t} className="flex-1 text-center font-semibold" style={{ fontSize: '4.1cqw', lineHeight: '10.4cqw', borderRadius: '9cqw', background: on ? GOLD_DEEP : 'transparent', color: on ? INK : '#fff' }}>
-              {t}
+            <span key={tab} className="flex-1 text-center font-semibold" style={{ fontSize: '4.1cqw', lineHeight: '10.4cqw', borderRadius: '9cqw', background: on ? GOLD_DEEP : 'transparent', color: on ? INK : '#fff' }}>
+              {tab}
             </span>
           );
         })}
@@ -122,14 +136,14 @@ export function ChooseAyahScreen() {
             <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="m15.5 15.5 5 5" />
           </svg>
-          <span className="min-w-0 flex-1 truncate" style={{ fontSize: '3.7cqw', color: 'rgba(255,255,255,0.5)' }}>{SEARCH_PLACEHOLDER}</span>
+          <span className="min-w-0 flex-1 truncate" style={{ fontSize: '3.7cqw', color: 'rgba(255,255,255,0.5)' }}>{t.searchPlaceholder}</span>
         </div>
         <span className="flex shrink-0 items-center font-semibold" style={{ height: '8cqw', padding: '0 2.6cqw', gap: '1.1cqw', borderRadius: '9cqw', background: ELEV, color: GOLD_DEEP, fontSize: '3.4cqw' }}>
           <svg viewBox="0 0 24 24" style={{ width: '3.4cqw', height: '3.4cqw' }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
           </svg>
-          Language
+          {t.language}
           <svg viewBox="0 0 24 24" style={{ width: '2.6cqw', height: '2.6cqw' }} fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m6 9 6 6 6-6" />
           </svg>
@@ -139,18 +153,18 @@ export function ChooseAyahScreen() {
       {/* results: the picked ayah (one edition + reference), then more */}
       <div className="absolute" style={{ top: '64cqw', left: '5.5cqw', right: '5.5cqw' }}>
         <div className="relative" style={{ padding: '4.5cqw 4.5cqw 4cqw', borderRadius: '4.4cqw', background: 'rgba(255,255,255,0.06)', boxShadow: `inset 0 0 0 0.45cqw ${GOLD_DEEP}` }}>
-          <span className="absolute grid place-items-center" style={{ top: '3cqw', right: '3cqw', width: '6cqw', height: '6cqw', borderRadius: '50%', background: GOLD_DEEP }} aria-hidden="true">
+          <span className="absolute grid place-items-center" style={{ top: '3cqw', ...(rtl ? { left: '3cqw' } : { right: '3cqw' }), width: '6cqw', height: '6cqw', borderRadius: '50%', background: GOLD_DEEP }} aria-hidden="true">
             <svg viewBox="0 0 24 24" style={{ width: '3.8cqw', height: '3.8cqw' }} fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="m5 12.5 4.5 4.5L19 7.5" />
             </svg>
           </span>
-          <p className="font-semibold" style={{ fontSize: '3.9cqw', color: GOLD_DEEP }}>{appRef(picked)}</p>
-          <p className="font-medium" style={{ marginTop: '1.6cqw', paddingRight: '7cqw', fontSize: '4.5cqw', lineHeight: 1.4, color: 'rgba(255,255,255,0.92)' }}>{picked.translation}</p>
+          <p {...refDir(arabicSite)} className={arabicSite ? 'font-semibold font-quran' : 'font-semibold'} style={{ fontSize: '3.9cqw', color: GOLD_DEEP }}>{appRef(picked, arabicSite)}</p>
+          <p {...textProps} className={arabicSite ? 'font-medium font-quran' : 'font-medium'} style={{ marginTop: '1.6cqw', ...(rtl ? { paddingLeft: '7cqw' } : { paddingRight: '7cqw' }), fontSize: arabicSite ? '5.6cqw' : '4.5cqw', lineHeight: arabicSite ? 1.75 : 1.4, color: 'rgba(255,255,255,0.92)' }}>{textOf(picked)}</p>
         </div>
         {others.map((v) => (
           <div key={v.key} style={{ marginTop: '3cqw', padding: '4.5cqw 4.5cqw 4cqw', borderRadius: '4.4cqw', background: 'rgba(255,255,255,0.05)' }}>
-            <p className="font-semibold" style={{ fontSize: '3.9cqw', color: GOLD_DEEP }}>{appRef(v)}</p>
-            <p className="font-medium" style={{ marginTop: '1.6cqw', fontSize: '4.5cqw', lineHeight: 1.4, color: 'rgba(255,255,255,0.8)' }}>{v.translation}</p>
+            <p {...refDir(arabicSite)} className={arabicSite ? 'font-semibold font-quran' : 'font-semibold'} style={{ fontSize: '3.9cqw', color: GOLD_DEEP }}>{appRef(v, arabicSite)}</p>
+            <p {...textProps} className={arabicSite ? 'font-medium font-quran' : 'font-medium'} style={{ marginTop: '1.6cqw', fontSize: arabicSite ? '5.6cqw' : '4.5cqw', lineHeight: arabicSite ? 1.75 : 1.4, color: 'rgba(255,255,255,0.8)' }}>{textOf(v)}</p>
           </div>
         ))}
       </div>
@@ -199,7 +213,10 @@ function Faded<T>({ layers, className, style, render }: { layers: { id: number; 
   );
 }
 
-export function ReviewScreen({ verse = SHOWCASE_VERSES[0], edition = 'translation', pressed = false, tapKey = 0, wallpaper = 'night' }: ReviewProps) {
+export function ReviewScreen({ verse = SHOWCASE_VERSES[0], edition: editionProp = 'translation', pressed = false, tapKey = 0, wallpaper = 'night' }: ReviewProps) {
+  const t = useCopy('home', en).app;
+  const rtl = useRtl();
+  const edition = useMockupEdition(editionProp);
   const reduced = usePrefersReducedMotion();
   const content = useMemo(() => ({ verse, edition }), [verse, edition]);
   const layers = useLayers(content);
@@ -210,7 +227,7 @@ export function ReviewScreen({ verse = SHOWCASE_VERSES[0], edition = 'translatio
 
       {/* nav row */}
       <div className="absolute flex items-center justify-between" style={{ top: '13cqw', left: '5.5cqw', right: '5.5cqw', height: '9cqw', fontSize: '4.6cqw' }}>
-        <span style={{ color: GOLD_DEEP }}>Cancel</span>
+        <span style={{ color: GOLD_DEEP }}>{t.cancel}</span>
       </div>
 
       {/* reference + edition name */}
@@ -220,21 +237,21 @@ export function ReviewScreen({ verse = SHOWCASE_VERSES[0], edition = 'translatio
         style={{ top: '24cqw', left: '5.5cqw', right: '5.5cqw', height: '16cqw' }}
         render={(c) => (
           <div>
-            <p {...refDir(c.edition === 'arabic')} className="font-bold" style={{ fontSize: '7.2cqw', lineHeight: 1.15, color: GOLD_DEEP, textAlign: 'left' }}>{appRef(c.verse, c.edition === 'arabic')}</p>
+            <p {...refDir(c.edition === 'arabic')} className="font-bold" style={{ fontSize: '7.2cqw', lineHeight: 1.15, color: GOLD_DEEP, textAlign: rtl ? 'right' : 'left' }}>{appRef(c.verse, c.edition === 'arabic')}</p>
             <p className="font-medium" style={{ marginTop: '2cqw', fontSize: '3.85cqw', color: 'rgba(255,255,255,0.55)' }}>
-              {c.edition === 'arabic' ? 'Arabic — Uthmani' : c.verse.translationName}
+              {c.edition === 'arabic' ? t.editionArabic : c.verse.translationName}
             </p>
           </div>
         )}
       />
 
       {/* Edit Ayah Text */}
-      <p className="absolute flex items-center font-bold" style={{ top: '42cqw', left: '6.5cqw', gap: '1.8cqw', fontSize: '3.6cqw', color: 'rgba(255,255,255,0.55)' }}>
+      <p className="absolute flex items-center font-bold" style={{ top: '42cqw', ...startAt(rtl, '6.5cqw'), gap: '1.8cqw', fontSize: '3.6cqw', color: 'rgba(255,255,255,0.55)' }}>
         <svg viewBox="0 0 24 24" style={{ width: '4cqw', height: '4cqw' }} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M15.5 4.5 19.5 8.5 8.5 19.5 4 20l.5-4.5L15.5 4.5Z" />
           <path d="M3 22.5h8" />
         </svg>
-        Edit Ayah Text
+        {t.editAyahText}
       </p>
 
       {/* editor box */}
@@ -288,7 +305,7 @@ export function ReviewScreen({ verse = SHOWCASE_VERSES[0], edition = 'translatio
             transition: reduced ? 'none' : 'transform 0.18s ease-out, filter 0.18s ease-out',
           }}
         >
-          Make It Mine
+          {t.makeItMine}
           <svg viewBox="0 0 24 24" style={{ width: '5.6cqw', height: '5.6cqw' }} aria-hidden="true">
             <circle cx="12" cy="12" r="11" fill={INK} />
             <path d="M6.5 12h10M12.5 7.5 17 12l-4.5 4.5" fill="none" stroke={GOLD_DEEP} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -308,7 +325,7 @@ export function ReviewScreen({ verse = SHOWCASE_VERSES[0], edition = 'translatio
             key={`t${tapKey}`}
             aria-hidden="true"
             className="pointer-events-none absolute"
-            style={{ left: '62%', top: '11.8cqw', width: '12cqw', height: '12cqw', borderRadius: '50%', background: 'rgba(255,255,255,0.42)', boxShadow: 'inset 0 0 0 0.5cqw rgba(255,255,255,0.85), 0 0.8cqw 3cqw rgba(0,0,0,0.3)', opacity: 0, animation: 'qwReviewTouch 0.95s ease-out forwards' }}
+            style={{ left: rtl ? '38%' : '62%', top: '11.8cqw', width: '12cqw', height: '12cqw', borderRadius: '50%', background: 'rgba(255,255,255,0.42)', boxShadow: 'inset 0 0 0 0.5cqw rgba(255,255,255,0.85), 0 0.8cqw 3cqw rgba(0,0,0,0.3)', opacity: 0, animation: 'qwReviewTouch 0.95s ease-out forwards' }}
           />
         )}
       </div>

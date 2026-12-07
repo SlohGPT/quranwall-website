@@ -71,7 +71,8 @@ export const VERSE_94_6_TRANSLATIONS = [
   { language: 'اردو', lang: 'ur', dir: 'rtl', name: 'Jalandhry', text: '(اور) بے شک مشکل کے ساتھ آسانی ہے' },
 ] as const;
 
-// The ten languages the app offers (iOS source: BibleModels.swift, QuranLanguage).
+// The ten languages the app offers (iOS source: BibleModels.swift, QuranLanguage). The home page prints their names from
+// src/data/i18n/<lang>/home.json (features.languages.names, same order), so each language writes them in its own words.
 export const APP_LANGUAGES = [
   'Arabic', 'English', 'French', 'German', 'Turkish',
   'Indonesian', 'Malay', 'Urdu', 'Bengali', 'Persian',
