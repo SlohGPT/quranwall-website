@@ -11,7 +11,8 @@
     "howItWorks": "Comment ça marche",
     "faq": "FAQ",
     "ayatulKursi": "Ayat al Kursi",
-    "randomVerse": "Verset du Coran au hasard"
+    "randomVerse": "Verset du Coran au hasard",
+    "breadcrumb": "Fil d'Ariane"
   },
   "footer": {
     "tagline": "Un verset du Coran sur l'écran verrouillé de votre iPhone.",

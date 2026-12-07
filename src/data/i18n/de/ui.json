@@ -6,12 +6,13 @@
     "features": "Funktionen",
     "allFeatures": "Alle Funktionen",
     "support": "Support",
-    "download": "Download",
+    "download": "Laden",
     "toggleMenu": "Menü öffnen oder schließen",
     "howItWorks": "So funktioniert's",
     "faq": "FAQ",
     "ayatulKursi": "Ayatul Kursi",
-    "randomVerse": "Zufälliger Koranvers"
+    "randomVerse": "Zufälliger Koranvers",
+    "breadcrumb": "Navigationspfad"
   },
   "footer": {
     "tagline": "Eine Aya aus dem Koran auf dem Sperrbildschirm deines iPhones.",
@@ -24,7 +25,7 @@
     "guidesLabel": "Ratgeber",
     "startHere": "Hier starten",
     "features": "Funktionen",
-    "download": "Download",
+    "download": "Laden",
     "support": "Support",
     "blog": "Blog",
     "randomVerse": "Zufälliger Koranvers",

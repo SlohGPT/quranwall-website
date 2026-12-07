@@ -11,7 +11,8 @@
     "howItWorks": "How it works",
     "faq": "FAQ",
     "ayatulKursi": "Ayatul Kursi",
-    "randomVerse": "Random Quran verse"
+    "randomVerse": "Random Quran verse",
+    "breadcrumb": "Breadcrumb"
   },
   "footer": {
     "tagline": "An ayah of the Quran on your iPhone Lock Screen.",
