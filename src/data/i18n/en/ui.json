@@ -38,7 +38,8 @@
     "contact": "Contact",
     "trademark": "Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.",
     "copyright": "© 2026 QuranWall. Made with love for Allah.",
-    "builtBy": "Built by"
+    "builtBy": "Built by",
+    "language": "Language"
   },
   "appStoreButton": {
     "alt": "Download on the App Store"

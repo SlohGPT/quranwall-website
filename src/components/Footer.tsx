@@ -5,6 +5,7 @@ import { CLUSTER_HEADING, clusterHref, listingsByCluster } from '../lib/clusters
 import ui from '../data/i18n/en/ui.json';
 import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
 import { useRtl } from './copyVars';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const guideGroups = listingsByCluster();
 
@@ -196,6 +197,8 @@ export default function Footer() {
             QURANWALL
           </div>
         </div>
+
+        <LanguageSwitcher className="mt-8 space-y-1" />
 
         <p className={`mt-8 text-center ${rtl ? 'md:text-right' : 'md:text-left'} text-white/65 text-xs leading-relaxed`}>
           {t.trademark}

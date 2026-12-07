@@ -2,6 +2,7 @@ import type { BlogSection } from '../types/blog';
 import en from '../data/i18n/en/article.json';
 import { useCopy } from '../i18n/LangContext';
 import { parts } from '../i18n/format';
+import { displayAyah } from '../i18n/verses';
 
 type Ayat = Extract<BlogSection, { type: 'ayat' }>;
 
@@ -44,7 +45,7 @@ export default function AyatBlock({ section }: { section: Ayat }) {
             )}
             {row.translation && (
               <p lang={lang} dir="auto" className="mt-3 font-serif text-[18px] leading-[1.65] text-white/90 sm:text-[19px]">
-                {row.translation}
+                {displayAyah(row.translation, section.edition)}
               </p>
             )}
             {many && (
