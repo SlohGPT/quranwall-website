@@ -46,7 +46,13 @@ const LOCAL_PAGE = 'src/pages/Localized.tsx';
 const LOCAL_ROUTES = localizedRoutes();
 const localRoute = (route) => LOCAL_ROUTES.find((r) => r.path === route);
 /** Text files (src/data/i18n/<lang>/<name>.json) a translated page type loads: keep in step with src/pages/Localized.tsx. */
-const LOCAL_NAMESPACES = { home: () => ['ui', 'home'], pillar: (id) => ['ui', 'article', `pillar-${id}`] };
+const LOCAL_NAMESPACES = {
+  home: () => ['ui', 'home'],
+  pillar: (id) => ['ui', 'article', `pillar-${id}`],
+  generator: (id) => ['ui', id],
+};
+/** Page chunk of a translated page type that Localized.tsx loads lazily (preloaded with the route, like a post's data). */
+const LOCAL_TYPE_PAGE = { generator: 'src/pages/RandomAyah.tsx' };
 /** A post's data is its own chunk (src/lib/posts.ts): the manifest key of that chunk for a post route. */
 const postDataKey = (route) => `src/data/posts/${route.slice('/blog/'.length)}.json`;
 
@@ -102,6 +108,10 @@ function routeChunks(route, template) {
     const data = postDataKey(route);
     if (!manifest[data]) throw new Error(`${data} is not in the Vite manifest (route ${route})`);
     visit(data);
+  }
+  if (local && LOCAL_TYPE_PAGE[local.type]) {
+    if (!manifest[LOCAL_TYPE_PAGE[local.type]]) throw new Error(`${LOCAL_TYPE_PAGE[local.type]} is not in the Vite manifest (route ${route})`);
+    visit(LOCAL_TYPE_PAGE[local.type]);
   }
   if (local) {
     // Preload the page's text files too (one chunk per language and file).

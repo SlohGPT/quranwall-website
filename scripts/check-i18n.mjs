@@ -4,7 +4,8 @@
  * so a half-translated page can never go live. Reads only the data files; no site code is imported.
  *
  * For every language with status "live" in languages.json and every English file en/<name>.json:
- *   - the file exists in the language (a published language carries every text file, held pages included),
+ *   - the file exists in the language (a published language carries every text file, held pages included; the one
+ *     exception is the text file of a `generator` page, which is required once the page has a path in that language),
  *   - same keys, same array lengths, every text non-empty,
  *   - values under keys that start with "$" are identical to English ($id, $requires, coordinates),
  *     except "$note" (free) and keys that start with "$hidden" (a list of ids a language hides),
@@ -160,6 +161,10 @@ for (const lang of live) {
   for (const file of enFiles) {
     const path = join(dir, file);
     if (!existsSync(path)) {
+      // A page's own text file (a `generator` page: random-verse.json) is required only in the languages the page has a
+      // path for in routes.json: adding the language's path is what makes the file mandatory. Site-wide files always are.
+      const page = pages[file.replace(/\.json$/, '')];
+      if (page?.type === 'generator' && !page.paths[lang.code]) continue;
       fail(`${lang.code}/${file}`, 'file is missing');
       continue;
     }

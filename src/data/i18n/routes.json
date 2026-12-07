@@ -26,6 +26,14 @@
         "tr": "/tr/ayetel-kursi",
         "id": "/id/ayat-kursi"
       }
+    },
+    "random-verse": {
+      "type": "generator",
+      "ct": "qw-web-pillar",
+      "lastmod": "2026-12-07",
+      "paths": {
+        "en": "/random-quran-verse"
+      }
     }
   }
 }
