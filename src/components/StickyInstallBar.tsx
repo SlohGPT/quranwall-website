@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import useStaticChrome from '../lib/useStaticChrome';
 import { X } from 'lucide-react';
-import { appStoreUrl, CAMPAIGNS } from '../lib/app-store';
+import { CAMPAIGNS } from '../lib/app-store';
+import { useAppStoreUrl, useCopy, useIsLocalized } from '../i18n/LangContext';
+import enUi from '../data/i18n/en/ui.json';
 import { useIsAndroid } from '../hooks/useIsAndroid';
 
 export type InstallBarKind = 'blog' | 'pillar' | 'compare';
@@ -32,6 +34,9 @@ const BAR_HEIGHT = 'calc(88px + env(safe-area-inset-bottom, 0px))';
  * so the page never shows two install prompts at once, and it is not shown on Android.
  * Since 2026-11-18 (Karol) it is a floating card in the iOS style with Apple's official "Download on the App Store" badge at 40 px, its minimum, with a quarter of its height as clear space.
  *
+ * On a translated page the three texts come from the language's `ui.json` (`installBar`) and the link is the
+ * page's own App Store link (storefront and token of that language); English is unchanged.
+ *
  * Place it once per page, after the footer. It renders an in-flow spacer of the same height so
  * it never covers the last content, and publishes --install-bar-h and an `install-bar-on` class on <html> so other fixed UI can clear it.
  */
@@ -45,6 +50,11 @@ export default function StickyInstallBar({ kind }: { kind: InstallBarKind }) {
   const isAndroid = useIsAndroid();
   // No fixed bar while pinch-zoomed or on a short viewport (landscape): it would cover the page.
   const isStatic = useStaticChrome();
+  const ui = useCopy('ui', enUi);
+  const localized = useIsLocalized();
+  const storeUrl = useAppStoreUrl();
+  // A translated page uses its own token from routes.json; English keeps one token per page type.
+  const href = localized ? storeUrl() : storeUrl(CAMPAIGN[kind]);
 
   useEffect(() => {
     setMounted(true);
@@ -161,26 +171,26 @@ export default function StickyInstallBar({ kind }: { kind: InstallBarKind }) {
       <div aria-hidden="true" style={{ height: BAR_HEIGHT }} />
       <div
         role="complementary"
-        aria-label="Install QuranWall"
+        aria-label={ui.installBar.label}
         aria-hidden={covered ? true : undefined}
         className={`fixed inset-x-2 z-30 md:hidden transition-[transform,opacity,visibility] duration-300 ease-out ${
           entered && !covered ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-[calc(100%+16px)] opacity-0'
         }`}
         style={{ bottom: 'calc(8px + env(safe-area-inset-bottom, 0px))' }}
       >
-        {/* An iOS-style card: close on the left (as in iOS), the app, then Apple's official badge. */}
-        <div className="flex h-[72px] items-center rounded-[22px] border border-white/[0.12] bg-[#1c1c1e]/90 pr-3 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl backdrop-saturate-150">
+        {/* An iOS-style card: close at the start of the row (left, as in iOS; right in Arabic), the app, then Apple's official badge. */}
+        <div className="flex h-[72px] items-center rounded-[22px] border border-white/[0.12] bg-[#1c1c1e]/90 pe-3 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl backdrop-saturate-150">
           <button
             type="button"
             onClick={dismiss}
-            aria-label="Dismiss install banner"
+            aria-label={ui.installBar.dismiss}
             className="flex h-11 w-9 shrink-0 items-center justify-center rounded-full text-white/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <X className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
           </button>
           {/* the app's name and icon also open the App Store (same link; the badge is the one in the tab order) */}
           <a
-            href={appStoreUrl(CAMPAIGN[kind])}
+            href={href}
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={-1}
@@ -197,19 +207,19 @@ export default function StickyInstallBar({ kind }: { kind: InstallBarKind }) {
             />
             <span className="min-w-0">
               <span className="block truncate text-[15px] font-semibold leading-tight text-white">QuranWall</span>
-              <span className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-white/60">A Quran ayah on your Lock Screen</span>
+              <span className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-white/60">{ui.installBar.tagline}</span>
             </span>
           </a>
           {/* Apple's badge, unaltered: 40 px tall (the minimum on screen), at least 10 px (a quarter of its height) clear on every side */}
           <a
-            href={appStoreUrl(CAMPAIGN[kind])}
+            href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-3 shrink-0 rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="ms-3 shrink-0 rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <img
               src="/badges/app-store-white.svg"
-              alt="Download on the App Store"
+              alt={ui.appStoreButton.alt}
               width={120}
               height={40}
               className="block h-10 w-auto max-w-none"

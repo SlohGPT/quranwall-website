@@ -50,12 +50,15 @@ const RULES: [RegExp, LucideIcon][] = [
   [/\b(iphone|phones?|ios|apps?)\b/, Smartphone],
 ];
 
+/** The icon a row gets when no rule matches. It points forward, so the page flips it in right-to-left languages. */
+export const FALLBACK_ICON: LucideIcon = ChevronRight;
+
 export function pickIcon(label: string, text = ''): LucideIcon {
   const l = label.toLowerCase();
   for (const [re, icon] of RULES) if (re.test(l)) return icon;
   const t = text.toLowerCase().slice(0, 120);
   for (const [re, icon] of RULES) if (re.test(t)) return icon;
-  return ChevronRight;
+  return FALLBACK_ICON;
 }
 
 export interface LeadItem {

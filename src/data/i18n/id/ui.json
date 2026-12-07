@@ -47,5 +47,10 @@
   "links": {
     "ayatul-kursi": "Ayat Kursi: Arab, Latin, dan artinya",
     "quran-wallpaper": "Wallpaper Al-Quran untuk iPhone"
+  },
+  "installBar": {
+    "label": "Pasang QuranWall",
+    "dismiss": "Tutup banner pemasangan",
+    "tagline": "Satu ayat Al-Quran di Layar Terkunci Anda"
   }
 }

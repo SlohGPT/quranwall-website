@@ -47,5 +47,10 @@
   "links": {
     "ayatul-kursi": "Ayat al Kursi en français, en arabe et en phonétique",
     "quran-wallpaper": "Fond d'écran islam pour iPhone : un verset du Coran en fond d'écran"
+  },
+  "installBar": {
+    "label": "Installer QuranWall",
+    "dismiss": "Fermer la bannière d'installation",
+    "tagline": "Un verset du Coran sur votre écran verrouillé"
   }
 }

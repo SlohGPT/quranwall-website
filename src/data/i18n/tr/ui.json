@@ -47,5 +47,10 @@
   "links": {
     "ayatul-kursi": "Ayetel Kürsi: Arapça yazılışı, okunuşu ve Türkçe meali",
     "quran-wallpaper": "Ayetli duvar kağıtları: iPhone'da Kur'an duvar kağıdı"
+  },
+  "installBar": {
+    "label": "QuranWall'u yükleyin",
+    "dismiss": "Yükleme çubuğunu kapat",
+    "tagline": "Kilit ekranınızda bir Kur'an ayeti"
   }
 }

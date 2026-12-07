@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { useLang } from '../i18n/LangContext';
 
 interface Crumb {
   label: string;
@@ -9,6 +10,8 @@ interface Crumb {
 }
 
 export default function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
+  // The separator points forward: to the left in a right-to-left language.
+  const rtl = useLang().dir === 'rtl';
   return (
     <nav aria-label="Breadcrumb" className="text-[14px] text-white/65">
       <ol className="flex flex-nowrap items-center gap-1">
@@ -24,7 +27,7 @@ export default function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
               </span>
             )}
             {i < crumbs.length - 1 && (
-              <ChevronRight className="w-3.5 h-3.5 shrink-0 text-white/65" aria-hidden="true" />
+              <ChevronRight className={`w-3.5 h-3.5 shrink-0 text-white/65${rtl ? ' -scale-x-100' : ''}`} aria-hidden="true" />
             )}
           </li>
         ))}
