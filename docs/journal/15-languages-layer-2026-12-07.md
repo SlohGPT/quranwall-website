@@ -85,3 +85,99 @@ Weekly · Fable: 89 % at the start (22:00, from the parent session), 97 % at 22:
 ## Still open
 See `docs/languages-handover.md`: it lists what is left, step by step, and the prompt changes the three scheduled
 tasks will need.
+
+---
+
+## Continued the same night: both waves are live (written 22:35)
+
+### What is live now
+| Page | ar | fr | de | tr | id |
+|---|---|---|---|---|---|
+| Home | `/ar` | `/fr` | `/de` | `/tr` | `/id` |
+| Ayatul Kursi | `/ar/ayat-al-kursi` | `/fr/ayat-al-kursi` | `/de/ayatul-kursi` | `/tr/ayetel-kursi` | `/id/ayat-kursi` |
+
+All ten pages answer 200 on quranwall.com with the right `<html lang>` (Arabic with `dir="rtl"`), their own canonical,
+the full hreflang set (`ar, de, en, fr, id, tr, x-default`, both ways: the English home page and `/blog/ayatul-kursi`
+list the twins too) and a place in the sitemap (30 URLs). IndexNow took all 30 URLs (200).
+
+### Merges to main (all authored by the repo's default identity, each with a Vercel `success` status)
+- `6155be7` the layer, languages held.
+- `9b3e7a0` home page and shared text in language files, the guide page type, footer language links, the Arabic font
+  rule, footnote marks hidden in verse blocks; languages still held.
+- `591cbe7` **Wave A**: the five languages switched to `live`, home page in each (branch commit `ebdea03`).
+- `4ae119a` **Wave B**: the Ayatul Kursi page in each (branch commit `78676d8`).
+
+### What was built after the first part of this entry
+- **Home page and shared text in language files** (helper agent, commit `d21fc5a`, merged as `d4b670d`):
+  `src/data/i18n/en/home.json`, `en/ui.json`, `src/i18n/verses.ts`, `src/components/copyVars.ts`. English pages come out
+  the same as before.
+- **Guide page type** `pillar`: `src/pages/LocalPillar.tsx` reads `src/data/i18n/<code>/pillar-<id>.json`
+  (`title`, `intro`, `metaTitle`, `metaDescription`, `howToName`, `sections`) and prints it through the same
+  `BlogRenderer` as English posts; `en/article.json` holds the labels (`Tip`, `Important`, the verse credit line).
+- **Footer language links** (`src/components/LanguageSwitcher.tsx`): one `<nav data-language-links>` on every page.
+  A page with twins lists them; every page that is not a home page also lists the language home pages. So an English
+  post without a twin still links to `/ar`, `/fr`, `/de`, `/tr`, `/id` (FaithWall missed this at launch).
+- **Arabic font on translated pages** (`src/index.css`): `html:not([lang='en']) .font-quran` uses the full Amiri file.
+- **Indonesian footnote marks** (`96)` and the like in the Kemenag text) are hidden when the page is drawn
+  (`displayAyah` in `src/i18n/verses.ts`); the stored translation is untouched.
+- **Translations**: `home.json`, `ui.json`, `article.json` and `pillar-ayatul-kursi.json` in ar, fr, de, tr, id. Button
+  and tab names are the ones the app itself shows in that language (read from the app's `.lproj` files). The showcase
+  ayahs and the Ayatul Kursi blocks are filled by `scripts/i18n-verses.mjs` and `scripts/ayah-data.mjs` from the app's
+  own edition for the language (ar Uthmani, fr Hamidullah, de Bubenheim and Elyas, tr Diyanet, id Kemenag), each with
+  the Tanzil credit and link. The Arabic Ayatul Kursi page shows the Arabic text only, as the app does.
+- **Names of the Ayatul Kursi pages** follow the words people type in each language, not a translation of the English
+  title: tr "Ayetel Kürsi", id "Ayat Kursi", fr "Ayat al Kursi", de "Ayatul Kursi", ar "آية الكرسي".
+- The hadith in the "when it is read" part are given as reports with collection and number (Sahih al-Bukhari 5010 and
+  2311, Sahih Muslim 810), no direct quotes and no ruling, the same as the English page.
+
+### How it was checked (last build, 30 routes)
+`npm run typecheck` 0; `npm run build` 0 (check-i18n: 5 languages, 20 files, 0 warnings; i18n-verses: 30 verses OK;
+ayah-data: 6 blocks OK); `node scripts/lint-facts.mjs --all` 0 FAIL 0 WARN; `--dist` 0 FAIL (31 html files, 172 App
+Store links, 30 sitemap URLs); `npm run gates` exit 0 (0 FAIL, 4 WARN on old unchanged posts; by language en 20 and 2
+each for ar, fr, de, tr, id); `npm run test:engines` exit 0. English pages against the build from before the layer,
+ignoring hreflang lines, the new language links and file hashes: 21 same, 0 differ. Headless Chrome on a static server
+(390 and 1280 wide): hydration kept, no console errors, no sideways scroll on all ten translated pages. Each translated
+page links to its own App Store country with the token plus the language code (`qw-web-home-tr`, `qw-web-pillar-id`
+and so on). No price words on any of them.
+
+After each merge the waiting branch `origin/claude/local-autopilot-20261207-p34-relanded` was dry-merged into main in a
+scratch worktree: clean both times (after `4ae119a`: 26 files, no conflict).
+
+### Usage (as the app reported it)
+Weekly · Fable read 99 % around the time of the Wave A work, so the translations were written in this session with no
+helper agents. At 22:30, after Wave B, the same reading was 7 % (weekly all models 8 %, reset on 2026-12-12). The low
+reading is the current one.
+
+### Still open after Wave B
+1. **No independent second read yet** of the five languages. The texts were written in one pass by the same session.
+   A second read per language (a fresh reader that turns the page back into English, compared with the facts) is the
+   first thing to do; see the next part of this entry if it was done later the same night.
+2. Right-to-left details on `/ar`: the phone picture in the hero uses fixed left/right positions, the small icons
+   inside buttons are not mirrored, the mockup status bar stays left-to-right, the mobile menu was not looked at.
+3. The App Store badge picture is English in every language (its alt text is translated).
+4. The Organization and WebSite JSON-LD from `index.html` stay English with the US store link on translated pages.
+5. Translated guide pages have no sticky install bar; the "more guides" row needs a `links` list in `ui.json` once a
+   language has two guides.
+6. The Indonesian footnote rule must be checked against the printed Kemenag text before pages with many Indonesian
+   ayahs (one bracket case is not covered).
+7. The German edition name prints as "Bubenheim and Elyas" (the name comes from the app's data).
+8. The German App Store listing title is still English (ASO, not this repo).
+9. Wave C: random verse tool, Ramadan pages, more guides, per language by demand.
+
+### Second read of the translations (done the same night, after Wave B)
+Two fresh readers that had not seen the writing (one for Arabic, Turkish and Indonesian; one for French and German)
+read `home.json`, `ui.json`, `article.json` and `pillar-ayatul-kursi.json` against the English keys and the product
+facts. Result: no wrong fact, no forbidden word, hadith references right in all five languages.
+- **Applied:** Arabic 6 (a run-on sentence in the Bukhari report, one case ending, "with search" calque, three clumsy
+  double phrases), Turkish 3 (hero line "olsun" → "olur", a calque, the Bukhari report made clear), Indonesian 4
+  (calques), French 9 (switch label "Non" → "Désactivé", Lock Screen put back into one feature line, lowercase date on
+  the mock lock screen, "Ayat al Kursi" written the same way in menu and page, small wording), German 13 ("Laden" →
+  "Download" in the menu, "Über" → "Über QuranWall", small wording).
+- **One sentence fixed in all five:** the widget step ended with "your verse of the day, always in view" right after
+  the three rotation times. It now says that with the daily setting it is your verse of the day (the search word
+  stays, the sentence is exact).
+- **Rejected after checking Apple's own support pages:** the reader wanted Indonesian "Layar Kunci" for Lock Screen
+  (36 places) and Arabic "وضع الطيران" for Airplane Mode. Apple's Indonesian pages say "Layar Terkunci" and Apple's
+  Arabic page says "نمط الطيران", which is what the site already had. Nothing changed there.
+- Checks after the fixes: build 0 (30 routes), `lint-facts --all` 0, `--dist` 0, `npm run gates` 0.
+Point 1 of "Still open after Wave B" is done by this.

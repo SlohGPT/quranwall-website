@@ -12,7 +12,7 @@
   },
   "whatIs": {
     "heading": "Apa itu QuranWall?",
-    "text": "{brand} (di App Store bernama {storeName}) adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama Anda. Cari di seluruh 114 surah menurut surah, ayat, atau kata kunci, lalu baca ayatnya dalam bahasa Arab rasm Utsmani atau terjemahan, semuanya 10 bahasa. Aplikasi ini tidak menampilkan iklan, dan teks Al-Quran dapat dibaca secara offline."
+    "text": "{brand} (di App Store bernama {storeName}) adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama Anda. Cari di seluruh 114 surah menurut surah, ayat, atau kata kunci, lalu baca ayatnya dalam bahasa Arab dengan rasm Utsmani atau terjemahan, total 10 bahasa. Aplikasi ini tidak menampilkan iklan, dan teks Al-Quran dapat dibaca secara offline."
   },
   "hero": {
     "trusted": "Dipercaya {downloads} orang beriman",
@@ -151,7 +151,7 @@
     "widget": {
       "eyebrow": "Lalu",
       "title": "Tambahkan widget",
-      "text": "Tambahkan widget QuranWall ke Layar Utama atau Layar Terkunci Anda. Widget menampilkan ayat Anda, dan dengan putar otomatis menyala, ia membawa ayat baru setiap hari, setiap 8 jam, atau setiap jam: ayat hari ini selalu di depan mata.",
+      "text": "Tambahkan widget QuranWall ke Layar Utama atau Layar Terkunci Anda. Widget menampilkan ayat Anda, dan saat putar otomatis aktif, ia menampilkan ayat baru setiap hari, setiap 8 jam, atau setiap jam. Dengan pilihan setiap hari, itulah ayat hari ini, selalu di depan mata.",
       "label": "Widget QuranWall di Layar Utama, ukuran sedang dan kecil, masing-masing menampilkan satu ayat Al-Quran beserta rujukannya"
     }
   },
@@ -189,7 +189,7 @@
       },
       {
         "question": "Bagaimana cara kerja QuranWall?",
-        "answer": "Cari di seluruh 114 surah dan pilih satu ayat, dalam bahasa Arab rasm Utsmani atau terjemahan (10 bahasa). Edit teksnya, pilih font dan warna, lalu ketuk Jadikan Milikku. Aplikasi Pintasan menjadikannya wallpaper Layar Terkunci Anda dan membawa Anda kembali ke QuranWall. Saat pertama kali, aplikasi memandu Anda menambahkan pintasan QuranWall ke aplikasi Pintasan milik Apple. Widget menampilkan ayat Anda di Layar Utama atau Layar Terkunci. Untuk latar, gunakan pilihan yang tersedia atau foto Anda sendiri."
+        "answer": "Cari di seluruh 114 surah dan pilih satu ayat, dalam bahasa Arab dengan rasm Utsmani atau terjemahan (10 bahasa). Edit teksnya, pilih font dan warna, lalu ketuk Jadikan Milikku. Aplikasi Pintasan menjadikannya wallpaper Layar Terkunci Anda dan membawa Anda kembali ke QuranWall. Saat pertama kali, aplikasi memandu Anda menambahkan pintasan QuranWall ke aplikasi Pintasan milik Apple. Widget menampilkan ayat Anda di Layar Utama atau Layar Terkunci. Untuk latar, gunakan pilihan yang tersedia atau foto Anda sendiri."
       },
       {
         "question": "Di iPhone mana saja QuranWall bisa dipakai?",

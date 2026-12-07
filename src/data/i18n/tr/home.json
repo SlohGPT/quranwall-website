@@ -18,7 +18,7 @@
     "trusted": "{downloads} mümin güveniyor",
     "titleLine1": "Kur'an",
     "titleLine2": "Kilit Ekranınızda",
-    "sub": "QuranWall ile dilediğiniz ayeti seçin, Benim Yap'a dokunun; ayet iPhone kilit ekranı duvar kağıdınız olsun. İstediğiniz zaman değiştirin.",
+    "sub": "QuranWall ile dilediğiniz ayeti seçin, Benim Yap'a dokunun; ayet iPhone kilit ekranı duvar kağıdınız olur. İstediğiniz zaman değiştirin.",
     "cta": "Başlayın",
     "chips": [
       "Kilit ekranı + widget",
@@ -45,7 +45,7 @@
         "suffix": "+"
       },
       {
-        "label": "Sure, hepsinde arama var",
+        "label": "Sure, hepsi aranabilir",
         "suffix": ""
       }
     ]
@@ -151,7 +151,7 @@
     "widget": {
       "eyebrow": "Sonra",
       "title": "Widget'ı ekleyin",
-      "text": "QuranWall widget'ını ana ekranınıza ya da kilit ekranınıza ekleyin. Ayetinizi gösterir; otomatik değiştirme açıkken her gün, 8 saatte bir ya da saatte bir yeni bir ayet getirir: günün ayeti hep gözünüzün önünde.",
+      "text": "QuranWall widget'ını ana ekranınıza ya da kilit ekranınıza ekleyin. Ayetinizi gösterir; otomatik değiştirme açıkken her gün, 8 saatte bir ya da saatte bir yeni bir ayet getirir. Günlük ayarda bu, hep gözünüzün önünde duran günün ayetidir.",
       "label": "Bir ana ekranda orta ve küçük boyda QuranWall widget'ı; her biri bir Kur'an ayetini ve kaynağını gösteriyor"
     }
   },
