@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "aboutUs": "Tentang Kami",
+    "blog": "Blog",
+    "guides": "Panduan",
+    "features": "Fitur",
+    "allFeatures": "Semua fitur",
+    "support": "Bantuan",
+    "download": "Unduh",
+    "toggleMenu": "Buka atau tutup menu",
+    "howItWorks": "Cara kerja",
+    "faq": "FAQ",
+    "ayatulKursi": "Ayat Kursi",
+    "randomVerse": "Ayat Al-Quran acak"
+  },
+  "footer": {
+    "tagline": "Satu ayat Al-Quran di Layar Terkunci iPhone Anda.",
+    "aboutHeading": "Tentang",
+    "resourcesHeading": "Sumber",
+    "companyHeading": "Perusahaan",
+    "aboutLabel": "Footer: Tentang",
+    "resourcesLabel": "Footer: Sumber",
+    "companyLabel": "Footer: Perusahaan",
+    "guidesLabel": "Panduan",
+    "startHere": "Mulai di sini",
+    "features": "Fitur",
+    "download": "Unduh",
+    "support": "Bantuan",
+    "blog": "Blog",
+    "randomVerse": "Ayat Al-Quran acak",
+    "ayatulKursi": "Ayat Kursi",
+    "howItWorks": "Cara kerja",
+    "faq": "FAQ",
+    "aboutKarol": "Tentang Karol",
+    "privacy": "Kebijakan Privasi",
+    "terms": "Ketentuan Penggunaan",
+    "eula": "EULA",
+    "contact": "Kontak",
+    "trademark": "Apple, logo Apple, iPhone, dan App Store adalah merek dagang Apple Inc., yang terdaftar di AS serta negara dan wilayah lain.",
+    "copyright": "© 2026 QuranWall. Dibuat dengan cinta kepada Allah.",
+    "builtBy": "Dibuat oleh",
+    "language": "Bahasa"
+  },
+  "appStoreButton": {
+    "alt": "Unduh di App Store"
+  }
+}

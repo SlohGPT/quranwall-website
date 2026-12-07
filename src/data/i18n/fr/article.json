@@ -1,0 +1,15 @@
+{
+  "tip": "Conseil",
+  "important": "Important",
+  "crumbHome": "Accueil",
+  "stepName": "Étape {n}",
+  "updated": "Mis à jour le {date}",
+  "by": "Par Karol Billik",
+  "more": "Plus de QuranWall",
+  "ayat": {
+    "source": "Coran {ref}. Arabe : Tanzil Quran Text (graphie othmanienne, version 1.1) de",
+    "license": ", Creative Commons Attribution 3.0, affiché sans modification.",
+    "translation": " Traduction : {name}, dans la formulation qu'affiche QuranWall.",
+    "translit": " Ligne translittérée : telle que QuranWall l'affiche."
+  }
+}

@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://quranwall.com/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/"/>
   </url>
   <url>
     <loc>https://quranwall.com/features</loc>
@@ -119,5 +126,70 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://quranwall.com/ar</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/"/>
+  </url>
+  <url>
+    <loc>https://quranwall.com/fr</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/"/>
+  </url>
+  <url>
+    <loc>https://quranwall.com/de</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/"/>
+  </url>
+  <url>
+    <loc>https://quranwall.com/tr</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/"/>
+  </url>
+  <url>
+    <loc>https://quranwall.com/id</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quranwall.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quranwall.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quranwall.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quranwall.com/de"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/"/>
   </url>
 </urlset>

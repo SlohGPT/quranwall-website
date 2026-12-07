@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "title": "QuranWall: Ayat Al-Quran di Layar Terkunci iPhone",
+    "description": "Pilih ayat Al-Quran mana pun dan jadikan wallpaper Layar Terkunci iPhone Anda, dalam bahasa Arab atau terjemahan, 10 bahasa. Tambahkan widget ke Layar Utama. Tanpa iklan.",
+    "ogImageAlt": "QuranWall: Ayat Al-Quran di Layar Terkunci iPhone"
+  },
+  "schema": {
+    "howToName": "Cara memasang ayat Al-Quran di Layar Terkunci iPhone",
+    "howToDescription": "Pilih ayat di QuranWall dan jadikan wallpaper Layar Terkunci iPhone Anda, lalu tambahkan widget.",
+    "howToTool": "iPhone dengan iOS {minIOS} atau lebih baru",
+    "appDescription": "QuranWall adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama, dalam bahasa Arab atau terjemahan, 10 bahasa."
+  },
+  "whatIs": {
+    "heading": "Apa itu QuranWall?",
+    "text": "{brand} (di App Store bernama {storeName}) adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama Anda. Cari di seluruh 114 surah menurut surah, ayat, atau kata kunci, lalu baca ayatnya dalam bahasa Arab rasm Utsmani atau terjemahan, semuanya 10 bahasa. Aplikasi ini tidak menampilkan iklan, dan teks Al-Quran dapat dibaca secara offline."
+  },
+  "hero": {
+    "trusted": "Dipercaya {downloads} orang beriman",
+    "titleLine1": "Al-Quran",
+    "titleLine2": "di Layar Terkunci Anda",
+    "sub": "Dengan QuranWall, pilih ayat mana pun, ketuk Jadikan Milikku, dan ayat itu menjadi wallpaper Layar Terkunci iPhone Anda. Ganti kapan saja Anda mau.",
+    "cta": "Mulai",
+    "chips": [
+      "Layar Terkunci + widget",
+      "10 bahasa",
+      "Seluruh 114 surah"
+    ],
+    "steps": [
+      "Pilih ayat",
+      "Ketuk Jadikan Milikku",
+      "Pasang di Layar Terkunci"
+    ],
+    "stepsReduced": "Pilih ayat, ketuk Jadikan Milikku",
+    "stageLabel": "Contoh QuranWall: layar Jadikan Milikku di aplikasi dan Layar Terkunci iPhone yang menampilkan ayat pilihan dalam bahasa Arab atau terjemahan"
+  },
+  "socialProof": {
+    "label": "QuranWall dalam angka",
+    "stats": [
+      {
+        "label": "Pengguna awal merasa lebih dekat dengan Allah",
+        "suffix": "%"
+      },
+      {
+        "label": "Orang beriman memakai QuranWall",
+        "suffix": "+"
+      },
+      {
+        "label": "Surah, semuanya bisa dicari",
+        "suffix": ""
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Fitur",
+    "titleLine1": "Dibuat untuk layar",
+    "titleLine2": "yang paling sering Anda lihat",
+    "lock": {
+      "title": "Al-Quran di Layar Terkunci Anda",
+      "description": "Ayat pilihan Anda menjadi wallpaper Layar Terkunci iPhone: wallpaper Al-Quran milik Anda sendiri.",
+      "artLabel": "Bagian atas Layar Terkunci iPhone dengan jam dan {reference} dalam terjemahan {edition}"
+    },
+    "widget": {
+      "title": "Widget Layar Utama",
+      "description": "Tambahkan widget ke Layar Utama atau Layar Terkunci Anda.",
+      "artLabel": "Widget QuranWall di Layar Utama iPhone, ukuran sedang dan kecil, masing-masing menampilkan satu ayat beserta rujukannya"
+    },
+    "languages": {
+      "title": "Sepuluh bahasa",
+      "description": "Baca dalam bahasa Arab atau terjemahan: 10 bahasa.",
+      "listLabel": "Sepuluh bahasa di aplikasi: bahasa Arab dan sembilan bahasa terjemahan",
+      "uthmani": "Utsmani",
+      "names": [
+        "Arab",
+        "Inggris",
+        "Prancis",
+        "Jerman",
+        "Turki",
+        "Indonesia",
+        "Melayu",
+        "Urdu",
+        "Bengali",
+        "Persia"
+      ]
+    },
+    "search": {
+      "title": "Seluruh 114 surah, bisa dicari",
+      "description": "Cari di seluruh 114 surah menurut surah, ayat, atau kata kunci.",
+      "artLabel": "Kolom pencarian di layar Pilih Ayat Anda di QuranWall, dengan hasil ayat yang masing-masing menampilkan rujukan dan satu teks: {reference1} dan {reference2}"
+    },
+    "customise": {
+      "title": "Latar, font, dan warna pilihan Anda",
+      "description": "Pilih latar polos putih atau abu-abu, salah satu dari 15 gambar Islami, atau foto Anda sendiri, lalu tentukan font, warna, ukuran, dan perataan.",
+      "artLabel": "Pratinjau Layar Terkunci yang menampilkan {reference} dalam terjemahan {edition}, dengan contoh latar, font, dan warna",
+      "background": "Latar",
+      "font": "Font",
+      "colour": "Warna",
+      "backgroundOption": "Latar: {name}",
+      "fontOption": "Font: {name}",
+      "colourOption": "Contoh warna teks {number}",
+      "backgrounds": [
+        "Gelap",
+        "Hijau",
+        "Ungu",
+        "Foto Anda"
+      ],
+      "fonts": [
+        "Serif",
+        "Sans"
+      ],
+      "sample": "Aa"
+    },
+    "offline": {
+      "title": "Tanpa iklan. Jelajahi secara offline.",
+      "description": "QuranWall tidak menampilkan iklan. Jelajahi dan cari di seluruh 114 surah secara offline.",
+      "artLabel": "Mode pesawat menyala dan Wi-Fi mati, sementara widget QuranWall tetap menampilkan satu ayat, dengan lencana Tanpa iklan",
+      "noAds": "Tanpa iklan",
+      "airplaneMode": "Mode Pesawat",
+      "wifi": "Wi-Fi",
+      "off": "Mati"
+    }
+  },
+  "how": {
+    "eyebrow": "Cara Kerja",
+    "title": "Dari App Store",
+    "muted": "ke Layar Terkunci Anda",
+    "intro": "Inilah yang terjadi di aplikasi, layar demi layar.",
+    "listLabel": "Cara kerja QuranWall, langkah demi langkah",
+    "editionLanguage": "bahasa Indonesia",
+    "steps": [
+      {
+        "title": "Dapatkan QuranWall",
+        "description": "Dapatkan QuranWall dari App Store. Saat pertama kali dibuka, aplikasi memandu Anda menambahkan pintasan QuranWall ke aplikasi Pintasan milik Apple. Cukup dilakukan sekali.",
+        "label": "Ilustrasi halaman App Store QuranWall, dengan nama aplikasi {storeName}"
+      },
+      {
+        "title": "Pilih ayat Anda",
+        "description": "Cari di seluruh 114 surah menurut surah, ayat, atau kata kunci, lalu baca dalam bahasa Arab atau terjemahan.",
+        "label": "Layar \"Pilih Ayat Anda\" di QuranWall dengan tab Cari terbuka dan {reference} terpilih"
+      },
+      {
+        "title": "Atur sesuai selera",
+        "description": "Edit teksnya, pilih font dan warna, periksa pratinjau, lalu ketuk Jadikan Milikku.",
+        "label": "Layar tinjauan QuranWall dengan teks ayat, pilihan gaya, dan tombol Jadikan Milikku"
+      },
+      {
+        "title": "Kini ada di Layar Terkunci Anda",
+        "description": "Aplikasi Pintasan menjadikannya wallpaper Layar Terkunci Anda dan membawa Anda kembali ke QuranWall. Ganti kapan saja Anda mau.",
+        "label": "Layar Terkunci iPhone yang menampilkan Al-Quran {key} dalam {language} di bawah jam"
+      }
+    ],
+    "widget": {
+      "eyebrow": "Lalu",
+      "title": "Tambahkan widget",
+      "text": "Tambahkan widget QuranWall ke Layar Utama atau Layar Terkunci Anda. Widget menampilkan ayat Anda, dan dengan putar otomatis menyala, ia membawa ayat baru setiap hari, setiap 8 jam, atau setiap jam: ayat hari ini selalu di depan mata.",
+      "label": "Widget QuranWall di Layar Utama, ukuran sedang dan kecil, masing-masing menampilkan satu ayat Al-Quran beserta rujukannya"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Testimoni",
+    "title": "Disukai orang beriman",
+    "muted": "di mana-mana",
+    "quoteOpen": "“",
+    "quoteClose": "”",
+    "items": [
+      {
+        "quote": "QuranWall mengubah rutinitas pagi saya. Alih-alih membuka media sosial, saya memulai hari dengan Al-Quran.",
+        "author": "Aisha M.",
+        "role": "Anggota pertama daftar tunggu"
+      },
+      {
+        "quote": "Sebagai ibu yang sibuk, saya butuh sesuatu yang sederhana. Setiap kali melihat ponsel, saya teringat janji-janji Allah.",
+        "author": "Fatima K.",
+        "role": "Anggota pertama daftar tunggu"
+      },
+      {
+        "quote": "Saya sudah mencoba banyak aplikasi Islami, tetapi yang ini berbeda. Ia hadir tepat di tempat saya berada, di layar terkunci saya.",
+        "author": "Yusuf L.",
+        "role": "Anggota pertama daftar tunggu"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Pertanyaan umum",
+    "items": [
+      {
+        "question": "Apa itu QuranWall?",
+        "answer": "QuranWall adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama Anda, dalam bahasa Arab atau terjemahan. Aplikasi ini dapat dipasang di iOS 15.0 atau lebih baru; wallpaper dan widget Layar Terkunci memerlukan iOS 16 atau lebih baru."
+      },
+      {
+        "question": "Bagaimana cara kerja QuranWall?",
+        "answer": "Cari di seluruh 114 surah dan pilih satu ayat, dalam bahasa Arab rasm Utsmani atau terjemahan (10 bahasa). Edit teksnya, pilih font dan warna, lalu ketuk Jadikan Milikku. Aplikasi Pintasan menjadikannya wallpaper Layar Terkunci Anda dan membawa Anda kembali ke QuranWall. Saat pertama kali, aplikasi memandu Anda menambahkan pintasan QuranWall ke aplikasi Pintasan milik Apple. Widget menampilkan ayat Anda di Layar Utama atau Layar Terkunci. Untuk latar, gunakan pilihan yang tersedia atau foto Anda sendiri."
+      },
+      {
+        "question": "Di iPhone mana saja QuranWall bisa dipakai?",
+        "answer": "QuranWall dapat dipasang di iPhone dengan iOS 15.0 atau lebih baru. Wallpaper Layar Terkunci dan widget Layar Terkunci memerlukan iOS 16 atau lebih baru; di iOS 15 Anda mendapatkan widget Layar Utama dan Al-Quran di dalam aplikasi."
+      },
+      {
+        "question": "Apakah QuranWall menampilkan iklan atau butuh internet?",
+        "answer": "QuranWall tidak menampilkan iklan. Teks Al-Quran dapat dibaca secara offline: menjelajah, mencari, dan widget tidak memerlukan koneksi. Memutar tilawah sebuah ayat untuk pertama kali memerlukan internet."
+      },
+      {
+        "question": "Apakah wallpaper berganti sendiri?",
+        "answer": "Tidak. Layar Terkunci Anda tetap menampilkan ayat yang Anda pilih sampai Anda memilih ayat lain di QuranWall, cukup dengan beberapa ketukan. Widget bisa berganti sendiri: nyalakan putar otomatis dan widget menampilkan ayat baru setiap hari, setiap 8 jam, atau setiap jam."
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Selengkapnya",
+    "title": "Sebelum Anda mengunduh",
+    "items": [
+      {
+        "anchor": "Semua yang dilakukan QuranWall",
+        "body": "Wallpaper Layar Terkunci, widget Layar Utama, teks dalam 10 bahasa, dan cara mengatur tampilannya."
+      },
+      {
+        "anchor": "Cara memasang ayat Al-Quran di Layar Terkunci iPhone",
+        "body": "Panduan menaruh satu ayat di layar yang paling sering Anda lihat."
+      },
+      {
+        "anchor": "Aplikasi layar terkunci Islami terbaik untuk iPhone",
+        "body": "Peringkat aplikasi yang menaruh konten Islami di Layar Terkunci Anda."
+      },
+      {
+        "anchor": "Aplikasi Muslim terbaik untuk iPhone tahun 2026",
+        "body": "Peringkat jujur aplikasi Muslim dan kegunaan masing-masing."
+      }
+    ]
+  },
+  "finalCta": {
+    "titleLine1": "Awali setiap hari",
+    "titleLine2": "dengan satu ayat",
+    "sub": "Pilih satu ayat untuk Layar Terkunci Anda dan lihatlah setiap kali Anda mengangkat ponsel.",
+    "join": "Bergabunglah dengan {downloads} orang beriman",
+    "iconAlt": "Ikon aplikasi QuranWall"
+  },
+  "app": {
+    "lockDate": "Jumat, 20 Juni",
+    "storeCategory": "Gaya Hidup",
+    "get": "Dapatkan",
+    "chooseTitle": "Pilih Ayat Anda",
+    "tabs": [
+      "Jelajahi",
+      "Cari",
+      "Tulis"
+    ],
+    "searchPlaceholder": "Cari ayat atau rujukan (mis. 'rahmat', 'Al-Baqarah 255')",
+    "language": "Bahasa",
+    "cancel": "Batal",
+    "editAyahText": "Edit Teks Ayat",
+    "makeItMine": "Jadikan Milikku",
+    "editionArabic": "Arab — Utsmani"
+  },
+  "verses": [
+    {
+      "$v": "94:6",
+      "key": "94:6",
+      "surah": "Ash-Sharh",
+      "surahNameAr": "الشرح",
+      "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation": "sesungguhnya bersama kesulitan ada kemudahan",
+      "translationName": "Kemenag"
+    },
+    {
+      "$v": "93:5",
+      "key": "93:5",
+      "surah": "Ad-Duhaa",
+      "surahNameAr": "الضحى",
+      "arabic": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+      "translation": "Dan sungguh, kelak Tuhanmu pasti memberikan karunia-Nya kepadamu, sehingga engkau menjadi puas",
+      "translationName": "Kemenag"
+    },
+    {
+      "$v": "3:139",
+      "key": "3:139",
+      "surah": "Ali 'Imran",
+      "surahNameAr": "آل عمران",
+      "arabic": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+      "translation": "Dan janganlah kamu (merasa) lemah, dan jangan (pula) bersedih hati, sebab kamu paling tinggi (derajatnya), jika kamu orang beriman",
+      "translationName": "Kemenag"
+    },
+    {
+      "$v": "55:13",
+      "key": "55:13",
+      "surah": "Ar-Rahman",
+      "surahNameAr": "الرحمن",
+      "arabic": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "translation": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan",
+      "translationName": "Kemenag"
+    },
+    {
+      "$v": "93:3",
+      "key": "93:3",
+      "surah": "Ad-Duhaa",
+      "surahNameAr": "الضحى",
+      "arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+      "translation": "Tuhanmu tidak meninggalkan engkau (Muhammad) dan tidak (pula) membencimu",
+      "translationName": "Kemenag"
+    }
+  ]
+}

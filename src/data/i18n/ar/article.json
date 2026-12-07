@@ -1,0 +1,15 @@
+{
+  "tip": "نصيحة",
+  "important": "مهم",
+  "crumbHome": "الرئيسية",
+  "stepName": "الخطوة {n}",
+  "updated": "آخر تحديث: {date}",
+  "by": "بقلم Karol Billik",
+  "more": "المزيد من QuranWall",
+  "ayat": {
+    "source": "القرآن {ref}. النص العربي: Tanzil Quran Text (الرسم العثماني، الإصدار 1.1) من",
+    "license": "، رخصة المشاع الإبداعي «نَسب المصنَّف 3.0»، معروض دون تغيير.",
+    "translation": " الترجمة: {name}، بالصيغة التي يعرضها QuranWall.",
+    "translit": " السطر بالحروف اللاتينية: كما يعرضه QuranWall."
+  }
+}

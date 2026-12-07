@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "title": "QuranWall: iPhone Kilit Ekranında Kur'an Ayeti",
+    "description": "Kur'an'dan dilediğiniz ayeti seçin ve iPhone kilit ekranı duvar kağıdı yapın: Arapça ya da meal olarak, toplam 10 dilde. Ana ekrana widget ekleyin. Reklam yok.",
+    "ogImageAlt": "QuranWall: iPhone Kilit Ekranında Kur'an Ayeti"
+  },
+  "schema": {
+    "howToName": "iPhone kilit ekranına Kur'an ayeti nasıl konur",
+    "howToDescription": "QuranWall'da bir ayet seçin, iPhone kilit ekranı duvar kağıdı yapın, sonra widget'ı ekleyin.",
+    "howToTool": "iOS {minIOS} veya sonrası yüklü iPhone",
+    "appDescription": "QuranWall, bir Kur'an ayetini kilit ekranı duvar kağıdına ve ana ekran widget'ına koyan bir iPhone uygulamasıdır: Arapça ya da meal olarak, toplam 10 dilde."
+  },
+  "whatIs": {
+    "heading": "QuranWall nedir?",
+    "text": "{brand} (App Store'daki adı: {storeName}), bir Kur'an ayetini kilit ekranı duvar kağıdınıza ve ana ekran widget'ınıza koyan bir iPhone uygulamasıdır. 114 surenin tamamında sure, ayet ya da kelimeyle arama yapın; ayeti Osmani hatla Arapça ya da meal olarak okuyun, toplam 10 dil var. Reklam göstermez ve Kur'an metni çevrimdışı çalışır."
+  },
+  "hero": {
+    "trusted": "{downloads} mümin güveniyor",
+    "titleLine1": "Kur'an",
+    "titleLine2": "Kilit Ekranınızda",
+    "sub": "QuranWall ile dilediğiniz ayeti seçin, Benim Yap'a dokunun; ayet iPhone kilit ekranı duvar kağıdınız olsun. İstediğiniz zaman değiştirin.",
+    "cta": "Başlayın",
+    "chips": [
+      "Kilit ekranı + widget",
+      "10 dil",
+      "114 surenin tamamı"
+    ],
+    "steps": [
+      "Bir ayet seçin",
+      "Benim Yap'a dokunun",
+      "Kilit ekranınıza koyun"
+    ],
+    "stepsReduced": "Bir ayet seçin, Benim Yap'a dokunun",
+    "stageLabel": "QuranWall örneği: uygulamanın Benim Yap ekranı ve seçilen ayeti Arapça ya da meal olarak gösteren bir iPhone kilit ekranı"
+  },
+  "socialProof": {
+    "label": "Rakamlarla QuranWall",
+    "stats": [
+      {
+        "label": "İlk kullanıcılar Allah'a daha yakın hissediyor",
+        "suffix": "%"
+      },
+      {
+        "label": "QuranWall kullanan mümin",
+        "suffix": "+"
+      },
+      {
+        "label": "Sure, hepsinde arama var",
+        "suffix": ""
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Özellikler",
+    "titleLine1": "En çok baktığınız",
+    "titleLine2": "ekran için yapıldı",
+    "lock": {
+      "title": "Kur'an kilit ekranınızda",
+      "description": "Seçtiğiniz ayet, iPhone kilit ekranı duvar kağıdınız olur: kendi ayetli duvar kağıdınız.",
+      "artLabel": "Bir iPhone kilit ekranının üst kısmı: saat ve {edition} mealiyle {reference}"
+    },
+    "widget": {
+      "title": "Ana ekran widget'ı",
+      "description": "Widget'ı ana ekranınıza ya da kilit ekranınıza ekleyin.",
+      "artLabel": "Bir iPhone ana ekranında orta ve küçük boyda QuranWall widget'ı; her biri bir ayeti ve kaynağını gösteriyor"
+    },
+    "languages": {
+      "title": "On dil",
+      "description": "Arapça ya da meal olarak okuyun: 10 dil.",
+      "listLabel": "Uygulamadaki on dil: Arapça ve dokuz meal dili",
+      "uthmani": "Osmani hat",
+      "names": [
+        "Arapça",
+        "İngilizce",
+        "Fransızca",
+        "Almanca",
+        "Türkçe",
+        "Endonezce",
+        "Malayca",
+        "Urduca",
+        "Bengalce",
+        "Farsça"
+      ]
+    },
+    "search": {
+      "title": "114 surenin tamamında arama",
+      "description": "114 surenin tamamında sure, ayet ya da kelimeyle arayın.",
+      "artLabel": "QuranWall Ayetinizi Seçin ekranının arama alanı; sonuçlarda her ayetin kaynağı ve tek bir metni var: {reference1} ve {reference2}"
+    },
+    "customise": {
+      "title": "Arka plan, yazı tipi ve renkler sizin",
+      "description": "Düz beyaz ya da gri bir arka plan, 15 İslami görselden biri veya kendi fotoğrafınızı seçin; sonra yazı tipini, renkleri, boyutu ve hizalamayı belirleyin.",
+      "artLabel": "Örnek bir arka plan, yazı tipi ve renkle, {edition} mealiyle {reference} gösteren bir kilit ekranı önizlemesi",
+      "background": "Arka plan",
+      "font": "Yazı tipi",
+      "colour": "Renk",
+      "backgroundOption": "Arka plan: {name}",
+      "fontOption": "Yazı tipi: {name}",
+      "colourOption": "Örnek yazı rengi {number}",
+      "backgrounds": [
+        "Koyu",
+        "Yeşil",
+        "Mor",
+        "Kendi fotoğrafınız"
+      ],
+      "fonts": [
+        "Serif",
+        "Sans"
+      ],
+      "sample": "Aa"
+    },
+    "offline": {
+      "title": "Reklam yok. Çevrimdışı gezinme.",
+      "description": "QuranWall reklam göstermez. 114 surenin tamamında çevrimdışı gezinin ve arama yapın.",
+      "artLabel": "Uçak modu açık, Wi-Fi kapalı; QuranWall widget'ı yine de bir ayet gösteriyor, yanında Reklam yok rozeti",
+      "noAds": "Reklam yok",
+      "airplaneMode": "Uçak Modu",
+      "wifi": "Wi-Fi",
+      "off": "Kapalı"
+    }
+  },
+  "how": {
+    "eyebrow": "Nasıl Çalışır",
+    "title": "App Store'dan",
+    "muted": "kilit ekranınıza",
+    "intro": "Uygulamada neler olduğunu ekran ekran görün.",
+    "listLabel": "QuranWall adım adım nasıl çalışır",
+    "editionLanguage": "Türkçe",
+    "steps": [
+      {
+        "title": "QuranWall'u indirin",
+        "description": "QuranWall'u App Store'dan indirin. İlk açılışta uygulama, QuranWall kısayolunu Apple'ın Kestirmeler uygulamasına eklemeniz için size adım adım yol gösterir. Bunu bir kez yaparsınız.",
+        "label": "QuranWall'un App Store sayfasını gösteren bir çizim; uygulamanın adı {storeName}"
+      },
+      {
+        "title": "Ayetinizi seçin",
+        "description": "114 surenin tamamında sure, ayet ya da kelimeyle arayın; sonra ayeti Arapça ya da meal olarak okuyun.",
+        "label": "QuranWall \"Ayetinizi Seçin\" ekranı: Ara sekmesi açık ve {reference} seçili"
+      },
+      {
+        "title": "Kendinize göre düzenleyin",
+        "description": "Metni düzenleyin, bir yazı tipi ve renk seçin, önizlemeye bakın, sonra Benim Yap'a dokunun.",
+        "label": "QuranWall önizleme ekranı: ayet metni, stil seçenekleri ve Benim Yap düğmesi"
+      },
+      {
+        "title": "Artık kilit ekranınızda",
+        "description": "Kestirmeler uygulaması ayeti kilit ekranı duvar kağıdınız yapar ve sizi QuranWall'a geri getirir. İstediğiniz zaman değiştirin.",
+        "label": "Saatin altında {language} Kur'an {key} gösteren bir iPhone kilit ekranı"
+      }
+    ],
+    "widget": {
+      "eyebrow": "Sonra",
+      "title": "Widget'ı ekleyin",
+      "text": "QuranWall widget'ını ana ekranınıza ya da kilit ekranınıza ekleyin. Ayetinizi gösterir; otomatik değiştirme açıkken her gün, 8 saatte bir ya da saatte bir yeni bir ayet getirir: günün ayeti hep gözünüzün önünde.",
+      "label": "Bir ana ekranda orta ve küçük boyda QuranWall widget'ı; her biri bir Kur'an ayetini ve kaynağını gösteriyor"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Yorumlar",
+    "title": "Müminlerin sevdiği uygulama",
+    "muted": "her yerde",
+    "quoteOpen": "“",
+    "quoteClose": "”",
+    "items": [
+      {
+        "quote": "QuranWall sabah düzenimi değiştirdi. Sosyal medyaya bakmak yerine güne Kur'an'la başlıyorum.",
+        "author": "Aisha M.",
+        "role": "İlk bekleme listesi üyesi"
+      },
+      {
+        "quote": "Yoğun bir anne olarak sade bir şeye ihtiyacım vardı. Telefonuma her baktığımda Allah'ın vaatlerini hatırlıyorum.",
+        "author": "Fatima K.",
+        "role": "İlk bekleme listesi üyesi"
+      },
+      {
+        "quote": "Birçok İslami uygulama denedim ama bu farklı. Beni olduğum yerde, kilit ekranımda karşılıyor.",
+        "author": "Yusuf L.",
+        "role": "İlk bekleme listesi üyesi"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "SSS",
+    "title": "Sık sorulan sorular",
+    "items": [
+      {
+        "question": "QuranWall nedir?",
+        "answer": "QuranWall, bir Kur'an ayetini kilit ekranı duvar kağıdınıza ve ana ekran widget'ınıza koyan bir iPhone uygulamasıdır; ayet Arapça ya da meal olarak görünür. iOS 15.0 ve sonrasına yüklenir; duvar kağıdı ve kilit ekranı widget'ı için iOS 16 veya sonrası gerekir."
+      },
+      {
+        "question": "QuranWall nasıl çalışır?",
+        "answer": "114 surenin tamamında arama yapın ve bir ayet seçin: Osmani hatla Arapça ya da meal olarak (10 dil). Metni düzenleyin, yazı tipi ve renk seçin, sonra Benim Yap'a dokunun. Kestirmeler uygulaması ayeti kilit ekranı duvar kağıdınız yapar ve sizi QuranWall'a geri getirir. İlk seferde uygulama, QuranWall kısayolunu Apple'ın Kestirmeler uygulamasına eklemeniz için size yol gösterir. Widget, ayetinizi ana ekranda ya da kilit ekranında gösterir. Arka plan için hazır bir seçenek ya da kendi fotoğrafınızı kullanın."
+      },
+      {
+        "question": "QuranWall hangi iPhone'larda çalışır?",
+        "answer": "QuranWall, iOS 15.0 veya sonrası yüklü iPhone'lara kurulur. Kilit ekranı duvar kağıdı ve kilit ekranı widget'ı için iOS 16 veya sonrası gerekir; iOS 15'te ana ekran widget'ını ve uygulama içindeki Kur'an'ı kullanırsınız."
+      },
+      {
+        "question": "QuranWall reklam gösterir mi, internet gerekir mi?",
+        "answer": "QuranWall reklam göstermez. Kur'an metni çevrimdışı çalışır: gezinme, arama ve widget için bağlantı gerekmez. Bir ayetin tilavetini ilk kez dinlemek için internet gerekir."
+      },
+      {
+        "question": "Duvar kağıdı kendiliğinden değişir mi?",
+        "answer": "Hayır. Kilit ekranınız, QuranWall'da başka bir ayet seçene kadar seçtiğiniz ayeti gösterir; değiştirmek birkaç dokunuş sürer. Widget ise kendiliğinden değişebilir: otomatik değiştirmeyi açın, her gün, 8 saatte bir ya da saatte bir yeni bir ayet göstersin."
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Daha fazlası",
+    "title": "İndirmeden önce",
+    "items": [
+      {
+        "anchor": "QuranWall'un yaptığı her şey",
+        "body": "Kilit ekranı duvar kağıdı, ana ekran widget'ı, 10 dilde metin ve görünümü nasıl düzenleyebileceğiniz."
+      },
+      {
+        "anchor": "iPhone kilit ekranına Kur'an ayeti nasıl konur",
+        "body": "En çok baktığınız ekrana bir ayet koymanın rehberi."
+      },
+      {
+        "anchor": "iPhone için en iyi İslami kilit ekranı uygulaması",
+        "body": "Kilit ekranınıza İslami içerik koyan uygulamaların sıralaması."
+      },
+      {
+        "anchor": "2026'da iPhone için en iyi Müslüman uygulaması",
+        "body": "Müslüman uygulamalarının dürüst bir sıralaması ve her birinin neye yaradığı."
+      }
+    ]
+  },
+  "finalCta": {
+    "titleLine1": "Her güne",
+    "titleLine2": "bir ayetle başlayın",
+    "sub": "Kilit ekranınız için bir ayet seçin ve telefonunuzu her elinize aldığınızda onu görün.",
+    "join": "{downloads} mümine katılın",
+    "iconAlt": "QuranWall uygulama simgesi"
+  },
+  "app": {
+    "lockDate": "20 Haziran Cuma",
+    "storeCategory": "Yaşam Tarzı",
+    "get": "Al",
+    "chooseTitle": "Ayetinizi Seçin",
+    "tabs": [
+      "Keşfet",
+      "Ara",
+      "Yaz"
+    ],
+    "searchPlaceholder": "Ayet veya kaynak arayın (örn. 'rahmet', 'Bakara 255')",
+    "language": "Dil",
+    "cancel": "İptal",
+    "editAyahText": "Ayet Metnini Düzenle",
+    "makeItMine": "Benim Yap",
+    "editionArabic": "Arapça — Osmani hat"
+  },
+  "verses": [
+    {
+      "$v": "94:6",
+      "key": "94:6",
+      "surah": "Ash-Sharh",
+      "surahNameAr": "الشرح",
+      "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation": "Gerçekten, güçlükle beraber bir kolaylık vardır",
+      "translationName": "Diyanet"
+    },
+    {
+      "$v": "93:5",
+      "key": "93:5",
+      "surah": "Ad-Duhaa",
+      "surahNameAr": "الضحى",
+      "arabic": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+      "translation": "Rabbin şüphesiz sana verecek ve sen de hoşnut olacaksın",
+      "translationName": "Diyanet"
+    },
+    {
+      "$v": "3:139",
+      "key": "3:139",
+      "surah": "Ali 'Imran",
+      "surahNameAr": "آل عمران",
+      "arabic": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+      "translation": "Gevşemeyin, üzülmeyin, inanmışsanız, mutlaka siz en üstünsünüzdür",
+      "translationName": "Diyanet"
+    },
+    {
+      "$v": "55:13",
+      "key": "55:13",
+      "surah": "Ar-Rahman",
+      "surahNameAr": "الرحمن",
+      "arabic": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "translation": "Ey insanlar ve cinler! Öyleyken, Rabbinizin nimetlerinden hangisini yalanlarsınız",
+      "translationName": "Diyanet"
+    },
+    {
+      "$v": "93:3",
+      "key": "93:3",
+      "surah": "Ad-Duhaa",
+      "surahNameAr": "الضحى",
+      "arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+      "translation": "Rabbin seni ne bıraktı ve ne de sana darıldı",
+      "translationName": "Diyanet"
+    }
+  ]
+}
