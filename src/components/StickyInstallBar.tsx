@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { CAMPAIGNS } from '../lib/app-store';
 import { useAppStoreUrl, useCopy, useIsLocalized } from '../i18n/LangContext';
 import enUi from '../data/i18n/en/ui.json';
+import { useBadgeArt } from './AppStoreButton';
 import { useIsAndroid } from '../hooks/useIsAndroid';
 
 export type InstallBarKind = 'blog' | 'pillar' | 'compare';
@@ -53,6 +54,7 @@ export default function StickyInstallBar({ kind }: { kind: InstallBarKind }) {
   const ui = useCopy('ui', enUi);
   const localized = useIsLocalized();
   const storeUrl = useAppStoreUrl();
+  const badge = useBadgeArt();
   // A translated page uses its own token from routes.json; English keeps one token per page type.
   const href = localized ? storeUrl() : storeUrl(CAMPAIGN[kind]);
 
@@ -218,9 +220,9 @@ export default function StickyInstallBar({ kind }: { kind: InstallBarKind }) {
             className="ms-3 shrink-0 rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <img
-              src="/badges/app-store-white.svg"
+              src={badge.src}
               alt={ui.appStoreButton.alt}
-              width={120}
+              width={Math.round(badge.width)}
               height={40}
               className="block h-10 w-auto max-w-none"
               decoding="async"
