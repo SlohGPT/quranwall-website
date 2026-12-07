@@ -88,7 +88,9 @@ work into main, test that it still merges cleanly (a dry merge in a scratch work
 journal 14 describes.
 
 ## 6. Prompt changes the scheduled tasks will need (not made: the prompts are Karol's)
-The five languages are live since 2026-12-07, so these are needed now:
+The five languages are live since 2026-12-07. **Since the hub's freeze of 2026-12-07 (section 3, item 3) the machine
+writes no translated pages at all**; today's prompts do not ask for any, so nothing has to change for the freeze.
+The list below is what the prompts need on the day the hub opens a language again:
 - **`quranwall-seo-autopilot-local`**: (a) before a translated page: `npm run governor -- --languages`, and respect
   `translations.maxPerDayPerLanguage` and `maxPerDayAllLanguages` of `languages.json`; (b) a translated page is a new
   text written for that country with its own search word, never a literal translation, and never a post under
