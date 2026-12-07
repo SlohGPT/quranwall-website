@@ -4,6 +4,10 @@ import Wallpaper, { type WallpaperVariant } from './Wallpaper';
 import { referenceOf, refDir } from './QuranWidget';
 import { useLayers } from './utils';
 import FadeLayer from './FadeLayer';
+import en from '../../data/i18n/en/home.json';
+import { useCopy } from '../../i18n/LangContext';
+import { useMockupEdition } from '../../i18n/verses';
+import { useRtl } from '../copyVars';
 
 type Props = {
   verse?: ShowcaseVerse;
@@ -28,8 +32,9 @@ const GOLD = '#E3C46B';
 const shadow = '0 0.25cqw 1.4cqw rgba(0,0,0,0.4)';
 
 export function StatusBarIcons({ color = '#fff' }: { color?: string }) {
+  const rtl = useRtl();
   return (
-    <div className="flex items-center" style={{ gap: '1.6cqw' }} aria-hidden="true">
+    <div className="flex items-center" style={{ gap: '1.6cqw' }} aria-hidden="true" dir={rtl ? 'ltr' : undefined}>
       <svg viewBox="0 0 18 12" style={{ width: '4.6cqw', height: '3cqw' }} fill={color}>
         <rect x="0" y="8" width="3" height="4" rx="0.8" />
         <rect x="5" y="5.5" width="3" height="6.5" rx="0.8" />
@@ -51,7 +56,9 @@ export function StatusBarIcons({ color = '#fff' }: { color?: string }) {
 }
 
 /** The phone Lock Screen as the app sets it: clock, then one text of the ayah (Arabic or a translation) and its reference. */
-export default function LockScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'night', edition = 'translation', accent, serif = true, reference, className = '' }: Props) {
+export default function LockScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'night', edition: editionProp = 'translation', accent, serif = true, reference, className = '' }: Props) {
+  const t = useCopy('home', en).app;
+  const edition = useMockupEdition(editionProp);
   const text = useMemo(() => ({ verse, edition, accent }), [verse, edition, accent]);
   const verseLayers = useLayers(text);
   const wallLayers = useLayers(wallpaper);
@@ -81,7 +88,7 @@ export default function LockScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'ni
           <path d="M4.4 8.5V6a3.6 3.6 0 0 1 7.2 0v2.5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
         <p className="font-medium" style={{ marginTop: '3.2cqw', fontSize: '4.7cqw', color: 'rgba(255,255,255,0.86)', fontFamily: 'system-ui,-apple-system,sans-serif' }}>
-          Friday, 20 June
+          {t.lockDate}
         </p>
         <p
           className="font-semibold"

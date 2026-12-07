@@ -1,4 +1,6 @@
 import { ComponentProps } from 'react';
+import ui from '../data/i18n/en/ui.json';
+import { useCopy } from '../i18n/LangContext';
 
 interface AppStoreButtonProps extends Omit<ComponentProps<'a'>, 'children'> {
     theme?: 'dark' | 'light';
@@ -16,6 +18,7 @@ const BADGE_HEIGHT = 44;
 const BADGE_WIDTH = Math.round((119.66407 / 40) * BADGE_HEIGHT); // 132
 
 export default function AppStoreButton({ theme = 'light', size = 'md', className = '', ...props }: AppStoreButtonProps) {
+    const t = useCopy('ui', ui).appStoreButton;
     // theme 'light' = the white badge, theme 'dark' = the black badge.
     const src = theme === 'dark' ? '/badges/app-store-black.svg' : '/badges/app-store-white.svg';
 
@@ -28,7 +31,7 @@ export default function AppStoreButton({ theme = 'light', size = 'md', className
         >
             <img
                 src={src}
-                alt="Download on the App Store"
+                alt={t.alt}
                 width={size === 'xl' ? Math.round((119.66407 / 40) * 56) : BADGE_WIDTH}
                 height={size === 'xl' ? 56 : BADGE_HEIGHT}
                 className={size === 'xl' ? 'block h-14 w-auto lg:h-16' : size === 'lg' ? 'block h-12 w-auto lg:h-14' : 'block'}

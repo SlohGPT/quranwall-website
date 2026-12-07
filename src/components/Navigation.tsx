@@ -3,12 +3,30 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { featureNav } from '../data/featureNav';
 import { guideNav } from '../data/guideNav';
-import { appStoreUrl, CAMPAIGNS } from '../lib/app-store';
+import { CAMPAIGNS } from '../lib/app-store';
 import useStaticChrome, { isPinchZoomed } from '../lib/useStaticChrome';
-
-const APP_STORE_URL = appStoreUrl(CAMPAIGNS.nav);
+import ui from '../data/i18n/en/ui.json';
+import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
+import { useRtl } from './copyVars';
 
 export default function Navigation() {
+  const t = useCopy('ui', ui).nav;
+  const store = useAppStoreUrl();
+  const localized = useIsLocalized();
+  const pagePath = usePagePath();
+  const rtl = useRtl();
+  const APP_STORE_URL = store(CAMPAIGNS.nav);
+  // A translated page shows the anchors of its own home page and the pages that exist in its language (none of the English-only pages).
+  const home = localized ? (pagePath('home') ?? '/') : '/';
+  const kursi = localized ? pagePath('ayatul-kursi') : null;
+  const randomVerse = localized ? pagePath('random-verse') : null;
+  const localLinks = [
+    { to: `${home}#features`, label: t.features },
+    { to: `${home}#how-it-works`, label: t.howItWorks },
+    { to: `${home}#faq`, label: t.faq },
+    ...(kursi ? [{ to: kursi, label: t.ayatulKursi }] : []),
+    ...(randomVerse ? [{ to: randomVerse, label: t.randomVerse }] : []),
+  ];
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileFeaturesOpen, setIsMobileFeaturesOpen] = useState(false);
@@ -234,8 +252,8 @@ export default function Navigation() {
           </div>
 
           <div className="relative">
-            <div className="flex items-center justify-between pl-5 pr-2 py-1.5 md:pl-7 md:pr-3 md:py-2">
-              <Link to="/" className="flex items-center gap-2.5 group pl-1.5">
+            <div className={`flex items-center justify-between ${rtl ? 'pr-5 pl-2 py-1.5 md:pr-7 md:pl-3 md:py-2' : 'pl-5 pr-2 py-1.5 md:pl-7 md:pr-3 md:py-2'}`}>
+              <Link to={home} className={`flex items-center gap-2.5 group ${rtl ? 'pr-1.5' : 'pl-1.5'}`}>
                 <img
                   src="/icon-app-96.webp"
                   alt=""
@@ -249,19 +267,31 @@ export default function Navigation() {
                 </span>
               </Link>
 
-              <div className="flex items-center gap-6 ml-auto">
+              <div className={`flex items-center gap-6 ${rtl ? 'mr-auto' : 'ml-auto'}`}>
                 <div className="hidden lg:flex items-center gap-1">
+                  {localized ? (
+                    localLinks.map((l) => (
+                      <Link
+                        key={l.to}
+                        to={l.to}
+                        className="text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
+                      >
+                        {l.label}
+                      </Link>
+                    ))
+                  ) : (
+                    <>
                   <Link
                     to="/about/karol-billik"
                     className="text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
                   >
-                    About Us
+                    {t.aboutUs}
                   </Link>
                   <Link
                     to="/blog"
                     className="text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
                   >
-                    Blog
+                    {t.blog}
                   </Link>
 
                   {/* Guides: same CSS-only pattern as Features. The panel is always rendered (hidden with
@@ -271,7 +301,7 @@ export default function Navigation() {
                       to="/blog"
                       className="inline-flex items-center gap-1 text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
                     >
-                      Guides
+                      {t.guides}
                       <ChevronDown
                         className="w-4 h-4 mt-0.5 transition-transform duration-200 group-hover:rotate-180"
                         aria-hidden="true"
@@ -300,7 +330,7 @@ export default function Navigation() {
                       to="/features"
                       className="inline-flex items-center gap-1 text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
                     >
-                      Features
+                      {t.features}
                       <ChevronDown
                         className="w-4 h-4 mt-0.5 transition-transform duration-200 group-hover:rotate-180"
                         aria-hidden="true"
@@ -325,8 +355,10 @@ export default function Navigation() {
                     to="/support"
                     className="text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
                   >
-                    Support
+                    {t.support}
                   </Link>
+                    </>
+                  )}
                 </div>
 
                 <a
@@ -335,13 +367,13 @@ export default function Navigation() {
                   rel="noopener noreferrer"
                   className="hidden lg:inline-flex items-center justify-center px-7 py-3 bg-white text-surface text-xl font-semibold rounded-full hover:bg-white/90 transition-all duration-300"
                 >
-                  Download
+                  {t.download}
                 </a>
 
                 <button
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                   className="lg:hidden p-2 text-white hover:text-white/70 transition-colors duration-300"
-                  aria-label="Toggle menu"
+                  aria-label={t.toggleMenu}
                   aria-expanded={isMobileMenuOpen}
                 >
                   {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -366,11 +398,19 @@ export default function Navigation() {
           style={{ top: 'calc(5rem + env(safe-area-inset-top, 0px) + var(--browser-top-inset, 0px))' }}
         >
           <div className="flex flex-col p-3 gap-2">
+            {localized ? (
+              localLinks.map((l) => (
+                <Link key={l.to} to={l.to} className={mobileLinkClass} onClick={closeMobileMenu}>
+                  {l.label}
+                </Link>
+              ))
+            ) : (
+              <>
             <Link to="/about/karol-billik" className={mobileLinkClass} onClick={closeMobileMenu}>
-              About Us
+              {t.aboutUs}
             </Link>
             <Link to="/blog" className={mobileLinkClass} onClick={closeMobileMenu}>
-              Blog
+              {t.blog}
             </Link>
 
             {/* Guides: collapsible group of topic anchors */}
@@ -381,7 +421,7 @@ export default function Navigation() {
                 aria-expanded={isMobileGuidesOpen}
                 aria-controls="mobile-guides"
               >
-                Guides
+                {t.guides}
                 <ChevronDown
                   className={`w-5 h-5 transition-transform duration-200 ${isMobileGuidesOpen ? 'rotate-180' : ''}`}
                   aria-hidden="true"
@@ -409,7 +449,7 @@ export default function Navigation() {
                 aria-expanded={isMobileFeaturesOpen}
                 aria-controls="mobile-features"
               >
-                Features
+                {t.features}
                 <ChevronDown
                   className={`w-5 h-5 transition-transform duration-200 ${isMobileFeaturesOpen ? 'rotate-180' : ''}`}
                   aria-hidden="true"
@@ -421,7 +461,7 @@ export default function Navigation() {
                     className="px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all text-lg font-medium"
                     onClick={closeMobileMenu}
                   >
-                    All features
+                    {t.allFeatures}
                   </Link>
                   {featureNav.map((f) => (
                     <Link
@@ -437,8 +477,10 @@ export default function Navigation() {
             </div>
 
             <Link to="/support" className={mobileLinkClass} onClick={closeMobileMenu}>
-              Support
+              {t.support}
             </Link>
+              </>
+            )}
 
             <div className="pt-2 mt-2 border-t border-surface-border">
               <a
@@ -448,7 +490,7 @@ export default function Navigation() {
                 className="flex items-center justify-center w-full px-8 py-3.5 bg-white text-surface text-xl font-semibold rounded-full transition-colors"
                 onClick={closeMobileMenu}
               >
-                Download
+                {t.download}
               </a>
             </div>
           </div>

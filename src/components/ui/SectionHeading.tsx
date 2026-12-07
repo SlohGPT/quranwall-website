@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Reveal from './Reveal';
+import { useRtl } from '../copyVars';
 
 interface SectionHeadingProps {
   eyebrow: string;
@@ -25,16 +26,17 @@ export default function SectionHeading({
   className = '',
 }: SectionHeadingProps) {
   const center = align === 'center';
+  const rtl = useRtl();
   return (
-    <Reveal className={`${center ? 'text-center mx-auto' : 'text-left'} ${className}`}>
+    <Reveal className={`${center ? 'text-center mx-auto' : rtl ? 'text-right' : 'text-left'} ${className}`}>
       <p
         className={`mb-5 flex items-center gap-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-brand ${
           center ? 'justify-center' : ''
         }`}
       >
-        <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-transparent to-brand/60" />
+        <span aria-hidden="true" className={`h-px w-8 ${rtl ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-transparent to-brand/60`} />
         {eyebrow}
-        {center && <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-brand/60" />}
+        {center && <span aria-hidden="true" className={`h-px w-8 ${rtl ? 'bg-gradient-to-r' : 'bg-gradient-to-l'} from-transparent to-brand/60`} />}
       </p>
       <h2 id={id} className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white">
         {title}

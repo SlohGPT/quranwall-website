@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import type { ShowcaseVerse } from '../../data/showcaseVerses';
 import { SHOWCASE_VERSES } from '../../data/showcaseVerses';
+import { useMockupEdition } from '../../i18n/verses';
 
 type Props = {
   size?: 'small' | 'medium';
@@ -49,7 +50,8 @@ function Crescent({ width, height }: { width: string; height: string }) {
  * The Home Screen widget as the app draws it: indigo card, a small gold crescent, ONE text of the ayah and its reference.
  * Width comes from the parent (medium is 2.13:1, small is square); text scales with it.
  */
-export default function QuranWidget({ size = 'medium', verse = SHOWCASE_VERSES[0], edition = 'translation', className = '' }: Props) {
+export default function QuranWidget({ size = 'medium', verse = SHOWCASE_VERSES[0], edition: editionProp = 'translation', className = '' }: Props) {
+  const edition = useMockupEdition(editionProp);
   const medium = size === 'medium';
   const arabic = edition === 'arabic';
   const len = verse.arabic.length;

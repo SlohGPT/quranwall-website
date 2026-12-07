@@ -1,6 +1,7 @@
 import { useInView } from '../../lib/inview';
 import { FILL, GOLD, GOLD2, NIGHT } from './primitives';
 import { PATHS, type IconName } from './icons';
+import { useRtl } from '../copyVars';
 
 /** The five beats of the how-to (same order as the HowTo schema), one icon each. */
 const STEPS: IconName[] = ['store', 'search', 'palette', 'setup', 'widget'];
@@ -13,8 +14,10 @@ const X = [32, 96, 160, 224, 288];
  */
 export default function StepDiagram({ className = '' }: { className?: string }) {
   const ref = useInView<HTMLDivElement>();
+  // Right-to-left pages read the five beats from the right: the figure is mirrored (it has no text).
+  const rtl = useRtl();
   return (
-    <div ref={ref} aria-hidden="true" className={className}>
+    <div ref={ref} aria-hidden="true" className={rtl ? `${className} -scale-x-100` : className}>
       <svg
         viewBox="0 0 320 64"
         width="320"
