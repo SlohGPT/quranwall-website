@@ -1,0 +1,101 @@
+{
+  "$note": "Text of the random Quran verse tool (src/pages/RandomAyah.tsx), English page and every translated page of routes.json page `random-verse`. Placeholders: {total} (6,236 in the language's number style), {shortMax}, {brand}, {name} (surah name; Arabic name on the Arabic page), {s} {a} (surah and ayah number), {ayahs} (ayahs in the surah), {edition} (the edition's name from site.json), {text} (the translation, or the Arabic on the Arabic page). Keys that start with $ are for the English page only and stay exactly as written in every language (check-i18n). `defaultAyah` is the prerendered ayah: never typed, written by `node scripts/i18n-verses.mjs fill` (English: `node scripts/quran-editions.mjs sync-default`). The Arabic page shows Arabic only: its {text} is the Arabic ayah and it has no translation line. `credit` must name the language's edition (site.json) and keep the Tanzil link; *x* is the title of a work.",
+  "meta": {
+    "title": "Ayat Al-Quran Random: Ayat Acak, Arab dan Artinya",
+    "description": "Dapatkan satu ayat acak dari seluruh {total} ayat Al-Quran, atau dari satu surah, dalam teks Arab dengan terjemahan Kemenag. Salin, bagikan, atau baca dalam konteksnya."
+  },
+  "crumbHome": "Beranda",
+  "crumb": "Ayat Al-Quran Random",
+  "schema": {
+    "name": "Generator Ayat Al-Quran Random",
+    "description": "Menampilkan satu ayat acak dari seluruh {total} ayat Al-Quran, atau dari satu surah pilihan, dalam teks Arab rasm Utsmani (Tanzil) dengan terjemahan Kemenag.",
+    "browserRequirements": "Memerlukan JavaScript"
+  },
+  "h1": "Ayat Al-Quran Random",
+  "intro": "Satu ayat sekali tampil, diambil secara acak dari seluruh {total} ayat Al-Quran atau dari surah pilihan Anda, dalam teks Arab rasm Utsmani dengan terjemahan Kemenag.",
+  "tool": {
+    "label": "Ayat acak",
+    "drawFrom": "Ambil dari",
+    "anySurah": "Semua surah (seluruh {total} ayat)",
+    "surahOption": "{n}. {name}, {ayahs} ayat",
+    "$surahOptionMeaning": "{n}. {name} ({meaning}), {ayahs} ayahs",
+    "shortOnly": "Hanya ayat pendek",
+    "surahLine": "Surah {name} · {s}:{a}",
+    "ayahLine": "ayat {a} dari {ayahs}",
+    "$ayahLineMeaning": "{meaning} · ayah {a} of {ayahs}",
+    "reference": "Al-Quran {s}:{a} ({edition})",
+    "liveRegion": "Surah {name}, ayat {a}",
+    "next": "Ayat baru",
+    "previous": "Sebelumnya",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "share": "Bagikan",
+    "context": "Baca dalam konteks",
+    "noShort": "Surah ini tidak memiliki ayat pendek, jadi ayat diambil dari seluruh surah.",
+    "shortFailed": "Daftar ayat pendek gagal dimuat, jadi ayat diambil dari semua ayat.",
+    "loadFailed": "Ayat gagal dimuat. Periksa koneksi Anda lalu tekan Ayat baru lagi.",
+    "copyFailed": "Penyalinan tidak berhasil di browser ini. Pilih teksnya lalu salin secara manual.",
+    "copyRef": "Al-Quran {s}:{a}, Surah {name} (Terjemahan: Kemenag; Arab: tanzil.net)",
+    "shareTitle": "Al-Quran {s}:{a}",
+    "shareText": "{text} (Al-Quran {s}:{a}, Kemenag)"
+  },
+  "credit": "Teks Arab: Tanzil Quran Text (Utsmani, versi 1.1) dari [[https://tanzil.net|tanzil.net]], Creative Commons Attribution 3.0, ditampilkan tanpa perubahan. Terjemahan: Kemenag, yaitu edisi yang ditampilkan QuranWall untuk bahasa Indonesia. Penomoran ayat: Hafs, {total} ayat.",
+  "what": {
+    "heading": "Apa yang dilakukan generator ini",
+    "text": "Generator ayat Al-Quran random ini memilih satu ayat secara acak dari seluruh {total} ayat Al-Quran dan menampilkannya dalam teks Arab rasm Utsmani dengan terjemahan Kemenag, nama surah, dan nomor ayatnya. Setiap ayat memiliki peluang yang sama. Anda dapat membatasi pilihan pada satu surah atau pada ayat-ayat pendek, kembali ke ayat sebelumnya, menyalinnya, membagikan tautannya, atau membukanya di quran.com untuk membaca ayat-ayat di sekitarnya. Generator berjalan di browser Anda, tanpa perlu mendaftar."
+  },
+  "install": {
+    "heading": "Simpan satu ayat di Layar Terkunci Anda",
+    "text": "Menemukan ayat yang ingin Anda lihat setiap kali mengangkat iPhone? {brand} menjadikan ayat pilihan Anda wallpaper Layar Terkunci, dalam teks Arab rasm Utsmani atau salah satu terjemahannya, dan widgetnya dapat menampilkan ayat baru setiap hari setelah Anda mengaktifkan putar otomatis.",
+    "line": "Dapat diunduh cuma-cuma."
+  },
+  "faqHeading": "Pertanyaan tentang generator ini",
+  "faq": [
+    {
+      "q": "Apakah setiap ayat punya peluang yang sama?",
+      "a": "Ya. Saat \"Semua surah\" dipilih, generator mengambil satu angka dari 1 sampai {total} dengan pembangkit angka acak kriptografis di browser Anda, lalu menampilkan ayat pada urutan itu, sehingga setiap ayat memiliki peluang yang sama, di surah mana pun ia berada. Generator tidak pernah menampilkan ayat yang sama dua kali berturut-turut dan tidak menyimpan catatan tentang apa yang Anda lihat."
+    },
+    {
+      "q": "Bisakah saya mendapat ayat acak dari satu surah saja?",
+      "a": "Bisa. Pilih satu surah dalam daftar, dan setiap kali Anda menekan Ayat baru, pilihan tetap berada di dalam surah itu. Aktifkan \"Hanya ayat pendek\" untuk membatasi pada ayat yang terjemahannya {shortMax} karakter atau kurang, yang lebih mudah dibaca sekilas. Beberapa surah tidak memiliki ayat pendek; generator akan memberitahukannya dan mengambil dari seluruh surah."
+    },
+    {
+      "q": "Terjemahan apa yang dipakai di sini?",
+      "a": "Teks bahasa Indonesianya adalah terjemahan Kemenag, edisi yang sama dengan yang ditampilkan aplikasi QuranWall untuk bahasa Indonesia. Tautan quran.com di bawah setiap ayat membukanya dalam konteks, dan di sana Anda dapat beralih ke terjemahan lain."
+    },
+    {
+      "q": "Dari mana teks Arabnya berasal?",
+      "a": "Teks Arabnya adalah teks Utsmani dari Tanzil Project (versi 1.1), ditampilkan persis seperti yang diterbitkan Tanzil dengan lisensi Creative Commons Attribution 3.0. Di setiap surah kecuali Al-Fatihah dan At-Taubah, ayat 1 diawali dengan basmalah, dan halaman ini menampilkan basmalah pada baris tersendiri di atas sisa ayatnya. Ayat dinomori menurut hitungan Hafs yang umum, yaitu {total} ayat."
+    },
+    {
+      "q": "Apakah ayat yang saya dapat membawa pesan khusus untuk saya?",
+      "a": "Pilihannya acak, dan halaman ini tidak mengklaim apa pun tentang makna suatu ayat bagi Anda. Untuk memahami sebuah ayat, bacalah bersama ayat-ayat di sekitarnya (tautan quran.com membuka seluruh surah), dan untuk pertanyaan tentang makna atau pengamalan, bertanyalah kepada ulama yang berkompeten."
+    },
+    {
+      "q": "Bolehkah saya menyalin atau membagikan ayatnya?",
+      "a": "Boleh. Salin menaruh teks Arab, terjemahan, dan nomor ayat ke papan klip Anda, dan Bagikan mengirim tautan yang membuka halaman ini pada ayat yang sama. Mohon sertakan nomor ayat dan nama terjemahannya saat Anda meneruskan teks ini."
+    },
+    {
+      "q": "Bagaimana cara menaruh ayat di Layar Terkunci iPhone saya?",
+      "a": "QuranWall, aplikasi iPhone kami, menjadikan ayat pilihan Anda wallpaper Layar Terkunci. Cari nomor ayatnya (misalnya 2:255) atau telusuri menurut surah, ketuk Jadikan Milikku, lalu aplikasi Pintasan dari Apple memasang wallpapernya. Ayat tampil dalam edisi yang Anda pilih di aplikasi: bahasa Arab atau satu terjemahan. QuranWall dapat dipasang di iOS 15.0 atau lebih baru; wallpaper dan widget Layar Terkunci memerlukan iOS 16 atau lebih baru."
+    }
+  ],
+  "more": {
+    "lead": "Selengkapnya tentang Layar Terkunci:",
+    "lockScreen": "cara menaruh ayat Al-Quran di Layar Terkunci iPhone",
+    "translit": "baris Latin di bawah teks Arab",
+    "features": "semua yang dapat dilakukan {brand}",
+    "comma": ",",
+    "and": "dan",
+    "end": "."
+  },
+  "defaultAyah": {
+    "$v": "13:28",
+    "key": "13:28",
+    "surah": "Ar-Ra'd",
+    "surahNameAr": "الرعد",
+    "arabic": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ",
+    "translation": "(yaitu) orang-orang yang beriman dan hati mereka menjadi tenteram dengan mengingat Allah. Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram",
+    "translationName": "Kemenag"
+  }
+}
