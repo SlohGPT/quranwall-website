@@ -266,3 +266,159 @@ Points 2 to 8 of "Still open after Wave B" stand. New or changed:
 4. Next pages per language, at the governor's pace: Ramadan pages ("write now" in the demand briefs), then guides.
 5. Helper worktrees left in place, both merged: `.claude/worktrees/agent-a0379e02f9bf6b1d6` and
    `.claude/worktrees/agent-ab022d1efad4b240b` (branches `worktree-agent-…`). They can be removed.
+
+## Wave D, after midnight (2026-12-08): the Quran wallpaper guide in five languages
+
+### What is live now
+The English guide `/blog/quran-wallpaper-iphone` has a twin in each of the five languages. Each one is written for
+its country and named with the words people type there (from the private demand briefs):
+
+| Language | Page | Headline |
+|---|---|---|
+| Arabic | `/ar/khalfiyat-ayat-quraniya` | خلفيات آيات قرآنية للآيفون: كيف تضعها وكيف تختارها |
+| French | `/fr/fond-ecran-islam` | Fond d'écran islam pour iPhone : un verset du Coran en fond d'écran |
+| German | `/de/islam-hintergrundbilder` | Islam Hintergrundbilder fürs iPhone: ein Koranvers als Hintergrundbild |
+| Turkish | `/tr/ayetli-duvar-kagitlari` | Ayetli Duvar Kağıtları: iPhone'da Kur'an Duvar Kağıdı Nasıl Yapılır? |
+| Indonesian | `/id/wallpaper-alquran` | Wallpaper Al-Quran untuk iPhone: Cara Memasang dan Memilihnya |
+
+The sitemap now has 40 pages (20 English, 4 per language). Merge on main: `dc1877a` (branch commits `555860d`, `0aae63d`, `6c5c383`, `0009dbe`, `c8f3541`).
+
+### Why this page, and the pace
+It is the guide closest to what the app does, every brief names a local word for it, and it needs no hadith, so the
+religious risk is low. It was built before midnight and merged after midnight, so it is the one translated page per
+language of 2026-12-08 (the governor's pace). No further translated page goes out on 2026-12-08.
+
+**It is also the last new language page for now (hub decision, 2026-12-07 late evening).** Karol asked the hub
+whether the languages were picked by who pays. The hub's read: the five languages are the right ones for QuranWall,
+but the site as a whole gets very little Google traffic yet, so more language pages cannot pay now; English pages
+that Google shows come first. The hub's orders: ship this guide, then fixes only. No new language pages, page types,
+translated posts or languages (ms, ur, bn stay untouched). Nothing live is removed, ever (Karol's rule). A language
+gets more pages only when the hub's monthly read shows it brings buyers. The numbers are in the hub
+(`seo-command-center/reports/who-pays/2026-12.md`), not in this public repo.
+
+### What was built
+- `src/data/i18n/<code>/pillar-quran-wallpaper.json` for ar, fr, de, tr, id (page type `pillar`, route id
+  `quran-wallpaper`, token `qw-web-pillar`). Parts: quick answer; Apple's way to set any picture as wallpaper (the
+  how-to block); what a verse wallpaper must get right; a short example ayah (94:6, filled by
+  `node scripts/ayah-data.mjs fill` from the app's edition of that language; Arabic page Arabic only); when an app is
+  better than a saved picture; the way with QuranWall; the install card.
+- **Left out on purpose** from the English guide: the US survey number, the links to English-only posts, the Ayatul
+  Kursi part (each language links to its own Ayatul Kursi page and its random verse tool instead), and the sentence
+  about wallpaper apps "listed as free" (a price word).
+- **Apple's button names** were copied the same day from Apple's own page "Change the wallpaper on iPhone" in each
+  language (`support.apple.com/<locale>/guide/iphone/iph3d267104/ios`): Settings, Wallpaper, Add New Wallpaper,
+  Photos, Add, Set as Wallpaper Pair, Customize Home Screen, and the name of Apple's iPhone guide.
+- **"More guides" row:** each language now has two guides, so `ui.json` got a `links` list (the name of each guide).
+  `check-i18n` wants the same keys in English, so `en/ui.json` has the list too; no English page prints it.
+- One Indonesian capital letter fixed on the Ayat Kursi page ("baris Latin", two places), as the second reader of
+  the tool texts had asked for the same word.
+
+### Found on the way: Apple's Turkish word for the Lock Screen
+Apple's Turkish pages say **"kilitli ekran"** (the wallpaper page and the guide's table of contents; "kilit ekranı"
+does not appear there). The Turkish site says **"kilit ekranı"** in 47 places, the home headline included. My note
+to the second reader of the tool texts called "Kilit Ekranı" Apple's word; that was wrong. Nothing was changed
+tonight: "kilit ekranı" is the everyday Turkish word, and the rule is to use the words people type. The new guide
+says once that Apple's menus call it "kilitli ekran". Open for Karol or the hub: keep the everyday word (my
+recommendation) or switch the Turkish site to Apple's word. The private briefs hold no data for either word.
+
+### Also in this merge: install bar, footer link and Arabic arrows (branch commits `0aae63d`, `6c5c383`)
+- **Install bar.** English guide and tool pages show a small install bar at the bottom on a phone, after the first
+  screen of scrolling. The translated guide and tool pages had none (the bar's words were English). Now
+  `StickyInstallBar` reads its three texts from `ui.json` (`installBar`: label, dismiss, tagline) and links to the
+  page's own App Store link (the country's store, the page's token with `-<code>`). `LocalPillar` and the translated
+  tool page place it. In Arabic the row runs right to left (close button right, badge left).
+- **Arrows in Arabic.** The fallback icon of a list row and the breadcrumb separator are arrows that point forward.
+  On `/ar` pages they now point left. The class is added only when the language is right-to-left, so the HTML of
+  every other page is the same as before.
+- Checked in headless Chrome at 390 wide: on the five guides and `/ar/ayat-al-kursi` the bar appears after scrolling,
+  with the language's texts and store link; on the tool pages it stays hidden while the page's own install part is on
+  screen (as in English); the English bar has the same texts and links as before; no console errors.
+- **Footer link.** The footer of every translated page now links to that language's wallpaper guide, under a short
+  name (`footer.quranWallpaper` in `ui.json`: the search word of the language). So each guide is linked from all
+  four pages of its language, not only from the Ayatul Kursi page. The English footer is unchanged.
+- **Arabic mobile menu looked at** (one screenshot at 390 wide): logo right, close button left, links right-aligned.
+  Nothing to fix. Still open on `/ar`: the fixed left/right positions of the hero phones and the mockup status bar.
+
+### The "fully localized" fix round (branch commits `0009dbe`, `c8f3541`)
+Karol set a standard tonight in the NoteWall session (his words, from the shared note): "Make sure everything will
+be in that language, really working, like everything must be there if we're trying to localize." The hub asked for
+one fix round on QuranWall. What was done:
+- **Apple's own badge per language.** French, German, Turkish and Indonesian pages now show Apple's own "Download on
+  the App Store" artwork in that language (white badge). The four files come unchanged from Apple's badge tool
+  (`toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/white/<locale>`, locales fr-fr, de-de,
+  tr-tr, id-id; Apple's older address `tools.applemediaservices.com` redirects there; each file's `<title>` names
+  its language: DE, FR, TR, ID, none says US-UK). Karol's own yes for the download, typed in the NoteWall session
+  that evening and passed on by the hub: "the CTA should be the SVG in that language. You can download it on some
+  [Apple] server and actually use that", and "make sure it will be like that on every project of ours that needs it".
+  The files sit in `public/badges/app-store/<code>.svg`. They are
+  not one width (at height 40: de and id 119.66, fr 126.52, tr 151.29), so `src/data/i18n/badges.json` holds each
+  width and `AppStoreButton` scales by height. The install bar uses the same file. **Arabic keeps Apple's English
+  badge** with its Arabic alt text: Apple has no Arabic artwork (its tool answers 404 for `ar-sa` on the v2 address
+  and hands out the US-UK file on the old one). Never redraw or edit a badge.
+- **Indonesian alt text** now reads as Apple's Indonesian badge does ("Download di App Store").
+- **German "Download"** in the top bar and the footer is now "Laden", the word on Apple's German badge.
+- **Breadcrumb label** for screen readers is translated (`nav.breadcrumb` in `ui.json`).
+- **Audit on the built pages** (every text and every alt, aria-label, title and placeholder that is the same on a
+  translated page and on its English twin; my copy of the NoteWall audit script, run on `dist`). After the fixes the
+  list holds only the items below.
+
+**Stays as it is, on purpose:**
+- Brand and product names: QuranWall, iPhone, iOS, App Store, the agency credit in the footer.
+- Arabic pages: Apple's English badge (no Arabic artwork exists).
+- Legal and support pages: English, linked with `hreflang="en"`.
+- The language list on the home page (each language's name and sample ayah in its own language: that is the point
+  of the list), translation names (Saheeh International, Hamidullah, Diyanet, Kemenag and so on), testimonial names.
+- Surah names in Latin letters ("Ash-Sharh 6", the tool's surah list) on the French, German, Turkish and Indonesian
+  pages, and the romanized line of Ayatul Kursi. Arabic pages show Arabic names. Local spellings per language are
+  an open small thing; not checked against what the app itself shows.
+- Words that are the same in both languages: French "Contact" and "Violet", German "Support", Indonesian "Font" and
+  "Surah", "Serif" and "Sans" (font names in the phone mockup).
+- German App Store card on the home page: the app's German listing name and category are English in the store
+  itself (an App Store listing matter, see the ASO part of this entry).
+- og:image (share picture) and the phone mockups' status bar.
+
+### English pages touched by Wave D
+`/blog/quran-wallpaper-iphone` gains the hreflang tags for its five twins. `en/ui.json` gains the unused `links`
+list, the `installBar` texts (the same three English strings the bar had in its code) and the unused
+`footer.quranWallpaper` and `nav.breadcrumb` names. English pages still load the US-UK badge at the same size. Normalised compare of the
+21 English HTML files against the build before the language work: 21 same, 0 differ.
+
+### How it was checked (40 routes)
+- `npm run typecheck` 0; `npm run build` 0 (`check-i18n`: 5 languages, 30 files, 0 warnings; `ayah-data`: 11 ayat
+  blocks OK); `node scripts/lint-facts.mjs --all` 0 and `--dist` 0; `npm run gates` 0 (0 FAIL, 4 WARN on old posts,
+  dedupe 0 candidates); `npm run test:engines` 0.
+- Each built guide: right `lang` and `dir`, own canonical, 7 hreflang values, one `h1`, Article, BreadcrumbList and
+  HowTo data, the country's App Store with the token `qw-web-pillar-<code>`, the Tanzil credit link, links only to
+  pages of its own language. The Ayatul Kursi pages now show the "more guides" row with the new guide.
+- Headless Chrome on the built site, 390 and 1280 wide: the five guides, the English guide and `/tr/ayetel-kursi`
+  hydrate, no sideways scroll, no console errors.
+- **Second read** by a fresh reader: French and German 0 findings; Arabic 1 ("والترجمة"), Turkish 1 ("kontrastı
+  yüksek" for a calque), Indonesian 1 (the meta title verb). All three applied. No wrong fact, no forbidden word.
+
+### Live on 2026-12-08 (merge `dc1877a`, pushed 00:02, Vercel success 00:03)
+- The five guide pages answer 200 with the right `lang` (Arabic with `dir="rtl"`), their own canonical and 7 hreflang
+  values; `/blog/quran-wallpaper-iphone` has the 7 hreflang values too. The live sitemap has 40 pages. The 15 older
+  translated pages, the English home, tool and Ayatul Kursi pages, `robots.txt` and `llms.txt` answer 200.
+- French, German, Turkish and Indonesian pages load their own badge file (each 200); Arabic and English load the
+  US-UK badge. `/de` shows "Laden", no "Download" button word.
+- The hub's live check, strict mode:
+  `python3 "/Users/carly/GITHUB REPOS/seo-command-center/tools/lang-live-check.py" quranwall.com <repo> --localized`
+  exit 0: 20 language pages in 5 languages, 0 fails, 0 pages that still show English (badge, badge alt, "Download").
+  Its "same as English" list holds only the sample ayah of each language in the home page's language list and the
+  romanized line of Ayatul Kursi (both on purpose).
+- IndexNow for all sitemap URLs: 200. One row for `dc1877a` added to the private change record.
+- The waiting post branch `claude/local-autopilot-20261207-p34-relanded` still merges cleanly into the new main (dry
+  merge in a scratch worktree, removed after).
+- Usage after this wave: Weekly · Fable 35 % (22 % after Wave C; other sessions ran the same night).
+
+### Still open after Wave D (nothing here blocks the site)
+1. **Language pages are frozen** by the hub's who-pays decision: fixes only, until the hub's monthly read opens a
+   language again. The scheduled SEO tasks were not changed; `docs/languages-handover.md` section 6 lists the prompt
+   changes for whoever edits them.
+2. **Turkish Lock Screen word**: "kilit ekranı" (site, everyday word) or Apple's "kilitli ekran". For Karol or the hub.
+3. Right-to-left details on `/ar`: fixed left/right positions of the hero phones, the mockup status bar.
+4. Surah names in local spelling per language (tool list, phone mockup); Organization and WebSite JSON-LD per
+   language; the Indonesian footnote rule before pages with many Indonesian ayahs; German edition name.
+5. ASO (hub's task): the German App Store listing name is still English.
+6. Two helper worktrees of this night are merged and can go when Karol agrees:
+   `.claude/worktrees/agent-a0379e02f9bf6b1d6` and `.claude/worktrees/agent-ab022d1efad4b240b`.
