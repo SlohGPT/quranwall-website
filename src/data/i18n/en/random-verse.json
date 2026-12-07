@@ -1,0 +1,101 @@
+{
+  "$note": "Text of the random Quran verse tool (src/pages/RandomAyah.tsx), English page and every translated page of routes.json page `random-verse`. Placeholders: {total} (6,236 in the language's number style), {shortMax}, {brand}, {name} (surah name; Arabic name on the Arabic page), {s} {a} (surah and ayah number), {ayahs} (ayahs in the surah), {edition} (the edition's name from site.json), {text} (the translation, or the Arabic on the Arabic page). Keys that start with $ are for the English page only and stay exactly as written in every language (check-i18n). `defaultAyah` is the prerendered ayah: never typed, written by `node scripts/i18n-verses.mjs fill` (English: `node scripts/quran-editions.mjs sync-default`). The Arabic page shows Arabic only: its {text} is the Arabic ayah and it has no translation line. `credit` must name the language's edition (site.json) and keep the Tanzil link; *x* is the title of a work.",
+  "meta": {
+    "title": "Random Quran Verse Generator: Random Ayah with Meaning",
+    "description": "Get a random ayah from all {total} verses of the Quran, or from one surah, in Uthmani Arabic with Pickthall's English translation. Copy it, share it or read it in context."
+  },
+  "crumbHome": "Home",
+  "crumb": "Random Quran Verse",
+  "schema": {
+    "name": "Random Quran Verse Generator",
+    "description": "Shows a random ayah from all {total} verses of the Quran, or from one chosen surah, in Uthmani Arabic (Tanzil) with Marmaduke Pickthall's 1930 English translation.",
+    "browserRequirements": "Requires JavaScript"
+  },
+  "h1": "Random Quran Verse Generator",
+  "intro": "One ayah at a time, drawn from all {total} verses of the Quran or from the surah you choose, in Uthmani Arabic with Pickthall's English translation.",
+  "tool": {
+    "label": "Random ayah",
+    "drawFrom": "Draw from",
+    "anySurah": "Any surah (all {total} ayahs)",
+    "surahOption": "{n}. {name}, {ayahs} ayahs",
+    "$surahOptionMeaning": "{n}. {name} ({meaning}), {ayahs} ayahs",
+    "shortOnly": "Short ayahs only",
+    "surahLine": "Surah {name} · {s}:{a}",
+    "ayahLine": "ayah {a} of {ayahs}",
+    "$ayahLineMeaning": "{meaning} · ayah {a} of {ayahs}",
+    "reference": "Quran {s}:{a} ({edition})",
+    "liveRegion": "Surah {name}, ayah {a}",
+    "next": "New ayah",
+    "previous": "Previous",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "context": "Read in context",
+    "noShort": "This surah has no short ayah, so the pick comes from the whole surah.",
+    "shortFailed": "The short-ayah list could not load, so the pick comes from every ayah.",
+    "loadFailed": "The ayah could not load. Check your connection and press New ayah again.",
+    "copyFailed": "Copy did not work in this browser. Select the text and copy it instead.",
+    "copyRef": "Quran {s}:{a}, Surah {name} (English: Pickthall; Arabic: tanzil.net)",
+    "shareTitle": "Quran {s}:{a}",
+    "shareText": "{text} (Quran {s}:{a}, Pickthall)"
+  },
+  "credit": "Arabic: Tanzil Quran Text (Uthmani, version 1.1) from [[https://tanzil.net|tanzil.net]], Creative Commons Attribution 3.0, shown unchanged. English: Marmaduke Pickthall, *The Meaning of the Glorious Koran* (1930), public domain. Ayah numbering: Hafs, {total} ayahs.",
+  "what": {
+    "heading": "What this generator does",
+    "text": "This random Quran verse generator picks one ayah at random from all {total} ayahs of the Quran and shows it in Uthmani Arabic with Marmaduke Pickthall's 1930 English translation, the surah's name and the reference. Every ayah has the same chance. You can keep the pick inside one surah or to short ayahs, go back to the previous ayah, copy it, share a link to it, or open it on quran.com to read the ayahs around it. It runs in your browser, with no sign-up."
+  },
+  "install": {
+    "heading": "Keep an ayah on your Lock Screen",
+    "text": "Found an ayah you want to see every time you pick up your iPhone? {brand} turns the ayah you choose into your Lock Screen wallpaper, in Uthmani Arabic or one of its translations, and its widget can bring a new ayah every day once you turn on auto-rotate.",
+    "line": "Free to download."
+  },
+  "faqHeading": "Questions about the generator",
+  "faq": [
+    {
+      "q": "Is every ayah equally likely?",
+      "a": "Yes. With \"Any surah\" selected, the generator draws one number from 1 to {total} with your browser's cryptographic random generator and shows the ayah at that position, so each ayah has the same chance, whichever surah it is in. It never shows the same ayah twice in a row, and it keeps no record of what you saw."
+    },
+    {
+      "q": "Can I get a random ayah from one surah?",
+      "a": "Yes. Choose a surah in the list and every press of New ayah stays inside it. Turn on \"Short ayahs only\" to keep to ayahs whose English runs to {shortMax} characters or fewer, which are easier to read at a glance. Some surahs have no short ayah; the generator then says so and draws from the whole surah."
+    },
+    {
+      "q": "Which translation is this, and why not Saheeh International?",
+      "a": "The English is Marmaduke Pickthall's The Meaning of the Glorious Koran, first published in 1930. Pickthall died in 1936, so his translation is in the public domain, and we can show all of it here. Saheeh International and most modern translations are under copyright. The quran.com link under each ayah opens it in context, where you can switch to other translations."
+    },
+    {
+      "q": "Where does the Arabic text come from?",
+      "a": "The Arabic is the Uthmani text of the Tanzil Project (version 1.1), shown exactly as Tanzil publishes it under a Creative Commons Attribution 3.0 licence. In every surah except Al-Fatihah and At-Tawbah, ayah 1 begins with the basmala, and the page shows the basmala as a separate line above the rest of the ayah. Ayahs are numbered as in the standard Hafs count of {total}."
+    },
+    {
+      "q": "Does the ayah I get carry a message meant for me?",
+      "a": "The pick is random and this page makes no claim about what an ayah means for you. To understand an ayah, read it with the ayahs around it (the quran.com link opens the whole surah) and, for questions of meaning or practice, ask a qualified scholar."
+    },
+    {
+      "q": "Can I copy or share the ayah?",
+      "a": "Yes. Copy puts the Arabic, the English and the reference on your clipboard, and Share sends a link that opens this page on the same ayah. Please keep the reference and the translator's name with the text when you pass it on."
+    },
+    {
+      "q": "How do I put an ayah on my iPhone Lock Screen?",
+      "a": "QuranWall, our iPhone app, turns an ayah you choose into your Lock Screen wallpaper. Search its reference (for example Al-Baqarah 255) or browse to it by surah, tap Make It Mine, and Apple's Shortcuts app sets the wallpaper. The ayah shows in the edition you pick in the app, Arabic or one translation, not the Pickthall text on this page. QuranWall installs on iOS 15.0 or later; the wallpaper and Lock Screen widgets need iOS 16 or later."
+    }
+  ],
+  "more": {
+    "lead": "More on the Lock Screen side:",
+    "lockScreen": "how to put a Quran verse on your iPhone Lock Screen",
+    "translit": "a romanized ayah under the Arabic",
+    "features": "everything {brand} does",
+    "comma": ",",
+    "and": "and",
+    "end": "."
+  },
+  "defaultAyah": {
+    "$v": "13:28",
+    "key": "13:28",
+    "surah": "Ar-Ra'd",
+    "surahNameAr": "الرعد",
+    "arabic": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ",
+    "translation": "Who have believed and whose hearts have rest in the remembrance of Allah. Verily in the remembrance of Allah do hearts find rest!",
+    "translationName": "Pickthall"
+  }
+}
