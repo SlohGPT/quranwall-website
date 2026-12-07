@@ -4,6 +4,7 @@ import Icon, { type IconName } from './visuals/icons';
 import { StatBlock, VerseCard, VerseQuote } from './visuals/blocks';
 import AppStoreButton from './AppStoreButton';
 import AppNudge from './AppNudge';
+import AyatBlock from './AyatBlock';
 import { APP_STORE_ID, CAMPAIGNS, appStoreUrl } from '../lib/app-store';
 import { headingIds } from '../lib/headings';
 import { leadItems, pickIcon } from '../lib/postIcons';
@@ -126,6 +127,8 @@ function textLength(section: BlogSection): number {
       return section.items.reduce((n, item) => n + item.length, 0);
     case 'verse':
       return section.text.length + section.reference.length;
+    case 'ayat':
+      return section.title.length + section.rows.reduce((n, row) => n + (row.transliteration?.length ?? 0) + (row.translation?.length ?? 0), 0);
     case 'cta':
       return section.title.length + section.description.length;
     default:
@@ -352,6 +355,9 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
 
             case 'verse':
               return bigFlex.has(i) ? <VerseCard section={section} /> : <VerseQuote section={section} />;
+
+            case 'ayat':
+              return <AyatBlock section={section} />;
 
             case 'cta':
               if (isPost) {

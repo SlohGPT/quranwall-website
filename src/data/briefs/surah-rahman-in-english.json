@@ -1,0 +1,43 @@
+{
+  "query": "surah rahman in english",
+  "page_types": [
+    "other",
+    "guide"
+  ],
+  "must_answer": [
+    "What does Surah Ar-Rahman say in English?",
+    "What does 'fabi ayyi ala i rabbikuma tukazziban' mean, and how often does it return?"
+  ],
+  "sub_questions": [
+    "what is surah rahman in english with arabic and transliteration",
+    "what does fabi ayyi ala i rabbikuma tukazziban mean in english",
+    "how many times is fabi ayyi ala i rabbikuma tukazziban repeated in surah rahman",
+    "who is you both in surah rahman",
+    "what did the jinn say when they heard surah rahman"
+  ],
+  "gap": "No page read treats 55:13 as a verse in its own right. This page gives the refrain first, in one named English translation, with the romanized line and the Arabic text above it, then the ayah numbers where it returns, counted by script from the text, who the two addressed are, the one graded hadith about the reply to it, and the whole surah below.",
+  "app_fact": "QuranWall shows one ayah at a time, in one edition at a time (Uthmani Arabic or a translation such as Saheeh International), with an optional romanized line. Search \"55:13\" and tap Make It Mine to keep the refrain on the Lock Screen. The wallpaper needs iOS 16 or later.",
+  "written": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://surahquran.com/surah-55-en.html",
+      "title": "Surah Ar-Rahman with English meaning (Sahih International)"
+    },
+    {
+      "url": "https://assabile.com/read-quran/surah-al-rahman-55",
+      "title": "Read Surat Al-Rahman with Tafsir and Translation"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ar-Rahman",
+      "title": "Ar-Rahman (Wikipedia)"
+    },
+    {
+      "url": "https://islamkazikr.com/fabi-ayyi-alaaai-rabbikuma-tukazziban-meaning/",
+      "title": "Fabi Ayyi Alaaa'i Rabbikuma Tukazziban Meaning in English & Urdu"
+    },
+    {
+      "url": "https://sunnah.com/tirmidhi:3291",
+      "title": "Jami` at-Tirmidhi 3291"
+    }
+  ]
+}

@@ -248,6 +248,7 @@ Secondary — trust and setup content that feeds the primary pages; read for ind
 - `/blog/quran-reading-plan-app-iphone`
 - `/blog/quran-transliteration-iphone-lock-screen` (p19, 2026-11-30)
 - `/blog/quran-wallpaper-iphone` (p16, 2026-12-05)
+- `/blog/ayatul-kursi` (p44, 2026-12-07; the first verse page, text from `src/data/appAyahs.json`)
 
 New pages join this list in the same commit that ships them.
 

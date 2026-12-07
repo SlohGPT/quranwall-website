@@ -4,7 +4,7 @@
     "description": "A Quran transliteration app iPhone setup that skips the reading app: turn on QuranWall's romanized line and keep one ayah readable aloud on your Lock Screen.",
     "date": "November 30, 2026",
     "datePublished": "2026-11-30",
-    "dateModified": "2026-12-05",
+    "dateModified": "2026-12-07",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/quran-transliteration-iphone-lock-screen-cover.jpg",
     "keywords": [
@@ -111,7 +111,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Start short. The Lock Screen has limited room, and QuranWall fits the whole block to the screen, so a long ayah with a romanized line under it is drawn smaller. A short ayah, or one you already hear often, gives you large, clear text and a line you can say in one breath. Here is one to start with:"
+      "text": "Start short. The Lock Screen has limited room, and QuranWall fits the whole block to the screen, so a long ayah with a romanized line under it is drawn smaller. A short ayah, or one you already hear often, gives you large, clear text and a line you can say in one breath. A long ayah such as [Ayatul Kursi, shown here with its transliteration](/blog/ayatul-kursi), can come later. Here is a short one to start with:"
     },
     {
       "type": "verse",
