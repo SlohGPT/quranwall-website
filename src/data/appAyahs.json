@@ -113,6 +113,13 @@
       "tr": "Onlar inanmışlar, kalbleri Allah'ı anmakla huzura kavuşmuştur. Dikkat edin, kalbler ancak Allah'ı anmakla huzura kavuşur",
       "id": "(yaitu) orang-orang yang beriman dan hati mereka menjadi tenteram dengan mengingat Allah. Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram"
     },
+    "16:128": {
+      "translit": "Innal laaha ma'al lazeenat taqaw wal lazeena hum muhsinoon",
+      "fr": "Certes, Allah est avec ceux qui [L'] ont craint avec piété et ceux qui sont bienfaisants",
+      "de": "Gewiß, Allah ist mit denjenigen, die gottesfürchtig sind und Gutes tun",
+      "tr": "Allah şüphesiz sakınanlarla ve iyilik yapanlarla beraberdir",
+      "id": "Sungguh, Allah beserta orang-orang yang bertakwa dan orang-orang yang berbuat kebaikan"
+    },
     "18:1": {
       "translit": "Alhamdu lillaahil lazeee anzala 'alaa 'abdihil kitaaba wa lam yaj'al lahoo 'iwajaa",
       "en": "[All] praise is [due] to Allah, who has sent down upon His Servant the Book and has not made therein any deviance"
@@ -639,7 +646,11 @@
     },
     "93:3": {
       "translit": "Ma wad da'aka rabbuka wa ma qalaa",
-      "en": "Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you]"
+      "en": "Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you]",
+      "fr": "Ton Seigneur ne t'a ni abandonné, ni détesté",
+      "de": "Dein Herr hat sich weder von dir verabschiedet noch haßt Er (dich)",
+      "tr": "Rabbin seni ne bıraktı ve ne de sana darıldı",
+      "id": "Tuhanmu tidak meninggalkan engkau (Muhammad) dan tidak (pula) membencimu"
     },
     "93:4": {
       "translit": "Walal-aakhiratu khairul laka minal-oola",
