@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "aboutUs": "À propos",
+    "blog": "Blog",
+    "guides": "Guides",
+    "features": "Fonctionnalités",
+    "allFeatures": "Toutes les fonctionnalités",
+    "support": "Assistance",
+    "download": "Télécharger",
+    "toggleMenu": "Ouvrir ou fermer le menu",
+    "howItWorks": "Comment ça marche",
+    "faq": "FAQ",
+    "ayatulKursi": "Ayat al-Kursi",
+    "randomVerse": "Verset du Coran au hasard"
+  },
+  "footer": {
+    "tagline": "Un verset du Coran sur l'écran verrouillé de votre iPhone.",
+    "aboutHeading": "À propos",
+    "resourcesHeading": "Ressources",
+    "companyHeading": "Société",
+    "aboutLabel": "Pied de page : À propos",
+    "resourcesLabel": "Pied de page : Ressources",
+    "companyLabel": "Pied de page : Société",
+    "guidesLabel": "Guides",
+    "startHere": "Commencer ici",
+    "features": "Fonctionnalités",
+    "download": "Télécharger",
+    "support": "Assistance",
+    "blog": "Blog",
+    "randomVerse": "Verset du Coran au hasard",
+    "ayatulKursi": "Ayat al-Kursi",
+    "howItWorks": "Comment ça marche",
+    "faq": "FAQ",
+    "aboutKarol": "À propos de Karol",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "eula": "CLUF",
+    "contact": "Contact",
+    "trademark": "Apple, le logo Apple, iPhone et App Store sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays et régions.",
+    "copyright": "© 2026 QuranWall. Fait avec amour pour Allah.",
+    "builtBy": "Conçu par",
+    "language": "Langue"
+  },
+  "appStoreButton": {
+    "alt": "Télécharger dans l'App Store"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "tip": "Tipp",
+  "important": "Wichtig",
+  "crumbHome": "Startseite",
+  "stepName": "Schritt {n}",
+  "updated": "Zuletzt aktualisiert am {date}",
+  "by": "Von Karol Billik",
+  "more": "Mehr von QuranWall",
+  "ayat": {
+    "source": "Koran {ref}. Arabisch: Tanzil Quran Text (Uthmani, Version 1.1) von",
+    "license": ", Creative Commons Attribution 3.0, unverändert wiedergegeben.",
+    "translation": " Übersetzung: {name}, im Wortlaut, den QuranWall zeigt.",
+    "translit": " Umschrift: so, wie QuranWall sie zeigt."
+  }
+}

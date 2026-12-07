@@ -27,7 +27,7 @@
       "name": "العربية",
       "dir": "rtl",
       "wordSplit": "space",
-      "status": "held"
+      "status": "live"
     },
     {
       "code": "fr",
@@ -38,7 +38,7 @@
       "name": "Français",
       "dir": "ltr",
       "wordSplit": "space",
-      "status": "held"
+      "status": "live"
     },
     {
       "code": "de",
@@ -49,7 +49,7 @@
       "name": "Deutsch",
       "dir": "ltr",
       "wordSplit": "space",
-      "status": "held"
+      "status": "live"
     },
     {
       "code": "tr",
@@ -60,7 +60,7 @@
       "name": "Türkçe",
       "dir": "ltr",
       "wordSplit": "space",
-      "status": "held"
+      "status": "live"
     },
     {
       "code": "id",
@@ -71,7 +71,7 @@
       "name": "Bahasa Indonesia",
       "dir": "ltr",
       "wordSplit": "space",
-      "status": "held"
+      "status": "live"
     }
   ]
 }

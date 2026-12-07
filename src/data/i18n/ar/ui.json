@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "aboutUs": "من نحن",
+    "blog": "المدونة",
+    "guides": "الأدلة",
+    "features": "المزايا",
+    "allFeatures": "كل المزايا",
+    "support": "الدعم",
+    "download": "تنزيل",
+    "toggleMenu": "فتح القائمة أو إغلاقها",
+    "howItWorks": "كيف يعمل",
+    "faq": "الأسئلة الشائعة",
+    "ayatulKursi": "آية الكرسي",
+    "randomVerse": "آية عشوائية من القرآن"
+  },
+  "footer": {
+    "tagline": "آية من القرآن الكريم على شاشة القفل في iPhone.",
+    "aboutHeading": "حول",
+    "resourcesHeading": "المصادر",
+    "companyHeading": "الشركة",
+    "aboutLabel": "التذييل: حول",
+    "resourcesLabel": "التذييل: المصادر",
+    "companyLabel": "التذييل: الشركة",
+    "guidesLabel": "الأدلة",
+    "startHere": "ابدأ من هنا",
+    "features": "المزايا",
+    "download": "تنزيل",
+    "support": "الدعم",
+    "blog": "المدونة",
+    "randomVerse": "آية عشوائية من القرآن",
+    "ayatulKursi": "آية الكرسي",
+    "howItWorks": "كيف يعمل",
+    "faq": "الأسئلة الشائعة",
+    "aboutKarol": "عن كارول",
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الاستخدام",
+    "eula": "اتفاقية الترخيص",
+    "contact": "تواصل معنا",
+    "trademark": "Apple وشعار Apple و iPhone و App Store علامات تجارية لشركة Apple Inc.، مسجلة في الولايات المتحدة وبلدان ومناطق أخرى.",
+    "copyright": "© 2026 QuranWall. صُنع حبًّا في الله.",
+    "builtBy": "من تطوير",
+    "language": "اللغة"
+  },
+  "appStoreButton": {
+    "alt": "تنزيل من App Store"
+  }
+}

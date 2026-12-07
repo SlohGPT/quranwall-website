@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "aboutUs": "Über uns",
+    "blog": "Blog",
+    "guides": "Ratgeber",
+    "features": "Funktionen",
+    "allFeatures": "Alle Funktionen",
+    "support": "Support",
+    "download": "Laden",
+    "toggleMenu": "Menü öffnen oder schließen",
+    "howItWorks": "So funktioniert's",
+    "faq": "FAQ",
+    "ayatulKursi": "Ayatul Kursi",
+    "randomVerse": "Zufälliger Koranvers"
+  },
+  "footer": {
+    "tagline": "Eine Aya aus dem Koran auf dem Sperrbildschirm deines iPhones.",
+    "aboutHeading": "Über",
+    "resourcesHeading": "Ressourcen",
+    "companyHeading": "Unternehmen",
+    "aboutLabel": "Fußzeile: Über",
+    "resourcesLabel": "Fußzeile: Ressourcen",
+    "companyLabel": "Fußzeile: Unternehmen",
+    "guidesLabel": "Ratgeber",
+    "startHere": "Hier starten",
+    "features": "Funktionen",
+    "download": "Laden",
+    "support": "Support",
+    "blog": "Blog",
+    "randomVerse": "Zufälliger Koranvers",
+    "ayatulKursi": "Ayatul Kursi",
+    "howItWorks": "So funktioniert's",
+    "faq": "FAQ",
+    "aboutKarol": "Über Karol",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "eula": "EULA",
+    "contact": "Kontakt",
+    "trademark": "Apple, das Apple-Logo, iPhone und App Store sind Marken von Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind.",
+    "copyright": "© 2026 QuranWall. Mit Liebe zu Allah gemacht.",
+    "builtBy": "Entwickelt von",
+    "language": "Sprache"
+  },
+  "appStoreButton": {
+    "alt": "Laden im App Store"
+  }
+}

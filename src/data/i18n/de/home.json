@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "title": "QuranWall: Koranvers auf dem iPhone-Sperrbildschirm",
+    "description": "Wähle eine beliebige Aya aus dem Koran und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, auf Arabisch oder in einer Übersetzung, 10 Sprachen. Dazu das Widget für den Home-Bildschirm. Keine Werbung.",
+    "ogImageAlt": "QuranWall: Koranvers auf dem iPhone-Sperrbildschirm"
+  },
+  "schema": {
+    "howToName": "So kommt ein Koranvers auf den iPhone-Sperrbildschirm",
+    "howToDescription": "Wähle in QuranWall eine Aya und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, dann füge das Widget hinzu.",
+    "howToTool": "iPhone mit iOS {minIOS} oder neuer",
+    "appDescription": "QuranWall ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild des Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt, auf Arabisch oder in einer Übersetzung, 10 Sprachen."
+  },
+  "whatIs": {
+    "heading": "Was ist QuranWall?",
+    "text": "{brand} (im App Store: {storeName}) ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild deines Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt. Durchsuche alle 114 Suren nach Sure, Aya oder Stichwort und lies die Aya auf Arabisch in Uthmani-Schrift oder in einer Übersetzung, insgesamt 10 Sprachen. Die App zeigt keine Werbung, und der Korantext funktioniert offline."
+  },
+  "hero": {
+    "trusted": "{downloads} Gläubige vertrauen darauf",
+    "titleLine1": "Der Koran",
+    "titleLine2": "auf deinem Sperrbildschirm",
+    "sub": "Mit QuranWall wählst du eine beliebige Aya, tippst auf „Zu meinem machen“, und sie wird zum Hintergrundbild deines iPhone-Sperrbildschirms. Ändere sie, wann immer du willst.",
+    "cta": "Los geht's",
+    "chips": [
+      "Sperrbildschirm + Widget",
+      "10 Sprachen",
+      "Alle 114 Suren"
+    ],
+    "steps": [
+      "Aya wählen",
+      "„Zu meinem machen“ tippen",
+      "Auf den Sperrbildschirm"
+    ],
+    "stepsReduced": "Aya wählen, „Zu meinem machen“ tippen",
+    "stageLabel": "QuranWall-Beispiel: der Bildschirm „Zu meinem machen“ der App und ein iPhone-Sperrbildschirm, der die gewählte Aya auf Arabisch oder in einer Übersetzung zeigt"
+  },
+  "socialProof": {
+    "label": "QuranWall in Zahlen",
+    "stats": [
+      {
+        "label": "Erste Nutzer fühlen sich Allah näher",
+        "suffix": " %"
+      },
+      {
+        "label": "Gläubige nutzen QuranWall",
+        "suffix": "+"
+      },
+      {
+        "label": "Suren, alle durchsuchbar",
+        "suffix": ""
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Funktionen",
+    "titleLine1": "Gemacht für den Bildschirm,",
+    "titleLine2": "den du am meisten siehst",
+    "lock": {
+      "title": "Der Koran auf deinem Sperrbildschirm",
+      "description": "Die Aya, die du wählst, als Hintergrundbild deines iPhone-Sperrbildschirms: dein eigenes Koran-Hintergrundbild.",
+      "artLabel": "Der obere Teil eines iPhone-Sperrbildschirms mit der Uhr und {reference} in der Übersetzung {edition}"
+    },
+    "widget": {
+      "title": "Ein Widget für den Home-Bildschirm",
+      "description": "Füge das Widget zu deinem Home-Bildschirm oder Sperrbildschirm hinzu.",
+      "artLabel": "Das QuranWall-Widget auf einem iPhone-Home-Bildschirm, in mittlerer und kleiner Größe, jeweils mit einer Aya und ihrer Quellenangabe"
+    },
+    "languages": {
+      "title": "Zehn Sprachen",
+      "description": "Lies auf Arabisch oder in einer Übersetzung: 10 Sprachen.",
+      "listLabel": "Die zehn Sprachen der App: Arabisch und neun Übersetzungssprachen",
+      "uthmani": "Uthmani",
+      "names": [
+        "Arabisch",
+        "Englisch",
+        "Französisch",
+        "Deutsch",
+        "Türkisch",
+        "Indonesisch",
+        "Malaiisch",
+        "Urdu",
+        "Bengalisch",
+        "Persisch"
+      ]
+    },
+    "search": {
+      "title": "Alle 114 Suren, durchsuchbar",
+      "description": "Durchsuche alle 114 Suren nach Sure, Aya oder Stichwort.",
+      "artLabel": "Das Suchfeld des QuranWall-Bildschirms „Wähle deine Aya“, mit Treffern, die je eine Quellenangabe und einen Text zeigen: {reference1} und {reference2}"
+    },
+    "customise": {
+      "title": "Dein Hintergrund, deine Schrift, deine Farben",
+      "description": "Wähle einen schlichten weißen oder grauen Hintergrund, eines von 15 islamischen Bildern oder dein eigenes Foto, dann Schrift, Farben, Größe und Ausrichtung.",
+      "artLabel": "Vorschau eines Sperrbildschirms mit {reference} in der Übersetzung {edition}, mit einem Beispiel für Hintergrund, Schrift und Farbe",
+      "background": "Hintergrund",
+      "font": "Schrift",
+      "colour": "Farbe",
+      "backgroundOption": "Hintergrund: {name}",
+      "fontOption": "Schrift: {name}",
+      "colourOption": "Beispiel-Textfarbe {number}",
+      "backgrounds": [
+        "Dunkel",
+        "Grün",
+        "Violett",
+        "Dein Foto"
+      ],
+      "fonts": [
+        "Serif",
+        "Sans"
+      ],
+      "sample": "Aa"
+    },
+    "offline": {
+      "title": "Keine Werbung. Offline stöbern.",
+      "description": "QuranWall zeigt keine Werbung. Stöbere und suche offline in allen 114 Suren.",
+      "artLabel": "Flugmodus an und WLAN aus, während ein QuranWall-Widget weiter eine Aya zeigt, dazu ein Hinweis „Keine Werbung“",
+      "noAds": "Keine Werbung",
+      "airplaneMode": "Flugmodus",
+      "wifi": "WLAN",
+      "off": "Aus"
+    }
+  },
+  "how": {
+    "eyebrow": "So funktioniert's",
+    "title": "Vom App Store",
+    "muted": "auf deinen Sperrbildschirm",
+    "intro": "Das passiert in der App, Bildschirm für Bildschirm.",
+    "listLabel": "So funktioniert QuranWall, Schritt für Schritt",
+    "editionLanguage": "Deutsch",
+    "steps": [
+      {
+        "title": "QuranWall laden",
+        "description": "Lade QuranWall im App Store. Beim ersten Mal führt dich die App durch das Hinzufügen des QuranWall-Kurzbefehls zu Apples Kurzbefehle-App. Das machst du nur einmal.",
+        "label": "Eine Illustration der App-Store-Seite von QuranWall, auf der die App {storeName} heißt"
+      },
+      {
+        "title": "Wähle deine Aya",
+        "description": "Durchsuche alle 114 Suren nach Sure, Aya oder Stichwort und lies sie dann auf Arabisch oder in einer Übersetzung.",
+        "label": "Der QuranWall-Bildschirm „Wähle deine Aya“ mit geöffnetem Tab „Suchen“ und ausgewählter Stelle {reference}"
+      },
+      {
+        "title": "Mach sie zu deiner",
+        "description": "Bearbeite den Text, wähle Schrift und Farbe, prüfe die Vorschau und tippe dann auf „Zu meinem machen“.",
+        "label": "Der Prüfbildschirm von QuranWall mit dem Aya-Text, den Stiloptionen und der Taste „Zu meinem machen“"
+      },
+      {
+        "title": "Sie ist auf deinem Sperrbildschirm",
+        "description": "Die Kurzbefehle-App setzt sie als Hintergrundbild deines Sperrbildschirms und bringt dich zurück zu QuranWall. Ändere sie, wann immer du willst.",
+        "label": "Ein iPhone-Sperrbildschirm, der unter der Uhr Koran {key} auf {language} zeigt"
+      }
+    ],
+    "widget": {
+      "eyebrow": "Danach",
+      "title": "Füge das Widget hinzu",
+      "text": "Füge das QuranWall-Widget zu deinem Home-Bildschirm oder Sperrbildschirm hinzu. Es zeigt deine Aya, und mit automatischem Wechsel bringt es jeden Tag, alle 8 Stunden oder jede Stunde eine neue: dein Koranvers des Tages, immer im Blick.",
+      "label": "Das QuranWall-Widget auf einem Home-Bildschirm, in mittlerer und kleiner Größe, jeweils mit einer Aya aus dem Koran und ihrer Quellenangabe"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Stimmen",
+    "title": "Geliebt von Gläubigen",
+    "muted": "überall",
+    "quoteOpen": "„",
+    "quoteClose": "“",
+    "items": [
+      {
+        "quote": "QuranWall hat meine Morgenroutine verändert. Statt Social Media zu öffnen, beginne ich mit dem Koran.",
+        "author": "Aisha M.",
+        "role": "Eines der ersten Mitglieder der Warteliste"
+      },
+      {
+        "quote": "Als vielbeschäftigte Mutter brauchte ich etwas Einfaches. Jedes Mal, wenn ich aufs Handy schaue, werde ich an Allahs Versprechen erinnert.",
+        "author": "Fatima K.",
+        "role": "Eines der ersten Mitglieder der Warteliste"
+      },
+      {
+        "quote": "Ich habe viele islamische Apps ausprobiert, aber diese ist anders. Sie holt mich dort ab, wo ich bin: auf meinem Sperrbildschirm.",
+        "author": "Yusuf L.",
+        "role": "Eines der ersten Mitglieder der Warteliste"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Häufige Fragen",
+    "items": [
+      {
+        "question": "Was ist QuranWall?",
+        "answer": "QuranWall ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild deines Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt, auf Arabisch oder in einer Übersetzung. Sie lässt sich ab iOS 15.0 installieren; das Hintergrundbild und das Sperrbildschirm-Widget brauchen iOS 16 oder neuer."
+      },
+      {
+        "question": "Wie funktioniert QuranWall?",
+        "answer": "Durchsuche alle 114 Suren und wähle eine Aya, auf Arabisch in Uthmani-Schrift oder in einer Übersetzung (10 Sprachen). Bearbeite den Text, wähle Schrift und Farbe und tippe dann auf „Zu meinem machen“. Die Kurzbefehle-App setzt sie als Hintergrundbild deines Sperrbildschirms und bringt dich zurück zu QuranWall. Beim ersten Mal führt dich die App durch das Hinzufügen des QuranWall-Kurzbefehls zu Apples Kurzbefehle-App. Das Widget zeigt deine Aya auf dem Home-Bildschirm oder Sperrbildschirm. Für den Hintergrund nimmst du eine Vorlage oder dein eigenes Foto."
+      },
+      {
+        "question": "Auf welchen iPhones läuft QuranWall?",
+        "answer": "QuranWall lässt sich auf iPhones mit iOS 15.0 oder neuer installieren. Das Sperrbildschirm-Hintergrundbild und das Sperrbildschirm-Widget brauchen iOS 16 oder neuer; unter iOS 15 hast du das Home-Bildschirm-Widget und den Koran in der App."
+      },
+      {
+        "question": "Zeigt QuranWall Werbung oder braucht es Internet?",
+        "answer": "QuranWall zeigt keine Werbung. Der Korantext funktioniert offline: Stöbern, Suche und das Widget brauchen keine Verbindung. Die Rezitation einer Aya zum ersten Mal abzuspielen braucht Internet."
+      },
+      {
+        "question": "Wechselt das Hintergrundbild von selbst?",
+        "answer": "Nein. Dein Sperrbildschirm behält die gewählte Aya, bis du in QuranWall eine andere wählst; das geht mit wenigen Tipps. Das Widget kann von selbst wechseln: Schalte den automatischen Wechsel ein, und es zeigt jeden Tag, alle 8 Stunden oder jede Stunde eine neue Aya."
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Mehr erfahren",
+    "title": "Bevor du lädst",
+    "items": [
+      {
+        "anchor": "Alles, was QuranWall kann",
+        "body": "Das Sperrbildschirm-Hintergrundbild, das Home-Bildschirm-Widget, Text in 10 Sprachen und wie du das Aussehen anpasst."
+      },
+      {
+        "anchor": "So kommt ein Koranvers auf den iPhone-Sperrbildschirm",
+        "body": "Eine Anleitung, wie eine Aya auf den Bildschirm kommt, den du am meisten siehst."
+      },
+      {
+        "anchor": "Die beste islamische Sperrbildschirm-App fürs iPhone",
+        "body": "Eine Rangliste der Apps, die islamische Inhalte auf deinen Sperrbildschirm bringen."
+      },
+      {
+        "anchor": "Die beste muslimische App fürs iPhone 2026",
+        "body": "Eine ehrliche Rangliste muslimischer Apps und wofür jede gut ist."
+      }
+    ]
+  },
+  "finalCta": {
+    "titleLine1": "Beginne jeden Tag",
+    "titleLine2": "mit einer Aya",
+    "sub": "Wähle eine Aya für deinen Sperrbildschirm und sieh sie jedes Mal, wenn du dein iPhone in die Hand nimmst.",
+    "join": "Schließ dich {downloads} Gläubigen an",
+    "iconAlt": "App-Symbol von QuranWall"
+  },
+  "app": {
+    "lockDate": "Freitag, 20. Juni",
+    "storeCategory": "Lifestyle",
+    "get": "Laden",
+    "chooseTitle": "Wähle deine Aya",
+    "tabs": [
+      "Erkunden",
+      "Suchen",
+      "Schreiben"
+    ],
+    "searchPlaceholder": "Aya oder Stelle suchen (z. B. „Barmherzigkeit“, „Al-Baqarah 255“)",
+    "language": "Sprache",
+    "cancel": "Abbrechen",
+    "editAyahText": "Aya-Text bearbeiten",
+    "makeItMine": "Zu meinem machen",
+    "editionArabic": "Arabisch — Uthmani"
+  },
+  "verses": [
+    {
+      "$v": "94:6",
+      "key": "94:6",
+      "surah": "Ash-Sharh",
+      "surahNameAr": "الشرح",
+      "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation": "gewiß, mit der Erschwernis ist Erleichterung",
+      "translationName": "Bubenheim und Elyas"
+    },
+    {
+      "$v": "93:5",
+      "key": "93:5",
+      "surah": "Ad-Duhaa",
+      "surahNameAr": "الضحى",
+      "arabic": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+      "translation": "Und dein Herr wird dir wahrlich geben, und dann wirst du zufrieden sein",
+      "translationName": "Bubenheim und Elyas"
+    },
+    {
+      "$v": "3:139",
+      "key": "3:139",
+      "surah": "Ali 'Imran",
+      "surahNameAr": "آل عمران",
+      "arabic": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+      "translation": "Und werdet nicht schwach noch seid traurig, wo ihr doch die Oberhand haben werdet, wenn ihr gläubig seid",
+      "translationName": "Bubenheim und Elyas"
+    },
+    {
+      "$v": "55:13",
+      "key": "55:13",
+      "surah": "Ar-Rahman",
+      "surahNameAr": "الرحمن",
+      "arabic": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "translation": "Welche der Wohltaten eures Herrn wollt ihr beide denn leugnen",
+      "translationName": "Bubenheim und Elyas"
+    },
+    {
+      "$v": "93:3",
+      "key": "93:3",
+      "surah": "Ad-Duhaa",
+      "surahNameAr": "الضحى",
+      "arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+      "translation": "Dein Herr hat sich weder von dir verabschiedet noch haßt Er (dich)",
+      "translationName": "Bubenheim und Elyas"
+    }
+  ]
+}

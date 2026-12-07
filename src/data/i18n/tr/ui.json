@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "aboutUs": "Hakkımızda",
+    "blog": "Blog",
+    "guides": "Rehberler",
+    "features": "Özellikler",
+    "allFeatures": "Tüm özellikler",
+    "support": "Destek",
+    "download": "İndir",
+    "toggleMenu": "Menüyü aç veya kapat",
+    "howItWorks": "Nasıl çalışır",
+    "faq": "SSS",
+    "ayatulKursi": "Ayetel Kürsi",
+    "randomVerse": "Rastgele ayet"
+  },
+  "footer": {
+    "tagline": "iPhone kilit ekranınızda bir Kur'an ayeti.",
+    "aboutHeading": "Hakkında",
+    "resourcesHeading": "Kaynaklar",
+    "companyHeading": "Şirket",
+    "aboutLabel": "Alt bilgi: Hakkında",
+    "resourcesLabel": "Alt bilgi: Kaynaklar",
+    "companyLabel": "Alt bilgi: Şirket",
+    "guidesLabel": "Rehberler",
+    "startHere": "Buradan başlayın",
+    "features": "Özellikler",
+    "download": "İndir",
+    "support": "Destek",
+    "blog": "Blog",
+    "randomVerse": "Rastgele ayet",
+    "ayatulKursi": "Ayetel Kürsi",
+    "howItWorks": "Nasıl çalışır",
+    "faq": "SSS",
+    "aboutKarol": "Karol hakkında",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Koşulları",
+    "eula": "EULA",
+    "contact": "İletişim",
+    "trademark": "Apple, Apple logosu, iPhone ve App Store, Apple Inc.'in ABD'de ve diğer ülke ve bölgelerde tescilli ticari markalarıdır.",
+    "copyright": "© 2026 QuranWall. Allah sevgisiyle yapıldı.",
+    "builtBy": "Yapan:",
+    "language": "Dil"
+  },
+  "appStoreButton": {
+    "alt": "App Store'dan indirin"
+  }
+}

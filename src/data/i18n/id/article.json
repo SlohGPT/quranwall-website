@@ -1,0 +1,15 @@
+{
+  "tip": "Tips",
+  "important": "Penting",
+  "crumbHome": "Beranda",
+  "stepName": "Langkah {n}",
+  "updated": "Terakhir diperbarui {date}",
+  "by": "Oleh Karol Billik",
+  "more": "Lainnya dari QuranWall",
+  "ayat": {
+    "source": "Al-Quran {ref}. Teks Arab: Tanzil Quran Text (Utsmani, versi 1.1) dari",
+    "license": ", Creative Commons Attribution 3.0, ditampilkan tanpa perubahan.",
+    "translation": " Terjemahan: {name}, sesuai teks yang ditampilkan QuranWall.",
+    "translit": " Baris Latin: sebagaimana ditampilkan QuranWall."
+  }
+}

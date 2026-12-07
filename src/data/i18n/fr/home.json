@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "title": "QuranWall : un verset du Coran sur l'écran verrouillé de l'iPhone",
+    "description": "Choisissez n'importe quel verset du Coran et faites-en le fond d'écran de l'écran verrouillé de votre iPhone, en arabe ou en traduction, 10 langues. Ajoutez le widget à l'écran d'accueil. Sans publicité.",
+    "ogImageAlt": "QuranWall : un verset du Coran sur l'écran verrouillé de l'iPhone"
+  },
+  "schema": {
+    "howToName": "Comment mettre un verset du Coran sur l'écran verrouillé de l'iPhone",
+    "howToDescription": "Choisissez un verset dans QuranWall et faites-en le fond d'écran de l'écran verrouillé de votre iPhone, puis ajoutez le widget.",
+    "howToTool": "iPhone sous iOS {minIOS} ou version ultérieure",
+    "appDescription": "QuranWall est une app iPhone qui affiche un verset du Coran sur le fond d'écran de l'écran verrouillé et dans un widget de l'écran d'accueil, en arabe ou en traduction, 10 langues."
+  },
+  "whatIs": {
+    "heading": "Qu'est-ce que QuranWall ?",
+    "text": "{brand} (sur l'App Store : {storeName}) est une app iPhone qui affiche un verset du Coran sur le fond d'écran de votre écran verrouillé et dans un widget de l'écran d'accueil. Cherchez dans les 114 sourates par sourate, verset ou mot-clé, et lisez le verset en arabe (graphie othmanienne) ou en traduction, 10 langues en tout. L'app n'affiche aucune publicité, et le texte du Coran fonctionne hors ligne."
+  },
+  "hero": {
+    "trusted": "{downloads} croyants lui font confiance",
+    "titleLine1": "Le Coran",
+    "titleLine2": "sur votre écran verrouillé",
+    "sub": "Avec QuranWall, choisissez un verset, touchez L'adopter, et il devient le fond d'écran de l'écran verrouillé de votre iPhone. Changez-le quand vous voulez.",
+    "cta": "Commencer",
+    "chips": [
+      "Écran verrouillé + widget",
+      "10 langues",
+      "Les 114 sourates"
+    ],
+    "steps": [
+      "Choisissez un verset",
+      "Touchez L'adopter",
+      "Mettez-le sur l'écran verrouillé"
+    ],
+    "stepsReduced": "Choisissez un verset, touchez L'adopter",
+    "stageLabel": "Exemple QuranWall : l'écran L'adopter de l'app et un écran verrouillé d'iPhone qui affiche le verset choisi en arabe ou en traduction"
+  },
+  "socialProof": {
+    "label": "QuranWall en chiffres",
+    "stats": [
+      {
+        "label": "Des premiers utilisateurs se sentent plus proches d'Allah",
+        "suffix": " %"
+      },
+      {
+        "label": "Croyants qui utilisent QuranWall",
+        "suffix": "+"
+      },
+      {
+        "label": "Sourates, toutes consultables",
+        "suffix": ""
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Fonctionnalités",
+    "titleLine1": "Conçue pour l'écran",
+    "titleLine2": "que vous voyez le plus",
+    "lock": {
+      "title": "Le Coran sur votre écran verrouillé",
+      "description": "Le verset que vous choisissez devient le fond d'écran de votre iPhone : votre propre fond d'écran Coran.",
+      "artLabel": "Le haut d'un écran verrouillé d'iPhone avec l'heure et {reference} dans la traduction {edition}"
+    },
+    "widget": {
+      "title": "Un widget pour l'écran d'accueil",
+      "description": "Ajoutez le widget à votre écran d'accueil ou à votre écran verrouillé.",
+      "artLabel": "Le widget QuranWall sur l'écran d'accueil d'un iPhone, en taille moyenne et petite, chacun avec un verset et sa référence"
+    },
+    "languages": {
+      "title": "Dix langues",
+      "description": "Lisez-le en arabe ou en traduction : 10 langues.",
+      "listLabel": "Les dix langues de l'app : l'arabe et neuf langues de traduction",
+      "uthmani": "Othmani",
+      "names": [
+        "Arabe",
+        "Anglais",
+        "Français",
+        "Allemand",
+        "Turc",
+        "Indonésien",
+        "Malais",
+        "Ourdou",
+        "Bengali",
+        "Persan"
+      ]
+    },
+    "search": {
+      "title": "Les 114 sourates, avec recherche",
+      "description": "Cherchez dans les 114 sourates par sourate, verset ou mot-clé.",
+      "artLabel": "Le champ de recherche de l'écran Choisissez votre verset de QuranWall, avec des résultats qui affichent chacun une référence et un texte : {reference1} et {reference2}"
+    },
+    "customise": {
+      "title": "Votre fond, votre police, vos couleurs",
+      "description": "Choisissez un fond uni blanc ou gris, l'une des 15 images islamiques ou votre propre photo, puis réglez la police, les couleurs, la taille et l'alignement.",
+      "artLabel": "Aperçu d'un écran verrouillé qui affiche {reference} dans la traduction {edition}, avec un exemple de fond, de police et de couleur",
+      "background": "Fond",
+      "font": "Police",
+      "colour": "Couleur",
+      "backgroundOption": "Fond : {name}",
+      "fontOption": "Police : {name}",
+      "colourOption": "Exemple de couleur de texte {number}",
+      "backgrounds": [
+        "Sombre",
+        "Vert",
+        "Violet",
+        "Votre photo"
+      ],
+      "fonts": [
+        "Serif",
+        "Sans"
+      ],
+      "sample": "Aa"
+    },
+    "offline": {
+      "title": "Sans publicité. Lecture hors ligne.",
+      "description": "QuranWall n'affiche aucune publicité. Parcourez les 114 sourates et faites vos recherches hors ligne.",
+      "artLabel": "Mode Avion activé et Wi-Fi coupé, avec un widget QuranWall qui affiche toujours un verset, et un badge Sans publicité",
+      "noAds": "Sans publicité",
+      "airplaneMode": "Mode Avion",
+      "wifi": "Wi-Fi",
+      "off": "Non"
+    }
+  },
+  "how": {
+    "eyebrow": "Comment ça marche",
+    "title": "De l'App Store",
+    "muted": "à votre écran verrouillé",
+    "intro": "Voici ce qui se passe dans l'app, écran par écran.",
+    "listLabel": "Le fonctionnement de QuranWall, étape par étape",
+    "editionLanguage": "français",
+    "steps": [
+      {
+        "title": "Obtenez QuranWall",
+        "description": "Obtenez QuranWall sur l'App Store. La première fois, l'app vous guide pour ajouter le raccourci QuranWall à l'app Raccourcis d'Apple. Vous le faites une seule fois.",
+        "label": "Une illustration de la page App Store de QuranWall, où l'app s'appelle {storeName}"
+      },
+      {
+        "title": "Choisissez votre verset",
+        "description": "Cherchez dans les 114 sourates par sourate, verset ou mot-clé, puis lisez-le en arabe ou en traduction.",
+        "label": "L'écran « Choisissez votre verset » de QuranWall, onglet Rechercher ouvert et {reference} sélectionné"
+      },
+      {
+        "title": "Faites-en le vôtre",
+        "description": "Modifiez le texte, choisissez une police et une couleur, vérifiez l'aperçu, puis touchez L'adopter.",
+        "label": "L'écran de vérification de QuranWall avec le texte du verset, les options de style et le bouton L'adopter"
+      },
+      {
+        "title": "Il est sur votre écran verrouillé",
+        "description": "L'app Raccourcis en fait le fond d'écran de votre écran verrouillé et vous ramène dans QuranWall. Changez-le quand vous voulez.",
+        "label": "Un écran verrouillé d'iPhone qui affiche Coran {key} en {language} sous l'heure"
+      }
+    ],
+    "widget": {
+      "eyebrow": "Ensuite",
+      "title": "Ajoutez le widget",
+      "text": "Ajoutez le widget QuranWall à votre écran d'accueil ou à votre écran verrouillé. Il affiche votre verset et, avec la rotation automatique, il en apporte un nouveau chaque jour, toutes les 8 heures ou toutes les heures : votre verset du jour, toujours sous les yeux.",
+      "label": "Le widget QuranWall sur un écran d'accueil, en taille moyenne et petite, chacun avec un verset du Coran et sa référence"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Témoignages",
+    "title": "Aimée des croyants",
+    "muted": "partout",
+    "quoteOpen": "« ",
+    "quoteClose": " »",
+    "items": [
+      {
+        "quote": "QuranWall a transformé ma routine du matin. Au lieu d'ouvrir les réseaux sociaux, je commence par le Coran.",
+        "author": "Aisha M.",
+        "role": "Parmi les premiers inscrits"
+      },
+      {
+        "quote": "Maman très occupée, j'avais besoin de quelque chose de simple. Chaque fois que je regarde mon téléphone, je me rappelle les promesses d'Allah.",
+        "author": "Fatima K.",
+        "role": "Parmi les premiers inscrits"
+      },
+      {
+        "quote": "J'ai essayé beaucoup d'apps islamiques, mais celle-ci est différente. Elle vient à moi là où je suis, sur mon écran verrouillé.",
+        "author": "Yusuf L.",
+        "role": "Parmi les premiers inscrits"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Qu'est-ce que QuranWall ?",
+        "answer": "QuranWall est une app iPhone qui affiche un verset du Coran sur le fond d'écran de votre écran verrouillé et dans un widget de l'écran d'accueil, en arabe ou en traduction. Elle s'installe sous iOS 15.0 ou version ultérieure ; le fond d'écran et le widget de l'écran verrouillé demandent iOS 16 ou version ultérieure."
+      },
+      {
+        "question": "Comment fonctionne QuranWall ?",
+        "answer": "Cherchez dans les 114 sourates et choisissez un verset, en arabe (graphie othmanienne) ou en traduction (10 langues). Modifiez le texte, choisissez une police et une couleur, puis touchez L'adopter. L'app Raccourcis en fait le fond d'écran de votre écran verrouillé et vous ramène dans QuranWall. La première fois, l'app vous guide pour ajouter le raccourci QuranWall à l'app Raccourcis d'Apple. Le widget affiche votre verset sur l'écran d'accueil ou l'écran verrouillé. Pour le fond, prenez un modèle ou votre propre photo."
+      },
+      {
+        "question": "Sur quels iPhone QuranWall fonctionne-t-il ?",
+        "answer": "QuranWall s'installe sur les iPhone sous iOS 15.0 ou version ultérieure. Le fond d'écran et le widget de l'écran verrouillé demandent iOS 16 ou version ultérieure ; sous iOS 15, vous avez le widget de l'écran d'accueil et le Coran dans l'app."
+      },
+      {
+        "question": "QuranWall affiche-t-il des publicités ou a-t-il besoin d'Internet ?",
+        "answer": "QuranWall n'affiche aucune publicité. Le texte du Coran fonctionne hors ligne : la lecture, la recherche et le widget n'ont pas besoin de connexion. Écouter la récitation d'un verset pour la première fois demande Internet."
+      },
+      {
+        "question": "Le fond d'écran change-t-il tout seul ?",
+        "answer": "Non. Votre écran verrouillé garde le verset choisi jusqu'à ce que vous en choisissiez un autre dans QuranWall, en quelques touches. Le widget, lui, peut changer tout seul : activez la rotation automatique et il affiche un nouveau verset chaque jour, toutes les 8 heures ou toutes les heures."
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "En savoir plus",
+    "title": "Avant de télécharger",
+    "items": [
+      {
+        "anchor": "Tout ce que fait QuranWall",
+        "body": "Le fond d'écran de l'écran verrouillé, le widget de l'écran d'accueil, le texte en 10 langues et les réglages d'apparence."
+      },
+      {
+        "anchor": "Comment mettre un verset du Coran sur l'écran verrouillé de l'iPhone",
+        "body": "Un guide pour avoir un verset sur l'écran que vous voyez le plus."
+      },
+      {
+        "anchor": "La meilleure app islamique d'écran verrouillé pour iPhone",
+        "body": "Un classement des apps qui mettent du contenu islamique sur votre écran verrouillé."
+      },
+      {
+        "anchor": "La meilleure app musulmane pour iPhone en 2026",
+        "body": "Un classement honnête des apps musulmanes, et à quoi sert chacune."
+      }
+    ]
+  },
+  "finalCta": {
+    "titleLine1": "Commencez chaque jour",
+    "titleLine2": "par un verset",
+    "sub": "Choisissez un verset pour votre écran verrouillé et voyez-le chaque fois que vous prenez votre téléphone.",
+    "join": "Rejoignez {downloads} croyants",
+    "iconAlt": "Icône de l'app QuranWall"
+  },
+  "app": {
+    "lockDate": "Vendredi 20 juin",
+    "storeCategory": "Style de vie",
+    "get": "Obtenir",
+    "chooseTitle": "Choisissez votre verset",
+    "tabs": [
+      "Explorer",
+      "Rechercher",
+      "Écrire"
+    ],
+    "searchPlaceholder": "Cherchez un verset ou une référence (ex. « miséricorde », « Al-Baqarah 255 »)",
+    "language": "Langue",
+    "cancel": "Annuler",
+    "editAyahText": "Modifier le texte du verset",
+    "makeItMine": "L'adopter",
+    "editionArabic": "Arabe — Othmani"
+  },
+  "verses": [
+    {
+      "$v": "94:6",
+      "key": "94:6",
+      "surah": "Ash-Sharh",
+      "surahNameAr": "الشرح",
+      "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation": "A côté de la difficulté est, certes, une facilité",
+      "translationName": "Hamidullah"
+    },
+    {
+      "$v": "93:5",
+      "key": "93:5",
+      "surah": "Ad-Duhaa",
+      "surahNameAr": "الضحى",
+      "arabic": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+      "translation": "Ton Seigneur t'accordera certes [Ses faveurs], et alors tu seras satisfait",
+      "translationName": "Hamidullah"
+    },
+    {
+      "$v": "3:139",
+      "key": "3:139",
+      "surah": "Ali 'Imran",
+      "surahNameAr": "آل عمران",
+      "arabic": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+      "translation": "Ne vous laissez pas battre, ne vous affligez pas alors que vous êtes les supérieurs, si vous êtes de vrais croyants",
+      "translationName": "Hamidullah"
+    },
+    {
+      "$v": "55:13",
+      "key": "55:13",
+      "surah": "Ar-Rahman",
+      "surahNameAr": "الرحمن",
+      "arabic": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "translation": "Lequel donc des bienfaits de votre Seigneur nierez-vous",
+      "translationName": "Hamidullah"
+    },
+    {
+      "$v": "93:3",
+      "key": "93:3",
+      "surah": "Ad-Duhaa",
+      "surahNameAr": "الضحى",
+      "arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+      "translation": "Ton Seigneur ne t'a ni abandonné, ni détesté",
+      "translationName": "Hamidullah"
+    }
+  ]
+}

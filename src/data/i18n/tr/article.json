@@ -1,0 +1,15 @@
+{
+  "tip": "İpucu",
+  "important": "Önemli",
+  "crumbHome": "Ana sayfa",
+  "stepName": "{n}. adım",
+  "updated": "Son güncelleme: {date}",
+  "by": "Yazan: Karol Billik",
+  "more": "QuranWall'dan daha fazlası",
+  "ayat": {
+    "source": "Kur'an {ref}. Arapça metin: Tanzil Quran Text (Osmani hat, sürüm 1.1), kaynak:",
+    "license": ", Creative Commons Attribution 3.0, değiştirilmeden gösterilmiştir.",
+    "translation": " Meal: {name}, QuranWall'un gösterdiği haliyle.",
+    "translit": " Okunuş satırı: QuranWall'un gösterdiği haliyle."
+  }
+}
