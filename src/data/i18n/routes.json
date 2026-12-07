@@ -1,0 +1,18 @@
+{
+  "_note": "Which pages exist in which language, and at which URL. One entry per page: `paths` holds the full path per language code (English at the root, every other language under its prefix from languages.json, ASCII slugs only, built from the words people in that language type). A page is live in a language when the language is `live` in languages.json, the page has a path for it, the page is not `held`, and the language is not in the page's `heldLangs`. Held twins are not routed, not prerendered, not in the sitemap and not linked. `type` picks the template (src/pages/Localized.tsx). `ct` is the page's App Store campaign token (the language code is added as a suffix). `lastmod` is the sitemap date of the translated twins (optional `lastmodByLang` per language). Read by src/i18n/routes.ts and scripts/i18n-lib.mjs. Standing rule (Karol, 2026-12-07): a page that is live in a language is never removed, unrouted or held again; a weak page is fixed.",
+  "pages": {
+    "home": {
+      "type": "home",
+      "ct": "qw-web-home",
+      "lastmod": "2026-12-08",
+      "paths": {
+        "en": "/",
+        "ar": "/ar",
+        "fr": "/fr",
+        "de": "/de",
+        "tr": "/tr",
+        "id": "/id"
+      }
+    }
+  }
+}

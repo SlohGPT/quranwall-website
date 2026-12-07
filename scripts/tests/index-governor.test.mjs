@@ -85,8 +85,9 @@ function fakeGoogle({ indexed = new Set(), status = 200, tokenOk = true, calls =
 }
 
 const noSleep = async () => {};
+// languagesFile: a file that does not exist = a site with one language (the repo's own list is never read here)
 const runSite = (site, extra = {}, deps = {}) =>
-  gov.run({ dist: site.dist, config: site.config, gscDir: site.gscDir, now: NOW, ...extra }, { sleep: noSleep, keyPath: site.keyPath, backoffMs: 0, ...deps });
+  gov.run({ dist: site.dist, config: site.config, gscDir: site.gscDir, now: NOW, languagesFile: join(site.root, 'no-languages.json'), ...extra }, { sleep: noSleep, keyPath: site.keyPath, backoffMs: 0, ...deps });
 const readOut = (site) => JSON.parse(readFileSync(join(site.gscDir, 'governor.json'), 'utf8'));
 const readState = (site) => JSON.parse(readFileSync(join(site.gscDir, 'governor-state.json'), 'utf8'));
 const urlOf = (slug) => `https://example.test/blog/${slug}`;
@@ -582,13 +583,20 @@ test('parseArgs accepts the documented flags and rejects the rest', () => {
   assert.ok(gov.parseArgs(['--now', 'yesterday']).error);
   assert.ok(gov.parseArgs(['--live', 'x.test']).error);
   assert.ok(gov.parseArgs(['--live', 'https://x.test', '--dist', 'd']).error);
-  assert.equal(gov.VERSION, '1.0.0');
+  assert.equal(gov.VERSION, '1.1.0');
+  const l = gov.parseArgs(['--languages', '--languages-file', 'x.json']);
+  assert.equal(l.opts.languages, true);
+  assert.equal(l.opts.languagesFile, 'x.json');
+  assert.equal(gov.parseArgs(['--languages-file=y.json']).opts.languagesFile, 'y.json');
+  assert.equal(gov.parseArgs([]).opts.languages, false);
+  assert.ok(gov.parseArgs(['--languages-file']).error);
+  assert.ok(gov.parseArgs(['--languages=yes']).error);
 });
 
-test('CLI: --version prints 1.0.0; bad usage exits 64 with usage on stderr', () => {
+test('CLI: --version prints 1.1.0; bad usage exits 64 with usage on stderr', () => {
   const v = spawnSync(process.execPath, [SCRIPT, '--version'], { encoding: 'utf8' });
   assert.equal(v.status, 0);
-  assert.equal(v.stdout.trim(), '1.0.0');
+  assert.equal(v.stdout.trim(), '1.1.0');
   const bad = spawnSync(process.execPath, [SCRIPT, '--nope'], { encoding: 'utf8' });
   assert.equal(bad.status, 64);
   assert.equal(bad.stdout, '');
@@ -608,4 +616,322 @@ test('CLI: stdout is exactly one line with only the tier and allowed count', () 
   assert.match(r.stderr, /warning/);
   assert.doesNotMatch(r.stderr, /\d+%|\brate\b/);
   assert.equal(existsSync(join(site.gscDir, 'governor.json')), true);
+});
+
+// ---------------------------------------------------------------- preview (--now without --gsc-dir)
+
+test('--now without --gsc-dir is a preview: the real files are read, nothing is written', async () => {
+  const site = olderSite(4);
+  const indexed = new Set(['w0', 'w1', 'w2', 'w3'].map(urlOf));
+  const none = join(site.root, 'no-languages.json');
+  // the default gsc dir is the parent of the config's private_dir, here site.gscDir; it does not exist yet
+  const preview = (extra = {}, deps = {}) =>
+    gov.run({ dist: site.dist, config: site.config, now: NOW, languagesFile: none, ...extra }, { sleep: noSleep, keyPath: site.keyPath, backoffMs: 0, ...deps });
+  let r = await preview({}, { fetch: fakeGoogle({ indexed }) });
+  assert.equal(r.preview, true);
+  assert.equal(r.tier, 'normal');
+  assert.equal(existsSync(site.gscDir), false);
+
+  // a real run writes the three files
+  r = await runSite(site, {}, { fetch: fakeGoogle({ indexed }) });
+  assert.equal(r.preview, false);
+  const files = ['index-cache.json', 'governor-state.json', 'governor.json'];
+  const snapshot = () => files.map((f) => readFileSync(join(site.gscDir, f), 'utf8'));
+  const before = snapshot();
+
+  // a preview on a later day reads the real cache and state (fresh verdicts: no API call) and leaves every file as it was
+  const calls = [];
+  r = await preview({ now: gov.addDays(NOW, 1) }, { fetch: fakeGoogle({ indexed, calls }) });
+  assert.equal(r.preview, true);
+  assert.equal(r.tier, 'normal');
+  assert.equal(calls.length, 0);
+  assert.deepEqual(snapshot(), before);
+  // stale verdicts are read again in a preview, but still not written
+  r = await preview({ now: gov.addDays(NOW, 5) }, { fetch: fakeGoogle({ indexed: new Set(), calls }) });
+  assert.ok(calls.length > 0);
+  assert.equal(r.tier, 'hold');
+  assert.deepEqual(snapshot(), before);
+  // without --now nothing is a preview
+  assert.equal((await gov.run({ dist: site.dist, config: site.config, languagesFile: none }, { sleep: noSleep, keyPath: site.keyPath, backoffMs: 0, fetch: fakeGoogle({ indexed }) })).preview, false);
+});
+
+test('CLI: a preview says so in one stderr line and keeps stdout to one line', () => {
+  const site = olderSite(5);
+  const env = { ...process.env, GOOGLE_APPLICATION_CREDENTIALS: '/nonexistent/key.json' };
+  const args = [SCRIPT, '--dist', site.dist, '--config', site.config, '--now', NOW, '--languages-file', join(site.root, 'none.json')];
+  const p = spawnSync(process.execPath, args, { encoding: 'utf8', env });
+  assert.equal(p.status, 0);
+  assert.match(p.stdout, /^governor: tier=young allowed=\d+\n$/);
+  assert.equal(p.stderr.split('\n').filter((l) => l.startsWith('governor: preview')).length, 1);
+  assert.equal(existsSync(site.gscDir), false);
+  const real = spawnSync(process.execPath, [...args, '--gsc-dir', site.gscDir], { encoding: 'utf8', env });
+  assert.equal(real.stdout, p.stdout);
+  assert.doesNotMatch(real.stderr, /preview/);
+  assert.equal(existsSync(join(site.gscDir, 'governor.json')), true);
+});
+
+// ---------------------------------------------------------------- languages
+
+const langUrl = (code, slug) => `https://example.test/${code}/blog/${slug}`;
+const langPostHtml = (code, slug, date) => postHtml(slug, date).replace(`https://example.test/blog/${slug}`, langUrl(code, slug));
+const LANG = (code) => ({ code, path: `/${code}`, hreflang: code, htmlLang: code, wordSplit: 'space' });
+
+/** olderSite(4) plus translated posts and a languages file. langPosts: { es: [{slug, ageDays}] } */
+function makeLangSite(langPosts, { codes = ['es', 'de', 'fr'], translations, english = 4 } = {}) {
+  const site = olderSite(english);
+  for (const [code, posts] of Object.entries(langPosts)) {
+    mkdirSync(join(site.dist, code, 'blog'), { recursive: true });
+    writeFileSync(join(site.dist, code, 'blog', 'index.html'), `<html><head><link rel="canonical" href="https://example.test/${code}/blog"/></head></html>`);
+    for (const p of posts) {
+      mkdirSync(join(site.dist, code, 'blog', p.slug), { recursive: true });
+      writeFileSync(join(site.dist, code, 'blog', p.slug, 'index.html'), langPostHtml(code, p.slug, ago(p.ageDays)));
+    }
+  }
+  site.langs = join(site.root, 'languages.json');
+  writeFileSync(site.langs, JSON.stringify({ defaultLang: 'en', ...(translations ? { translations } : {}), languages: [{ code: 'en', path: '' }, ...codes.map(LANG)] }));
+  return site;
+}
+const EN_INDEXED = ['w0', 'w1', 'w2', 'w3'].map(urlOf);
+const esWindow = [{ slug: 'viejo', ageDays: 150 }, { slug: 'a', ageDays: 8 }, { slug: 'b', ageDays: 10 }, { slug: 'c', ageDays: 12 }];
+const runLang = (site, extra = {}, deps = {}) => runSite(site, { languagesFile: site.langs, ...extra }, deps);
+const strip = (out) => {
+  const { generated, languages, ...rest } = out;
+  return rest;
+};
+
+test('languages: the default-language verdict is the same with translated posts in the dist', async () => {
+  const indexed = new Set(EN_INDEXED);
+  const plain = olderSite(4);
+  const rPlain = await runSite(plain, {}, { fetch: fakeGoogle({ indexed }) });
+  // a Spanish post published today, three unindexed ones in the window: none of it counts for English
+  const site = makeLangSite({ es: [...esWindow, { slug: 'hoy', ageDays: 0 }] });
+  const calls = [];
+  const r = await runLang(site, {}, { fetch: fakeGoogle({ indexed, calls }) });
+  assert.deepEqual([r.tier, r.allowed, r.warnings], [rPlain.tier, rPlain.allowed, rPlain.warnings]);
+  assert.equal(r.tier, 'normal');
+  assert.equal(r.allowed, 1);
+  const a = strip(readOut(plain));
+  const b = strip(readOut(site));
+  assert.deepEqual({ ...b, source: '' }, { ...a, source: '' });
+  assert.equal(readOut(site).postsToday, 0);
+  assert.deepEqual(readOut(plain).languages, {});
+  // without --languages no translated post goes to the URL Inspection API
+  assert.deepEqual(calls.sort(), [...EN_INDEXED].sort());
+  // and the languages are judged from the cache: Spanish has unread posts, the others have none
+  const langs = readOut(site).languages;
+  assert.deepEqual(Object.keys(langs), ['es', 'de', 'fr']);
+  assert.deepEqual([langs.es.tier, langs.es.allowed, langs.es.reason], ['young', 0, 'young: not read this run (run with --languages)']);
+  assert.deepEqual([langs.de.tier, langs.de.allowed], ['new', 1]);
+  // nothing is remembered for a language that was not read, the English state is the same
+  assert.deepEqual(readState(site), readState(plain));
+});
+
+test('languages: --languages reads the translated posts and gives each language its own tier', async () => {
+  const site = makeLangSite({
+    es: esWindow, // old first post, 3 of 3 window posts indexed: normal
+    fr: [{ slug: 'vieux', ageDays: 150 }, { slug: 'a', ageDays: 8 }, { slug: 'b', ageDays: 10 }, { slug: 'c', ageDays: 12 }], // 1 of 3: hold
+    it: [{ slug: 'nuovo', ageDays: 9 }], // first post under 6 weeks: young
+  }, { codes: ['es', 'de', 'fr', 'it'] });
+  const indexed = new Set([...EN_INDEXED, ...['a', 'b', 'c'].map((s) => langUrl('es', s)), langUrl('fr', 'a')]);
+  const calls = [];
+  const r = await runLang(site, { languages: true }, { fetch: fakeGoogle({ indexed, calls }) });
+  assert.deepEqual([r.tier, r.allowed], ['normal', 1]);
+  assert.deepEqual(r.languages.map((l) => [l.code, l.tier, l.allowed]), [['es', 'normal', 1], ['de', 'new', 1], ['fr', 'hold', 0], ['it', 'young', 1]]);
+  // only window posts are inspected, per language
+  assert.deepEqual(calls.filter((u) => u.includes('/es/')).sort(), ['a', 'b', 'c'].map((s) => langUrl('es', s)));
+  assert.equal(calls.filter((u) => u.includes('/it/')).length, 1);
+  const out = readOut(site);
+  assert.equal(out.languages.es.rate, 1);
+  assert.deepEqual(out.languages.es.window, { from: ago(28), to: ago(4), posts: 3, indexed: 3, widened: false });
+  assert.equal(out.languages.es.posts, 4);
+  assert.equal(out.languages.es.firstPost, ago(150));
+  assert.equal(out.languages.fr.reason, 'rate below 50%');
+  assert.deepEqual(out.languages.fr.unindexed, [langUrl('fr', 'b'), langUrl('fr', 'c')]);
+  assert.equal(out.languages.de.reason, 'no posts in this language yet');
+  assert.equal(out.languages.it.reason, 'young: first post is under 6 weeks old');
+  // the language states live under "languages"; a language without posts has none
+  const state = readState(site);
+  assert.deepEqual(Object.keys(state.languages).sort(), ['es', 'fr', 'it']);
+  assert.equal(state.languages.it.youngSince, NOW);
+  assert.equal(state.languages.it.youngCause, 'age');
+  assert.equal(state.languages.es.youngSince, undefined);
+  assert.equal(state.youngSince, undefined);
+  // the next plain run finds fresh verdicts in the cache and gives the same language verdicts without a call
+  calls.length = 0;
+  const again = await runLang(site, {}, { fetch: fakeGoogle({ indexed, calls }) });
+  assert.equal(calls.length, 0);
+  assert.deepEqual(again.languages.map((l) => [l.code, l.tier, l.allowed]), [['es', 'normal', 1], ['de', 'new', 1], ['fr', 'hold', 0], ['it', 'young', 1]]);
+  // --all-posts reads every translated post too
+  calls.length = 0;
+  await runLang(site, { allPosts: true, now: gov.addDays(NOW, 4) }, { fetch: fakeGoogle({ indexed, calls }) });
+  assert.ok(calls.includes(langUrl('es', 'viejo')));
+});
+
+test('languages: per-language and all-languages day limits, in the order of the languages file', async () => {
+  // three languages with no posts, at most two translated posts a day in all
+  let site = makeLangSite({}, { translations: { maxPerDayPerLanguage: 1, maxPerDayAllLanguages: 2 } });
+  let r = await runLang(site, { languages: true }, { fetch: fakeGoogle({ indexed: new Set(EN_INDEXED) }) });
+  assert.deepEqual(r.languages.map((l) => [l.code, l.tier, l.allowed]), [['es', 'new', 1], ['de', 'new', 1], ['fr', 'new', 0]]);
+  assert.equal(readOut(site).languages.fr.limitedBy, 'all-languages');
+  assert.equal(readOut(site).languages.es.limitedBy, undefined);
+  assert.equal(readState(site).languages, undefined);
+
+  // a Spanish post went out today: Spanish is done for the day and one of the two shared slots is used
+  site = makeLangSite({ es: [{ slug: 'hoy', ageDays: 0 }, { slug: 'viejo', ageDays: 150 }] }, { translations: { maxPerDayPerLanguage: 1, maxPerDayAllLanguages: 2 } });
+  r = await runLang(site, { languages: true }, { fetch: fakeGoogle({ indexed: new Set(EN_INDEXED) }) });
+  assert.deepEqual(r.languages.map((l) => [l.code, l.allowed]), [['es', 0], ['de', 1], ['fr', 0]]);
+  assert.equal(readOut(site).languages.es.postsToday, 1);
+
+  // defaults: one per language, as many in all as there are other languages
+  site = makeLangSite({});
+  r = await runLang(site, { languages: true }, { fetch: fakeGoogle({ indexed: new Set(EN_INDEXED) }) });
+  assert.deepEqual(r.languages.map((l) => l.allowed), [1, 1, 1]);
+
+  // a new language may start with maxPerDayPerLanguage posts
+  site = makeLangSite({}, { translations: { maxPerDayPerLanguage: 2, maxPerDayAllLanguages: 5 } });
+  r = await runLang(site, { languages: true }, { fetch: fakeGoogle({ indexed: new Set(EN_INDEXED) }) });
+  assert.deepEqual(r.languages.map((l) => l.allowed), [2, 2, 1]);
+
+  // the per-language limit caps a tier that would allow more (fast: 2 a day)
+  const posts = [{ url: langUrl('es', 'a'), published: ago(100) }, ...['b', 'c', 'd'].map((s, i) => ({ url: langUrl('es', s), published: ago(30 + i) })), ...['e', 'f', 'g'].map((s, i) => ({ url: langUrl('es', s), published: ago(10 + i) }))];
+  const cache = { urls: Object.fromEntries(posts.map((p) => [p.url, { verdict: 'PASS', checkedAt: NOW }])) };
+  const impressions = new Map(posts.map((p) => [p.url, 5]));
+  const verdict = (perLanguage) => gov.languageVerdict({ lang: LANG('es'), posts, win: gov.computeWindow(posts, NOW), warnings: [], transient: false, unread: false, noAccess: false }, { now: NOW, brake: false, cache, impressions, dumpFresh: true, prevState: null, perLanguage }).entry;
+  assert.deepEqual([verdict(1).tier, verdict(1).allowed, verdict(1).limitedBy], ['fast', 1, 'per-language']);
+  assert.deepEqual([verdict(3).tier, verdict(3).allowed, verdict(3).limitedBy], ['fast', 2, undefined]);
+  assert.deepEqual([verdict(0).allowed, verdict(0).limitedBy], [0, 'per-language']);
+});
+
+test('languages: the brake file stops every language', async () => {
+  const site = makeLangSite({ es: esWindow });
+  mkdirSync(site.gscDir, { recursive: true });
+  writeFileSync(join(site.gscDir, 'governor-brake.json'), JSON.stringify({ active: true }));
+  const indexed = new Set([...EN_INDEXED, ...['a', 'b', 'c'].map((s) => langUrl('es', s))]);
+  const r = await runLang(site, { languages: true }, { fetch: fakeGoogle({ indexed }) });
+  assert.deepEqual([r.tier, r.allowed], ['brake', 0]);
+  assert.deepEqual(r.languages.map((l) => [l.code, l.tier, l.allowed]), [['es', 'brake', 0], ['de', 'brake', 0], ['fr', 'brake', 0]]);
+});
+
+test('languages: trouble with a language never changes the default-language verdict', async () => {
+  const site = makeLangSite({ es: esWindow });
+  const indexed = new Set(EN_INDEXED);
+  const google = fakeGoogle({ indexed });
+  // the URL Inspection API fails for every Spanish URL
+  const fetchImpl = async (url, init) => (String(url).includes('urlInspection') && JSON.parse(init.body).inspectionUrl.includes('/es/') ? res(500, {}) : google(url, init));
+  const r = await runLang(site, { languages: true }, { fetch: fetchImpl });
+  // the only warning of the default language is the one a site without a dump always has
+  const NO_DUMP = ['no Search Console dump was found, so the fast tier is not granted'];
+  assert.deepEqual([r.tier, r.allowed, r.warnings], ['normal', 1, NO_DUMP]);
+  assert.deepEqual(r.languages.map((l) => [l.code, l.tier]), [['es', 'young'], ['de', 'new'], ['fr', 'new']]);
+  assert.deepEqual(r.languages[0].warnings, ['the URL Inspection API kept failing for some URLs']);
+  assert.equal(readOut(site).languages.es.reason, 'young: a transient failure this run');
+  assert.deepEqual(readOut(site).warnings, NO_DUMP);
+  assert.equal(readState(site).youngSince, undefined);
+  assert.equal(readState(site).languages.es.youngSince, undefined);
+
+  // a broken languages file: a warning, the default language is judged as always, no languages
+  const broken = makeLangSite({ es: esWindow });
+  writeFileSync(broken.langs, '{ not json');
+  const rb = await runLang(broken, { languages: true }, { fetch: fakeGoogle({ indexed }) });
+  assert.deepEqual([rb.tier, rb.allowed, rb.languages], ['normal', 1, []]);
+  assert.match(rb.warnings.join('|'), /languages file could not be read/);
+  assert.deepEqual(readOut(broken).languages, {});
+
+  // an unreadable site config: every language is young with nothing allowed
+  const noConfig = await gov.run({ dist: site.dist, config: join(site.root, 'nope.json'), gscDir: site.gscDir, now: NOW, languagesFile: site.langs }, { sleep: noSleep });
+  assert.deepEqual([noConfig.tier, noConfig.allowed], ['young', 0]);
+  assert.deepEqual(noConfig.languages.map((l) => [l.code, l.tier, l.allowed]), [['es', 'young', 0], ['de', 'young', 0], ['fr', 'young', 0]]);
+});
+
+test('languages --live: translated posts come from the sitemap and are fetched only with --languages', async () => {
+  const site = makeLangSite({});
+  const en = { old: 300, a: 10, b: 12, c: 14 };
+  const es = { viejo: 200, x: 9, y: 11, z: 13 };
+  const pages = {
+    'https://example.test/sitemap.xml': `<urlset>${[
+      'https://example.test/', 'https://example.test/es', 'https://example.test/es/blog', 'https://example.test/especial/blog/no',
+      ...Object.keys(en).map(urlOf), ...Object.keys(es).map((s) => langUrl('es', s)),
+    ].map((u) => `<url><loc>${u}</loc></url>`).join('')}</urlset>`,
+  };
+  for (const [s, age] of Object.entries(en)) pages[urlOf(s)] = postHtml(s, ago(age));
+  for (const [s, age] of Object.entries(es)) pages[langUrl('es', s)] = langPostHtml('es', s, ago(age));
+  const indexed = new Set([...['a', 'b', 'c'].map(urlOf), ...['x', 'y'].map((s) => langUrl('es', s))]);
+  const fetched = [];
+  const calls = [];
+  const google = fakeGoogle({ indexed, calls });
+  const fetchImpl = async (url, init) => {
+    if (String(url).startsWith('https://oauth2.googleapis.com') || String(url).includes('urlInspection')) return google(url, init);
+    fetched.push(String(url));
+    return pages[url] ? res(200, pages[url]) : res(404, '');
+  };
+  const live = (extra = {}) => gov.run({ live: 'https://example.test', config: site.config, gscDir: site.gscDir, now: NOW, languagesFile: site.langs, ...extra }, { fetch: fetchImpl, sleep: noSleep, keyPath: site.keyPath, backoffMs: 0 });
+
+  let r = await live();
+  assert.deepEqual([r.tier, r.allowed], ['normal', 1]);
+  assert.equal(fetched.filter((u) => u.includes('/es/')).length, 0);
+  assert.equal(calls.filter((u) => u.includes('/es/')).length, 0);
+  assert.equal(readOut(site).window.posts, 3);
+  assert.deepEqual(r.languages.map((l) => [l.code, l.tier, l.allowed]), [['es', 'young', 0], ['de', 'new', 1], ['fr', 'new', 1]]);
+
+  r = await live({ languages: true });
+  assert.deepEqual([r.tier, r.allowed], ['normal', 1]);
+  assert.deepEqual(fetched.filter((u) => u.includes('/es/')).sort(), Object.keys(es).map((s) => langUrl('es', s)).sort());
+  assert.deepEqual(calls.filter((u) => u.includes('/es/')).sort(), ['x', 'y', 'z'].map((s) => langUrl('es', s)));
+  // 2 of 3 Spanish window posts are indexed: slow
+  assert.deepEqual(r.languages.map((l) => [l.code, l.tier, l.allowed]), [['es', 'slow', 1], ['de', 'new', 1], ['fr', 'new', 1]]);
+  assert.equal(readOut(site).languages.es.posts, 4);
+
+  // a sitemap failure: no language is called new on missing data
+  const down = await gov.run({ live: 'https://example.test', config: site.config, gscDir: site.gscDir, now: NOW, languagesFile: site.langs, languages: true }, { fetch: async () => res(500, ''), sleep: noSleep, keyPath: site.keyPath });
+  assert.equal(down.tier, 'young');
+  assert.deepEqual(down.languages.map((l) => l.tier), ['young', 'young', 'young']);
+});
+
+test('languages: post URLs of a language, and dist folders', () => {
+  const langs = { defaultLang: 'en', languages: [{ code: 'en', path: '' }, LANG('es'), { ...LANG('zh-hans'), path: '/zh-hans' }] };
+  const es = langs.languages[1];
+  assert.equal(gov.isLanguagePostUrl('https://example.test/es/blog/uno', '/blog/', es, langs), true);
+  assert.equal(gov.isLanguagePostUrl('https://example.test/es/blog/uno/', 'blog', es, langs), true);
+  assert.equal(gov.isLanguagePostUrl('https://example.test/es/blog', '/blog/', es, langs), false);
+  assert.equal(gov.isLanguagePostUrl('https://example.test/es/blog/', '/blog/', es, langs), false);
+  assert.equal(gov.isLanguagePostUrl('https://example.test/blog/uno', '/blog/', es, langs), false);
+  assert.equal(gov.isLanguagePostUrl('https://example.test/zh-hans/blog/yi', '/blog/', es, langs), false);
+  assert.equal(gov.isLanguagePostUrl('https://example.test/zh-hans/blog/yi', '/blog/', langs.languages[2], langs), true);
+  assert.equal(gov.isLanguagePostUrl('https://example.test/especial/blog/uno', '/blog/', es, langs), false);
+  assert.equal(gov.isLanguagePostUrl('not a url', '/blog/', es, langs), false);
+  // the default-language rule is unchanged: a prefixed URL is no default-language post
+  assert.equal(gov.isPostUrl('https://example.test/es/blog/uno', '/blog/'), false);
+
+  const site = makeLangSite({ es: [{ slug: 'uno', ageDays: 9 }] });
+  mkdirSync(join(site.dist, 'es', 'blog', 'sin-fecha'), { recursive: true });
+  writeFileSync(join(site.dist, 'es', 'blog', 'sin-fecha', 'index.html'), langPostHtml('es', 'sin-fecha', null));
+  // a page in the Spanish folder whose canonical is the English post is not a Spanish post
+  mkdirSync(join(site.dist, 'es', 'blog', 'copia'), { recursive: true });
+  writeFileSync(join(site.dist, 'es', 'blog', 'copia', 'index.html'), postHtml('w0', ago(9)));
+  const warnings = [];
+  const loaded = gov.loadDistLanguagePosts(site.dist, '/blog/', es, langs, (m) => warnings.push(m));
+  assert.deepEqual(loaded.posts, [{ url: langUrl('es', 'uno'), published: ago(9) }]);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /no publish date/);
+  assert.deepEqual(gov.loadDistLanguagePosts(site.dist, '/blog/', LANG('de'), langs).posts, []);
+});
+
+test('CLI: --languages prints one more line per other language, in the order of the languages file', () => {
+  const site = makeLangSite({ es: [{ slug: 'hoy', ageDays: 0 }] }, { translations: { maxPerDayPerLanguage: 1, maxPerDayAllLanguages: 2 } });
+  const env = { ...process.env, GOOGLE_APPLICATION_CREDENTIALS: '/nonexistent/key.json' };
+  const args = [SCRIPT, '--dist', site.dist, '--config', site.config, '--gsc-dir', site.gscDir, '--now', NOW, '--languages-file', site.langs];
+  const plain = spawnSync(process.execPath, args, { encoding: 'utf8', env });
+  assert.equal(plain.status, 0);
+  assert.match(plain.stdout, /^governor: tier=young allowed=\d+\n$/);
+  const withLangs = spawnSync(process.execPath, [...args, '--languages'], { encoding: 'utf8', env });
+  assert.equal(withLangs.status, 0);
+  assert.deepEqual(withLangs.stdout.split('\n'), [plain.stdout.trim(), 'governor: lang=es tier=young allowed=0', 'governor: lang=de tier=new allowed=1', 'governor: lang=fr tier=new allowed=0', '']);
+  assert.doesNotMatch(withLangs.stderr, /\d+%|\brate\b/);
+  // no languages file: --languages prints no extra line
+  const none = spawnSync(process.execPath, [...args.slice(0, -1), join(site.root, 'none.json'), '--languages'], { encoding: 'utf8', env });
+  assert.equal(none.stdout, plain.stdout);
+  const help = spawnSync(process.execPath, [SCRIPT, '--help'], { encoding: 'utf8' });
+  assert.match(help.stdout, /--languages\]/);
+  assert.match(help.stdout, /--languages-file/);
+  assert.match(help.stdout, /preview/);
 });

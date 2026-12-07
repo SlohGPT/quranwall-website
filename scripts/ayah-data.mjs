@@ -29,7 +29,7 @@
  *
  * Never edit src/data/appAyahs.json or the filled keys of an `ayat` block (editionName, basmala, rows) by hand.
  */
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname, resolve } from 'node:path';
 import { homedir } from 'node:os';
@@ -38,7 +38,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STORE_FILE = join(ROOT, 'src/data/appAyahs.json');
 const POSTS_DIR = join(ROOT, 'src/data/posts');
-const I18N_DIR = join(ROOT, 'src/data/i18n'); // language twins (not built yet): <lang>/posts/*.json
+const I18N_DIR = join(ROOT, 'src/data/i18n'); // language pages: <lang>/pillar-<id>.json (guide pages) and <lang>/posts/*.json
 const SURAH_DIR = join(ROOT, 'public/quran/surah');
 const SURAHS = JSON.parse(readFileSync(join(ROOT, 'src/data/quranSurahs.json'), 'utf8')).surahs;
 
@@ -213,7 +213,10 @@ function postFiles(args) {
   const files = readdirSync(POSTS_DIR).filter((f) => f.endsWith('.json')).map((f) => join(POSTS_DIR, f));
   if (existsSync(I18N_DIR)) {
     for (const lang of readdirSync(I18N_DIR)) {
-      const dir = join(I18N_DIR, lang, 'posts');
+      const langDir = join(I18N_DIR, lang);
+      if (!statSync(langDir).isDirectory()) continue;
+      files.push(...readdirSync(langDir).filter((f) => /^pillar-.*\.json$/.test(f)).map((f) => join(langDir, f)));
+      const dir = join(langDir, 'posts');
       if (existsSync(dir)) files.push(...readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => join(dir, f)));
     }
   }

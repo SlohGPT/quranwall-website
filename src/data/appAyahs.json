@@ -5,6 +5,26 @@
       "name": "Saheeh International",
       "lang": "en",
       "dir": "ltr"
+    },
+    "fr": {
+      "name": "Hamidullah",
+      "lang": "fr",
+      "dir": "ltr"
+    },
+    "de": {
+      "name": "Bubenheim and Elyas",
+      "lang": "de",
+      "dir": "ltr"
+    },
+    "tr": {
+      "name": "Diyanet",
+      "lang": "tr",
+      "dir": "ltr"
+    },
+    "id": {
+      "name": "Kemenag",
+      "lang": "id",
+      "dir": "ltr"
     }
   },
   "ayahs": {
@@ -36,6 +56,13 @@
       "translit": "Siraatal-lazeena an'amta 'alaihim ghayril-maghdoobi 'alaihim wa lad-daaalleen",
       "en": "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray"
     },
+    "2:152": {
+      "translit": "Fazkurooneee azkurkum washkuroo lee wa laa takfuroon",
+      "fr": "Souvenez-vous de Moi donc. Je vous récompenserai. Remerciez-Moi et ne soyez pas ingrats envers Moi",
+      "de": "Gedenkt Meiner, so gedenke Ich eurer. Seid Mir dankbar und seid nicht undankbar gegen Mich",
+      "tr": "Artık Beni anın, Ben de sizi anayım; Bana şükredin, nankörlük etmeyin",
+      "id": "(Maka ingatlah kepada-Ku, Aku pun akan ingat kepadamu.50) Bersyukurlah kepada-Ku, dan janganlah kamu ingkar kepada-Ku"
+    },
     "2:183": {
       "translit": "Yaa ayyuhal lazeena aamanoo kutiba 'alaikumus Siyaamu kamaa kutiba 'alal lazeena min qablikum la'allakum tattaqoon",
       "en": "O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous"
@@ -58,7 +85,11 @@
     },
     "2:255": {
       "translit": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa mww khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
-      "en": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great"
+      "en": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great",
+      "fr": "Allah! Point de divinité à part Lui, le Vivant, Celui qui subsiste par lui-même «Al-Qayyûm». Ni somnolence ni sommeil ne Le saisissent. A Lui appartient tout ce qui est dans les cieux et sur la terre. Qui peut intercéder auprès de Lui sans Sa permission? Il connaît leur passé et leur futur. Et, de Sa science, ils n'embrassent que ce qu'Il veut. Son Trône «Kursiy», déborde les cieux et la terre, dont la garde ne Lui coûte aucune peine. Et Il est le Très Haut, le Très Grand",
+      "de": "Allah - es gibt keinen Gott außer Ihm, dem Lebendigen und Beständigen. Ihn überkommt weder Schlummer noch Schlaf. Ihm gehört (alles), was in den Himmeln und was auf der Erde ist. Wer ist es denn, der bei Ihm Fürsprache einlegen könnte - außer mit Seiner Erlaubnis? Er weiß, was vor ihnen und was hinter ihnen liegt, sie aber umfassen nichts von Seinem Wissen - außer, was Er will. Sein Thronschemel umfaßt die Himmel und die Erde, und ihre Behütung beschwert Ihn nicht. Er ist der Erhabene und Allgewaltige",
+      "tr": "Allah, O'ndan başka tanrı olmayan, kendisini uyuklama ve uyku tutmayan, diri, her an yaratıklarını gözetip durandır. Göklerde olan ve yerde olan ancak O'nundur. O'nun izni olmadan katında şefaat edecek kimdir? Onların işlediklerini ve işleyeceklerini bilir, dilediğinden başka ilminden hiçbir şeyi kavrayamazlar. Hükümranlığı gökleri ve yeri kaplamıştır, onların gözetilmesi O'na ağır gelmez. O yücedir, büyüktür",
+      "id": "Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus (makhluk-Nya), tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi. Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya. Dia mengetahui apa yang dihadapan mereka dan apa yang di belakang mereka, dan mereka tidak mengetahui sesuatu apa pun tentang ilmu-Nya melainkan apa yang Dia kehendaki. Kursi-Nya96) meliputi langit dan bumi. Dan Dia tidak merasa berat memelihara keduanya, dan Dia Mahatinggi, Mahabesar"
     },
     "2:285": {
       "translit": "Aamanar-Rasoolu bimaaa unzila ilaihi mir-Rabbihee walmu'minoon; kullun aamana billaahi wa Malaaa'ikathihee wa Kutubhihee wa Rusulih laa nufarriqu baina ahadim-mir-Rusulihee wa qaaloo sami'naa wa ata'naa ghufraanaka Rabbanaa wa ilaikal-maseer",
@@ -67,6 +98,27 @@
     "2:286": {
       "translit": "Laa yukalliful-laahu nafsan illaa wus'ahaa; lahaa maa kasabat wa 'alaihaa maktasabat; Rabbanaa la tu'aakhiznaa in naseenaaa aw akhtaanaa; Rabbanaa wa laa tahmil-'alainaaa isran kamaa hamaltahoo 'alal-lazeena min qablinaa; Rabbanaa wa laa tuhammilnaa maa laa taaqata lanaa bih wa'fu 'annaa waghfir lanaa warhamnaa; Anta mawlaanaa fansurnaa 'alal qawmil kaafireen",
       "en": "Allah does not charge a soul except [with that within] its capacity. It will have [the consequence of] what [good] it has gained, and it will bear [the consequence of] what [evil] it has earned. \"Our Lord, do not impose blame upon us if we have forgotten or erred. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our protector, so give us victory over the disbelieving people"
+    },
+    "3:139": {
+      "translit": "Wa laa tahinoo wa laa tahzanoo wa antumul a'lawna in kuntum mu'mineen",
+      "fr": "Ne vous laissez pas battre, ne vous affligez pas alors que vous êtes les supérieurs, si vous êtes de vrais croyants",
+      "de": "Und werdet nicht schwach noch seid traurig, wo ihr doch die Oberhand haben werdet, wenn ihr gläubig seid",
+      "tr": "Gevşemeyin, üzülmeyin, inanmışsanız, mutlaka siz en üstünsünüzdür",
+      "id": "Dan janganlah kamu (merasa) lemah, dan jangan (pula) bersedih hati, sebab kamu paling tinggi (derajatnya), jika kamu orang beriman"
+    },
+    "13:28": {
+      "translit": "Allazeena aamanoo wa tatma'innu quloobuhum bizikril laah; alaa bizikril laahi tatma'innul quloob",
+      "fr": "ceux qui ont cru, et dont les cœurs se tranquillisent à l'évocation d'Allah». Certes, c'est par l'évocation d'Allah que les cœurs se tranquillisent",
+      "de": "(Es sind) diejenigen, die glauben und deren Herzen im Gedenken Allahs Ruhe finden. Sicherlich, im Gedenken Allahs finden die Herzen Ruhe",
+      "tr": "Onlar inanmışlar, kalbleri Allah'ı anmakla huzura kavuşmuştur. Dikkat edin, kalbler ancak Allah'ı anmakla huzura kavuşur",
+      "id": "(yaitu) orang-orang yang beriman dan hati mereka menjadi tenteram dengan mengingat Allah. Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram"
+    },
+    "16:128": {
+      "translit": "Innal laaha ma'al lazeenat taqaw wal lazeena hum muhsinoon",
+      "fr": "Certes, Allah est avec ceux qui [L'] ont craint avec piété et ceux qui sont bienfaisants",
+      "de": "Gewiß, Allah ist mit denjenigen, die gottesfürchtig sind und Gutes tun",
+      "tr": "Allah şüphesiz sakınanlarla ve iyilik yapanlarla beraberdir",
+      "id": "Sungguh, Allah beserta orang-orang yang bertakwa dan orang-orang yang berbuat kebaikan"
     },
     "18:1": {
       "translit": "Alhamdu lillaahil lazeee anzala 'alaa 'abdihil kitaaba wa lam yaj'al lahoo 'iwajaa",
@@ -198,7 +250,11 @@
     },
     "55:13": {
       "translit": "Fabi ayyi aalaaa'i Rabbikumaa tukazzibaan",
-      "en": "So which of the favors of your Lord would you deny"
+      "en": "So which of the favors of your Lord would you deny",
+      "fr": "Lequel donc des bienfaits de votre Seigneur nierez-vous",
+      "de": "Welche der Wohltaten eures Herrn wollt ihr beide denn leugnen",
+      "tr": "Ey insanlar ve cinler! Öyleyken, Rabbinizin nimetlerinden hangisini yalanlarsınız",
+      "id": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan"
     },
     "55:14": {
       "translit": "Khalaqal insaana min salsaalin kalfakhkhaari",
@@ -590,7 +646,11 @@
     },
     "93:3": {
       "translit": "Ma wad da'aka rabbuka wa ma qalaa",
-      "en": "Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you]"
+      "en": "Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you]",
+      "fr": "Ton Seigneur ne t'a ni abandonné, ni détesté",
+      "de": "Dein Herr hat sich weder von dir verabschiedet noch haßt Er (dich)",
+      "tr": "Rabbin seni ne bıraktı ve ne de sana darıldı",
+      "id": "Tuhanmu tidak meninggalkan engkau (Muhammad) dan tidak (pula) membencimu"
     },
     "93:4": {
       "translit": "Walal-aakhiratu khairul laka minal-oola",
@@ -598,7 +658,11 @@
     },
     "93:5": {
       "translit": "Wa la sawfa y'uteeka rabbuka fatarda",
-      "en": "And your Lord is going to give you, and you will be satisfied"
+      "en": "And your Lord is going to give you, and you will be satisfied",
+      "fr": "Ton Seigneur t'accordera certes [Ses faveurs], et alors tu seras satisfait",
+      "de": "Und dein Herr wird dir wahrlich geben, und dann wirst du zufrieden sein",
+      "tr": "Rabbin şüphesiz sana verecek ve sen de hoşnut olacaksın",
+      "id": "Dan sungguh, kelak Tuhanmu pasti memberikan karunia-Nya kepadamu, sehingga engkau menjadi puas"
     },
     "93:6": {
       "translit": "Alam ya jidka yateeman fa aawaa",
@@ -623,6 +687,20 @@
     "93:11": {
       "translit": "Wa amma bi ni'mati rabbika fahad dith",
       "en": "But as for the favor of your Lord, report [it]"
+    },
+    "94:5": {
+      "translit": "Fa inna ma'al usri yusra",
+      "fr": "A côté de la difficulté est, certes, une facilité",
+      "de": "Also gewiß, mit der Erschwernis ist Erleichterung",
+      "tr": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır",
+      "id": "Maka sesungguhnya bersama kesulitan ada kemudahan"
+    },
+    "94:6": {
+      "translit": "Inna ma'al 'usri yusra",
+      "fr": "A côté de la difficulté est, certes, une facilité",
+      "de": "gewiß, mit der Erschwernis ist Erleichterung",
+      "tr": "Gerçekten, güçlükle beraber bir kolaylık vardır",
+      "id": "sesungguhnya bersama kesulitan ada kemudahan"
     },
     "97:1": {
       "translit": "Innaa anzalnaahu fee lailatil qadr",

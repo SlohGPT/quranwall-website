@@ -1,12 +1,12 @@
 /**
- * index-governor 1.0.0: decides how many new blog posts an SEO autopilot run may write, from how many
+ * index-governor 1.1.0: decides how many new blog posts an SEO autopilot run may write, from how many
  * recent posts Google has indexed. Every autopilot run calls it first. Shared engine: the same file is
  * copied byte-for-byte to every sister site, so nothing here is site-specific. Identity (site, origin,
  * private dir, Search Console property) comes from the site's kw-config.json, the rest from flags.
  *
  *   node scripts/index-governor.mjs [--live https://host | --dist <dir>] [--config src/data/kw-config.json]
  *        [--post-prefix /blog/] [--gsc-dir <dir>] [--dump <file>] [--all-posts] [--now YYYY-MM-DD]
- *        [--version] [--help]
+ *        [--languages] [--languages-file <file>] [--version] [--help]
  *
  * Source of posts (default: --live <origin from the config>):
  *   --live   GET <origin>/sitemap.xml (one level of sitemapindex), keep URLs under the post prefix, read each
@@ -28,7 +28,29 @@
  *   governor-brake.json (input: {"active": true} stops all posts until a person clears it).
  * All of them are private: the repo is public, so Search Console numbers never go into the repo.
  *
- * Stdout: exactly one line, "governor: tier=<tier> allowed=<n>". Warnings go to stderr, in words only.
+ * Preview: --now without --gsc-dir reads the real files and writes nothing (no cache, state or verdict
+ * file), and says so in one line on stderr. With --gsc-dir the files are written there, as always.
+ *
+ * Languages (1.1.0). The language list is src/data/i18n/languages.json (--languages-file; read with
+ * scripts/seo-lang.mjs, copied with this file). The verdict above is the default language's: posts under
+ * another language's URL prefix (/es/blog/...) are never counted in it. Each other language gets its own
+ * window, rate, tier and allowed number from its own posts, by the same rules, with three additions:
+ *   - a language with no posts yet has tier "new" and may start: allowed = translations.maxPerDayPerLanguage
+ *     (default 1);
+ *   - a language never gets more than maxPerDayPerLanguage posts a day, and all languages together never
+ *     more than translations.maxPerDayAllLanguages (default: the number of other languages); the shared
+ *     limit is handed out in the order of the languages file;
+ *   - the brake file stops every language too.
+ * Translated posts are read (page dates in --live mode, URL Inspection) only with --languages or
+ * --all-posts. Without them a language is judged from the cache, and one with anything missing or stale
+ * gets tier young, allowed 0 and the reason "not read this run". A problem with a language's posts never
+ * changes the default-language verdict.
+ * governor.json always has a "languages" object ({} without a language list); governor-state.json gets a
+ * "languages" object once a language has posts. --languages prints one more line per other language,
+ * "governor: lang=<code> tier=<tier> allowed=<n>", and that language's warnings as "[code] ...".
+ *
+ * Stdout: exactly one line, "governor: tier=<tier> allowed=<n>" (plus the language lines with --languages).
+ * Warnings go to stderr, in words only.
  * Exit codes: 0 always at runtime (any API or network failure gives tier young plus a warning, never a
  * crash); 64 for bad usage (unknown flag, missing or invalid value), usage text on stderr.
  *
@@ -49,8 +71,9 @@ import { createSign } from 'node:crypto';
 import { homedir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { langOfPath, loadLanguages, noLanguages, stripLangPath } from './seo-lang.mjs';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
@@ -74,8 +97,11 @@ export const CAPS = {
 
 export const USAGE = `usage: node scripts/index-governor.mjs [--live https://host | --dist <dir>] [--config src/data/kw-config.json]
          [--post-prefix /blog/] [--gsc-dir <dir>] [--dump <file>] [--all-posts] [--now YYYY-MM-DD]
-         [--version] [--help]
-Prints one line: governor: tier=<tier> allowed=<n>. Always exits 0 at runtime; 64 for bad usage.`;
+         [--languages] [--languages-file src/data/i18n/languages.json] [--version] [--help]
+Prints one line: governor: tier=<tier> allowed=<n>. Always exits 0 at runtime; 64 for bad usage.
+--languages: also read the translated posts and print one line per other language:
+  governor: lang=<code> tier=<tier> allowed=<n>
+--now without --gsc-dir is a preview: the real files are read, nothing is written.`;
 
 // ---------------------------------------------------------------- dates
 
@@ -126,7 +152,7 @@ export function weekAdd(week, n) {
 // ---------------------------------------------------------------- args
 
 export function parseArgs(argv) {
-  const opts = { allPosts: false, version: false, help: false };
+  const opts = { allPosts: false, languages: false, version: false, help: false };
   const withValue = {
     '--live': 'live',
     '--dist': 'dist',
@@ -135,6 +161,7 @@ export function parseArgs(argv) {
     '--gsc-dir': 'gscDir',
     '--dump': 'dump',
     '--now': 'now',
+    '--languages-file': 'languagesFile',
   };
   for (let i = 0; i < argv.length; i++) {
     let arg = argv[i];
@@ -144,7 +171,8 @@ export function parseArgs(argv) {
       inline = arg.slice(eq + 1);
       arg = arg.slice(0, eq);
     }
-    if (arg === '--all-posts') opts.allPosts = true;
+    if (arg === '--all-posts' && inline === undefined) opts.allPosts = true;
+    else if (arg === '--languages' && inline === undefined) opts.languages = true;
     else if (arg === '--version') opts.version = true;
     else if (arg === '--help' || arg === '-h') opts.help = true;
     else if (withValue[arg]) {
@@ -365,6 +393,46 @@ export function loadDistPosts(distDir, prefix, warn = () => {}) {
   return { posts: [...byUrl.values()], missing: false };
 }
 
+/** True when the URL is a post of this language: under its URL prefix, then under the post prefix, with a slug. */
+export function isLanguagePostUrl(url, prefix, lang, langs) {
+  let path;
+  try {
+    path = new URL(url).pathname;
+  } catch {
+    return false;
+  }
+  if (langOfPath(path, langs).code !== lang.code) return false;
+  const rest = stripLangPath(path, langs);
+  const p = normalizePrefix(prefix);
+  return rest.startsWith(p) && rest.slice(p.length).replace(/\/+$/, '') !== '';
+}
+
+/**
+ * Posts of one other language from a built dist directory: <dist>/<language path>/<prefix>.
+ * A missing folder is a language with no posts yet, not a problem. Returns { posts: [{url, published}] }.
+ */
+export function loadDistLanguagePosts(distDir, prefix, lang, langs, warn = () => {}) {
+  const trim = (x) => x.replace(/^\/|\/$/g, '');
+  const dir = join(distDir, trim(lang.path), trim(normalizePrefix(prefix)));
+  if (!existsSync(dir)) return { posts: [] };
+  const byUrl = new Map();
+  for (const file of listHtmlFiles(dir)) {
+    const info = extractPost(readFileSync(file, 'utf8'));
+    if (!info.canonical) {
+      warn(`a built page has no canonical link and was skipped: ${file.slice(distDir.length)}`);
+      continue;
+    }
+    if (!isLanguagePostUrl(info.canonical, prefix, lang, langs)) continue; // hub, or a page of another language
+    if (info.noindex) continue;
+    if (!info.published) {
+      warn(`post has no publish date and was skipped: ${info.canonical}`);
+      continue;
+    }
+    byUrl.set(info.canonical, { url: info.canonical, published: info.published });
+  }
+  return { posts: [...byUrl.values()] };
+}
+
 async function fetchText(fetchImpl, url) {
   const res = await fetchImpl(url, {
     headers: { 'User-Agent': USER_AGENT, Accept: 'text/html,application/xml,*/*' },
@@ -377,10 +445,12 @@ async function fetchText(fetchImpl, url) {
 
 /**
  * Posts from the live sitemap. New URLs are fetched (concurrency 3, ~300 ms apart); known ones come from
- * the cache. Mutates cache.urls. Returns { posts, transient }.
+ * the cache. Mutates cache.urls. Returns { posts, transient, locs, sitemapOk } (locs: every sitemap URL;
+ * sitemapOk: false when the sitemap or one of its children could not be fetched).
  */
 export async function loadLivePosts({ origin, prefix, cache, fetchImpl, sleep, now, warn }) {
   let transient = false;
+  let sitemapOk = true;
   const sitemapUrl = `${origin.replace(/\/+$/, '')}/sitemap.xml`;
   let locs = [];
   try {
@@ -393,12 +463,13 @@ export async function loadLivePosts({ origin, prefix, cache, fetchImpl, sleep, n
         } catch {
           warn('a child sitemap could not be fetched');
           transient = true;
+          sitemapOk = false;
         }
       }
     } else locs = root.locs;
   } catch {
     warn('the live sitemap could not be fetched');
-    return { posts: [], transient: true };
+    return { posts: [], transient: true, locs: [], sitemapOk: false };
   }
   const urls = [...new Set(locs.filter((u) => isPostUrl(u, prefix)))];
   const toFetch = urls.filter((u) => {
@@ -429,7 +500,48 @@ export async function loadLivePosts({ origin, prefix, cache, fetchImpl, sleep, n
     if (e?.published) posts.push({ url, published: e.published });
     else if (e?.skip === 'no-date') warn(`post has no publish date and was skipped: ${url}`);
   }
-  return { posts, transient };
+  return { posts, transient, locs, sitemapOk };
+}
+
+/**
+ * Publish dates of one language's live posts. fetchPages false: the cache only. Mutates cache.urls.
+ * Returns { posts, transient, unknown } (unknown: URLs whose date is not in the cache and was not read).
+ */
+export async function loadLiveLanguagePosts({ urls, cache, fetchImpl, sleep, now, warn, fetchPages }) {
+  let transient = false;
+  if (fetchPages) {
+    const toFetch = urls.filter((u) => {
+      const e = cache.urls[u];
+      if (e?.published) return false;
+      return !e?.pageChecked || daysBetween(e.pageChecked, now) >= CACHE_DAYS;
+    });
+    await pool(toFetch, 3, async (url) => {
+      try {
+        const info = extractPost(await fetchText(fetchImpl, url));
+        const entry = (cache.urls[url] ??= {});
+        entry.pageChecked = now;
+        if (info.noindex) entry.skip = 'noindex';
+        else if (!info.published) entry.skip = 'no-date';
+        else {
+          entry.published = info.published;
+          delete entry.skip;
+        }
+      } catch {
+        warn(`a post page could not be fetched: ${url}`);
+        transient = true;
+      }
+      await sleep(300);
+    });
+  }
+  const posts = [];
+  let unknown = 0;
+  for (const url of urls) {
+    const e = cache.urls[url];
+    if (e?.published) posts.push({ url, published: e.published });
+    else if (e?.skip === 'no-date') warn(`post has no publish date and was skipped: ${url}`);
+    else if (e?.skip !== 'noindex') unknown++;
+  }
+  return { posts, transient, unknown };
 }
 
 // ---------------------------------------------------------------- dump (impressions)
@@ -689,9 +801,88 @@ function loadConfig(path) {
 }
 
 /**
- * The whole decision. opts: { live, dist, config, postPrefix, gscDir, dump, allPosts, now }.
+ * One other language's verdict from its own posts: the same window, rate, young state and tiers as the
+ * default language, plus tier "new" (no posts yet: it may start) and the per-language day limit.
+ * r: { lang, posts, win, transient, unread, noAccess, warnings }. Returns { code, entry, state }
+ * (state: what to remember for this language, or null when nothing was read).
+ */
+export function languageVerdict(r, { now, brake, cache, impressions, dumpFresh, prevState, perLanguage }) {
+  const { posts, win } = r;
+  const verdictOf = (p) => cache.urls[p.url]?.verdict;
+  const inWindow = win.posts.map((p) => ({
+    url: p.url,
+    published: p.published,
+    indexed: verdictOf(p) === 'PASS',
+    coverageState: cache.urls[p.url]?.coverageState ?? '',
+  }));
+  const indexedCount = inWindow.filter((p) => p.indexed).length;
+  const firstPost = posts.length ? posts.map((p) => p.published).sort()[0] : null;
+  const ageYoung = firstPost !== null && daysBetween(firstPost, now) < YOUNG_AGE_DAYS;
+  const unknown = r.unread || r.transient || r.noAccess;
+  const rate = !unknown && win.enough ? indexedCount / win.posts.length : null;
+  const recent = countRecent(posts, now);
+
+  // Nothing is remembered for a language that was not read, or that has neither posts nor a past.
+  let state = prevState && typeof prevState === 'object' ? prevState : null;
+  if (!r.unread && (posts.length || state)) state = updateState(state ?? {}, { now, age: ageYoung && !r.transient, noAccess: r.noAccess, rate });
+  const stateOut = !r.unread && (posts.length || prevState) ? state : null;
+
+  let tier;
+  let reason;
+  let allowed;
+  let caps;
+  if (brake) {
+    tier = 'brake';
+    reason = 'brake file is active';
+  } else if (r.unread) {
+    tier = 'young';
+    reason = 'young: not read this run (run with --languages)';
+    allowed = 0;
+  } else if (!posts.length && !r.transient && !r.noAccess) {
+    tier = 'new';
+    reason = 'no posts in this language yet';
+    allowed = perLanguage;
+    caps = { day: perLanguage, week: perLanguage * 7 };
+  } else {
+    let youngReason = null;
+    if (r.noAccess) youngReason = 'no Search Console access for this property';
+    else if (r.transient) youngReason = 'a transient failure this run';
+    else if (ageYoung) youngReason = 'first post is under 6 weeks old';
+    else if (isRecordedYoung(state)) youngReason = 'recorded young, waiting for two weekly reads at 70%+';
+    const fast = fastPrereqs({ posts, firstPost, now, impressions, dumpFresh });
+    ({ tier, reason } = decideTier({ brake: false, young: youngReason, windowPosts: win.posts.length, rate, fastOk: fast.ok }));
+  }
+  caps ??= CAPS[tier];
+  allowed ??= computeAllowed(tier, recent.today, recent.last7);
+  const entry = {
+    tier,
+    allowed,
+    reason,
+    rate,
+    window: { from: win.from, to: win.to, posts: win.posts.length, indexed: indexedCount, widened: win.widened },
+    caps,
+    postsToday: recent.today,
+    posts7d: recent.last7,
+    posts: posts.length,
+    firstPost,
+    inWindow,
+    unindexed: inWindow.filter((p) => !p.indexed).map((p) => p.url),
+    refreshOrMerge: refreshOrMerge(posts, cache, impressions, now),
+    warnings: r.warnings,
+  };
+  const dayLeft = Math.max(0, perLanguage - recent.today);
+  if (entry.allowed > dayLeft) {
+    entry.allowed = dayLeft;
+    entry.limitedBy = 'per-language';
+  }
+  return { code: r.lang.code, entry, state: stateOut };
+}
+
+/**
+ * The whole decision. opts: { live, dist, config, postPrefix, gscDir, dump, allPosts, now, languages, languagesFile }.
  * deps (tests): { fetch, sleep, keyPath, backoffMs }.
- * Returns { tier, allowed, warnings }. Never throws for API or network trouble.
+ * Returns { tier, allowed, warnings, languages: [{code, tier, allowed, warnings}], preview }.
+ * Never throws for API or network trouble.
  */
 export async function run(opts, deps = {}) {
   const warnings = [];
@@ -706,17 +897,29 @@ export async function run(opts, deps = {}) {
     join(homedir(), 'GITHUB REPOS', 'karchi', 'scripts', 'service-account-key.json');
   const now = opts.now ?? todayUtc();
   const prefix = normalizePrefix(opts.postPrefix ?? '/blog/');
+  // --now without --gsc-dir is a preview: the real files are read, nothing is written.
+  const preview = Boolean(opts.now) && !opts.gscDir;
+
+  // The site's language list. Missing: one language. Unreadable: ignored for this run, with a warning.
+  let langs;
+  try {
+    langs = opts.languagesFile ? loadLanguages(expandHome(opts.languagesFile)) : loadLanguages();
+  } catch {
+    langs = noLanguages();
+    warn('the languages file could not be read, so other languages are ignored this run');
+  }
+  const otherLangs = langs.languages.filter((l) => l.code !== langs.defaultLang);
 
   let config;
   try {
     config = loadConfig(opts.config ?? 'src/data/kw-config.json');
   } catch {
     warn('the site config could not be read, so no post is allowed this run');
-    return { tier: 'young', allowed: 0, warnings };
+    return { tier: 'young', allowed: 0, warnings, languages: otherLangs.map((l) => ({ code: l.code, tier: 'young', allowed: 0, warnings: [] })), preview };
   }
   const property = config.gsc.property;
   const gscDir = resolve(expandHome(opts.gscDir ?? dirname(expandHome(config.private_dir ?? '~/.claude/site-gsc/kw'))));
-  mkdirSync(gscDir, { recursive: true });
+  if (!preview) mkdirSync(gscDir, { recursive: true });
   const paths = {
     cache: join(gscDir, 'index-cache.json'),
     state: join(gscDir, 'governor-state.json'),
@@ -734,11 +937,14 @@ export async function run(opts, deps = {}) {
   let transient = false;
   let posts = [];
   let source;
+  let liveLocs = []; // every sitemap URL (--live), for the other languages
+  let sourceOk = true; // false: the other languages' posts could not be listed either
   if (opts.dist) {
     source = `dist ${opts.dist}`;
     const loaded = loadDistPosts(resolve(opts.dist), prefix, warn);
     posts = loaded.posts;
     if (loaded.missing) transient = true;
+    if (!existsSync(resolve(opts.dist))) sourceOk = false;
     for (const p of posts) (cache.urls[p.url] ??= {}).published = p.published;
   } else {
     const origin = opts.live ?? config.origin;
@@ -746,10 +952,13 @@ export async function run(opts, deps = {}) {
     if (!origin) {
       warn('no origin to read the sitemap from');
       transient = true;
+      sourceOk = false;
     } else {
       const loaded = await loadLivePosts({ origin, prefix, cache, fetchImpl, sleep, now, warn });
       posts = loaded.posts;
       if (loaded.transient) transient = true;
+      liveLocs = loaded.locs ?? [];
+      if (loaded.sitemapOk === false) sourceOk = false;
     }
   }
   const noPosts = posts.length === 0;
@@ -789,8 +998,10 @@ export async function run(opts, deps = {}) {
   // ---- index state
   const toInspect = (opts.allPosts ? posts : win.posts).filter((p) => !isCacheFresh(cache.urls[p.url], now));
   let noAccess = false;
+  let token = null;
+  let tokenTried = false;
   if (toInspect.length) {
-    let token = null;
+    tokenTried = true;
     try {
       token = await getToken({ keyPath, fetchImpl });
     } catch (err) {
@@ -819,7 +1030,70 @@ export async function run(opts, deps = {}) {
     }
   }
   if (noAccess) warn('the service account has no access to this Search Console property');
-  writeJsonAtomic(paths.cache, { engine: 'index-governor', version: VERSION, urls: cache.urls });
+
+  // ---- other languages: their posts and index state. Nothing here changes the verdict of the default language.
+  const readLanguages = Boolean(opts.languages || opts.allPosts);
+  const langRuns = [];
+  for (const lang of otherLangs) {
+    const lw = [];
+    const lwarn = (m) => {
+      if (!lw.includes(m)) lw.push(m);
+    };
+    const r = { lang, warnings: lw, warn: lwarn, posts: [], transient: !sourceOk, unread: false, noAccess: false };
+    if (sourceOk) {
+      if (opts.dist) {
+        r.posts = loadDistLanguagePosts(resolve(opts.dist), prefix, lang, langs, lwarn).posts;
+        for (const p of r.posts) (cache.urls[p.url] ??= {}).published = p.published;
+      } else {
+        const urls = [...new Set(liveLocs.filter((u) => isLanguagePostUrl(u, prefix, lang, langs)))];
+        const loaded = await loadLiveLanguagePosts({ urls, cache, fetchImpl, sleep, now, warn: lwarn, fetchPages: readLanguages });
+        r.posts = loaded.posts;
+        if (loaded.transient) r.transient = true;
+        if (loaded.unknown) r.unread = true;
+      }
+    }
+    r.win = computeWindow(r.posts, now);
+    r.stale = (opts.allPosts ? r.posts : r.win.posts).filter((p) => !isCacheFresh(cache.urls[p.url], now));
+    langRuns.push(r);
+  }
+  const langQueue = [];
+  for (const r of langRuns) {
+    if (!r.stale.length) continue;
+    if (!readLanguages) r.unread = r.unread || r.win.posts.some((p) => !isCacheFresh(cache.urls[p.url], now));
+    else if (noAccess) r.noAccess = true;
+    else for (const p of r.stale) langQueue.push({ r, p });
+  }
+  if (langQueue.length) {
+    if (!tokenTried) {
+      try {
+        token = await getToken({ keyPath, fetchImpl });
+      } catch (err) {
+        const m = err.kind === 'key' ? 'the service account key could not be read' : 'the Google token request failed';
+        for (const { r } of langQueue) r.warn(m);
+      }
+    }
+    if (!token) for (const { r } of langQueue) r.transient = true;
+    else {
+      let langNoAccess = false;
+      await pool(langQueue, 4, async ({ r, p }) => {
+        if (langNoAccess) return;
+        const res = await inspectUrl({ url: p.url, property, token, fetchImpl, sleep, backoffMs: deps.backoffMs ?? 1500 });
+        if (res.kind === 'ok') cache.urls[p.url] = mergeInspection(cache.urls[p.url], res, now);
+        else if (res.kind === 'forbidden') langNoAccess = true;
+        else if (res.kind === 'transient') {
+          r.transient = true;
+          r.warn('the URL Inspection API kept failing for some URLs');
+        } else r.warn(`the URL Inspection API rejected a URL: ${p.url}`);
+        await sleep(200);
+      });
+      if (langNoAccess)
+        for (const { r } of langQueue) {
+          r.noAccess = true;
+          r.warn('the service account has no access to this Search Console property');
+        }
+    }
+  }
+  if (!preview) writeJsonAtomic(paths.cache, { engine: 'index-governor', version: VERSION, urls: cache.urls });
 
   // ---- rate
   const verdictOf = (p) => cache.urls[p.url]?.verdict;
@@ -840,7 +1114,33 @@ export async function run(opts, deps = {}) {
     noAccess,
     rate,
   });
-  writeJsonAtomic(paths.state, state);
+
+  // ---- other languages: verdicts (same rules, own posts), then the per-day limits
+  const perLanguage = langs.translations.maxPerDayPerLanguage;
+  let sharedLeft = langs.translations.maxPerDayAllLanguages;
+  const prevLangStates = state.languages && typeof state.languages === 'object' ? state.languages : {};
+  const nextLangStates = { ...prevLangStates };
+  const languagesOut = {};
+  const languageResults = [];
+  const langVerdicts = langRuns.map((r) => {
+    const v = languageVerdict(r, { now, brake, cache, impressions, dumpFresh, prevState: prevLangStates[r.lang.code], perLanguage });
+    if (v.state) nextLangStates[r.lang.code] = v.state;
+    sharedLeft -= v.entry.postsToday;
+    return v;
+  });
+  sharedLeft = Math.max(0, sharedLeft);
+  for (const v of langVerdicts) {
+    const e = v.entry;
+    if (e.allowed > sharedLeft) {
+      e.allowed = sharedLeft;
+      e.limitedBy = 'all-languages';
+    }
+    sharedLeft -= e.allowed;
+    languagesOut[v.code] = e;
+    languageResults.push({ code: v.code, tier: e.tier, allowed: e.allowed, warnings: e.warnings });
+  }
+  if (Object.keys(nextLangStates).length) state.languages = nextLangStates;
+  if (!preview) writeJsonAtomic(paths.state, state);
 
   let youngReason = null;
   if (noAccess) youngReason = 'no Search Console access for this property';
@@ -879,9 +1179,10 @@ export async function run(opts, deps = {}) {
     unindexed: inWindow.filter((p) => !p.indexed).map((p) => p.url),
     refreshOrMerge: refreshOrMerge(posts, cache, impressions, now),
     warnings,
+    languages: languagesOut,
   };
-  writeJsonAtomic(paths.out, output);
-  return { tier, allowed, warnings };
+  if (!preview) writeJsonAtomic(paths.out, output);
+  return { tier, allowed, warnings, languages: languageResults, preview };
 }
 
 // ---------------------------------------------------------------- CLI
@@ -905,10 +1206,14 @@ export async function main(argv) {
   try {
     result = await run(opts);
   } catch {
-    result = { tier: 'young', allowed: 0, warnings: ['the governor hit an unexpected problem, so no post is allowed this run'] };
+    result = { tier: 'young', allowed: 0, warnings: ['the governor hit an unexpected problem, so no post is allowed this run'], languages: [] };
   }
   for (const w of result.warnings) console.error(`governor: warning: ${w}`);
+  const languages = opts.languages ? (result.languages ?? []) : [];
+  for (const l of languages) for (const w of l.warnings ?? []) console.error(`governor: warning: [${l.code}] ${w}`);
+  if (result.preview) console.error('governor: preview (--now without --gsc-dir): the real files were read, nothing was written');
   console.log(`governor: tier=${result.tier} allowed=${result.allowed}`);
+  for (const l of languages) console.log(`governor: lang=${l.code} tier=${l.tier} allowed=${l.allowed}`);
   return 0;
 }
 

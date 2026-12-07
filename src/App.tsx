@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import ScrollManager from './components/ScrollManager';
 import { lazyPage } from './lib/chunk-fallback';
+import { LOCAL_LANGS } from './i18n/langs';
 
 // Home and NotFound stay in the entry chunk; every other route is its own chunk. scripts/prerender.mjs writes a
 // modulepreload for the route's chunk into each page's <head>, so hydration does not wait on a second round trip.
@@ -17,6 +18,8 @@ const AuthorKarol = lazyPage(() => import('./pages/AuthorKarol'));
 const Blog = lazyPage(() => import('./pages/Blog'));
 const BlogPost = lazyPage(() => import('./pages/BlogPost'));
 const RandomAyah = lazyPage(() => import('./pages/RandomAyah'));
+// Every translated page (src/data/i18n/routes.json) goes through one lazy route component per language prefix.
+const Localized = lazyPage(() => import('./pages/Localized'));
 // NOTE: Pillar and Compare page components remain in src/pages for when topic
 // hubs and competitor-comparison pages are added back. Wire their routes here
 // (with the matching entries in scripts/prerender.mjs + generate-sitemap.mjs)
@@ -41,6 +44,9 @@ export default function App() {
         <Route path="/random-quran-verse" element={page(<RandomAyah />)} />
         <Route path="/blog" element={page(<Blog />)} />
         <Route path="/blog/:slug" element={page(<BlogPost />)} />
+        {LOCAL_LANGS.map((lang) => (
+          <Route key={lang.code} path={`${lang.path}/*`} element={page(<Localized />)} />
+        ))}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

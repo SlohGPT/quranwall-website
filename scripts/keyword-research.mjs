@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Keyword engine 1.2.0: first-party keyword analysis + a lint for the public keyword files.
+ * Keyword engine 1.3.0: first-party keyword analysis + a lint for the public keyword files.
  *
  * It never produces or invents a search volume. It reads Search Console (your own data), Google
  * Autocomplete (a few requests a day, hard capped) and your own robots.txt, writes everything to a
  * PRIVATE directory outside the repo, and lints the small public, qualitative files.
  *
- * No dependencies, no MCP, no third-party code. Node 18+ built-ins only.
+ * No dependencies, no MCP, no third-party code. Node 18+ built-ins only. It imports scripts/seo-lang.mjs
+ * (shared, copied with it) for the words of other languages than the site's default one.
  * The script holds nothing site-specific: every site setting lives in the config file
  * (src/data/kw-config.json, data/kw-config.json or kw-config.json; override with --config <path> or
  * the KW_CONFIG env var). Sister sites copy this file byte for byte and write only their own config.
@@ -23,10 +24,12 @@
  *                          same days and country, whatever its end date), write analysis.json,
  *                          report.md and a number-free draft-clusters.json to <private>/gsc/<run-key>/.
  *                          A failed --fresh pull drops the run from the index, so it is never reused.
- *   expand [seeds...] [--from-config] [--file path] [--market id] [--modifiers] [--plan]
+ *   expand [seeds...] [--from-config] [--file path] [--market id] [--lang code] [--modifiers] [--plan]
  *                          Google Autocomplete for seeds. 30 day cache, a locked per-day budget
  *                          (hard cap 15), stops at the first sign of trouble. --plan sends nothing.
  *                          --market is only the default for seeds that have no market of their own.
+ *                          --lang sends the seeds of the command line and of --file to every market
+ *                          of that language (see Languages below).
  *                          Seeds with an @, http, www. or a run of 5+ digits are refused (nothing
  *                          personal goes to Google). in_gsc uses the newest all-country pull. Each
  *                          suggestion that is not an exact GSC query also gets a PRIVATE near_gsc hint
@@ -50,7 +53,7 @@
  *                          catches "searched" ("searched 300 times").
  *   geo-probe              fetch the live robots.txt, evaluate it per bot (RFC 9309) and send one
  *                          request per bot user agent; exit 4 if a search bot is blocked.
- *   bing | volumes | serp  stubs in 1.2.0 (no credentials, nothing is read or sent).
+ *   bing | volumes | serp  stubs in 1.3.0 (no credentials, nothing is read or sent).
  *   help                   this text
  *
  * Global: --version, --config <path>.
@@ -88,6 +91,23 @@
  * Normalisation folds the Turkish dotted capital I to i, so "İstanbul" and "istanbul" are one query;
  * a plain capital I becomes i (not the dotless ı).
  *
+ * Languages (1.3.0). The site's default language (defaultLang in src/data/i18n/languages.json, English
+ * when that file is missing) keeps the tokenizer of 1.2.0 unchanged. Any other language gets its own
+ * function words, light stems and, for zh/ja/th, the word segmenter (seo-lang.mjs). Clusters never mix
+ * two languages.
+ *   - A market's language is its optional "lang", else its "hl". A daily_cap is still one total for all
+ *     markets, and the market caps must still sum to at most daily_cap.
+ *   - A seed may carry "lang" and "market". With a market it goes to that market. With only a language
+ *     it goes to every market of that language (none: it is never sent, doctor warns). With neither it
+ *     goes to the default market (--market, else the first one), as before. Modifiers are not added to a
+ *     seed that has a language.
+ *   - A Search Console query has the language of its main page's URL prefix (/es/... is Spanish); a
+ *     query with no page row counts as the default language. A suggestion has its market's language.
+ *   - Queries, clusters, expand seeds and draft clusters of another language carry "lang"; those of
+ *     the default language are written exactly as before. The clusters file accepts an optional "lang".
+ *   - intent_rules and gsc.regex_families are the site's own patterns: add patterns per language in the
+ *     config. The "short head outside every family is a follow-up fragment" rule is skipped for other languages.
+ *
  * The engine writes nothing inside the repo. Private data (budget, cache, raw pulls, reports) lives
  * in config.private_dir with modes 700 (the kw dir) and 600 (files). Errors go through redact().
  *
@@ -101,10 +121,11 @@ import crypto from 'node:crypto';
 import http from 'node:http';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { baseLang, fold as langFold, langOfPath, loadLanguages, noLanguages, stem as langStem, stopwords as langStopwords, stripLangPath, words as langWords } from './seo-lang.mjs';
 
 // ---------------------------------------------------------------- constants
 
-export const ENGINE_VERSION = '1.2.0';
+export const ENGINE_VERSION = '1.3.0';
 const HARD_CAP = 15; // autocomplete requests per site per UTC day, whatever the config says
 const MIN_DAYS = 28; // days with impressions needed before "no demand" conclusions are allowed
 const ROW_LIMIT = 25000; // Search Console page size
@@ -152,7 +173,7 @@ const DECISIONS = ['refresh', 'ctr-fix', 'depth-pass', 'prune-merge', 'faq-add',
 const EVIDENCE_TYPES = ['gsc', 'autocomplete', 'forum', 'bing', 'bing-grounding', 'ads', 'dataforseo'];
 const SOURCE_REQUIRED = ['forum', 'ads', 'dataforseo'];
 const VOLUME_BANDS = ['<10', '10-100', '100-1k', '1k-10k', '10k+'];
-const CLUSTER_KEYS = ['id', 'name', 'head_keyword', 'members', 'intent', 'content_type', 'target_url', 'decision', 'hold_reason', 'held_until', 'aso_handoff', 'evidence', 'volume_band', 'queue_id', 'notes'];
+const CLUSTER_KEYS = ['id', 'name', 'head_keyword', 'members', 'intent', 'content_type', 'target_url', 'decision', 'hold_reason', 'held_until', 'aso_handoff', 'evidence', 'volume_band', 'queue_id', 'notes', 'lang'];
 const TOP_KEYS = ['engine_min_version', 'site', 'origin', 'private_dir', 'clusters_file', 'public_docs_dir', 'extra_public_files', 'sitemap_path', 'repo_robots_path', 'priorities_file', 'readonly_json', 'tool_pages', 'gsc', 'autocomplete', 'seeds', 'intent_rules', 'modifiers', 'stopwords', 'hold_lists', 'public_ban_phrases', 'geo'];
 
 // Small generic English stopword list (site words come from config.stopwords).
@@ -322,7 +343,46 @@ function stopSet(extra) {
   }
   return set;
 }
-export function tokenSet(q, extraStop = []) {
+const extraStopCache = new Map();
+function extraStopSet(extra) {
+  const key = extra.join('\u0001');
+  let set = extraStopCache.get(key);
+  if (!set) extraStopCache.set(key, (set = new Set(extra.map((x) => normalize(x)))));
+  return set;
+}
+const LANG_RE = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$/;
+/** A market's language: its "lang", else its "hl". */
+export const marketLang = (m) => (m && (m.lang ?? m.hl)) || null;
+/**
+ * The language a text is tokenized in: undefined for the site's default language (the 1.2.0 tokenizer,
+ * unchanged), else the code as the site's language list writes it (zh-CN -> zh-hans when the list has it).
+ */
+export function tokenLang(code, langs = null) {
+  if (!code) return undefined;
+  const def = langs?.defaultLang ?? 'en';
+  if (baseLang(code) === baseLang(def)) return undefined;
+  const list = langs?.languages ?? [];
+  const lc = String(code).toLowerCase();
+  const exact = list.find((l) => [l.code, l.hreflang, l.htmlLang].some((v) => String(v ?? '').toLowerCase() === lc));
+  if (exact) return exact.code;
+  const same = list.filter((l) => baseLang(l.code) === baseLang(code));
+  return same.length === 1 ? same[0].code : lc;
+}
+/** Words of a normalised text: split on spaces, or by the language's own rules (segmenter for zh, ja, th). */
+const wordsOf = (normalized, lang) => (lang ? langWords(normalized, lang) : normalized.split(' ').filter(Boolean));
+
+/**
+ * lang: undefined for the default language (1.2.0 behaviour, byte for byte), else a language code:
+ * that language's function words and light stems (seo-lang.mjs); the English list is not applied to it.
+ */
+export function tokenSet(q, extraStop = [], lang = undefined) {
+  if (lang) {
+    const extra = extraStopSet(extraStop);
+    const own = langStopwords(lang);
+    const all = langWords(normalize(q), lang);
+    const kept = all.filter((w) => !extra.has(w) && !own.has(w) && !own.has(langFold(w, lang)));
+    return new Set((kept.length ? kept : all).map((w) => langStem(w, lang)));
+  }
   const stop = stopSet(extraStop);
   const words = normalize(q).split(' ').filter(Boolean);
   const kept = words.filter((w) => !stop.has(w));
@@ -339,14 +399,17 @@ export function jaccard(a, b) {
 /**
  * Leader clustering. Items sorted by weight desc; an item joins the FIRST existing cluster whose
  * LEADER token set has Jaccard >= threshold, else it becomes a new leader. Never member chaining.
- * items: [{q, weight, ...}] -> [{leader, tokens, members: [item]}]
+ * items: [{q, weight, lang?, ...}] -> [{leader, tokens, members: [item]}]
+ * An item with a lang (see tokenLang) is tokenized in that language and only joins a leader of the same language.
  */
 export function leaderCluster(items, { stopwords = [], threshold = JACCARD } = {}) {
   const sorted = items
     .map((it, i) => ({ it, i }))
     .sort((a, b) => (b.it.weight ?? 0) - (a.it.weight ?? 0) || a.i - b.i)
     .map((x) => x.it);
-  const sets = sorted.map((it) => tokenSet(it.q, stopwords));
+  const sets = sorted.map((it) => tokenSet(it.q, stopwords, it.lang || undefined));
+  const keys = sorted.map((it) => (it.lang ? baseLang(it.lang) : ''));
+  const clusterKeys = [];
   // Prefix filter: order tokens rarest first. Two sets with Jaccard >= t share a token inside the
   // first n - ceil(t*n) + 1 tokens of each, so only those prefixes are indexed and probed. The result
   // is exactly the naive "first leader with Jaccard >= t", without comparing against every leader.
@@ -366,6 +429,7 @@ export function leaderCluster(items, { stopwords = [], threshold = JACCARD } = {
       const cand = new Set();
       for (const w of prefix) for (const ci of byToken.get(w) ?? []) cand.add(ci);
       for (const ci of [...cand].sort((a, b) => a - b)) {
+        if (clusterKeys[ci] !== keys[k]) continue; // another language
         const m = clusters[ci].tokens.size;
         if (m < threshold * n - 1e-9 || n < threshold * m - 1e-9) continue; // sizes alone rule it out
         if (jaccard(tokens, clusters[ci].tokens) >= threshold) {
@@ -377,6 +441,7 @@ export function leaderCluster(items, { stopwords = [], threshold = JACCARD } = {
     if (joined >= 0) clusters[joined].members.push(item);
     else {
       clusters.push({ leader: item, tokens, members: [item] });
+      clusterKeys.push(keys[k]);
       const ci = clusters.length - 1;
       for (const w of prefix) {
         if (!byToken.has(w)) byToken.set(w, []);
@@ -543,6 +608,7 @@ export function validateConfig(c) {
   }
 
   const marketIds = new Set();
+  const marketLangs = new Map(); // market id -> base language
   if (!isObj(c.autocomplete)) problems.push('autocomplete: required object');
   else {
     const a = c.autocomplete;
@@ -554,6 +620,8 @@ export function validateConfig(c) {
         if (!isObj(m) || !isStr(m.id) || !isStr(m.hl) || !isStr(m.gl) || !isInt(m.cap) || m.cap < 0) return problems.push(`autocomplete.markets[${i}]: needs {id, hl, gl, cap (integer >= 0)}`);
         if (marketIds.has(m.id)) problems.push(`autocomplete.markets[${i}].id: duplicate "${m.id}"`);
         marketIds.add(m.id);
+        if (m.lang !== undefined && !(isStr(m.lang) && LANG_RE.test(m.lang))) problems.push(`autocomplete.markets[${i}].lang: must be a language code such as es, pt-BR or zh-hans`);
+        else marketLangs.set(m.id, baseLang(marketLang(m)));
         sum += m.cap;
       });
       if (isInt(a.daily_cap) && sum > a.daily_cap) problems.push(`autocomplete.markets: caps sum to ${sum}, above daily_cap ${a.daily_cap}`);
@@ -593,6 +661,11 @@ export function validateConfig(c) {
       c.seeds.forEach((s, i) => {
         if (!isObj(s) || !isStr(s.seed)) return problems.push(`seeds[${i}]: needs {seed, market?}`);
         if (s.market !== undefined && !marketIds.has(s.market)) problems.push(`seeds[${i}].market: unknown market "${s.market}"`);
+        if (s.lang !== undefined) {
+          if (!(isStr(s.lang) && LANG_RE.test(s.lang))) problems.push(`seeds[${i}].lang: must be a language code such as es, pt-BR or zh-hans`);
+          else if (s.market !== undefined && marketLangs.has(s.market) && marketLangs.get(s.market) !== baseLang(s.lang)) problems.push(`seeds[${i}]: lang "${s.lang}" does not match the language of market "${s.market}"`);
+          else if (s.market === undefined && ![...marketLangs.values()].includes(baseLang(s.lang))) warnings.push(`seeds[${i}].lang: no market has the language "${s.lang}", so this seed is never sent`);
+        }
       });
   }
   if (c.tool_pages !== undefined && !(Array.isArray(c.tool_pages) && c.tool_pages.every((p) => isStr(p) && p.startsWith('/')))) problems.push('tool_pages: array of site paths, each starting with /');
@@ -1130,6 +1203,7 @@ export function validateClusters(doc, { config, today, sitemap = null, prioritie
     else if (ids.has(c.id)) fail(at('id'), `duplicate id "${c.id}"`);
     else ids.add(c.id);
     if (!isStr(c.name) || c.name.length > 80) fail(at('name'), 'non-empty string of at most 80 characters');
+    if (c.lang !== undefined && !(isStr(c.lang) && LANG_RE.test(c.lang) && c.lang.length <= 16)) fail(at('lang'), 'must be a language code such as es, pt-BR or zh-hans');
     const members = Array.isArray(c.members) ? c.members : null;
     if (!members || members.length < 1 || members.length > 40) fail(at('members'), 'array of 1 to 40 strings');
     else {
@@ -1435,6 +1509,7 @@ export function makeCtx(o) {
     tokenUrl: o.tokenUrl ?? TOKEN_URL,
     origin: o.origin ?? o.config?.origin,
     suggestTimeoutMs: o.suggestTimeoutMs ?? FETCH_TIMEOUT_MS,
+    langs: o.langs ?? noLanguages(),
     _token: null,
     _apiCalls: 0,
   };
@@ -1555,9 +1630,13 @@ const toolPath = (p) => {
 // Page kind for the prune-merge test: a tool page (config tool_pages), the home page, a blog post (/blog/...), or any other page.
 // Two pages of the same kind that share a query are cannibalisation; a post next to a landing, legal or comparison page,
 // or a tool page next to anything else, is two answers to different needs. The home page never counts as a pair.
-export const pageKind = (p, tools = new Set()) => {
+// langs (optional): the site's language list; a language prefix is taken off first, so /es/blog/x is a blog post and /es the home page.
+const unprefixed = (t, langs) => (langs && langs.languages.length > 1 ? stripLangPath(t, langs) : t);
+export const pageKind = (p, tools = new Set(), langs = null) => {
   const t = toolPath(p);
-  return tools.has(t) ? 'tool' : t === '/' ? 'home' : t.startsWith('/blog/') ? 'blog' : 'page';
+  if (tools.has(t)) return 'tool';
+  const u = unprefixed(t, langs);
+  return u === '/' ? 'home' : u.startsWith('/blog/') ? 'blog' : 'page';
 };
 export const toolPageSet = (config) => new Set((config?.tool_pages ?? []).map(toolPath));
 
@@ -1575,19 +1654,21 @@ export const toolPageSet = (config) => new Set((config?.tool_pages ?? []).map(to
  *  7 app-install intent and no page within 20 -> aso-handoff
  *  8 short question (<= 6 words) with a main page -> faq-add
  *  9 tool intent new-tool, 10 compare intent compare, 11 anything else new-post.
- * c: {head, members?:[query], intent, pages:[{path, share, position, ...}] (best first), position}.
+ * c: {head, members?:[query], intent, pages:[{path, share, position, ...}] (best first), position, lang?}.
+ * c.lang (another language than the default one): words are counted by that language's rules and the
+ * family part of rule 2 is skipped (the families are the site's own patterns, written for its default language).
  * holds: Map(path -> {reason, until}). config: kw config (regex_families, tool_pages). The agent decides;
  * the engine only suggests.
  */
-export function suggestDecision(c, holds = new Map(), config = {}) {
+export function suggestDecision(c, holds = new Map(), config = {}, langs = null) {
   const pages = c.pages ?? [];
   const main = pages[0];
   if (c.intent === 'navigational') return { decision: 'monitor' };
   const head = normalize(c.head ?? '');
-  const heads = head.split(' ').filter(Boolean);
+  const heads = wordsOf(head, c.lang);
   let fragment = AI_FRAGMENT_RE.test(head) || (heads.length >= 2 && heads.length <= AI_FRAGMENT_TAIL_WORDS && AI_FRAGMENT_TAIL_RE.test(head));
   const fams = config?.gsc?.regex_families ?? [];
-  if (!fragment && fams.length && heads.length <= 2) {
+  if (!fragment && fams.length && heads.length <= 2 && !c.lang) {
     const res = fams.map((f) => compileIntent(f.pattern)).filter(Boolean);
     const inFamily = (t) => res.some((re) => re.test(t));
     // Members may be query strings or {query, impressions}. A cluster is rescued by its members only when the
@@ -1604,7 +1685,7 @@ export function suggestDecision(c, holds = new Map(), config = {}) {
   const tools = toolPageSet(config);
   const sharing = pages.filter((p) => p.share >= CANNIBAL_SHARE);
   const kinds = new Map();
-  for (const p of sharing) kinds.set(pageKind(p.path, tools), (kinds.get(pageKind(p.path, tools)) ?? 0) + 1);
+  for (const p of sharing) kinds.set(pageKind(p.path, tools, langs), (kinds.get(pageKind(p.path, tools, langs)) ?? 0) + 1);
   if ([...kinds.values()].some((n) => n >= 2)) return { decision: 'prune-merge' };
   if (heads.length >= AI_FRAGMENT_WORDS && main) return { decision: main.position <= 5 ? 'monitor' : 'faq-add' };
   if (main && main.share >= 0.8) {
@@ -1612,13 +1693,13 @@ export function suggestDecision(c, holds = new Map(), config = {}) {
     if (main.position <= 20) return { decision: 'refresh' };
   }
   if (c.intent === 'app-install' && !pages.some((p) => p.position <= ASO_PAGE_MAX)) return { decision: 'aso-handoff' };
-  if (c.intent === 'question' && wordCount(c.head) <= 6 && main) return { decision: 'faq-add' };
+  if (c.intent === 'question' && (c.lang ? heads.length : wordCount(c.head)) <= 6 && main) return { decision: 'faq-add' };
   if (c.intent === 'tool') return { decision: 'new-tool' };
   if (c.intent === 'compare') return { decision: 'compare' };
   return { decision: 'new-post' };
 }
 
-export function contentTypeFor(decision, targetUrl, config = {}) {
+export function contentTypeFor(decision, targetUrl, config = {}, langs = null) {
   if (decision === 'aso-handoff') return 'aso-handoff';
   if (decision === 'new-tool') return 'tool-page';
   if (decision === 'compare') return 'compare';
@@ -1627,7 +1708,7 @@ export function contentTypeFor(decision, targetUrl, config = {}) {
   if (decision === 'no-action') return 'none';
   if (!targetUrl) return 'none';
   if (toolPageSet(config).has(toolPath(targetUrl))) return 'tool-page';
-  return targetUrl.startsWith('/blog/') ? 'blog' : 'money-page';
+  return unprefixed(targetUrl, langs).startsWith('/blog/') ? 'blog' : 'money-page';
 }
 
 function aggregate(rows, qi) {
@@ -1647,8 +1728,11 @@ function aggregate(rows, qi) {
 /**
  * input: {dateRows, queryRows, pageQueryRows (keys [page, query]), familyRows {id: rows (keys [query, page])}}
  * Pure: no I/O. Returns the analysis object (private; contains numbers).
+ * langs (optional): the site's language list. A query whose main page sits under another language's
+ * URL prefix gets that language ("lang"); such queries are tokenized in it and cluster only with each other.
  */
-export function analyse(input, config, holds = new Map()) {
+export function analyse(input, config, holds = new Map(), langs = null) {
+  const multi = langs && langs.languages.length > 1;
   const recs = new Map();
   const get = (n) => {
     let r = recs.get(n);
@@ -1689,8 +1773,10 @@ export function analyse(input, config, holds = new Map()) {
     }
     if (!x.impressions) continue;
     const best = pages[0] ?? null;
+    const lang = multi && best ? tokenLang(langOfPath(best.path, langs).code, langs) : undefined;
     queries.push({
       query: x.query,
+      ...(lang ? { lang } : {}),
       impressions: x.impressions,
       clicks: x.clicks,
       ctr: r4(x.clicks / x.impressions),
@@ -1755,7 +1841,7 @@ export function analyse(input, config, holds = new Map()) {
   // lexical clusters (leader clustering, never chaining)
   // Leaders are picked by their own impressions, but clusters are ranked by the TOTAL of their members.
   const taken = new Set();
-  const rawClusters = leaderCluster(queries.map((q) => ({ q: q.query, weight: q.impressions, rec: q })), { stopwords: config.stopwords ?? [] }).map((c) => ({ c, impressions: c.members.reduce((s, m) => s + m.rec.impressions, 0), clicks: c.members.reduce((s, m) => s + m.rec.clicks, 0) }));
+  const rawClusters = leaderCluster(queries.map((q) => ({ q: q.query, weight: q.impressions, rec: q, lang: q.lang })), { stopwords: config.stopwords ?? [] }).map((c) => ({ c, impressions: c.members.reduce((s, m) => s + m.rec.impressions, 0), clicks: c.members.reduce((s, m) => s + m.rec.clicks, 0) }));
   rawClusters.sort((x, y) => y.impressions - x.impressions || y.clicks - x.clicks || (x.c.leader.q < y.c.leader.q ? -1 : x.c.leader.q > y.c.leader.q ? 1 : 0));
   const clusters = rawClusters.map(({ c }) => {
     const members = c.members.map((m) => m.rec);
@@ -1779,10 +1865,12 @@ export function analyse(input, config, holds = new Map()) {
     const pages = [...pm]
       .map(([p, a]) => ({ path: p, impressions: a.impressions, clicks: a.clicks, share: pageTotal ? r4(a.impressions / pageTotal) : 0, position: a.impressions ? r2(a.posSum / a.impressions) : 0 }))
       .sort(shareOrder);
-    const sug = suggestDecision({ head: c.leader.q, members: members.map((m) => ({ query: m.query, impressions: m.impressions })), intent, pages, position }, holds, config);
+    const lang = c.leader.lang || undefined;
+    const sug = suggestDecision({ head: c.leader.q, members: members.map((m) => ({ query: m.query, impressions: m.impressions })), intent, pages, position, lang }, holds, config, langs);
     return {
-      id: uniqueId(slugify(c.leader.q), taken),
+      id: uniqueId(slugify(lang ? `${lang} ${c.leader.q}` : c.leader.q), taken),
       head: c.leader.q,
+      ...(lang ? { lang } : {}),
       members: members.map((m) => ({ query: m.query, impressions: m.impressions, clicks: m.clicks, position: m.position, unsafe: m.unsafe })),
       impressions,
       clicks,
@@ -1867,7 +1955,7 @@ function memberOk(q) {
  * Stable ids: an existing cluster is reused (id, decision, target_url, notes, queue_id) when its head
  * matches or its member Jaccard on normalised strings is at least 0.3.
  */
-export function buildDraft(a, { config, today, end, existing = null }) {
+export function buildDraft(a, { config, today, end, existing = null, langs = null }) {
   const out = [];
   const taken = new Set();
   const used = new Set();
@@ -1889,7 +1977,7 @@ export function buildDraft(a, { config, today, end, existing = null }) {
         hitScore = score;
       }
     });
-    let id = slugify(c.head);
+    let id = slugify(c.lang ? `${c.lang} ${c.head}` : c.head);
     let reuse = null;
     if (hit >= 0) {
       used.add(hit);
@@ -1916,10 +2004,11 @@ export function buildDraft(a, { config, today, end, existing = null }) {
       head_keyword: head,
       members,
       intent: c.intent,
-      content_type: contentTypeFor(decision, targetUrl, config),
+      content_type: contentTypeFor(decision, targetUrl, config, langs),
       target_url: targetUrl,
       decision,
     };
+    if (c.lang) rec.lang = c.lang;
     if (decision === 'hold') {
       rec.hold_reason = holdReason || 'held';
       if (heldUntil && validDate(heldUntil)) rec.held_until = heldUntil;
@@ -1965,12 +2054,15 @@ function newestAnalysis(privateDir) {
 /**
  * PRIVATE hint for expand: the GSC query closest to a suggestion by token Jaccard (at least NEAR_GSC),
  * with its main page path, or null. {query, page}; no numbers. Never written to a public file.
+ * lang: the suggestion's language (tokenLang); only pool entries of the same language are compared.
  */
-export function nearGsc(text, pool, config = {}) {
-  const tk = tokenSet(text, config.stopwords ?? []);
+export function nearGsc(text, pool, config = {}, lang = undefined) {
+  const tk = tokenSet(text, config.stopwords ?? [], lang);
+  const key = lang ? baseLang(lang) : '';
   let best = null;
   let bestScore = 0;
   for (const e of pool) {
+    if ((e.lang ? baseLang(e.lang) : '') !== key) continue;
     const sc = jaccard(tk, e.tokens);
     if (sc > bestScore) {
       best = e.q;
@@ -2063,12 +2155,12 @@ export async function runGsc(ctx, opts = {}) {
   }
 
   const holds = loadHolds(config, ctx.root, today);
-  const a = analyse(raw, config, holds);
+  const a = analyse(raw, config, holds, ctx.langs);
   const meta = { run_key: runKey, property: config.gsc.property, start, end, days, country, pulled_at: pulledAt, reused };
   writeJson(path.join(runDir, 'analysis.json'), { engine_version: ENGINE_VERSION, ...meta, ...a });
   writeAtomic(path.join(runDir, 'report.md'), buildReport(a, meta));
   const existing = readJsonSafe(path.resolve(ctx.root, config.clusters_file), null);
-  const draft = buildDraft(a, { config, today, end, existing });
+  const draft = buildDraft(a, { config, today, end, existing, langs: ctx.langs });
   writeJson(path.join(runDir, 'draft-clusters.json'), draft);
 
   const fam = Object.entries(a.rows.families).map(([k, v]) => `${k}=${v}`).join(' ');
@@ -2101,9 +2193,28 @@ export function collectSeeds(config, opts = {}, readFile = (f) => fs.readFileSyn
   const byId = new Map(markets.map((m) => [m.id, m]));
   const defId = opts.market ?? markets[0].id;
   if (!byId.has(defId)) throw new KwError(`unknown market "${defId}" (known: ${[...byId.keys()].join(', ')})`, EXIT.USAGE);
+  // A seed with a language goes to every market of that language; a seed without one goes to its own
+  // market, else to the default market (as before). opts.lang is the language of the command-line and file seeds.
+  const marketsOf = (lang) => markets.filter((m) => baseLang(marketLang(m)) === baseLang(lang)).map((m) => m.id);
+  let cliMarkets = [defId];
+  if (opts.lang) {
+    if (opts.market) {
+      if (baseLang(marketLang(byId.get(defId))) !== baseLang(opts.lang)) throw new KwError(`--lang ${opts.lang} does not match the language of market "${defId}"`, EXIT.USAGE);
+    } else {
+      cliMarkets = marketsOf(opts.lang);
+      if (!cliMarkets.length) throw new KwError(`no market has the language "${opts.lang}" (markets: ${markets.map((m) => `${m.id}=${marketLang(m)}`).join(', ')})`, EXIT.USAGE);
+    }
+  }
   const raw = [];
-  for (const s of opts.seeds ?? []) raw.push({ seed: s, market: defId });
-  if (opts.fromConfig) for (const s of config.seeds ?? []) raw.push({ seed: s.seed, market: s.market ?? defId });
+  const cli = (s) => {
+    for (const id of cliMarkets) raw.push({ seed: s, market: id, ...(opts.lang ? { lang: opts.lang } : {}) });
+  };
+  for (const s of opts.seeds ?? []) cli(s);
+  if (opts.fromConfig)
+    for (const s of config.seeds ?? []) {
+      if (s.market !== undefined || s.lang === undefined) raw.push({ seed: s.seed, market: s.market ?? defId, ...(s.lang !== undefined ? { lang: s.lang } : {}) });
+      else for (const id of marketsOf(s.lang)) raw.push({ seed: s.seed, market: id, lang: s.lang });
+    }
   if (opts.file) {
     let text;
     try {
@@ -2113,7 +2224,7 @@ export function collectSeeds(config, opts = {}, readFile = (f) => fs.readFileSyn
     }
     for (const line of text.split(/\r?\n/)) {
       const s = line.replace(/#.*$/, '').trim();
-      if (s) raw.push({ seed: s, market: defId });
+      if (s) cli(s);
     }
   }
   // Query text goes to Google: nothing that looks like an email, a URL or a long number. The seed is not echoed.
@@ -2130,7 +2241,8 @@ export function collectSeeds(config, opts = {}, readFile = (f) => fs.readFileSyn
   for (const r of raw) {
     const n = normalize(r.seed);
     add(n, r.market);
-    if (opts.modifiers) for (const m of config.autocomplete.modifiers ?? []) add(normalize(`${n} ${m}`), r.market);
+    // The modifiers are the default language's words: a seed with a language of its own is sent as it is.
+    if (opts.modifiers && r.lang === undefined) for (const m of config.autocomplete.modifiers ?? []) add(normalize(`${n} ${m}`), r.market);
   }
   return items;
 }
@@ -2149,14 +2261,14 @@ function orderItems(items, cache, today, fromConfig) {
   return info;
 }
 
-function clusterNewToUs(list, config) {
-  const items = list.map((x, i) => ({ q: normalize(x.text), weight: list.length - i, text: x.text, intent: x.intent }));
+function clusterNewToUs(list, config, langOf = () => undefined) {
+  const items = list.map((x, i) => ({ q: normalize(x.text), weight: list.length - i, text: x.text, intent: x.intent, lang: langOf(x) }));
   return leaderCluster(items, { stopwords: config.stopwords ?? [] }).map((c) => {
     const iw = new Map();
     for (const m of c.members) iw.set(m.intent, (iw.get(m.intent) ?? 0) + 1);
     let intent = c.leader.intent;
     for (const [k, v] of iw) if (v > iw.get(intent)) intent = k;
-    return { head: c.leader.text, intent, members: c.members.map((m) => m.text) };
+    return { head: c.leader.text, intent, ...(c.leader.lang ? { lang: c.leader.lang } : {}), members: c.members.map((m) => m.text) };
   });
 }
 
@@ -2201,10 +2313,13 @@ export async function runExpand(ctx, opts = {}) {
   let nearPool = [];
   if (newest) {
     for (const q of newest.analysis.queries) gscIndex.set(q.query, q);
-    nearPool = [...gscIndex.values()].map((q) => ({ q, tokens: tokenSet(q.query, config.stopwords ?? []) }));
+    nearPool = [...gscIndex.values()].map((q) => ({ q, lang: tokenLang(q.lang, ctx.langs), tokens: tokenSet(q.query, config.stopwords ?? [], tokenLang(q.lang, ctx.langs)) }));
     log(`gsc analysis: ${newest.run_key}, pulled ${newest.pulled_at.slice(0, 10)} (${Math.max(0, daysBetween(newest.pulled_at.slice(0, 10), today))} day(s) old)`);
   } else log('gsc analysis: none yet (all-country pulls only; in_gsc will say no for everything; run `gsc` first)');
 
+  // A suggestion has its market's language (undefined = the default language, tokenized as before).
+  const marketById = new Map(config.autocomplete.markets.map((m) => [m.id, m]));
+  const langOfMarket = (id) => tokenLang(marketLang(marketById.get(id)), ctx.langs);
   const results = []; // {seed, market, status: cache|net|deferred|stopped, reason?, fetched, suggestions[]}
   let stopped = null;
   let stopCode = EXIT.NET;
@@ -2258,17 +2373,24 @@ export async function runExpand(ctx, opts = {}) {
       perSeed.push({ ...r, n: 0, fresh: 0 });
       continue;
     }
+    const lang = langOfMarket(r.market);
     const sug = r.suggestions.map((text) => {
       const rec = gscIndex.get(normalize(text));
-      return { text, in_gsc: Boolean(rec), best_page: rec?.best_page ?? null, intent: classifyIntent(text, config), near_gsc: rec ? null : nearGsc(text, nearPool, config) };
+      return { text, in_gsc: Boolean(rec), best_page: rec?.best_page ?? null, intent: classifyIntent(text, config), near_gsc: rec ? null : nearGsc(text, nearPool, config, lang) };
     });
-    day.seeds[`${r.market}|${r.seed}`] = { seed: r.seed, market: r.market, fetched: r.fetched, from_cache: r.status === 'cache', suggestions: sug };
+    day.seeds[`${r.market}|${r.seed}`] = { seed: r.seed, market: r.market, ...(lang ? { lang } : {}), fetched: r.fetched, from_cache: r.status === 'cache', suggestions: sug };
     perSeed.push({ ...r, n: sug.length, fresh: sug.filter((s) => !s.in_gsc).length });
   }
   day.gsc_analysis = newest ? { run_key: newest.run_key, pulled_at: newest.pulled_at } : null;
   const uniqNew = new Map();
-  for (const s of Object.values(day.seeds)) for (const x of s.suggestions) if (!x.in_gsc && !uniqNew.has(normalize(x.text))) uniqNew.set(normalize(x.text), x);
-  day.new_to_us = clusterNewToUs([...uniqNew.values()], config);
+  const sugLang = new Map();
+  for (const s of Object.values(day.seeds))
+    for (const x of s.suggestions)
+      if (!x.in_gsc && !uniqNew.has(normalize(x.text))) {
+        uniqNew.set(normalize(x.text), x);
+        sugLang.set(x, langOfMarket(s.market));
+      }
+  day.new_to_us = clusterNewToUs([...uniqNew.values()], config, (x) => sugLang.get(x));
   day.updated_at = now.toISOString();
   if (results.some((r) => r.status === 'net' || r.status === 'cache')) {
     writeJson(outFile, day);
@@ -2334,6 +2456,12 @@ export async function runDoctor(ctx, opts = {}) {
   } catch (e) {
     budgetBad = true;
     log(`autocomplete budget today: UNREADABLE (${redact(e.message)})`);
+  }
+  // Only when the config uses another language than the default one: which markets serve which language.
+  const otherLangs = config.autocomplete.markets.filter((m) => tokenLang(marketLang(m), ctx.langs));
+  if (otherLangs.length || (config.seeds ?? []).some((s) => isObj(s) && s.lang !== undefined)) {
+    const seedsOf = (m) => (config.seeds ?? []).filter((s) => isObj(s) && (s.market === m.id || (s.market === undefined && s.lang !== undefined && baseLang(s.lang) === baseLang(marketLang(m))))).length;
+    log(`languages: default ${ctx.langs.defaultLang}${ctx.langs.missing ? ' (no language list file)' : ''}; markets ${otherLangs.map((m) => `${m.id}=${tokenLang(marketLang(m), ctx.langs)} (${seedsOf(m)} seed(s))`).join(', ') || 'none'}`);
   }
   const cache = readCache(priv);
   const stale = Object.values(cache).filter((e) => !(entryAge(e, today) < TTL_DAYS)).length;
@@ -2479,7 +2607,7 @@ const USAGE = `keyword-research ${ENGINE_VERSION}
 usage: node scripts/keyword-research.mjs <command> [options]
   doctor [--online]
   gsc [--days N] [--end YYYY-MM-DD] [--country xxx] [--fresh]
-  expand [seeds...] [--from-config] [--file path] [--market id] [--modifiers] [--plan]
+  expand [seeds...] [--from-config] [--file path] [--market id] [--lang code] [--modifiers] [--plan]
   check [--staged] [--self-test]
   geo-probe
   bing | volumes | serp      (stubs in ${ENGINE_VERSION})
@@ -2488,7 +2616,7 @@ global: --version, --config <path>   (or env KW_CONFIG)
 exit: 0 ok, 1 check/self-test failure, 2 network source stopped, 3 insufficient data, 4 geo regression, 64 usage/config`;
 
 const COMMANDS = ['doctor', 'gsc', 'expand', 'check', 'geo-probe', 'bing', 'volumes', 'serp', 'help'];
-const VALUE_FLAGS = ['config', 'days', 'end', 'country', 'market', 'file'];
+const VALUE_FLAGS = ['config', 'days', 'end', 'country', 'market', 'file', 'lang'];
 const BOOL_FLAGS = ['online', 'fresh', 'from-config', 'modifiers', 'plan', 'staged', 'self-test', 'help', 'version'];
 
 export function parseArgs(argv) {
@@ -2547,14 +2675,22 @@ export async function main(argv = process.argv.slice(2), env = process.env, cwd 
     const privateDir = resolvePrivateDir(config, root);
     // The stubs run after config validation like every command, but touch nothing and never read a key file.
     if (command === 'bing') {
-      console.log(bingKeyPathPresent(env) ? 'bing: key present; API calls not built in 1.2.0 (needs the 3-call spike, see TODO-KAROL)' : 'skipped: no credentials');
+      console.log(bingKeyPathPresent(env) ? `bing: key present; API calls not built in ${ENGINE_VERSION} (needs the 3-call spike, see TODO-KAROL)` : 'skipped: no credentials');
       return EXIT.OK;
     }
     if (command === 'volumes' || command === 'serp') {
       console.log("skipped: no credentials (phase 3, needs Karol's OK)");
       return EXIT.OK;
     }
-    const ctx = makeCtx({ root, config, configPath, privateDir, env });
+    // The site's language list (src/data/i18n/languages.json). Missing: one language. Broken: the lint still runs.
+    let langs = noLanguages();
+    try {
+      langs = loadLanguages(undefined, root);
+    } catch (e) {
+      if (command !== 'check' && command !== 'geo-probe') throw new KwError(`languages file: ${e.message}`, EXIT.USAGE);
+    }
+    if (flags.lang !== undefined && !LANG_RE.test(flags.lang)) throw new KwError('--lang takes a language code such as es, pt-BR or zh-hans', EXIT.USAGE);
+    const ctx = makeCtx({ root, config, configPath, privateDir, env, langs });
     switch (command) {
       case 'doctor':
         return await runDoctor(ctx, { online: Boolean(flags.online) });
@@ -2576,7 +2712,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, cwd 
         return await runGsc(ctx, opts);
       }
       case 'expand':
-        return await runExpand(ctx, { seeds: positional, fromConfig: Boolean(flags['from-config']), file: flags.file, market: flags.market, modifiers: Boolean(flags.modifiers), plan: Boolean(flags.plan) });
+        return await runExpand(ctx, { seeds: positional, fromConfig: Boolean(flags['from-config']), file: flags.file, market: flags.market, lang: flags.lang, modifiers: Boolean(flags.modifiers), plan: Boolean(flags.plan) });
       case 'check':
         return await runCheck(ctx, { staged: Boolean(flags.staged) });
       case 'geo-probe':

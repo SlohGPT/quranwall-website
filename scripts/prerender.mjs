@@ -12,6 +12,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { gzipSync } from 'zlib';
+import { DEFAULT_LANG, headAlternates, langOfPath, localizedRoutes, pageIdOfPath } from './i18n-lib.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -40,6 +41,12 @@ const ROUTE_PAGE = {
   '/random-quran-verse': 'src/pages/RandomAyah.tsx',
 };
 const POST_PAGE = 'src/pages/BlogPost.tsx';
+/** Every translated page is rendered by one route component; its text files are their own chunks. */
+const LOCAL_PAGE = 'src/pages/Localized.tsx';
+const LOCAL_ROUTES = localizedRoutes();
+const localRoute = (route) => LOCAL_ROUTES.find((r) => r.path === route);
+/** Text files (src/data/i18n/<lang>/<name>.json) a translated page type loads: keep in step with src/pages/Localized.tsx. */
+const LOCAL_NAMESPACES = { home: ['ui', 'home'] };
 /** A post's data is its own chunk (src/lib/posts.ts): the manifest key of that chunk for a post route. */
 const postDataKey = (route) => `src/data/posts/${route.slice('/blog/'.length)}.json`;
 
@@ -48,7 +55,25 @@ const routes = [
   ...PILLARS,
   ...COMPARISONS,
   ...posts.map((p) => `/blog/${p.slug}`),
+  // Translated pages that are live (src/data/i18n/routes.json). Held twins are not rendered.
+  ...LOCAL_ROUTES.map((r) => r.path),
 ];
+
+// The template (index.html) is English. A translated page gets its own <html lang> (and dir="rtl" for Arabic),
+// og:locale and Smart App Banner campaign token (language suffix). English routes return the template untouched.
+function templateFor(template, route) {
+  const lang = langOfPath(route);
+  if (lang.code === DEFAULT_LANG.code) return template;
+  const htmlTag = `<html lang="${lang.htmlLang}"${lang.dir === 'rtl' ? ' dir="rtl"' : ''}>`;
+  const out = template
+    .replace('<html lang="en">', htmlTag)
+    .replace('<meta property="og:locale" content="en_US" />', `<meta property="og:locale" content="${lang.ogLocale}" />`)
+    .replace('ct=qw-web-smart-banner&amp;', `ct=qw-web-smart-banner-${lang.code}&amp;`);
+  for (const needle of [htmlTag, `content="${lang.ogLocale}"`, `ct=qw-web-smart-banner-${lang.code}&amp;`]) {
+    if (!out.includes(needle)) throw new Error(`template has no place for ${needle} (index.html changed?)`);
+  }
+  return out;
+}
 
 const manifestPath = join(distDir, '.vite', 'manifest.json');
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf-8')) : null;
@@ -56,7 +81,8 @@ const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath
 /** Files to modulepreload for a route: its lazy page chunk plus the chunks that chunk imports (and, for a post, its data chunk), minus what the template already loads. */
 function routeChunks(route, template) {
   if (!manifest) return [];
-  const page = route.startsWith('/blog/') ? POST_PAGE : ROUTE_PAGE[route];
+  const local = localRoute(route);
+  const page = local ? LOCAL_PAGE : route.startsWith('/blog/') ? POST_PAGE : ROUTE_PAGE[route];
   if (!page) return [];
   const entry = manifest[page];
   if (!entry) throw new Error(`${page} is not in the Vite manifest (route ${route})`);
@@ -76,6 +102,14 @@ function routeChunks(route, template) {
     const data = postDataKey(route);
     if (!manifest[data]) throw new Error(`${data} is not in the Vite manifest (route ${route})`);
     visit(data);
+  }
+  if (local) {
+    // Preload the page's text files too (one chunk per language and file).
+    for (const ns of LOCAL_NAMESPACES[local.type] ?? ['ui']) {
+      const data = `src/data/i18n/${local.code}/${ns}.json`;
+      if (!manifest[data]) throw new Error(`${data} is not in the Vite manifest (route ${route})`);
+      visit(data);
+    }
   }
   return files;
 }
@@ -134,6 +168,11 @@ async function prerender() {
     try {
       const { html: appHtml, helmet } = await render(route);
       const helmetTags = helmetToString(helmet);
+      // Every route in the list is a real page. If one renders the 404 page (a translated page whose text file
+      // is missing, a route without a component), fail the build instead of shipping a noindex page.
+      if (/<meta\b[^>]*\bname="robots"[^>]*\bnoindex/i.test(helmetTags)) {
+        throw new Error('rendered a noindex page (the route has no content)');
+      }
 
       // React 18.3.1's stream writer can flush its whole 2048-byte buffer when a
       // multi-byte char (Arabic, em dash) straddles a chunk, emitting unused NUL
@@ -141,8 +180,13 @@ async function prerender() {
       const preloads = routeChunks(route, template)
         .map((f) => `<link rel="modulepreload" crossorigin href="${f}">`)
         .join('\n');
-      const finalHtml = template
-        .replace('</head>', () => `${preloads ? `${preloads}\n` : ''}${helmetTags}\n</head>`)
+      // hreflang: every live language twin + x-default, straight from routes.json. A page without live twins gets
+      // nothing, so its head stays as it was. Written here, not through Helmet, so English pages do not have to
+      // ship the route table to the browser. Helmet's own <html> attributes (lang, dir) are already in the template.
+      const pageId = pageIdOfPath(route);
+      const alternates = pageId ? headAlternates(pageId) : '';
+      const finalHtml = templateFor(template, route)
+        .replace('</head>', () => `${preloads ? `${preloads}\n` : ''}${helmetTags}${alternates ? `\n${alternates}` : ''}\n</head>`)
         .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
         .replace(/\0/g, '');
 

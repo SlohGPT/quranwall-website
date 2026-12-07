@@ -1,0 +1,295 @@
+{
+  "$note": "Word lists of the no-price rule for translated text (scripts/lint-i18n.mjs, run by scripts/lint-facts.mjs). `free` = words that say something costs nothing; `price` = words about paying (price, subscription, trial, premium, paid). Each entry is a regular expression without flags (the script adds `iu`); write word endings with \\p{L}* (not \\w, which knows only a-z). `priceCased` / `freeCased` = the same, but upper and lower case count (German nouns: Preis is a price, preisen is to praise). `edges`: `word` = the match must be a whole word (the script adds the edges), `none` = languages that glue words together (Chinese, Korean). The English lists are used to see where the English text itself has such a word: a translated string may carry one only where its English string does. `otherApps` = names that make a sentence a fact about another app; `brand` = our own name. `allow` = hand-checked exceptions: { \"lang\", \"file\" (name without .json), \"contains\" (a piece of the sentence), \"why\" }. QuranWall: this file keeps FaithWall's nine word lists (the shared test scripts/tests/lint-i18n.test.mjs reads them) and adds Arabic, Turkish and Indonesian. `brand` lists our own app names (the sister names too: the shared test needs FaithWall, and a sentence that names one of ours is always judged as ours). Arabic uses `edges: none` because Arabic glues the article and prepositions to the word (المجاني، بالمجان).",
+  "brand": "Quran ?Wall|Faith ?Wall|Note ?Wall",
+  "otherApps": "YouVersion|Olive Tree|Glorify|Hallow|Bible Gateway|BibleGateway|Logos|Pray\\.com|Abide|Dwell|Blue Letter|Bible\\.is|Abbey|Fighter Verses|Muslim Pro|Quran\\.com|Quran Majeed|Tarteel|Athan|Ayah|iQuran|Quranly|Pillars|Muslim Assistant|Al Quran \\(Tafsir|Quran Pro|Noor|Hadith",
+  "languages": {
+    "en": {
+      "edges": "word",
+      "free": [
+        "free"
+      ],
+      "price": [
+        "pric(?:e|es|ed|ing)",
+        "premium",
+        "subscri\\p{L}*",
+        "trials?",
+        "paid",
+        "paywalls?",
+        "costs?",
+        "in-?app purchases?",
+        "[$€£]\\s?\\d"
+      ]
+    },
+    "es": {
+      "edges": "word",
+      "free": [
+        "gratis",
+        "gratuit[oa]s?",
+        "gratuitamente",
+        "sin (?:costo|coste|cargo)"
+      ],
+      "price": [
+        "precios?",
+        "suscripci[oó]n(?:es)?",
+        "suscr[ií]b\\p{L}*",
+        "suscriptor(?:es)?",
+        "de pago",
+        "premium",
+        "per[ií]odo de prueba",
+        "prueba gratuita",
+        "compras? (?:dentro de la app|integradas?|en la app)",
+        "[$€£]\\s?\\d",
+        "\\d\\s?(?:€|EUR|USD)"
+      ]
+    },
+    "pt": {
+      "edges": "word",
+      "free": [
+        "gr[aá]tis",
+        "gratuit[oa]s?",
+        "gratuitamente",
+        "de graça",
+        "sem custo"
+      ],
+      "price": [
+        "preços?",
+        "assinaturas?",
+        "assinantes?",
+        "premium",
+        "per[ií]odo de (?:teste|avaliação)",
+        "teste gr[aá]tis",
+        "vers[ãa]o paga",
+        "planos? pagos?",
+        "pag[oa]s?",
+        "compras? (?:no|dentro do|pelo) (?:app|aplicativo)",
+        "R?[$€£]\\s?\\d"
+      ]
+    },
+    "fr": {
+      "edges": "word",
+      "free": [
+        "gratuit(?:e|es|s)?",
+        "gratuitement",
+        "gratos",
+        "sans frais"
+      ],
+      "price": [
+        "prix",
+        "tarifs?",
+        "abonnements?",
+        "abonn[ée]e?s?",
+        "premium",
+        "essai gratuit",
+        "p[ée]riode d['’]essai",
+        "payant(?:e|es|s)?",
+        "achats? int[ée]gr[ée]s?",
+        "[$€£]\\s?\\d",
+        "\\d\\s?€"
+      ]
+    },
+    "de": {
+      "edges": "word",
+      "free": [
+        "kostenlos\\p{L}*",
+        "gratis",
+        "umsonst",
+        "kostenfrei\\p{L}*",
+        "unentgeltlich\\p{L}*"
+      ],
+      "priceCased": [
+        "Preis(?:e|en|es)?"
+      ],
+      "price": [
+        "Abo(?:s|nnement\\p{L}*)?",
+        "Premium\\p{L}*",
+        "Testversion\\p{L}*",
+        "Probe(?:abo|zeitraum|phase|monat)\\p{L}*",
+        "kostenpflichtig\\p{L}*",
+        "In-App-K[aä]uf\\p{L}*",
+        "[$€£]\\s?\\d",
+        "\\d\\s?€"
+      ]
+    },
+    "it": {
+      "edges": "word",
+      "free": [
+        "gratis",
+        "gratuit[oaie]",
+        "gratuitamente",
+        "senza costi"
+      ],
+      "price": [
+        "prezz[oi]",
+        "abbonament[oi]",
+        "abbonat[oaie]",
+        "premium",
+        "prova gratuita",
+        "periodo di prova",
+        "a pagamento",
+        "acquisti? in-?app",
+        "[$€£]\\s?\\d",
+        "\\d\\s?€"
+      ]
+    },
+    "ru": {
+      "edges": "word",
+      "free": [
+        "бесплатн\\p{L}*",
+        "безвозмездн\\p{L}*"
+      ],
+      "price": [
+        "подписк\\p{L}*",
+        "подписч\\p{L}*",
+        "платн\\p{L}+",
+        "премиум\\p{L}*",
+        "пробн\\p{L}+\\s+(?:период\\p{L}*|верси\\p{L}*)",
+        "цен[аыуе]",
+        "ценой",
+        "стоимост\\p{L}+",
+        "встроенн\\p{L}+\\s+покупк\\p{L}+",
+        "\\d\\s?(?:₽|руб)"
+      ]
+    },
+    "zh-hans": {
+      "edges": "none",
+      "free": [
+        "免费",
+        "免費",
+        "不收费",
+        "零费用"
+      ],
+      "price": [
+        "收费",
+        "付费",
+        "订阅",
+        "价格",
+        "定价",
+        "价钱",
+        "试用",
+        "高级版",
+        "会员",
+        "内购",
+        "[¥￥$]\\s?\\d",
+        "\\d\\s?元"
+      ]
+    },
+    "pl": {
+      "edges": "word",
+      "free": [
+        "darmow\\p{L}*",
+        "za darmo",
+        "bezpłatn\\p{L}*",
+        "gratis"
+      ],
+      "price": [
+        "subskrypcj\\p{L}*",
+        "abonament\\p{L}*",
+        "cen[aęyą]",
+        "cenie",
+        "cennik\\p{L}*",
+        "premium",
+        "okres\\p{L}*\\s+próbn\\p{L}*",
+        "wersj\\p{L}*\\s+próbn\\p{L}*",
+        "płatn\\p{L}+",
+        "zakup\\p{L}*\\s+w\\s+aplikacji",
+        "\\d\\s?zł"
+      ]
+    },
+    "ko": {
+      "edges": "none",
+      "free": [
+        "무료",
+        "공짜"
+      ],
+      "price": [
+        "유료",
+        "구독",
+        "가격",
+        "요금",
+        "체험판",
+        "평가판",
+        "프리미엄",
+        "결제",
+        "인앱\\s?구매",
+        "[₩$]\\s?\\d",
+        "\\d\\s?원"
+      ]
+    },
+    "ar": {
+      "edges": "none",
+      "free": [
+        "مجان",
+        "بلا مقابل",
+        "بدون مقابل",
+        "دون مقابل",
+        "بلا رسوم",
+        "بدون رسوم"
+      ],
+      "price": [
+        "اشتراك",
+        "إشتراك",
+        "سعر",
+        "[أا]سعار",
+        "مدفوع",
+        "تجريبي",
+        "بريميوم",
+        "مشتريات",
+        "شراء داخل",
+        "رسوم",
+        "تكلفة",
+        "[$€£]\\s?\\d",
+        "\\d\\s?(?:ريال|درهم|جنيه|دولار)"
+      ]
+    },
+    "tr": {
+      "edges": "word",
+      "free": [
+        "ücretsiz\\p{L}*",
+        "ÜCRETSİZ",
+        "bedava\\p{L}*",
+        "parasız\\p{L}*",
+        "beleş"
+      ],
+      "price": [
+        "fiyat\\p{L}*",
+        "ücretli\\p{L}*",
+        "ücret(?:i|e|ler\\p{L}*)?",
+        "abone\\p{L}*",
+        "premium",
+        "deneme (?:süresi|sürümü|süreci)",
+        "satın al\\p{L}*",
+        "uygulama içi satın\\p{L}*",
+        "ödeme\\p{L}*",
+        "paralı",
+        "[$€£₺]\\s?\\d",
+        "\\d\\s?(?:₺|TL)"
+      ]
+    },
+    "id": {
+      "edges": "word",
+      "free": [
+        "gratis\\p{L}*",
+        "cuma-?cuma",
+        "tanpa biaya",
+        "bebas biaya",
+        "free"
+      ],
+      "price": [
+        "harga\\p{L}*",
+        "berlangganan",
+        "langganan",
+        "premium",
+        "uji coba",
+        "masa percobaan",
+        "berbayar",
+        "membayar",
+        "pembayaran",
+        "pembelian dalam aplikasi",
+        "biaya",
+        "Rp\\.?\\s?\\d",
+        "[$€£]\\s?\\d"
+      ]
+    }
+  },
+  "allow": []
+}

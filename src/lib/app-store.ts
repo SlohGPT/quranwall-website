@@ -5,6 +5,8 @@
 // Every App Store link on the site goes through appStoreUrl(). Do not hard-code the URL elsewhere.
 // (apps.apple.com/account/subscriptions in the Terms of Use is Apple's own page, not our listing: leave it alone.)
 import facts from '../data/facts.json';
+import { defaultLang } from '../data/i18n/languages.json';
+import { languages as ppidLanguages, pages as ppidPages } from '../data/i18n/ppid.json';
 
 export const APP_STORE_ID = facts.appId;
 export const APP_STORE_BASE = facts.storeUrl;
@@ -43,13 +45,34 @@ export const CAMPAIGNS = {
  */
 export const HANDOFF_URL = `https://apps.apple.com/app/id${APP_STORE_ID}?pt=${APPLE_PROVIDER_TOKEN}&ct=${CAMPAIGNS.handoff}&mt=8`;
 
+export interface AppStoreLinkOptions {
+  /** Language code of a translated page (src/data/i18n/languages.json). Left out = English. */
+  lang?: string;
+  /** App Store storefront of that language (src/data/i18n/site.json `store.url`). */
+  storeUrl?: string;
+  /** Page id from src/data/i18n/routes.json, for a page-level ppid. */
+  page?: string;
+}
+
+const PPID = {
+  languages: ppidLanguages as Record<string, string>,
+  pages: ppidPages as Record<string, Record<string, string>>,
+};
+
 /**
  * App Store URL tagged with a campaign token so installs can be attributed per page type and placement.
  * Pure and deterministic (safe for SSR). A token longer than 30 characters throws while building or
  * developing (so it is caught before shipping) and is cut to 30 in the browser.
+ *
+ * On a translated page (options.lang) the link goes to that language's storefront, the token gets the language
+ * code as a suffix (`qw-web-home-fr`), and a custom product page id is added as `ppid` when
+ * src/data/i18n/ppid.json has one for the page or the language. Without options the link is exactly the English one.
  */
-export function appStoreUrl(campaign: string): string {
-  let ct = campaign
+export function appStoreUrl(campaign: string, options: AppStoreLinkOptions = {}): string {
+  const code = options.lang ?? defaultLang;
+  const local = code !== defaultLang;
+  const base = (local && options.storeUrl) || APP_STORE_BASE;
+  let ct = `${campaign}${local ? `-${code}` : ''}`
     .toLowerCase()
     .replace(/[^a-z0-9-]/g, '-')
     .replace(/-+/g, '-')
@@ -61,5 +84,6 @@ export function appStoreUrl(campaign: string): string {
     }
     ct = ct.slice(0, MAX_CT_LENGTH).replace(/-+$/, '');
   }
-  return `${APP_STORE_BASE}?pt=${APPLE_PROVIDER_TOKEN}&ct=${ct}&mt=8`;
+  const ppid = local ? (options.page && PPID.pages[options.page]?.[code]) || PPID.languages[code] || '' : '';
+  return `${base}?pt=${APPLE_PROVIDER_TOKEN}&ct=${ct}&mt=8${ppid ? `&ppid=${encodeURIComponent(ppid)}` : ''}`;
 }
