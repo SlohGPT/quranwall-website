@@ -1,20 +1,22 @@
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import ScrollManager from './components/ScrollManager';
+import { lazyPage } from './lib/chunk-fallback';
 
 // Home and NotFound stay in the entry chunk; every other route is its own chunk. scripts/prerender.mjs writes a
 // modulepreload for the route's chunk into each page's <head>, so hydration does not wait on a second round trip.
-const FeaturesPage = lazy(() => import('./pages/FeaturesPage'));
-const Support = lazy(() => import('./pages/Support'));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
-const TermsOfUse = lazy(() => import('./pages/TermsOfUse'));
-const EULA = lazy(() => import('./pages/EULA'));
-const AuthorKarol = lazy(() => import('./pages/AuthorKarol'));
-const Blog = lazy(() => import('./pages/Blog'));
-const BlogPost = lazy(() => import('./pages/BlogPost'));
-const RandomAyah = lazy(() => import('./pages/RandomAyah'));
+// lazyPage is React.lazy plus a full page load when a chunk cannot be fetched (src/lib/chunk-fallback.ts).
+const FeaturesPage = lazyPage(() => import('./pages/FeaturesPage'));
+const Support = lazyPage(() => import('./pages/Support'));
+const PrivacyPolicy = lazyPage(() => import('./pages/PrivacyPolicy'));
+const TermsOfUse = lazyPage(() => import('./pages/TermsOfUse'));
+const EULA = lazyPage(() => import('./pages/EULA'));
+const AuthorKarol = lazyPage(() => import('./pages/AuthorKarol'));
+const Blog = lazyPage(() => import('./pages/Blog'));
+const BlogPost = lazyPage(() => import('./pages/BlogPost'));
+const RandomAyah = lazyPage(() => import('./pages/RandomAyah'));
 // NOTE: Pillar and Compare page components remain in src/pages for when topic
 // hubs and competitor-comparison pages are added back. Wire their routes here
 // (with the matching entries in scripts/prerender.mjs + generate-sitemap.mjs)

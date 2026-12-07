@@ -1,5 +1,6 @@
 import postsRegistry from '../data/blogPosts.json';
 import type { BlogPost, BlogPostListing } from '../types/blog';
+import { failedChunkFallback } from './chunk-fallback';
 import { orderedListings } from './clusters';
 import { getPillar } from './pillars';
 
@@ -47,20 +48,6 @@ export function preloadPost(slug: string): Promise<void> {
 export const allListings: BlogPostListing[] = (postsRegistry as BlogPostListing[])
   .filter((p) => p.isPublished !== false);
 
-/** Thrown to keep what is on screen: React waits on it and it never settles. */
-const NEVER = new Promise<never>(() => {});
-
-/** The path this document was loaded as (client-side route changes do not alter it), or null if the browser cannot say. */
-function documentPath(): string | null {
-  const nav = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined;
-  if (!nav) return null;
-  try {
-    return new URL(nav.name).pathname.replace(/\/+$/, '');
-  } catch {
-    return null;
-  }
-}
-
 /**
  * A post's data for rendering. Returns null when no such post exists. While the post's chunk is still loading it throws
  * the pending promise, so the nearest <Suspense> waits: during hydration React keeps the prerendered HTML in place, and
@@ -75,13 +62,9 @@ export function readPost(slug: string): BlogPost | null {
 
   // The chunk failed to load. On the server that is a broken build: fail the prerender loudly.
   if (typeof window === 'undefined') throw entry.error;
-  // In the browser (no network, or a deploy replaced the file while this tab was open) never fetch again from here: the
-  // next render would fail the same way and loop. A route change falls back to a full page load, because the prerendered
-  // page holds the whole post. If this document already is that page, its server HTML stays on screen as it is.
-  const path = `/blog/${slug}`;
-  const loadedAs = documentPath();
-  if (loadedAs !== null && loadedAs !== path) window.location.assign(path);
-  throw NEVER;
+  // In the browser never fetch again from here: the next render would fail the same way and loop. A route change falls
+  // back to a full page load, because the prerendered page holds the whole post; a first load keeps its server HTML.
+  throw failedChunkFallback(`/blog/${slug}`);
 }
 
 export function getListing(slug: string): BlogPostListing | null {
