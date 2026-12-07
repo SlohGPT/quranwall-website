@@ -1,0 +1,24 @@
+{
+  "query": "islamic widgets iphone",
+  "page_types": ["product", "help"],
+  "must_answer": [
+    "Which kinds of Islamic widgets are available for iPhone and what each one shows",
+    "How to add a widget to the iPhone Home Screen and to the Lock Screen"
+  ],
+  "sub_questions": [
+    "Which kinds of Islamic widgets exist for iPhone?",
+    "Which widget sizes does iOS offer on iPhone?",
+    "How do you add an Islamic widget to the iPhone Home Screen?",
+    "How do you add a widget to the Lock Screen?",
+    "Which job does QuranWall's widget do?"
+  ],
+  "gap": "Every ranking result is an App Store listing selling one app. No page maps the jobs Islamic widgets do (an ayah, prayer times, the Hijri date, dhikr) to the iOS widget sizes each job needs, next to Apple's own steps for adding a widget to the Home Screen and the Lock Screen.",
+  "app_fact": "The QuranWall Ayah widget comes in the Home Screen small and medium sizes and, on iOS 16 or later, the Lock Screen rectangular and inline shapes, plus a Lock Screen widget that shows the ayah reference. It shows one edition at a time. Auto-rotate ayahs stays off until the user turns it on (every day, every 8 hours or every hour).",
+  "written": "2026-12-07",
+  "sources": [
+    { "url": "https://support.apple.com/en-us/118610", "title": "How to add and edit widgets on your iPhone (Apple Support)" },
+    { "url": "https://developer.apple.com/documentation/widgetkit/widgetfamily", "title": "WidgetFamily (Apple Developer Documentation)" },
+    { "url": "https://apps.apple.com/us/app/6758387571", "title": "App Store listing of a Quran widget app" },
+    { "url": "https://apps.apple.com/app/id6764872734", "title": "App Store listing of a Quran widget app" }
+  ]
+}

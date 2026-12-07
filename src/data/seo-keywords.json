@@ -84,7 +84,7 @@
   {"keyword": "random quran verse with translation", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "random-quran-verse", "reason": "tool page /random-quran-verse (queue p31, docs/journal/08, 2026-12-03); autocomplete 2026-12-03. Not a blog keyword: posts link to the tool instead."},
   {"keyword": "ramadan lock screen wallpaper iphone", "cluster": "daily-quran-lock-screen"},
   {"keyword": "short quran verses", "cluster": "daily-quran-lock-screen"},
-  {"keyword": "islamic widgets iphone", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "islamic widgets iphone", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "islamic-widgets-iphone"},
   {"keyword": "finish quran in ramadan schedule", "cluster": "quran-study-tools-ios"},
   {"keyword": "dua wallpaper", "cluster": "dua-and-dhikr-iphone"},
   {"keyword": "laylatul qadr wallpaper", "cluster": "daily-quran-lock-screen"},

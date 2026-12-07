@@ -240,6 +240,7 @@ Primary — the pages whose job is the install; read their search position, clic
 - `/blog/best-islamic-lock-screen-app-iphone` — the same-job comparison
 - `/blog/best-muslim-app-for-iphone-2026` — the broad best-apps page
 - `/blog/best-dhikr-app-for-iphone` — adjacent best-of page
+- `/blog/islamic-widgets-iphone` — the "islamic widgets iphone" phrasings: a map of widget jobs and sizes (p34, 2026-12-07)
 
 Secondary — trust and setup content that feeds the primary pages; read for indexing state and internal-link effect, not for installs:
 - `/blog/how-to-set-dhikr-reminders-iphone`
