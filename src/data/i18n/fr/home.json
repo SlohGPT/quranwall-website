@@ -1,14 +1,14 @@
 {
   "meta": {
     "title": "QuranWall : un verset du Coran sur l'écran verrouillé de l'iPhone",
-    "description": "Choisissez n'importe quel verset du Coran et faites-en le fond d'écran de l'écran verrouillé de votre iPhone, en arabe ou en traduction, 10 langues. Ajoutez le widget à l'écran d'accueil. Sans publicité.",
+    "description": "Choisissez n'importe quel verset du Coran et faites-en le fond d'écran de l'écran verrouillé de votre iPhone, en arabe ou en traduction dans 10 langues. Ajoutez le widget à l'écran d'accueil. Sans publicité.",
     "ogImageAlt": "QuranWall : un verset du Coran sur l'écran verrouillé de l'iPhone"
   },
   "schema": {
     "howToName": "Comment mettre un verset du Coran sur l'écran verrouillé de l'iPhone",
     "howToDescription": "Choisissez un verset dans QuranWall et faites-en le fond d'écran de l'écran verrouillé de votre iPhone, puis ajoutez le widget.",
     "howToTool": "iPhone sous iOS {minIOS} ou version ultérieure",
-    "appDescription": "QuranWall est une app iPhone qui affiche un verset du Coran sur le fond d'écran de l'écran verrouillé et dans un widget de l'écran d'accueil, en arabe ou en traduction, 10 langues."
+    "appDescription": "QuranWall est une app iPhone qui affiche un verset du Coran sur le fond d'écran de l'écran verrouillé et dans un widget de l'écran d'accueil, en arabe ou en traduction dans 10 langues."
   },
   "whatIs": {
     "heading": "Qu'est-ce que QuranWall ?",
@@ -56,7 +56,7 @@
     "titleLine2": "que vous voyez le plus",
     "lock": {
       "title": "Le Coran sur votre écran verrouillé",
-      "description": "Le verset que vous choisissez devient le fond d'écran de votre iPhone : votre propre fond d'écran Coran.",
+      "description": "Le verset que vous choisissez devient le fond d'écran de l'écran verrouillé de votre iPhone : votre propre fond d'écran Coran.",
       "artLabel": "Le haut d'un écran verrouillé d'iPhone avec l'heure et {reference} dans la traduction {edition}"
     },
     "widget": {
@@ -116,7 +116,7 @@
       "noAds": "Sans publicité",
       "airplaneMode": "Mode Avion",
       "wifi": "Wi-Fi",
-      "off": "Non"
+      "off": "Désactivé"
     }
   },
   "how": {
@@ -151,7 +151,7 @@
     "widget": {
       "eyebrow": "Ensuite",
       "title": "Ajoutez le widget",
-      "text": "Ajoutez le widget QuranWall à votre écran d'accueil ou à votre écran verrouillé. Il affiche votre verset et, avec la rotation automatique, il en apporte un nouveau chaque jour, toutes les 8 heures ou toutes les heures : votre verset du jour, toujours sous les yeux.",
+      "text": "Ajoutez le widget QuranWall à votre écran d'accueil ou à votre écran verrouillé. Il affiche votre verset et, avec la rotation automatique, il en apporte un nouveau chaque jour, toutes les 8 heures ou toutes les heures. Réglé sur chaque jour, c'est votre verset du jour, toujours sous les yeux.",
       "label": "Le widget QuranWall sur un écran d'accueil, en taille moyenne et petite, chacun avec un verset du Coran et sa référence"
     }
   },
@@ -235,7 +235,7 @@
     "iconAlt": "Icône de l'app QuranWall"
   },
   "app": {
-    "lockDate": "Vendredi 20 juin",
+    "lockDate": "vendredi 20 juin",
     "storeCategory": "Style de vie",
     "get": "Obtenir",
     "chooseTitle": "Choisissez votre verset",

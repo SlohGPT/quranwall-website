@@ -1,21 +1,21 @@
 {
   "meta": {
     "title": "QuranWall: Koranvers auf dem iPhone-Sperrbildschirm",
-    "description": "Wähle eine beliebige Aya aus dem Koran und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, auf Arabisch oder in einer Übersetzung, 10 Sprachen. Dazu das Widget für den Home-Bildschirm. Keine Werbung.",
+    "description": "Wähle eine beliebige Aya aus dem Koran und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, auf Arabisch oder in einer Übersetzung (10 Sprachen). Dazu das Widget für den Home-Bildschirm. Keine Werbung.",
     "ogImageAlt": "QuranWall: Koranvers auf dem iPhone-Sperrbildschirm"
   },
   "schema": {
     "howToName": "So kommt ein Koranvers auf den iPhone-Sperrbildschirm",
     "howToDescription": "Wähle in QuranWall eine Aya und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, dann füge das Widget hinzu.",
     "howToTool": "iPhone mit iOS {minIOS} oder neuer",
-    "appDescription": "QuranWall ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild des Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt, auf Arabisch oder in einer Übersetzung, 10 Sprachen."
+    "appDescription": "QuranWall ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild des Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt, auf Arabisch oder in einer Übersetzung (10 Sprachen)."
   },
   "whatIs": {
     "heading": "Was ist QuranWall?",
     "text": "{brand} (im App Store: {storeName}) ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild deines Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt. Durchsuche alle 114 Suren nach Sure, Aya oder Stichwort und lies die Aya auf Arabisch in Uthmani-Schrift oder in einer Übersetzung, insgesamt 10 Sprachen. Die App zeigt keine Werbung, und der Korantext funktioniert offline."
   },
   "hero": {
-    "trusted": "{downloads} Gläubige vertrauen darauf",
+    "trusted": "{downloads} Gläubige vertrauen QuranWall",
     "titleLine1": "Der Koran",
     "titleLine2": "auf deinem Sperrbildschirm",
     "sub": "Mit QuranWall wählst du eine beliebige Aya, tippst auf „Zu meinem machen“, und sie wird zum Hintergrundbild deines iPhone-Sperrbildschirms. Ändere sie, wann immer du willst.",
@@ -151,7 +151,7 @@
     "widget": {
       "eyebrow": "Danach",
       "title": "Füge das Widget hinzu",
-      "text": "Füge das QuranWall-Widget zu deinem Home-Bildschirm oder Sperrbildschirm hinzu. Es zeigt deine Aya, und mit automatischem Wechsel bringt es jeden Tag, alle 8 Stunden oder jede Stunde eine neue: dein Koranvers des Tages, immer im Blick.",
+      "text": "Füge das QuranWall-Widget zu deinem Home-Bildschirm oder Sperrbildschirm hinzu. Es zeigt deine Aya, und mit automatischem Wechsel bringt es jeden Tag, alle 8 Stunden oder jede Stunde eine neue. Mit täglichem Wechsel ist es dein Koranvers des Tages, immer im Blick.",
       "label": "Das QuranWall-Widget auf einem Home-Bildschirm, in mittlerer und kleiner Größe, jeweils mit einer Aya aus dem Koran und ihrer Quellenangabe"
     }
   },
@@ -173,7 +173,7 @@
         "role": "Eines der ersten Mitglieder der Warteliste"
       },
       {
-        "quote": "Ich habe viele islamische Apps ausprobiert, aber diese ist anders. Sie holt mich dort ab, wo ich bin: auf meinem Sperrbildschirm.",
+        "quote": "Ich habe viele islamische Apps ausprobiert, aber diese ist anders. Sie holt mich dort ab, wo ich stehe: auf meinem Sperrbildschirm.",
         "author": "Yusuf L.",
         "role": "Eines der ersten Mitglieder der Warteliste"
       }
@@ -197,7 +197,7 @@
       },
       {
         "question": "Zeigt QuranWall Werbung oder braucht es Internet?",
-        "answer": "QuranWall zeigt keine Werbung. Der Korantext funktioniert offline: Stöbern, Suche und das Widget brauchen keine Verbindung. Die Rezitation einer Aya zum ersten Mal abzuspielen braucht Internet."
+        "answer": "QuranWall zeigt keine Werbung. Der Korantext funktioniert offline: Stöbern, Suche und das Widget brauchen keine Verbindung. Das erstmalige Abspielen der Rezitation einer Aya braucht Internet."
       },
       {
         "question": "Wechselt das Hintergrundbild von selbst?",
@@ -207,7 +207,7 @@
   },
   "explore": {
     "eyebrow": "Mehr erfahren",
-    "title": "Bevor du lädst",
+    "title": "Bevor du die App lädst",
     "items": [
       {
         "anchor": "Alles, was QuranWall kann",

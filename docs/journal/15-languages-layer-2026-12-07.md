@@ -163,3 +163,21 @@ reading is the current one.
 7. The German edition name prints as "Bubenheim and Elyas" (the name comes from the app's data).
 8. The German App Store listing title is still English (ASO, not this repo).
 9. Wave C: random verse tool, Ramadan pages, more guides, per language by demand.
+
+### Second read of the translations (done the same night, after Wave B)
+Two fresh readers that had not seen the writing (one for Arabic, Turkish and Indonesian; one for French and German)
+read `home.json`, `ui.json`, `article.json` and `pillar-ayatul-kursi.json` against the English keys and the product
+facts. Result: no wrong fact, no forbidden word, hadith references right in all five languages.
+- **Applied:** Arabic 6 (a run-on sentence in the Bukhari report, one case ending, "with search" calque, three clumsy
+  double phrases), Turkish 3 (hero line "olsun" → "olur", a calque, the Bukhari report made clear), Indonesian 4
+  (calques), French 9 (switch label "Non" → "Désactivé", Lock Screen put back into one feature line, lowercase date on
+  the mock lock screen, "Ayat al Kursi" written the same way in menu and page, small wording), German 13 ("Laden" →
+  "Download" in the menu, "Über" → "Über QuranWall", small wording).
+- **One sentence fixed in all five:** the widget step ended with "your verse of the day, always in view" right after
+  the three rotation times. It now says that with the daily setting it is your verse of the day (the search word
+  stays, the sentence is exact).
+- **Rejected after checking Apple's own support pages:** the reader wanted Indonesian "Layar Kunci" for Lock Screen
+  (36 places) and Arabic "وضع الطيران" for Airplane Mode. Apple's Indonesian pages say "Layar Terkunci" and Apple's
+  Arabic page says "نمط الطيران", which is what the site already had. Nothing changed there.
+- Checks after the fixes: build 0 (30 routes), `lint-facts --all` 0, `--dist` 0, `npm run gates` 0.
+Point 1 of "Still open after Wave B" is done by this.

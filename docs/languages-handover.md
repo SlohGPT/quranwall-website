@@ -30,9 +30,11 @@ without a twin, links to the five language home pages in the footer (`src/compon
   (`useAppStoreUrl()`), never typed by hand.
 
 ## 3. What is left, in order
-1. **Independent second read of the translations** (if journal 15 does not say it was done): per language a fresh
-   reader gets only `src/data/i18n/<code>/home.json`, `ui.json`, `article.json` and `pillar-ayatul-kursi.json`, writes
-   back in English what they say and marks wrong grammar or odd wording; compare with `docs/app-knowledge/site-claims.md`.
+1. **Second read of every new translated text** (done on 2026-12-07 for the ten live pages, journal 15): a fresh
+   reader gets only the language files, checks them against the English keys and `docs/app-knowledge/site-claims.md`
+   and lists wrong grammar or odd wording. Check any claim about Apple's own iPhone words on Apple's support page in
+   that language before changing a term (the reader was wrong twice: Indonesian "Layar Terkunci" and Arabic
+   "نمط الطيران" are Apple's words).
 2. **Right-to-left polish on `/ar`**: hero phone picture (fixed left/right positions), icons inside buttons, mockup
    status bar, mobile menu.
 3. **Wave C, by demand per language** (private briefs in `~/.claude/quranwall-gsc/kw/demand/2026-12/lang/<code>.md`):
