@@ -1,17 +1,18 @@
 # Languages on quranwall.com: hand-over
 
-Last update: 2026-12-07, 22:35. Journal: `docs/journal/15-languages-layer-2026-12-07.md`.
+Last update: 2026-12-07, 23:00. Journal: `docs/journal/15-languages-layer-2026-12-07.md`.
 Sister document: FaithWall `docs/languages-handover.md` (the layer was built there first and is live in nine languages).
 
 ## 1. What is live
-Five languages are `live` in `src/data/i18n/languages.json`: **ar, fr, de, tr, id**. Ten translated pages:
+Five languages are `live` in `src/data/i18n/languages.json`: **ar, fr, de, tr, id**. Fifteen translated pages:
 
 | Page (id in `routes.json`) | ar | fr | de | tr | id |
 |---|---|---|---|---|---|
 | `home` | `/ar` | `/fr` | `/de` | `/tr` | `/id` |
 | `ayatul-kursi` (type `pillar`) | `/ar/ayat-al-kursi` | `/fr/ayat-al-kursi` | `/de/ayatul-kursi` | `/tr/ayetel-kursi` | `/id/ayat-kursi` |
+| `random-verse` (type `generator`) | `/ar/ayah-ashwaiya` | `/fr/verset-coran-au-hasard` | `/de/zufaelliger-koranvers` | `/tr/rastgele-ayet` | `/id/ayat-al-quran-random` |
 
-Merges on main: `591cbe7` (home pages), `4ae119a` (Ayatul Kursi pages). Every page of the site, also an English one
+Merges on main: `591cbe7` (home pages), `4ae119a` (Ayatul Kursi pages), `b26ded8` (random verse tool). Every page of the site, also an English one
 without a twin, links to the five language home pages in the footer (`src/components/LanguageSwitcher.tsx`).
 
 ## 2. How the layer works (short)
@@ -26,23 +27,29 @@ without a twin, links to the five language home pages in the footer (`src/compon
   filled by `node scripts/i18n-verses.mjs fill`, `ayat` blocks by `node scripts/ayah-data.mjs fill`.
 - Guide pages are written per country, not translated key by key: `src/data/i18n/<code>/pillar-<id>.json`
   (`title`, `intro`, `metaTitle`, `metaDescription`, `sections`).
+- The random verse tool (`generator`): text in `src/data/i18n/<code>/random-verse.json`; the translation it draws is
+  the app's edition for that language, copied by `node scripts/quran-editions.mjs build` into
+  `public/quran/<code>/` (checked in every build; never edit those files). A new language for the tool = its row in
+  `site.json` with the edition, `quran-editions.mjs build`, the text file, the path in `routes.json`.
 - App Store links on a translated page: the language's storefront and the token plus `-<code>`
   (`useAppStoreUrl()`), never typed by hand.
 
 ## 3. What is left, in order
-1. **Second read of every new translated text** (done on 2026-12-07 for the ten live pages, journal 15): a fresh
+1. **Second read of every new translated text** (done on 2026-12-07 for the fifteen live pages, journal 15): a fresh
    reader gets only the language files, checks them against the English keys and `docs/app-knowledge/site-claims.md`
    and lists wrong grammar or odd wording. Check any claim about Apple's own iPhone words on Apple's support page in
    that language before changing a term (the reader was wrong twice: Indonesian "Layar Terkunci" and Arabic
    "نمط الطيران" are Apple's words).
 2. **Right-to-left polish on `/ar`**: hero phone picture (fixed left/right positions), icons inside buttons, mockup
    status bar, mobile menu.
-3. **Wave C, by demand per language** (private briefs in `~/.claude/quranwall-gsc/kw/demand/2026-12/lang/<code>.md`):
-   the random verse tool (Turkish "rastgele ayet" has real demand; page type `generator`), Ramadan pages ("write now"
-   in the briefs), then guides. A new page = a row in `routes.json` + its text file per language; a second guide in a
-   language also needs a `links` list in that language's `ui.json` for the "more guides" row.
+3. **Next pages, by demand per language** (private briefs in `~/.claude/quranwall-gsc/kw/demand/2026-12/lang/<code>.md`):
+   the random verse tool is live in all five (Wave C, 2026-12-07). Next: Ramadan pages ("write now" in the briefs),
+   then guides. Pace: the governor's, at most one translated page per language per day (`npm run governor --
+   --languages`); the three pages per language of 2026-12-07 were the start batch. A new page = a row in
+   `routes.json` + its text file per language; a second guide in a language also needs a `links` list in that
+   language's `ui.json` for the "more guides" row.
 4. **Small things:** App Store badge art per language; Organization and WebSite JSON-LD of `index.html` per language;
-   sticky install bar on translated guide pages; the Indonesian footnote rule checked against the printed Kemenag text
+   sticky install bar on translated guide and tool pages; surah names per language in the tool's list; the Indonesian footnote rule checked against the printed Kemenag text
    before pages with many Indonesian ayahs; German edition name "Bubenheim and Elyas".
 5. **Steps for every new translated page:** write it for the country with its own search word, `node
    scripts/i18n-verses.mjs fill`, `node scripts/ayah-data.mjs fill`, `npm run typecheck`, `npm run build`,

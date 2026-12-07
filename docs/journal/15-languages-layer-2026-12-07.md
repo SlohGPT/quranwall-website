@@ -181,3 +181,88 @@ facts. Result: no wrong fact, no forbidden word, hadith references right in all 
   Arabic page says "نمط الطيران", which is what the site already had. Nothing changed there.
 - Checks after the fixes: build 0 (30 routes), `lint-facts --all` 0, `--dist` 0, `npm run gates` 0.
 Point 1 of "Still open after Wave B" is done by this.
+
+## Wave C the same night: the random verse tool in five languages (written 23:00)
+
+### What is live now
+The free tool `/random-quran-verse` has a page in each of the five languages, named with the words people type there:
+
+| Language | Page | Headline | Edition the tool draws |
+|---|---|---|---|
+| Arabic | `/ar/ayah-ashwaiya` | آية عشوائية من القرآن الكريم | Arabic only (Tanzil, Uthmani) |
+| French | `/fr/verset-coran-au-hasard` | Verset du Coran au hasard | Hamidullah |
+| German | `/de/zufaelliger-koranvers` | Zufälliger Koranvers | Bubenheim und Elyas |
+| Turkish | `/tr/rastgele-ayet` | Rastgele Ayet | Diyanet |
+| Indonesian | `/id/ayat-al-quran-random` | Ayat Al-Quran Random | Kemenag |
+
+The site now has 35 pages in the sitemap (20 English, 3 per language). Merge on main: `b26ded8` (branch commit
+`dadefef`; the tool code came in with helper commit `e647cba`, merged into the branch as `70dbb7f`). Vercel status
+`success`, all five pages checked live (200, right `lang` and `dir`, own canonical, 7 hreflang values, in the sitemap).
+IndexNow accepted all 35 URLs.
+
+### Why this page, and why tonight
+The hub plan (`seo-command-center/docs/languages-and-cpp-plan.md`) puts free tools first and names the start batch as
+"tools + home + pillars" in every first-wave language. The private demand briefs show real demand for the Turkish
+word "rastgele ayet"; the other four languages get the page so the tool is whole. The governor still reports one
+allowed page per language after the merge (`npm run governor -- --languages`: each language `tier=new allowed=1`).
+The three pages per language of this night (home, Ayatul Kursi, tool) are the start batch. From here on the pace is
+the governor's: at most one translated page per language per day.
+
+### What was built
+- **The tool made ready for languages** (helper, commit `e647cba`): `src/pages/RandomAyah.tsx` is one component for the
+  English and the translated pages and reads its text from `src/data/i18n/<code>/random-verse.json`; the English
+  text moved to `src/data/i18n/en/random-verse.json` with the page output unchanged. Page type `generator` in
+  `src/pages/Localized.tsx` and `scripts/prerender.mjs`.
+- **Edition data for the tool:** new script `scripts/quran-editions.mjs` (`build`, `check`, `check --app`,
+  `sync-default`). It copies the app's own edition files byte for byte into `public/quran/<fr|de|tr|id>/surah/<n>.json`
+  (114 files each, about 1.2 MB per edition) with a `short.json` list and the index `src/data/quranEditions.json`
+  (sha256 per edition). `check` runs in every `npm run build`. Nobody types verse text. The Arabic text stays the one
+  Tanzil copy in `public/quran/surah`. The English tool keeps Pickthall.
+- **Rights:** the tool shows the same translation the app ships for that language. This follows the hub plan and
+  Karol's decision of 2026-12-07 (quote rights are fine, keep every credit). Each page names its edition and carries
+  the Tanzil credit with the link.
+- **The five text files** (this session): same keys as English, written for the country. Differences from English on
+  purpose: question 3 of the FAQ says which edition the page shows (Arabic: the page shows no translation); the search
+  example in the last FAQ is "2:255"; the Arabic page says its "short ayahs" switch is measured on the English text.
+  The default ayah (13:28) was filled by `node scripts/i18n-verses.mjs fill --lang <code>` from each app edition.
+- **The download line and the lints:** the Indonesian line was first "Gratis diunduh." The built-page lint reads
+  "gratis" as the English word and failed. "Unduh tanpa biaya." failed the language price-word rule ("biaya" is on the
+  Indonesian price list). The line is now "Dapat diunduh cuma-cuma." and both lints pass. Other languages: tr
+  "İndirmesi ücretsiz.", fr "Téléchargement gratuit.", de "Kostenloser Download.", ar "التنزيل مجاني.". It stands only
+  on the install card, a download point.
+- `scripts/check-i18n.mjs` asks for `<code>/random-verse.json` only where the page has a path in that language.
+
+### English pages touched by Wave C
+`/random-quran-verse` gains the hreflang tags for its five twins. Its text now comes from a text file; the normalised
+compare of all 21 English HTML files against the build before the language work says 21 same, 0 differ (only
+hreflang tags, the footer language row, preload lines and asset hashes are set aside in that compare).
+
+### How it was checked (35 routes)
+- `npm run typecheck` 0; `npm run build` 0 (`check-i18n`: 5 languages, 25 files, 0 warnings; `i18n-verses`: 36
+  verses; `quran-editions`: 4 editions, 456 surah files, hashes match); `node scripts/lint-facts.mjs --all` 0 and
+  `--dist` 0; `npm run gates` 0 (0 FAIL, 4 WARN on old posts); `npm run test:engines` 0.
+- Each built tool page: right `lang` and `dir`, own canonical, 7 hreflang values, one `h1`, the country's App Store
+  and the token `qw-web-pillar-<code>`, one Tanzil link, no Pickthall on a translated page, no English button text.
+- Headless Chrome on the built site, 390 and 1280 wide: all five tool pages, the English tool and `/tr` hydrate, no
+  sideways scroll, no console errors.
+- **Second read** by a fresh reader of the five text files: Arabic, French, German and Turkish 0 findings. Indonesian
+  5, all applied ("sesuai konteks" → "dalam konteks" in three places, "setiap kali" → "sekali tampil" in the intro,
+  "Latin" with a capital). No wrong fact, no forbidden word.
+- Live after the deploy: the five pages 200 with the tags above; the edition files answer (`/quran/<code>/surah/13.json`
+  200 for fr, de, tr, id); the older pages still 200; live sitemap 35 URLs.
+- The waiting branch `origin/claude/local-autopilot-20261207-p34-relanded` still merges cleanly into main (dry merge in
+  a scratch worktree, removed after).
+- One row for this wave was added to `~/.claude/quranwall-gsc/annotations.csv` (outside the repo).
+
+### Usage (as the app reported it, after Wave C)
+Weekly · Fable 22 %, weekly all models 15 %, reset on 2026-12-12.
+
+### Still open after Wave C
+Points 2 to 8 of "Still open after Wave B" stand. New or changed:
+1. Translated tool pages have no sticky install bar (the English tool has one); the install card is there.
+2. Surah names on translated tool pages: the app has no surah names per language, so the list shows the Latin name
+   (the Arabic page the Arabic name) and no meaning.
+3. The Arabic page's "short ayahs" switch uses the list measured on the English text (the page says so).
+4. Next pages per language, at the governor's pace: Ramadan pages ("write now" in the demand briefs), then guides.
+5. Helper worktrees left in place, both merged: `.claude/worktrees/agent-a0379e02f9bf6b1d6` and
+   `.claude/worktrees/agent-ab022d1efad4b240b` (branches `worktree-agent-…`). They can be removed.
