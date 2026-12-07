@@ -3,32 +3,20 @@ import Reveal from './ui/Reveal';
 import SectionHeading from './ui/SectionHeading';
 import StarPattern from './ui/StarPattern';
 import { glassCardClass } from './ui/GlassCard';
-import { faqs } from '../data/faqs';
 import { Scene } from './visuals';
+import en from '../data/i18n/en/home.json';
+import { useCopy } from '../i18n/LangContext';
+import { useRtl } from './copyVars';
 
-const testimonials = [
-    {
-        quote: "QuranWall has transformed my morning routine. Instead of checking social media, I start with the Quran.",
-        author: 'Aisha M.',
-        role: 'First Waitlist Member',
-        image: '/assets/avatars/avatar-4.jpg',
-    },
-    {
-        quote: "As a busy mom, I needed something simple. Every time I check my phone, I'm reminded of Allah's promises.",
-        author: 'Fatima K.',
-        role: 'First Waitlist Member',
-        image: '/assets/avatars/avatar-5.jpg',
-    },
-    {
-        quote: "I've tried many Islamic apps, but this is different. It meets me where I am, on my lock screen.",
-        author: 'Yusuf L.',
-        role: 'First Waitlist Member',
-        image: '/assets/avatars/avatar-6.jpg',
-    },
-];
+// The quotes, names and roles are in the language files (testimonials.items), in this order.
+const avatars = ['/assets/avatars/avatar-4.jpg', '/assets/avatars/avatar-5.jpg', '/assets/avatars/avatar-6.jpg'];
 
 export default function TestimonialsAndFAQ() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
+    const t = useCopy('home', en);
+    const rtl = useRtl();
+    const faqs = t.faq.items;
+    const testimonials = t.testimonials.items.map((item, i) => ({ ...item, image: avatars[i] }));
 
     return (
         <section id="testimonials-faq" className="section-space relative overflow-hidden bg-surface">
@@ -40,18 +28,18 @@ export default function TestimonialsAndFAQ() {
 
                     {/* LEFT COLUMN: Testimonials */}
                     <div>
-                        <SectionHeading eyebrow="Testimonials" title="Loved by believers" muted="everywhere" className="mb-12" />
+                        <SectionHeading eyebrow={t.testimonials.eyebrow} title={t.testimonials.title} muted={t.testimonials.muted} className="mb-12" />
 
                         <div className="space-y-5">
                             {testimonials.map((testimonial, i) => (
-                                <Reveal key={testimonial.author} delay={i * 0.06} className={i % 2 === 1 ? 'lg:ml-8' : 'lg:mr-8'}>
+                                <Reveal key={testimonial.author} delay={i * 0.06} className={(i % 2 === 1) !== rtl ? 'lg:ml-8' : 'lg:mr-8'}>
                                     <figure className={`${glassCardClass} overflow-hidden p-6 sm:p-8 transition duration-300 hover:border-brand/30`}>
                                         <svg aria-hidden="true" viewBox="0 0 32 24" className="mb-4 h-6 w-8 fill-brand/70">
                                             <path d="M0 24V13.2C0 5.6 4.2 1 11.4 0l1 3.6C8.4 4.6 6.6 7 6.4 10.4H12V24H0Zm18 0V13.2C18 5.6 22.2 1 29.4 0l1 3.6c-4 1-5.8 3.4-6 6.8H30V24H18Z" />
                                         </svg>
                                         <blockquote>
                                             <p className="font-serif text-lg font-medium leading-relaxed text-white/90 sm:text-xl">
-                                                "{testimonial.quote}"
+                                                {t.testimonials.quoteOpen}{testimonial.quote}{t.testimonials.quoteClose}
                                             </p>
                                         </blockquote>
                                         <figcaption className="mt-6 flex items-center gap-4 border-t border-white/[0.08] pt-5">
@@ -79,7 +67,7 @@ export default function TestimonialsAndFAQ() {
                     {/* RIGHT COLUMN: FAQ (answers stay in the DOM when collapsed, for SSR and crawlers) */}
                     <div id="faq">
                         <div className="mb-12 flex items-end justify-between gap-6">
-                            <SectionHeading eyebrow="FAQ" title="Common questions" />
+                            <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} />
                             <Scene name="support" className="hidden w-36 flex-none sm:block lg:w-32 xl:w-40" />
                         </div>
 
@@ -98,7 +86,7 @@ export default function TestimonialsAndFAQ() {
                                                     type="button"
                                                     id={`faq-question-${index}`}
                                                     onClick={() => setOpenIndex(open ? null : index)}
-                                                    className="group flex w-full items-center justify-between gap-4 rounded-[22px] p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:px-6"
+                                                    className={`group flex w-full items-center justify-between gap-4 rounded-[22px] p-5 ${rtl ? 'text-right' : 'text-left'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:px-6`}
                                                     aria-expanded={open}
                                                     aria-controls={`faq-answer-${index}`}
                                                 >

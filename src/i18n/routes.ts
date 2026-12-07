@@ -7,7 +7,7 @@
 import { pages } from '../data/i18n/routes.json';
 import { DEFAULT_LANG, LANGS, SITE, getLang, langOfPath, normalizePath, type Lang } from './langs';
 
-export type PageType = 'home' | 'verse' | 'generator' | 'guide';
+export type PageType = 'home' | 'pillar' | 'verse' | 'generator';
 
 interface PageEntry {
   type: PageType;

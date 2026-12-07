@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ChevronRight, Languages, BookOpen, Smartphone, type LucideIcon } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Languages, BookOpen, Smartphone, type LucideIcon } from 'lucide-react';
 import AppStoreButton from './AppStoreButton';
-import { appStoreUrl, CAMPAIGNS } from '../lib/app-store';
-import { SHOWCASE_VERSES } from '../data/showcaseVerses';
+import { CAMPAIGNS } from '../lib/app-store';
+import type { ShowcaseVerse } from '../data/showcaseVerses';
+import en from '../data/i18n/en/home.json';
+import { fill } from '../i18n/format';
+import { useAppStoreUrl, useCopy } from '../i18n/LangContext';
+import { useMockupEdition, useShowcaseVerses } from '../i18n/verses';
+import { useDownloads, useRtl } from './copyVars';
 import PhoneFrame from './mockup/PhoneFrame';
 import LockScreen from './mockup/LockScreen';
 import { ReviewScreen } from './mockup/AppScreens';
@@ -92,12 +97,16 @@ const HERO_CSS = `
 
 `;
 
+// Right-to-left pages (Arabic) only: the text column sits on the right in the wide layout, so its text aligns right too.
+const HERO_RTL_CSS = `@media (min-width:1024px) and (min-aspect-ratio:11/10){.hero-text{text-align:right}}
+`;
+
 /**
  * The truthful demo loop: the back phone shows the review sheet for the NEXT ayah, a tap lands on "Make It Mine",
  * then the front Lock Screen takes that ayah. Runs only while the back phone is visible (>= 768px), the tab is
  * visible and motion is allowed. First render is deterministic: front = 0, back = 1, not pressed, step 1.
  */
-function useDemoLoop() {
+function useDemoLoop(count: number) {
   const reduced = usePrefersReducedMotion();
   const [wide, setWide] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -130,7 +139,7 @@ function useDemoLoop() {
       setPressed(false);
       setStep(1);
       // Paused between the front change and the back advance: move the back phone on, so the next tap shows a change.
-      setBack((b) => (b === front ? (b + 1) % SHOWCASE_VERSES.length : b));
+      setBack((b) => (b === front ? (b + 1) % count : b));
       return;
     }
     const target = back;
@@ -138,7 +147,7 @@ function useDemoLoop() {
       setTimeout(() => { setTapKey((k) => k + 1); setPressed(true); setStep(2); }, T_TAP),
       setTimeout(() => setPressed(false), T_RELEASE),
       setTimeout(() => { setFront(target); setStep(3); }, T_FRONT),
-      setTimeout(() => { setBack((target + 1) % SHOWCASE_VERSES.length); setStep(1); }, T_NEXT),
+      setTimeout(() => { setBack((target + 1) % count); setStep(1); }, T_NEXT),
       setTimeout(() => setCycle((c) => c + 1), T_PERIOD),
     ];
     return () => ids.forEach(clearTimeout);
@@ -150,10 +159,10 @@ function useDemoLoop() {
 
 type Cycle = ReturnType<typeof useDemoLoop>;
 
-function Chip({ icon: Icon, label, className, delay, reduced }: { icon: LucideIcon; label: string; className: string; delay: number; reduced: boolean }) {
+function Chip({ icon: Icon, label, className, delay, reduced, rtl }: { icon: LucideIcon; label: string; className: string; delay: number; reduced: boolean; rtl: boolean }) {
   return (
     <div
-      className={`inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#241647]/90 py-1.5 pl-1.5 pr-3.5 text-[13px] font-medium text-white/90 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#241647]/90 py-1.5 ${rtl ? 'pr-1.5 pl-3.5' : 'pl-1.5 pr-3.5'} text-[13px] font-medium text-white/90 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] ${className}`}
       style={reduced ? undefined : { animation: `chipFloat 6s ease-in-out ${delay}s infinite` }}
     >
       <span className="grid h-6 w-6 place-items-center rounded-full bg-brand/15 text-brand">
@@ -164,37 +173,39 @@ function Chip({ icon: Icon, label, className, delay, reduced }: { icon: LucideIc
   );
 }
 
-const FACTS: { icon: LucideIcon; label: string; delay: number; pos: string }[] = [
-  { icon: Smartphone, label: 'Lock Screen + widget', delay: 0, pos: 'hero-chip-a' },
-  { icon: Languages, label: '10 languages', delay: 1.5, pos: 'hero-chip-b' },
-  { icon: BookOpen, label: 'All 114 surahs', delay: 3, pos: 'hero-chip-c' },
+// The chip labels are in the language files (hero.chips), in this order.
+const FACTS: { icon: LucideIcon; delay: number; pos: string }[] = [
+  { icon: Smartphone, delay: 0, pos: 'hero-chip-a' },
+  { icon: Languages, delay: 1.5, pos: 'hero-chip-b' },
+  { icon: BookOpen, delay: 3, pos: 'hero-chip-c' },
 ];
 
 // Step caption (wide layout only): follows the loop. Gold step number + label, crossfading in step with the demo.
-const STEPS = ['Pick an ayah', 'Tap Make It Mine', 'Set on your Lock Screen'];
+// The labels are in the language files (hero.steps).
 
 // Outgoing label fades out first, the incoming one waits for it, so two labels never overlap mid-swap.
 const swap = (on: boolean) => ({ opacity: on ? 1 : 0, transitionDelay: on ? '160ms' : '0ms' });
 
-function StepPill({ cycle }: { cycle: Cycle }) {
+function StepPill({ cycle, rtl }: { cycle: Cycle; rtl: boolean }) {
+  const t = useCopy('home', en).hero;
   return (
     <div
       aria-hidden="true"
-      className="hero-pill relative inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-brand/35 bg-[#241647]/95 py-2 pl-2.5 pr-4 text-[13px] font-semibold text-white shadow-[0_14px_34px_-10px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)]"
+      className={`hero-pill relative inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-brand/35 bg-[#241647]/95 py-2 ${rtl ? 'pr-2.5 pl-4' : 'pl-2.5 pr-4'} text-[13px] font-semibold text-white shadow-[0_14px_34px_-10px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)]`}
     >
       {cycle.reduced ? (
-        <span className="pl-1.5">Pick an ayah, tap Make It Mine</span>
+        <span className={rtl ? 'pr-1.5' : 'pl-1.5'}>{t.stepsReduced}</span>
       ) : (
         <>
           <span className="relative grid h-5 w-5 place-items-center rounded-full bg-brand/20 text-[11px] font-bold text-brand">
-            {STEPS.map((_, i) => (
+            {t.steps.map((_, i) => (
               <span key={i} className="absolute inset-0 grid place-items-center transition-opacity duration-150" style={swap(cycle.step === i + 1)}>
                 {i + 1}
               </span>
             ))}
           </span>
           <span className="grid">
-            {STEPS.map((label, i) => (
+            {t.steps.map((label, i) => (
               <span key={label} className="col-start-1 row-start-1 transition-opacity duration-150" style={swap(cycle.step === i + 1)}>
                 {label}
               </span>
@@ -208,14 +219,18 @@ function StepPill({ cycle }: { cycle: Cycle }) {
 
 // Phone mockup composition: the back phone (tablet width up) is the app's review sheet with the Make It Mine
 // button; the front phone is the Lock Screen that takes the ayah after the tap.
-function PhoneStage({ cycle }: { cycle: Cycle }) {
+function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVerse[]; rtl: boolean }) {
   const { front, back, pressed, tapKey, reduced } = cycle;
+  const t = useCopy('home', en).hero;
+  // The Arabic site has the Arabic edition only: every phone shows it. Elsewhere the phones alternate as before.
+  const arabicSite = useMockupEdition('translation') === 'arabic';
+  const editionFor = (i: number) => (arabicSite ? 'arabic' : editionOf(i));
 
   return (
     <>
       <div
         role="img"
-        aria-label="QuranWall example: the Make It Mine screen of the app and an iPhone Lock Screen that shows the chosen ayah in Arabic or a translation"
+        aria-label={t.stageLabel}
         className="hero-stage animate-fade-in-slide"
       >
         <div className="hero-comp">
@@ -229,7 +244,7 @@ function PhoneStage({ cycle }: { cycle: Cycle }) {
           {/* back phone: the review sheet with "Make It Mine" (tablet width and up) */}
           <div className="hero-back">
             <PhoneFrame>
-              <ReviewScreen verse={SHOWCASE_VERSES[back]} edition={editionOf(back)} wallpaper={WALLPAPERS[back % WALLPAPERS.length]} pressed={pressed} tapKey={tapKey} />
+              <ReviewScreen verse={verses[back]} edition={editionFor(back)} wallpaper={WALLPAPERS[back % WALLPAPERS.length]} pressed={pressed} tapKey={tapKey} />
               <div className="absolute inset-0 z-20 bg-black/10" aria-hidden="true" />
             </PhoneFrame>
           </div>
@@ -237,30 +252,35 @@ function PhoneStage({ cycle }: { cycle: Cycle }) {
           {/* front phone: Lock Screen */}
           <div className="hero-front">
             <PhoneFrame>
-              <LockScreen verse={SHOWCASE_VERSES[front]} edition={editionOf(front)} wallpaper={WALLPAPERS[front % WALLPAPERS.length]} />
+              <LockScreen verse={verses[front]} edition={editionFor(front)} wallpaper={WALLPAPERS[front % WALLPAPERS.length]} />
             </PhoneFrame>
           </div>
 
           {/* floating fact chips (wide layout only; stacked layouts get a row under the first screen) */}
-          {FACTS.map((f) => (
-            <Chip key={f.label} icon={f.icon} label={f.label} delay={f.delay} reduced={reduced} className={`hero-chip ${f.pos}`} />
+          {FACTS.map((f, i) => (
+            <Chip key={f.pos} icon={f.icon} label={t.chips[i]} delay={f.delay} reduced={reduced} rtl={rtl} className={`hero-chip ${f.pos}`} />
           ))}
         </div>
 
         {/* stacked layouts: the phone melts into the page where the first screen ends */}
         <div aria-hidden="true" className="hero-fade bg-gradient-to-t from-surface to-transparent" />
-        <StepPill cycle={cycle} />
+        <StepPill cycle={cycle} rtl={rtl} />
       </div>
     </>
   );
 }
 
 export default function Hero() {
-  const cycle = useDemoLoop();
+  const t = useCopy('home', en).hero;
+  const store = useAppStoreUrl();
+  const verses = useShowcaseVerses();
+  const cycle = useDemoLoop(verses.length);
+  const rtl = useRtl();
+  const downloads = useDownloads();
 
   return (
     <section className="hero relative bg-surface overflow-hidden">
-      <style dangerouslySetInnerHTML={{ __html: HERO_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: rtl ? HERO_CSS + HERO_RTL_CSS : HERO_CSS }} />
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Static ambient glow - no GPU-heavy animations */}
         <div className="hidden md:block">
@@ -274,7 +294,7 @@ export default function Hero() {
         <div className="hero-fold">
           <div className="hero-text">
             <div className="inline-flex items-center gap-2.5 sm:gap-4 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full bg-surface-card border-2 border-brand/30 animate-fade-up-d1">
-              <div className="flex -space-x-2">
+              <div className={rtl ? 'flex -space-x-2 space-x-reverse' : 'flex -space-x-2'}>
                 {avatars.map((src, i) => (
                   <img
                     key={i}
@@ -285,40 +305,44 @@ export default function Hero() {
                   />
                 ))}
               </div>
-              <span className="text-sm sm:text-base whitespace-nowrap text-white/70 font-medium">Trusted by 1,000+ believers</span>
+              <span className="text-sm sm:text-base whitespace-nowrap text-white/70 font-medium">{fill(t.trusted, { downloads })}</span>
             </div>
 
             <h1 className="hero-h1 font-bold text-white tracking-tight animate-fade-up-d2">
-              The Quran
+              {t.titleLine1}
               <br />
-              <span className="text-white/40">On Your Lock Screen</span>
+              <span className="text-white/40">{t.titleLine2}</span>
             </h1>
 
             <p className="hero-sub text-white/60 max-w-lg animate-fade-up-d3">
-              With QuranWall, pick any ayah, tap Make It Mine, and it becomes your iPhone Lock Screen wallpaper. Change it whenever you like.
+              {t.sub}
             </p>
 
             <div className="hero-ctas flex flex-row flex-wrap gap-x-4 gap-y-3 items-center animate-fade-up-d4">
-              <AppStoreButton href={appStoreUrl(CAMPAIGNS.home)} size="lg" />
+              <AppStoreButton href={store(CAMPAIGNS.home)} size="lg" />
               <a
-                href={appStoreUrl(CAMPAIGNS.home)}
+                href={store(CAMPAIGNS.home)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex shrink-0 items-center justify-center gap-2 px-6 sm:px-7 lg:px-8 h-12 lg:h-14 text-base lg:text-lg font-bold whitespace-nowrap text-brand-ink bg-brand rounded-xl shadow-[0_10px_30px_-6px_rgba(217,185,104,0.5)] transition-all duration-200 hover:bg-brand-light hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-6px_rgba(217,185,104,0.6)]"
               >
-                Get Started
-                <ChevronRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+                {t.cta}
+                {rtl ? (
+                  <ChevronLeft size={18} className="transition-transform duration-200 group-hover:-translate-x-1" />
+                ) : (
+                  <ChevronRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+                )}
               </a>
             </div>
           </div>
 
-          <PhoneStage cycle={cycle} />
+          <PhoneStage cycle={cycle} verses={verses} rtl={rtl} />
         </div>
 
         {/* Stacked layouts: the fact chips sit just under the first screen (the wide layout floats them around the phones) */}
         <div className="hero-chips-row flex flex-wrap justify-center gap-2">
-          {FACTS.map((f) => (
-            <Chip key={f.label} icon={f.icon} label={f.label} delay={f.delay} reduced className="" />
+          {FACTS.map((f, i) => (
+            <Chip key={f.pos} icon={f.icon} label={t.chips[i]} delay={f.delay} reduced rtl={rtl} className="" />
           ))}
         </div>
       </div>

@@ -1,10 +1,18 @@
 import AppStoreButton from './AppStoreButton';
 import Reveal from './ui/Reveal';
 import StarPattern from './ui/StarPattern';
-import { appStoreUrl, CAMPAIGNS } from '../lib/app-store';
+import { CAMPAIGNS } from '../lib/app-store';
+import en from '../data/i18n/en/home.json';
+import { splitAt } from '../i18n/format';
+import { useAppStoreUrl, useCopy } from '../i18n/LangContext';
+import { useDownloads } from './copyVars';
 
 // Designed composition instead of a stock photo: the app icon with a gold halo over the star lattice.
 export default function FinalCTA() {
+  const t = useCopy('home', en).finalCta;
+  const store = useAppStoreUrl();
+  const downloads = useDownloads();
+  const [joinBefore, joinAfter] = splitAt(t.join, 'downloads');
   return (
     <section data-hides-sticky className="section-space bg-surface">
       <div className="container-main">
@@ -22,7 +30,7 @@ export default function FinalCTA() {
                 <div aria-hidden="true" className="absolute -inset-10 rounded-full border border-brand/10" />
                 <img
                   src="/icon-app-224.webp"
-                  alt="QuranWall app icon"
+                  alt={t.iconAlt}
                   width={224}
                   height={224}
                   className="relative h-full w-full rounded-[22%] shadow-[0_12px_40px_rgba(0,0,0,0.45),0_0_0_1px_rgba(217,185,104,0.35)]"
@@ -32,18 +40,18 @@ export default function FinalCTA() {
               </div>
 
               <h2 className="mb-6 max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Start every day
+                {t.titleLine1}
                 <br />
-                <span className="text-white/40">with purpose</span>
+                <span className="text-white/40">{t.titleLine2}</span>
               </h2>
               <p className="mb-9 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
-                Choose an ayah for your Lock Screen and see it every time you pick up your phone.
+                {t.sub}
               </p>
 
-              <AppStoreButton href={appStoreUrl(CAMPAIGNS.home)} size="lg" />
+              <AppStoreButton href={store(CAMPAIGNS.home)} size="lg" />
 
               <p className="mt-8 text-sm text-white/60">
-                Join <span className="font-semibold text-white">1,000+</span> believers
+                {joinBefore}<span className="font-semibold text-white">{downloads}</span>{joinAfter}
               </p>
             </div>
           </div>

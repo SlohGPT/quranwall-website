@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "aboutUs": "About Us",
+    "blog": "Blog",
+    "guides": "Guides",
+    "features": "Features",
+    "allFeatures": "All features",
+    "support": "Support",
+    "download": "Download",
+    "toggleMenu": "Toggle menu",
+    "howItWorks": "How it works",
+    "faq": "FAQ",
+    "ayatulKursi": "Ayatul Kursi",
+    "randomVerse": "Random Quran verse"
+  },
+  "footer": {
+    "tagline": "An ayah of the Quran on your iPhone Lock Screen.",
+    "aboutHeading": "About",
+    "resourcesHeading": "Resources",
+    "companyHeading": "Company",
+    "aboutLabel": "Footer: About",
+    "resourcesLabel": "Footer: Resources",
+    "companyLabel": "Footer: Company",
+    "guidesLabel": "Guides",
+    "startHere": "Start here",
+    "features": "Features",
+    "download": "Download",
+    "support": "Support",
+    "blog": "Blog",
+    "randomVerse": "Random Quran verse",
+    "ayatulKursi": "Ayatul Kursi",
+    "howItWorks": "How it works",
+    "faq": "FAQ",
+    "aboutKarol": "About Karol",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "eula": "EULA",
+    "contact": "Contact",
+    "trademark": "Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.",
+    "copyright": "© 2026 QuranWall. Made with love for Allah.",
+    "builtBy": "Built by",
+    "language": "Language"
+  },
+  "appStoreButton": {
+    "alt": "Download on the App Store"
+  }
+}

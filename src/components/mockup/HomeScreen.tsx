@@ -2,6 +2,7 @@ import { SHOWCASE_VERSES, type ShowcaseVerse } from '../../data/showcaseVerses';
 import QuranWidget from './QuranWidget';
 import { StatusBarIcons } from './LockScreen';
 import Wallpaper, { type WallpaperVariant } from './Wallpaper';
+import { useMockupEdition } from '../../i18n/verses';
 
 type Props = {
   verse?: ShowcaseVerse;
@@ -52,7 +53,8 @@ function AppIcon({ i, label = true }: { i: number; label?: boolean }) {
 }
 
 /** A Home Screen with the medium QuranWall widget on top, neutral app icons and a dock. */
-export default function HomeScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'night', edition = 'translation', className = '' }: Props) {
+export default function HomeScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'night', edition: editionProp = 'translation', className = '' }: Props) {
+  const edition = useMockupEdition(editionProp);
   return (
     <div className={`absolute inset-0 overflow-hidden text-white ${className}`} style={{ containerType: 'inline-size' }}>
       <Wallpaper variant={wallpaper} />

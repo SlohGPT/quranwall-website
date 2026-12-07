@@ -73,6 +73,10 @@
   font-display: swap;
   src: url('/fonts/amiri-quran-tool.woff2') format('woff2');
 }
+/* Translated pages show ayahs the small English subset does not hold: their mockups use the full font. */
+html:not([lang='en']) .font-quran {
+  font-family: 'Amiri Quran Tool', 'Amiri Quran', serif;
+}
 @font-face {
   font-family: 'QW Verse Serif';
   font-style: normal;

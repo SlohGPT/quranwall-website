@@ -1,4 +1,8 @@
 import type { BlogSection } from '../types/blog';
+import en from '../data/i18n/en/article.json';
+import { useCopy } from '../i18n/LangContext';
+import { parts } from '../i18n/format';
+import { displayAyah } from '../i18n/verses';
 
 type Ayat = Extract<BlogSection, { type: 'ayat' }>;
 
@@ -19,6 +23,7 @@ export default function AyatBlock({ section }: { section: Ayat }) {
   const lang = section.edition.split('-')[0];
   const hasTranslit = section.rows.some((row) => row.transliteration);
   const hasTranslation = section.rows.some((row) => row.translation);
+  const t = useCopy('article', en).ayat;
   return (
     <figure className="my-8 rounded-3xl border border-brand/25 bg-gradient-to-b from-surface-elevated to-surface-card px-4 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:px-7 sm:py-8">
       <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-brand sm:text-sm">{section.title}</p>
@@ -40,7 +45,7 @@ export default function AyatBlock({ section }: { section: Ayat }) {
             )}
             {row.translation && (
               <p lang={lang} dir="auto" className="mt-3 font-serif text-[18px] leading-[1.65] text-white/90 sm:text-[19px]">
-                {row.translation}
+                {displayAyah(row.translation, section.edition)}
               </p>
             )}
             {many && (
@@ -52,13 +57,13 @@ export default function AyatBlock({ section }: { section: Ayat }) {
         ))}
       </div>
       <figcaption className="mt-6 border-t border-white/10 pt-4 text-xs leading-relaxed text-white/50">
-        Quran {section.ref}. Arabic: Tanzil Quran Text (Uthmani, version 1.1) from{' '}
+        {parts(t.source, { ref: section.ref })}{' '}
         <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white/70">
           tanzil.net
         </a>
-        , Creative Commons Attribution 3.0, shown unchanged.
-        {hasTranslation && <> Translation: {section.editionName}, in the wording QuranWall shows.</>}
-        {hasTranslit && <> Romanized line: as QuranWall shows it.</>}
+        {t.license}
+        {hasTranslation && parts(t.translation, { name: section.editionName })}
+        {hasTranslit && t.translit}
       </figcaption>
     </figure>
   );

@@ -1,0 +1,16 @@
+{
+  "$note": "Text of article and guide pages that is not the article itself: block labels, the credit line of a verse block, the breadcrumb and the date line. Keep {placeholders} and the leading spaces of ayat.translation and ayat.translit.",
+  "tip": "Tip",
+  "important": "Important",
+  "crumbHome": "Home",
+  "stepName": "Step {n}",
+  "updated": "Last updated {date}",
+  "by": "By Karol Billik",
+  "more": "More from QuranWall",
+  "ayat": {
+    "source": "Quran {ref}. Arabic: Tanzil Quran Text (Uthmani, version 1.1) from",
+    "license": ", Creative Commons Attribution 3.0, shown unchanged.",
+    "translation": " Translation: {name}, in the wording QuranWall shows.",
+    "translit": " Romanized line: as QuranWall shows it."
+  }
+}
