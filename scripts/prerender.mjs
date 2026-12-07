@@ -40,6 +40,8 @@ const ROUTE_PAGE = {
   '/random-quran-verse': 'src/pages/RandomAyah.tsx',
 };
 const POST_PAGE = 'src/pages/BlogPost.tsx';
+/** A post's data is its own chunk (src/lib/posts.ts): the manifest key of that chunk for a post route. */
+const postDataKey = (route) => `src/data/posts/${route.slice('/blog/'.length)}.json`;
 
 const routes = [
   ...STATIC_ROUTES,
@@ -51,7 +53,7 @@ const routes = [
 const manifestPath = join(distDir, '.vite', 'manifest.json');
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf-8')) : null;
 
-/** Files to modulepreload for a route: its lazy page chunk plus the chunks that chunk imports, minus what the template already loads. */
+/** Files to modulepreload for a route: its lazy page chunk plus the chunks that chunk imports (and, for a post, its data chunk), minus what the template already loads. */
 function routeChunks(route, template) {
   if (!manifest) return [];
   const page = route.startsWith('/blog/') ? POST_PAGE : ROUTE_PAGE[route];
@@ -69,6 +71,12 @@ function routeChunks(route, template) {
     if (!chunk.isEntry && !template.includes(`/${chunk.file}`)) files.push(`/${chunk.file}`);
   };
   visit(page);
+  if (route.startsWith('/blog/')) {
+    // Preload the post's own data chunk too, so hydration does not wait on a second round trip.
+    const data = postDataKey(route);
+    if (!manifest[data]) throw new Error(`${data} is not in the Vite manifest (route ${route})`);
+    visit(data);
+  }
   return files;
 }
 
