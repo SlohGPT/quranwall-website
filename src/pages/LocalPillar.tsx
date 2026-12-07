@@ -8,6 +8,7 @@ import { Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import StickyInstallBar from '../components/StickyInstallBar';
 import Breadcrumbs from '../components/Breadcrumbs';
 import BlogRenderer from '../components/BlogRenderer';
 import NotFound from './NotFound';
@@ -159,6 +160,7 @@ export default function LocalPillar({ id }: { id: string }) {
         </article>
       </main>
       <Footer />
+      <StickyInstallBar kind="pillar" />
     </div>
   );
 }

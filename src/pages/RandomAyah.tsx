@@ -565,7 +565,7 @@ export default function RandomAyah() {
       </main>
 
       <Footer />
-      {!localized && <StickyInstallBar kind="pillar" />}
+      <StickyInstallBar kind="pillar" />
     </div>
   );
 }

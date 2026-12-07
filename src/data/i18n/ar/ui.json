@@ -11,7 +11,8 @@
     "howItWorks": "كيف يعمل",
     "faq": "الأسئلة الشائعة",
     "ayatulKursi": "آية الكرسي",
-    "randomVerse": "آية عشوائية من القرآن"
+    "randomVerse": "آية عشوائية من القرآن",
+    "breadcrumb": "مسار التنقل"
   },
   "footer": {
     "tagline": "آية من القرآن الكريم على شاشة القفل في iPhone.",
@@ -29,6 +30,7 @@
     "blog": "المدونة",
     "randomVerse": "آية عشوائية من القرآن",
     "ayatulKursi": "آية الكرسي",
+    "quranWallpaper": "خلفيات آيات قرآنية",
     "howItWorks": "كيف يعمل",
     "faq": "الأسئلة الشائعة",
     "aboutKarol": "عن كارول",
@@ -43,5 +45,14 @@
   },
   "appStoreButton": {
     "alt": "تنزيل من App Store"
+  },
+  "links": {
+    "ayatul-kursi": "آية الكرسي مكتوبة كاملة بالتشكيل",
+    "quran-wallpaper": "خلفيات آيات قرآنية للآيفون"
+  },
+  "installBar": {
+    "label": "تثبيت QuranWall",
+    "dismiss": "إغلاق شريط التثبيت",
+    "tagline": "آية من القرآن الكريم على شاشة القفل"
   }
 }

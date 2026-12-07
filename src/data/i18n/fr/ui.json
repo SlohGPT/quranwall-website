@@ -11,7 +11,8 @@
     "howItWorks": "Comment ça marche",
     "faq": "FAQ",
     "ayatulKursi": "Ayat al Kursi",
-    "randomVerse": "Verset du Coran au hasard"
+    "randomVerse": "Verset du Coran au hasard",
+    "breadcrumb": "Fil d'Ariane"
   },
   "footer": {
     "tagline": "Un verset du Coran sur l'écran verrouillé de votre iPhone.",
@@ -29,6 +30,7 @@
     "blog": "Blog",
     "randomVerse": "Verset du Coran au hasard",
     "ayatulKursi": "Ayat al Kursi",
+    "quranWallpaper": "Fond d'écran islam",
     "howItWorks": "Comment ça marche",
     "faq": "FAQ",
     "aboutKarol": "À propos de Karol",
@@ -43,5 +45,14 @@
   },
   "appStoreButton": {
     "alt": "Télécharger dans l'App Store"
+  },
+  "links": {
+    "ayatul-kursi": "Ayat al Kursi en français, en arabe et en phonétique",
+    "quran-wallpaper": "Fond d'écran islam pour iPhone : un verset du Coran en fond d'écran"
+  },
+  "installBar": {
+    "label": "Installer QuranWall",
+    "dismiss": "Fermer la bannière d'installation",
+    "tagline": "Un verset du Coran sur votre écran verrouillé"
   }
 }

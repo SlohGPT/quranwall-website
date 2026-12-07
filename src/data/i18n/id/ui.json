@@ -11,7 +11,8 @@
     "howItWorks": "Cara kerja",
     "faq": "FAQ",
     "ayatulKursi": "Ayat Kursi",
-    "randomVerse": "Ayat Al-Quran acak"
+    "randomVerse": "Ayat Al-Quran acak",
+    "breadcrumb": "Jalur navigasi"
   },
   "footer": {
     "tagline": "Satu ayat Al-Quran di Layar Terkunci iPhone Anda.",
@@ -29,6 +30,7 @@
     "blog": "Blog",
     "randomVerse": "Ayat Al-Quran acak",
     "ayatulKursi": "Ayat Kursi",
+    "quranWallpaper": "Wallpaper Al-Quran",
     "howItWorks": "Cara kerja",
     "faq": "FAQ",
     "aboutKarol": "Tentang Karol",
@@ -42,6 +44,15 @@
     "language": "Bahasa"
   },
   "appStoreButton": {
-    "alt": "Unduh di App Store"
+    "alt": "Download di App Store"
+  },
+  "links": {
+    "ayatul-kursi": "Ayat Kursi: Arab, Latin, dan artinya",
+    "quran-wallpaper": "Wallpaper Al-Quran untuk iPhone"
+  },
+  "installBar": {
+    "label": "Pasang QuranWall",
+    "dismiss": "Tutup banner pemasangan",
+    "tagline": "Satu ayat Al-Quran di Layar Terkunci Anda"
   }
 }

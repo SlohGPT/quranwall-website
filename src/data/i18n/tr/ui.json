@@ -11,7 +11,8 @@
     "howItWorks": "Nasıl çalışır",
     "faq": "SSS",
     "ayatulKursi": "Ayetel Kürsi",
-    "randomVerse": "Rastgele ayet"
+    "randomVerse": "Rastgele ayet",
+    "breadcrumb": "Sayfa yolu"
   },
   "footer": {
     "tagline": "iPhone kilit ekranınızda bir Kur'an ayeti.",
@@ -29,6 +30,7 @@
     "blog": "Blog",
     "randomVerse": "Rastgele ayet",
     "ayatulKursi": "Ayetel Kürsi",
+    "quranWallpaper": "Ayetli duvar kağıtları",
     "howItWorks": "Nasıl çalışır",
     "faq": "SSS",
     "aboutKarol": "Karol hakkında",
@@ -43,5 +45,14 @@
   },
   "appStoreButton": {
     "alt": "App Store'dan indirin"
+  },
+  "links": {
+    "ayatul-kursi": "Ayetel Kürsi: Arapça yazılışı, okunuşu ve Türkçe meali",
+    "quran-wallpaper": "Ayetli duvar kağıtları: iPhone'da Kur'an duvar kağıdı"
+  },
+  "installBar": {
+    "label": "QuranWall'u yükleyin",
+    "dismiss": "Yükleme çubuğunu kapat",
+    "tagline": "Kilit ekranınızda bir Kur'an ayeti"
   }
 }

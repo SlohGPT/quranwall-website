@@ -1,0 +1,19 @@
+{
+  "_note": "Apple's own 'Download on the App Store' badge per language (white), unchanged, from Apple's badge tool on 2026-12-07. Width is the file's viewBox width at height 40: scale by height. A language without a row uses the English badge (Apple has no Arabic artwork).",
+  "de": {
+    "src": "/badges/app-store/de.svg",
+    "width": 119.66407
+  },
+  "fr": {
+    "src": "/badges/app-store/fr.svg",
+    "width": 126.51549
+  },
+  "tr": {
+    "src": "/badges/app-store/tr.svg",
+    "width": 151.29018
+  },
+  "id": {
+    "src": "/badges/app-store/id.svg",
+    "width": 119.66407
+  }
+}

@@ -6,12 +6,13 @@
     "features": "Funktionen",
     "allFeatures": "Alle Funktionen",
     "support": "Support",
-    "download": "Download",
+    "download": "Laden",
     "toggleMenu": "Menü öffnen oder schließen",
     "howItWorks": "So funktioniert's",
     "faq": "FAQ",
     "ayatulKursi": "Ayatul Kursi",
-    "randomVerse": "Zufälliger Koranvers"
+    "randomVerse": "Zufälliger Koranvers",
+    "breadcrumb": "Navigationspfad"
   },
   "footer": {
     "tagline": "Eine Aya aus dem Koran auf dem Sperrbildschirm deines iPhones.",
@@ -24,11 +25,12 @@
     "guidesLabel": "Ratgeber",
     "startHere": "Hier starten",
     "features": "Funktionen",
-    "download": "Download",
+    "download": "Laden",
     "support": "Support",
     "blog": "Blog",
     "randomVerse": "Zufälliger Koranvers",
     "ayatulKursi": "Ayatul Kursi",
+    "quranWallpaper": "Islam Hintergrundbilder",
     "howItWorks": "So funktioniert's",
     "faq": "FAQ",
     "aboutKarol": "Über Karol",
@@ -43,5 +45,14 @@
   },
   "appStoreButton": {
     "alt": "Laden im App Store"
+  },
+  "links": {
+    "ayatul-kursi": "Ayatul Kursi auf Deutsch, Arabisch und in Lautschrift",
+    "quran-wallpaper": "Islam Hintergrundbilder fürs iPhone: ein Koranvers als Hintergrundbild"
+  },
+  "installBar": {
+    "label": "QuranWall installieren",
+    "dismiss": "Installationsbanner schließen",
+    "tagline": "Eine Aya aus dem Koran auf deinem Sperrbildschirm"
   }
 }

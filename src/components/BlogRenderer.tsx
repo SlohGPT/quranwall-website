@@ -7,12 +7,12 @@ import AppNudge from './AppNudge';
 import AyatBlock from './AyatBlock';
 import { APP_STORE_ID, CAMPAIGNS, appStoreUrl } from '../lib/app-store';
 import { headingIds } from '../lib/headings';
-import { leadItems, pickIcon } from '../lib/postIcons';
+import { FALLBACK_ICON, leadItems, pickIcon } from '../lib/postIcons';
 import { bigFlexIndexes, type RhythmItem } from '../lib/visualRhythm';
 import { renderMarkdown, type MdComponents } from '../lib/markdown';
 import type { BlogSection } from '../types/blog';
 import enArticle from '../data/i18n/en/article.json';
-import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
+import { useAppStoreUrl, useCopy, useIsLocalized, useLang, usePagePath } from '../i18n/LangContext';
 import { localLinks } from '../i18n/format';
 
 /**
@@ -205,6 +205,8 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
   const isPost = pageType === 'blog';
   const t = useCopy('article', enArticle);
   const store = useAppStoreUrl();
+  // Forward-pointing fallback icons are flipped in a right-to-left language.
+  const rtl = useLang().dir === 'rtl';
   const h2Indexes = sections.flatMap((sec, i) => (sec.type === 'heading' && sec.level === 2 ? [i] : []));
   const midAt = isPost ? midCardIndex(sections, h2Indexes) : -1;
   // Verses and stats draw as a phone or a figure only with enough reading text around them; the rest render quiet
@@ -330,7 +332,7 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
                             aria-hidden="true"
                             className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-inset ring-brand/30"
                           >
-                            <RowIcon className="h-5 w-5" strokeWidth={1.75} />
+                            <RowIcon className={rtl && RowIcon === FALLBACK_ICON ? 'h-5 w-5 -scale-x-100' : 'h-5 w-5'} strokeWidth={1.75} />
                           </span>
                           <div className="min-w-0 flex-1">
                             {row.label && (

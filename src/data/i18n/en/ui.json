@@ -11,7 +11,8 @@
     "howItWorks": "How it works",
     "faq": "FAQ",
     "ayatulKursi": "Ayatul Kursi",
-    "randomVerse": "Random Quran verse"
+    "randomVerse": "Random Quran verse",
+    "breadcrumb": "Breadcrumb"
   },
   "footer": {
     "tagline": "An ayah of the Quran on your iPhone Lock Screen.",
@@ -29,6 +30,7 @@
     "blog": "Blog",
     "randomVerse": "Random Quran verse",
     "ayatulKursi": "Ayatul Kursi",
+    "quranWallpaper": "Quran wallpaper",
     "howItWorks": "How it works",
     "faq": "FAQ",
     "aboutKarol": "About Karol",
@@ -43,5 +45,14 @@
   },
   "appStoreButton": {
     "alt": "Download on the App Store"
+  },
+  "links": {
+    "ayatul-kursi": "Ayatul Kursi in English, Arabic and Transliteration (2:255)",
+    "quran-wallpaper": "Quran Wallpaper iPhone: How to Set One and Which Kind to Choose"
+  },
+  "installBar": {
+    "label": "Install QuranWall",
+    "dismiss": "Dismiss install banner",
+    "tagline": "A Quran ayah on your Lock Screen"
   }
 }
