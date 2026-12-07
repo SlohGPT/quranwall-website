@@ -7,6 +7,7 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import Home from './Home';
+import LocalPillar from './LocalPillar';
 import NotFound from './NotFound';
 import { languages as siteLanguages } from '../data/i18n/site.json';
 import type { LangSite } from '../i18n/langs';
@@ -17,10 +18,12 @@ import { readCopy } from '../i18n/bundles';
 const SITES = siteLanguages as Record<string, LangSite>;
 
 /** Text files each page type needs (src/data/i18n/<lang>/<name>.json). */
-function namespaces(type: PageType): string[] {
+function namespaces(type: PageType, id: string): string[] {
   switch (type) {
     case 'home':
       return ['ui', 'home'];
+    case 'pillar':
+      return ['ui', 'article', `pillar-${id}`];
     default:
       return ['ui'];
   }
@@ -34,7 +37,7 @@ export default function Localized() {
   const site = SITES[code];
   if (!hit || !type || !site) return <NotFound />;
 
-  const copy = readCopy(code, namespaces(type));
+  const copy = readCopy(code, namespaces(type, hit.id));
   // A language without its text file must never fall back to English silently: treat it as not published.
   if (Object.values(copy).some((bundle) => bundle == null)) return <NotFound />;
 
@@ -55,6 +58,7 @@ export default function Localized() {
         <html lang={hit.lang.htmlLang} dir={hit.lang.dir} />
       </Helmet>
       {type === 'home' && <Home />}
+      {type === 'pillar' && <LocalPillar id={hit.id} />}
     </LangProvider>
   );
 }

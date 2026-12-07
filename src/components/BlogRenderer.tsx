@@ -11,6 +11,9 @@ import { leadItems, pickIcon } from '../lib/postIcons';
 import { bigFlexIndexes, type RhythmItem } from '../lib/visualRhythm';
 import { renderMarkdown, type MdComponents } from '../lib/markdown';
 import type { BlogSection } from '../types/blog';
+import enArticle from '../data/i18n/en/article.json';
+import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
+import { localLinks } from '../i18n/format';
 
 /**
  * Reading measure is set once, on the post column (BlogPostContent), not per block. Only the figures that earn the
@@ -105,7 +108,10 @@ const MD: MdComponents = {
 };
 
 function Markdown({ text }: { text: string }) {
-  return renderMarkdown(text, MD);
+  // Translated pages write links to other pages as [[page-id|text]] (src/i18n/format.ts); English text is used as is.
+  const localized = useIsLocalized();
+  const pathOf = usePagePath();
+  return renderMarkdown(localized ? localLinks(text, pathOf) : text, MD);
 }
 
 /** Characters of reader-facing text in a section (links do not count). */
@@ -197,6 +203,8 @@ interface Props {
 
 export default function BlogRenderer({ sections, skipLead = false, scene, pageType = 'blog' }: Props) {
   const isPost = pageType === 'blog';
+  const t = useCopy('article', enArticle);
+  const store = useAppStoreUrl();
   const h2Indexes = sections.flatMap((sec, i) => (sec.type === 'heading' && sec.level === 2 ? [i] : []));
   const midAt = isPost ? midCardIndex(sections, h2Indexes) : -1;
   // Verses and stats draw as a phone or a figure only with enough reading text around them; the rest render quiet
@@ -248,7 +256,7 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
                 <div className={`my-6 flex gap-3 ${CALLOUT_PAD} rounded-xl border-l-4 border-brand bg-surface-card sm:gap-4`}>
                   <IconTile name="tip" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs uppercase tracking-widest text-brand font-bold mb-2">Tip</p>
+                    <p className="text-xs uppercase tracking-widest text-brand font-bold mb-2">{t.tip}</p>
                     <div className={`text-white/85 ${BODY}`}>
                       <Markdown text={section.content} />
                     </div>
@@ -271,7 +279,7 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
                 <div className={`my-6 flex gap-3 ${CALLOUT_PAD} rounded-xl border-l-4 border-yellow-500/70 bg-surface-card sm:gap-4`}>
                   <IconTile name="important" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs uppercase tracking-widest text-yellow-400 font-bold mb-2">Important</p>
+                    <p className="text-xs uppercase tracking-widest text-yellow-400 font-bold mb-2">{t.important}</p>
                     <div className={`text-white/85 ${BODY}`}>
                       <Markdown text={section.content} />
                     </div>
@@ -381,7 +389,7 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
                   <h3 className="text-2xl md:text-3xl font-black text-white mb-3">{section.title}</h3>
                   <p className="text-white/80 mb-6 max-w-xl mx-auto">{section.description}</p>
                   <div className="flex justify-center">
-                    <AppStoreButton href={appStoreUrl(CAMPAIGNS.pillar)} theme="light" size="lg" />
+                    <AppStoreButton href={store(CAMPAIGNS.pillar)} theme="light" size="lg" />
                   </div>
                 </div>
               );
