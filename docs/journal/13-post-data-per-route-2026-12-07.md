@@ -58,3 +58,39 @@ So a post page downloads 123 to 134 kB less JavaScript (33 to 36 kB less over th
 ## Still open
 - **Failed route chunks blank the page** (older than this change, every lazy route). A small handler for Vite's `vite:preloadError` event that does a full page load of the target URL would fix it for all routes. The test scripts from this session show how to prove it: block a chunk in headless Chrome, click a link, look at the page.
 - Nothing else from this task. The three points for the hub in journal 12 "Still open" stand, minus the first one, which this entry closes.
+
+## Later the same evening: a failed route chunk no longer blanks the page
+Karol answered the open point above with "Yes, add it".
+
+**What was found**
+- The live host answers 404 (an HTML page) for a chunk from an earlier deploy. Checked on the live site right after this deploy: the post page chunk of the deploy before it returns 404, the current one returns 200. So the case is real: a reader whose tab stays open across a deploy, then clicks to a page whose code is not loaded yet.
+- The entry chunk changes with almost every code deploy, and every route chunk imports it, so every route chunk gets a new name on those days. Post data chunks import nothing; a post's chunk only changes name when that post is edited.
+
+**What was decided, and why**
+- **Not the `vite:preloadError` event.** Stopping that event leaves React with an empty module and a new error. The fix wraps `React.lazy` instead: `lazyPage()` in `src/lib/chunk-fallback.ts`.
+- **One rule for page code and post data.** When a chunk cannot be fetched:
+  - after a route change, the browser loads the target URL as a full page. The prerendered page shows its content without any chunk, and a fresh page asks for the files of the current deploy;
+  - if the document was itself loaded as that URL, nothing happens and its server HTML stays. That is the loop guard: a chunk that keeps failing can cause one full page load, never a second.
+- The page a document was loaded as is read from the browser's navigation timing entry, which client-side route changes do not alter. A browser without it (Safari before 15) keeps what is on screen and does not reload.
+- With no network at all, the full page load shows the browser's own offline page, as any link does.
+
+**What was built**
+Commit `a6092ed`, merged to main as `e5cfa9b` (`--no-ff`, author SlohGPT), pushed 2026-12-07 evening, outside the machine's windows.
+- `src/lib/chunk-fallback.ts` (new): `failedChunkFallback()` and `lazyPage()`.
+- `src/App.tsx`: the nine lazy routes use `lazyPage()`.
+- `src/lib/posts.ts`: post data uses the same helper; its behaviour is the same as in the first commit.
+- Sizes: the shared `index` chunk is 154.73 kB (45.06 kB gzip), 0.44 kB more; `BlogPost` is 60.62 kB (19.22 kB gzip).
+
+**How it was verified**
+- **Seven route cases in headless Chrome, requests failed on purpose:**
+  - a route chunk fails once (network error), and answers 404 once (as after a deploy): one full page load, the target page shows and hydrates;
+  - home to `/features`, and `/blog` into a post, with the page code answering 404 once: the same;
+  - a target URL with a `#fragment`: reloads and keeps the fragment;
+  - a route chunk that always fails: one full page load, server HTML shown, no second load;
+  - a first load whose chunk always fails: server HTML kept, no error, no reload.
+- The three post-data failure cases and the 16 hydration checks from earlier pass again.
+- Built HTML: all 21 files equal to the live build of `06a5056`, inside `#root` and in the `<head>` once asset hashes are ignored.
+- Gates, exit codes read from logs: typecheck, build (20 pages), `lint-facts` `--diff` and `--dist` (0 FAIL, 0 WARN), corpus export, `npm run gates` (0 FAIL, the same 4 WARN), `link-graph --dist`, `test:engines`, `ayah-data check --app`. All exit 0.
+- After the push: Vercel status `success` on `e5cfa9b`; six live pages byte-equal to the local build; `link-graph --live` exits 0; `/blog`, `/features` and one post hydrate on the live site with no error.
+
+**Still open:** nothing from this task. The "Still open" point above is closed by this section.
