@@ -94,3 +94,11 @@ Commit `a6092ed`, merged to main as `e5cfa9b` (`--no-ff`, author SlohGPT), pushe
 - After the push: Vercel status `success` on `e5cfa9b`; six live pages byte-equal to the local build; `link-graph --live` exits 0; `/blog`, `/features` and one post hydrate on the live site with no error.
 
 **Still open:** nothing from this task. The "Still open" point above is closed by this section.
+
+## For the sister sites
+Asked for by the hub session the same evening, so each sister site can check after its languages work.
+- **Which file:** the routes file with the `React.lazy` pages (here `src/App.tsx`). The fix is one new file, `src/lib/chunk-fallback.ts` (about 50 lines, needs only React).
+- **The fault:** the host answers 404 for a chunk from an earlier deploy. A reader whose tab stayed open across a deploy clicks to a page whose code is not loaded yet, the import fails, no error boundary catches it, and the whole page goes blank.
+- **How to see it:** serve the build with a static server (not `vite preview`), block one route chunk in headless Chrome, click a link to that route. A blank `#root` means the site has the fault.
+- **The fix:** copy `chunk-fallback.ts` and change `lazy(` to `lazyPage(` in the routes file. After a route change a failed chunk then causes one full page load of the new URL; if that page's chunk fails too, the server HTML stays and nothing reloads again.
+- **Keep in mind:** every new lazy route must use `lazyPage()`. The built HTML does not change, so the proof is the same as here: `#root` byte-equal before and after, gates exit 0, a live check after the deploy.
