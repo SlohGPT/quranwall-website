@@ -43,5 +43,9 @@
   },
   "appStoreButton": {
     "alt": "Unduh di App Store"
+  },
+  "links": {
+    "ayatul-kursi": "Ayat Kursi: Arab, Latin, dan artinya",
+    "quran-wallpaper": "Wallpaper Al-Quran untuk iPhone"
   }
 }

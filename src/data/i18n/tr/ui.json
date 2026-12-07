@@ -43,5 +43,9 @@
   },
   "appStoreButton": {
     "alt": "App Store'dan indirin"
+  },
+  "links": {
+    "ayatul-kursi": "Ayetel Kürsi: Arapça yazılışı, okunuşu ve Türkçe meali",
+    "quran-wallpaper": "Ayetli duvar kağıtları: iPhone'da Kur'an duvar kağıdı"
   }
 }

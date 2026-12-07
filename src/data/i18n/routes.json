@@ -39,6 +39,19 @@
         "tr": "/tr/rastgele-ayet",
         "id": "/id/ayat-al-quran-random"
       }
+    },
+    "quran-wallpaper": {
+      "type": "pillar",
+      "ct": "qw-web-pillar",
+      "lastmod": "2026-12-08",
+      "paths": {
+        "en": "/blog/quran-wallpaper-iphone",
+        "ar": "/ar/khalfiyat-ayat-quraniya",
+        "fr": "/fr/fond-ecran-islam",
+        "de": "/de/islam-hintergrundbilder",
+        "tr": "/tr/ayetli-duvar-kagitlari",
+        "id": "/id/wallpaper-alquran"
+      }
     }
   }
 }

@@ -43,5 +43,9 @@
   },
   "appStoreButton": {
     "alt": "Laden im App Store"
+  },
+  "links": {
+    "ayatul-kursi": "Ayatul Kursi auf Deutsch, Arabisch und in Lautschrift",
+    "quran-wallpaper": "Islam Hintergrundbilder fürs iPhone: ein Koranvers als Hintergrundbild"
   }
 }

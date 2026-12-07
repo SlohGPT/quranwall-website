@@ -43,5 +43,9 @@
   },
   "appStoreButton": {
     "alt": "تنزيل من App Store"
+  },
+  "links": {
+    "ayatul-kursi": "آية الكرسي مكتوبة كاملة بالتشكيل",
+    "quran-wallpaper": "خلفيات آيات قرآنية للآيفون"
   }
 }

@@ -43,5 +43,9 @@
   },
   "appStoreButton": {
     "alt": "Télécharger dans l'App Store"
+  },
+  "links": {
+    "ayatul-kursi": "Ayat al Kursi en français, en arabe et en phonétique",
+    "quran-wallpaper": "Fond d'écran islam pour iPhone : un verset du Coran en fond d'écran"
   }
 }
