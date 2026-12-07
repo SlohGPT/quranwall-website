@@ -24,6 +24,7 @@ export default function Footer() {
   const home = pagePath('home') ?? '/';
   const kursi = pagePath('ayatul-kursi');
   const randomVerse = pagePath('random-verse');
+  const wallpaper = pagePath('quran-wallpaper');
   const footerLinks: { about: FooterLink[]; resources: FooterLink[]; company: FooterLink[] } = localized
     ? {
         about: [
@@ -35,6 +36,7 @@ export default function Footer() {
           { name: t.faq, href: `${home}#faq` },
           ...(kursi ? [{ name: t.ayatulKursi, href: kursi }] : []),
           ...(randomVerse ? [{ name: t.randomVerse, href: randomVerse }] : []),
+          ...(wallpaper ? [{ name: t.quranWallpaper, href: wallpaper }] : []),
         ],
         company: [
           { name: t.privacy, href: '/privacy-policy', hrefLang: 'en' },
