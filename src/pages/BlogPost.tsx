@@ -5,15 +5,16 @@ import Footer from '../components/Footer';
 import StickyInstallBar from '../components/StickyInstallBar';
 import BlogPostContent from '../components/BlogPostContent';
 import NotFound from './NotFound';
-import { getPost, getListing, getRelated } from '../lib/posts';
+import { readPost, getListing, getRelated } from '../lib/posts';
 import { CLUSTER_LABEL, clusterHref } from '../lib/clusters';
 import { breadcrumbSchema as buildBreadcrumbs } from '../lib/breadcrumbs';
 import { GENERIC_CARD, HERO_SIZES, HERO_WIDTHS, coverSize, coverSrcSet } from '../lib/covers';
 
 export default function BlogPost() {
   const { slug = '' } = useParams<{ slug: string }>();
-  const post = getPost(slug);
   const listing = getListing(slug);
+  // The listing check comes first, so an unknown slug never waits on a data chunk.
+  const post = listing ? readPost(slug) : null;
 
   if (!post || !listing) return <NotFound />;
 
