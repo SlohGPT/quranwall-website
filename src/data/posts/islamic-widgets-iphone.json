@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "title": "Islamic Widgets iPhone Guide: Four Jobs, the Right Sizes and How to Add Them",
+    "description": "An islamic widgets iphone guide: the four jobs these widgets do, which iOS size suits each one, Apple's steps to add them, and what QuranWall's ayah widget shows.",
+    "date": "December 08, 2026",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "readTime": "6 min read",
+    "image": "/blog-thumbnails/islamic-widgets-iphone-cover.jpg",
+    "keywords": [
+      "islamic widgets iphone",
+      "islamic widgets ios",
+      "best islamic widgets for iphone",
+      "islamic widgets app",
+      "quran widget iphone",
+      "islamic lock screen widget",
+      "islamic home screen widget",
+      "quranwall"
+    ],
+    "cluster": "daily-quran-lock-screen"
+  },
+  "sections": [
+    {
+      "type": "callout",
+      "icon": "zap",
+      "title": "Quick Answer",
+      "content": "Most Islamic widgets on iPhone do one of four jobs: a Quran ayah, prayer times, the Hijri date or dhikr. You add them from the iOS widget gallery, on the Home Screen or, with iOS 16 or later, the Lock Screen. QuranWall's widget does the ayah job, in two Home Screen sizes and two Lock Screen shapes."
+    },
+    {
+      "type": "paragraph",
+      "text": "If you typed **islamic widgets iphone** into a search bar, you got a wall of App Store listings, each selling one app, and none explaining which kind of widget does what. QuranWall is an iPhone app that puts an ayah of the Quran in a Home Screen or Lock Screen widget and on your Lock Screen wallpaper. We build one of these widgets, so this guide says plainly which job ours does."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Which kinds of Islamic widgets exist for iPhone?"
+    },
+    {
+      "type": "paragraph",
+      "text": "**Islamic widgets on iPhone** fall into four jobs, each answering a different glance: what to read, when the next prayer is, today's Islamic date, and what to say. Most apps lead with one job, so decide which one you want first."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**An ayah of the Quran:** one verse in Arabic or a translation, kept for days or changed on a schedule.",
+        "**Prayer times:** the next prayer, or a countdown to it, worked out from your location.",
+        "**The Hijri date:** today's date in the Islamic calendar, sometimes with the next occasion.",
+        "**Dhikr and duas:** a short dua or line of adhkar to read."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Some apps add the 99 Names of Allah or a hadith of the day. For the apps themselves, see [our ranking of Islamic lock screen apps for iPhone](/blog/best-islamic-lock-screen-app-iphone), compared from their live listings, our app first and our bias stated."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Which widget sizes does iOS offer on iPhone?"
+    },
+    {
+      "type": "paragraph",
+      "text": "On iPhone, Home Screen widgets come in small, medium and large, and Lock Screen widgets in three shapes: circular, rectangular and inline. Those are the names in Apple's WidgetKit documentation, which calls inline \"a flat widget that contains a single row of text and an optional image\". It sits on the line above the clock, beside the date."
+    },
+    {
+      "type": "paragraph",
+      "text": "The size decides what a job can show. A number fits almost anywhere; a sentence of the Quran does not. Here is how the four jobs map onto the sizes:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Ayah:** needs room for a sentence, so the medium Home Screen size or the rectangular Lock Screen shape. The inline line holds a reference or a very short ayah.",
+        "**Prayer times:** one name and one time, so circular or inline on the Lock Screen, small on the Home Screen.",
+        "**Hijri date:** a single row of text, exactly what the inline shape is for.",
+        "**Dhikr and duas:** a short phrase, so rectangular on the Lock Screen, small or medium on the Home Screen."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How do you add an Islamic widget to the iPhone Home Screen?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every widget, Islamic or not, comes from the widget gallery. These steps follow Apple's support article \"How to add and edit widgets on your iPhone\", read on 7 December 2026. Open the app once first, so its widgets appear."
+    },
+    {
+      "type": "steps",
+      "items": [
+        "On the Home Screen, touch and hold a widget or an empty area until the apps jiggle.",
+        "Tap **Edit** in the upper-left corner, then tap **Add Widget**.",
+        "Find the app, swipe to choose a widget size, then tap **Add Widget**.",
+        "Drag the widget where you want it and tap **Done**."
+      ]
+    },
+    {
+      "type": "tip",
+      "content": "In a widget stack, iOS can rotate another widget in front of yours. To keep your Islamic widget on top, touch and hold the stack, tap Edit Stack and turn off Smart Rotate."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How do you add a widget to the Lock Screen?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lock Screen widgets need iOS 16 or later, as Apple's article states. They sit in a row under the clock. For the ayah job, our guide to [putting a Quran verse on your iPhone Lock Screen](/blog/quran-verse-iphone-lock-screen) compares the widget with a wallpaper."
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Touch and hold the Lock Screen until the **Customize** button appears, then tap **Customize** and choose the Lock Screen.",
+        "Tap **Add Widgets**.",
+        "Tap or drag the widgets you want into the widget area.",
+        "Swipe down from the widgets list, then tap **Done**."
+      ]
+    },
+    {
+      "type": "important",
+      "content": "The Lock Screen row has room for only a few widgets. If a new one will not fit, remove one you use less. Lock Screen widgets need iOS 16 or later; on iOS 15, widgets go on the Home Screen only."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Which job does QuranWall's widget do?"
+    },
+    {
+      "type": "paragraph",
+      "text": "QuranWall's widget does the ayah job and nothing else. In the widget gallery it is listed as **QuranWall Ayah**, and it shows one ayah with its reference in the edition you chose: Uthmani Arabic or one translation, never both. These details come from the app's widget code."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Home Screen:** small and medium. There is no large QuranWall widget.",
+        "**Lock Screen (iOS 16 or later):** rectangular and inline, plus a second rectangle that shows the ayah reference, made to sit beside the ayah.",
+        "**iOS 15:** QuranWall installs on iOS 15.0 or later, but you get the Home Screen sizes only; the Lock Screen widgets and the wallpaper need iOS 16 or later.",
+        "**Changing ayahs:** **Auto-rotate ayahs** stays off until you turn it on in Settings; then the widget shows a random ayah from your edition every day, every 8 hours or every hour. Off, it keeps your saved ayah."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Short ayat read best in a small space. This one, from Surah Al-Ahzab, is a single line in English:"
+    },
+    {
+      "type": "verse",
+      "reference": "Quran 33:41 (Sahih International)",
+      "text": "O you who have believed, remember Allah with much remembrance"
+    },
+    {
+      "type": "paragraph",
+      "text": "QuranWall has no prayer-times, Hijri date or dhikr widget, so pair it with apps that do those jobs. For dhikr, [setting dhikr reminders on iPhone](/blog/how-to-set-dhikr-reminders-iphone) adds timed Reminders and a Focus."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Where this gets hard: one Lock Screen, four jobs"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Lock Screen is small. Four **Islamic widgets on iPhone** from four apps compete for one short row, and the ayah, the job that needs the most room, usually loses. One fix is to give the ayah the whole screen as your wallpaper and leave the row to prayer times and the date. In QuranWall you pick the ayah and tap **Make It Mine**, and Apple's Shortcuts app sets the wallpaper until you pick another."
+    },
+    {
+      "type": "paragraph",
+      "text": "Then there is the pick itself. A rotating widget shows ayat you did not choose, and a fixed one helps only once you know the ayah you want; QuranWall lets you search every surah by name, reference or keyword. And iOS, not the app, decides when a widget reloads, so a change may not land on the minute."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Putting an ayah on your Lock Screen with QuranWall"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Download **QuranWall** from the App Store and open it once.",
+        "Choose Uthmani Arabic or a translation in the Qur'an section of the Settings tab.",
+        "Find your ayah by surah, ayah or keyword and save it.",
+        "Add the **QuranWall Ayah** widget with the steps above.",
+        "Optional: turn on **Auto-rotate ayahs**, or tap **Make It Mine** to set the ayah as your wallpaper too."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "There are no ads, and the Quran text works offline; each ayah's read-along recitation needs internet on first play. Choosing **Islamic widgets on iPhone** then gets simple: one app per job, and the ayah where you see it most."
+    },
+    {
+      "type": "cta",
+      "title": "Give the ayah its own widget",
+      "description": "QuranWall puts the ayah you choose in a Home Screen or Lock Screen widget, in Uthmani Arabic or a translation, with no ads.",
+      "buttonText": "Download QuranWall",
+      "buttonUrl": "https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080?pt=128303795&ct=qw-web-blog&mt=8"
+    }
+  ]
+}

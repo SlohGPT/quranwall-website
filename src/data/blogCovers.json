@@ -163,6 +163,25 @@
       "layout": "left",
       "file": "/blog-thumbnails/ayatul-kursi-cover.jpg",
       "alt": "iPhone lock screen with Quran 2:255 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "islamic-widgets-iphone",
+      "wallpaper": "dusk",
+      "ayah": {
+        "key": "33:41",
+        "text": "O you who have believed, remember Allah with much remembrance"
+      },
+      "hook": "One ayah, one *widget*",
+      "tag": "Islamic widgets",
+      "icon": "LayoutGrid",
+      "layout": "right",
+      "float": {
+        "icon": "LayoutGrid",
+        "title": "Add Widgets",
+        "text": "Lock Screen"
+      },
+      "file": "/blog-thumbnails/islamic-widgets-iphone-cover.jpg",
+      "alt": "iPhone lock screen with Quran 33:41 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }
