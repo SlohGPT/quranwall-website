@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-08)
-Merge gate 22 landed p34: the new post `/blog/islamic-widgets-iphone` is live (merge `b6998e7`), every gate passed, and IndexNow accepted the whole sitemap. It is the post gate 20 quarantined; the lint blind spot behind that was fixed in a manual session (`docs/journal/14`). No `claude/*` branch is open, so the autopilot runs again on 2026-12-09; the 07:30 run of 2026-12-08 stood still while the p34 branch waited. Next in the queue: p26 (roundup depth pass), then the discovery items p41, p42 and p43. The governor is in the slow tier (one new post a day). From weekly refresh 21: the dhikr-reminders post is still crawled but not indexed, and the wallpaper post is not indexed yet. Next refresh 2026-12-14: the day-28 indexing read and the first Turkish gate check.
+## Status (2026-12-09)
+Merge gate 23 landed p26: depth-pass on `/blog/best-islamic-lock-screen-app-iphone` is live (merge `24880e0`), every gate passed, IndexNow accepted 2 URLs. The roundup now compares seven apps (nur and Wird added, Muslim: Quran Quotes removed because its listing is gone). No `claude/*` branch is open, so the autopilot runs again on 2026-12-10. Next in the queue: p41, p42 and p43 (discovery items). The governor is in the slow tier. Next refresh 2026-12-14: the day-28 indexing read and the first Turkish gate check.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -32,3 +32,4 @@ Merge gate 22 landed p34: the new post `/blog/islamic-widgets-iphone` is live (m
 - [20 - Merge gate, 2026-12-07](20-merge-gate-2026-12-07.md): p34 new post `/blog/islamic-widgets-iphone` quarantined (`lint-facts --dist` wallpaper-automatic on a bold-led list item), all other gates passed, 33:41 verified, queue gate note added
 - [21 - Weekly SEO refresh, 2026-12-07](21-weekly-seo-refresh-2026-12-07.md): AI report read for the first time (home and roundup lead), p9-p12 effects positive, governor slow, p41-p43 queued (two indexing link fixes, /support ctr-fix), four eligible
 - [22 - Merge gate, 2026-12-08](22-merge-gate-2026-12-08.md): p34 new post `/blog/islamic-widgets-iphone` merged on the second attempt (`b6998e7`), all gates passed, 33:41, 13:28 and 54:17 verified, Apple steps and the WidgetKit quote checked at the source, IndexNow `--all` accepted
+- [23 - Merge gate, 2026-12-09](23-merge-gate-2026-12-09.md): p26 roundup depth pass merged (`24880e0`), all gates passed, 2:152 verified, seven listings refreshed from live US App Store
