@@ -319,13 +319,14 @@
       "id": "p40",
       "rank": 27,
       "type": "refresh",
-      "status": "pending",
+      "status": "done",
       "cluster": "daily-quran-lock-screen",
       "not_before": "2026-12-09",
       "target_url": "/blog/quran-wallpaper-iphone, /blog/best-dhikr-app-for-iphone, /blog/quran-reading-plan-app-iphone",
       "target_keyword": "quran wallpaper iphone / best dhikr app for iphone / quran reading plan app iphone",
       "reason": "V4 page checks, 2026-12-06 (docs/journal/11): the Quick Answer callout on these three live posts runs over 60 words, so the page checks WARN on them (quran-wallpaper-iphone 69 words, best-dhikr-app-for-iphone 85, quran-reading-plan-app-iphone 93). An answer of 60 words or fewer is easier for Google snippets and AI answers to quote (SEO-STRATEGY.md, answer-first passages). The fourth long one, best-islamic-lock-screen-app-iphone, is trimmed in p26. Dated 12-09 so p34 (12-07) and p26 (12-08) keep their days.",
-      "notes": "Trim only the Quick Answer callout (the first block after the H1, `icon: \"zap\"`) on each target to 60 words or fewer, 1 to 3 sentences, answer-first, naming QuranWall plainly where it is part of the answer. Every fact stays true to docs/app-knowledge/ and CLAUDE.md (no pricing wording, never 'no tracking', 'free to download' never in prose; `npm run lint-facts` decides). Change nothing else in the posts. Bump dateModified in each post JSON and in src/data/blogPosts.json to the run date (the page checks WARN when the text changes and the date does not). Verify with `npm run build`, `npm run corpus:export` and `npm run gates`: each target shows as changed, has no quick-answer WARN, and the run has 0 FAIL."
+      "notes": "Trim only the Quick Answer callout (the first block after the H1, `icon: \"zap\"`) on each target to 60 words or fewer, 1 to 3 sentences, answer-first, naming QuranWall plainly where it is part of the answer. Every fact stays true to docs/app-knowledge/ and CLAUDE.md (no pricing wording, never 'no tracking', 'free to download' never in prose; `npm run lint-facts` decides). Change nothing else in the posts. Bump dateModified in each post JSON and in src/data/blogPosts.json to the run date (the page checks WARN when the text changes and the date does not). Verify with `npm run build`, `npm run corpus:export` and `npm run gates`: each target shows as changed, has no quick-answer WARN, and the run has 0 FAIL. EXECUTED (local autopilot): 2026-12-10, trimmed only the Quick Answer callout on the three targets (quran-wallpaper-iphone to 51 words, best-dhikr-app-for-iphone to 54, quran-reading-plan-app-iphone to 55), answer-first, QuranWall named where it is part of the answer; the dhikr post keeps its bias-disclosure sentence and the US-listing date; nothing else in the posts changed; dateModified bumped to 2026-12-10 in each post JSON and in blogPosts.json; sitemap lastmod moved for the three URLs only. Verified: lint-facts 0 FAIL 0 WARN, typecheck no new errors, build 41/41 prerendered, dedupe gate exit 0 (3 changed candidates, 0 FAIL), page checks exit 0 (0 FAIL, 0 WARN, no quick-answer WARN). Governor tier slow. Deviation: the queue file does not round-trip through JSON.stringify, so it was edited textually.",
+      "completed": "2026-12-10"
     },
     {
       "id": "p41",
