@@ -28,7 +28,7 @@ export default function TermsOfUse() {
 
                     <p>QuranWall is an iPhone app that puts an ayah of the Quran on the Lock Screen wallpaper and Home Screen widget, in Arabic or a translation. The app may process basic usage data to improve functionality.</p>
 
-                    <p>You can contact us by phone at (+421)907758852, email at <a href="mailto:iosnotewall@gmail.com" className="text-primary hover:underline">iosnotewall@gmail.com</a>, or by mail to Borová 9, 951 01 Nitrianske Hrnčiarovce, Slovakia, Nitrianske Hrnčiarovce, Nitriansky kraj 95101, Slovakia.</p>
+                    <p>You can contact us by email at <a href="mailto:iosnotewall@gmail.com" className="text-primary hover:underline">iosnotewall@gmail.com</a>, or by mail to Borová 9, 951 01 Nitrianske Hrnčiarovce, Slovakia, Nitrianske Hrnčiarovce, Nitriansky kraj 95101, Slovakia.</p>
 
                     <p>These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and QuranWall, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.</p>
 
@@ -233,7 +233,6 @@ export default function TermsOfUse() {
                     <p>Borová 9, 951 01 Nitrianske Hrnčiarovce, Slovakia</p>
                     <p>Nitrianske Hrnčiarovce, Nitriansky kraj 95101</p>
                     <p>Slovakia</p>
-                    <p>Phone: (+421)907758852</p>
                     <p><a href="mailto:iosnotewall@gmail.com" className="text-primary hover:underline">iosnotewall@gmail.com</a></p>
                 </div>
             </main>
