@@ -71,7 +71,7 @@ export const VERSE_94_6_TRANSLATIONS = [
   { language: 'اردو', lang: 'ur', dir: 'rtl', name: 'Jalandhry', text: '(اور) بے شک مشکل کے ساتھ آسانی ہے' },
 ] as const;
 
-// The twelve languages of the app's 13 editions (iOS source: BibleModels.swift, QuranLanguage; app 1.4 added Russian and Uzbek).
+// The twelve languages of the app's 13 editions (iOS source: BibleModels.swift, QuranLanguage; Russian and Uzbek shipped with app 1.3).
 // The home page prints their names from src/data/i18n/<lang>/home.json (features.languages.names, same order), so each
 // language writes them in its own words. The tile below cycles through the verses we show (Arabic and seven translations).
 export const APP_LANGUAGES = [
