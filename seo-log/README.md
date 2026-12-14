@@ -7,7 +7,7 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
 ## Status (2026-12-14)
-Merge gate 27 landed p43: `/support` has a specific title, an answer-first description and a four-item "Quick fixes" block, all live (merge `b36f675`); every gate passed with 0 WARN. IndexNow accepted the URL. No unmerged `claude/*` branch is left, so the autopilot runs again on 2026-12-15. The governor is in the normal tier with one new post allowed; eligible by date are the new posts p32, p33, p45 and p46, with the p17 refresh from 2026-12-15. The weekly refresh is due today: the day-28 indexing read and the first Turkish gate check.
+Weekly refresh 28: the biggest week so far in search and in the AI report, after the Ayatul Kursi page and the language pages went live. All but two URLs are indexed. App 1.4 (live 2026-12-12) made two product facts on the site outdated: p53 and p54 fix the pages first, and the sources of truth wait for a manual session (TODO-KAROL.md). After them come the Ramadan post (p32) and passages (p17), then depth and links (p55 to p58) mixed with the dated posts. The governor is in the normal tier. No unmerged `claude/*` branch. Next refresh: 2026-12-21.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -37,3 +37,4 @@ Merge gate 27 landed p43: `/support` has a specific title, an answer-first descr
 - [25 - Merge gate, 2026-12-12](25-merge-gate-2026-12-12.md): p41 dhikr reminders guide linked from the two roundups merged (`afadeb4`), all gates passed, 2:152 and 13:28 unchanged and verified
 - [26 - Merge gate, 2026-12-13](26-merge-gate-2026-12-13.md): p42 Quran wallpaper guide linked from the morning routine and best-apps posts merged (`6a6de6a`), all gates passed, 13:28 and 17:78 unchanged and verified (17:78 CHECK resolved on quran.com)
 - [27 - Merge gate, 2026-12-14](27-merge-gate-2026-12-14.md): p43 `/support` title, description and Quick fixes block merged (`b36f675`), all gates passed, no verses touched
+- [28 - Weekly SEO refresh, 2026-12-14](28-weekly-seo-refresh-2026-12-14.md): biggest week so far, app 1.4 fact drift found (p53 and p54 first), p55-p58 queued, pending items put in run order, ten eligible

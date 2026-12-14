@@ -1,7 +1,7 @@
 {
   "engine_version": "1.0.0",
   "site": "quranwall.com",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "clusters": [
     {
       "id": "quran-lock-screen-app",
@@ -36,10 +36,17 @@
           "type": "gsc",
           "fetched": "2026-11-30",
           "note": "The first query rows include a request for the verse in English, reaching the lock-screen roundup"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p28",
-      "notes": "The product page owns the install intent against App Store listings, so it needs depth and a clear answer, not a second URL. The English phrasing shares most top results with it, so a languages and editions section goes here (p28)."
+      "notes": "The product page owns the install intent against App Store listings, so it needs depth and a clear answer, not a second URL. The English phrasing shares most top results with it, so a languages and editions section goes here (p28).",
+      "volume_band": "10-100"
     },
     {
       "id": "how-to-put-quran-verse-on-lock-screen",
@@ -58,10 +65,17 @@
           "type": "autocomplete",
           "fetched": "2026-11-16",
           "note": "Two how-to phrasings came up under the verse lock screen seed, matching the title of the product post"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p8",
-      "notes": "Same page as the lock screen app cluster: a how-to intent on the same job, so answer it inside the page."
+      "notes": "Same page as the lock screen app cluster: a how-to intent on the same job, so answer it inside the page.",
+      "volume_band": "10-100"
     },
     {
       "id": "quran-verse-widget-iphone",
@@ -97,10 +111,17 @@
           "fetched": "2026-11-23",
           "note": "Apple Community threads about Lock Screen widgets and Shortcuts wallpapers not updating on iOS 16; no Quran-specific editorial answer for the not-updating search",
           "source": "discussions.apple.com"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p22",
-      "notes": "Strategy section 10 gives the product post the widget phrasings; home and features carry the category phrasing (p11). From 2026-11-23 the widget-or-wallpaper-not-changing answer and the ayah-of-the-day phrasing go on the same post (p22)."
+      "notes": "Strategy section 10 gives the product post the widget phrasings; home and features carry the category phrasing (p11). From 2026-11-23 the widget-or-wallpaper-not-changing answer and the ayah-of-the-day phrasing go on the same post (p22).",
+      "volume_band": "10-100"
     },
     {
       "id": "quran-wallpaper-iphone",
@@ -133,10 +154,17 @@
           "type": "autocomplete",
           "fetched": "2026-11-23",
           "note": "An islamic wallpaper iphone family (4k, aesthetic, hd and device-model forms); its results share no URLs with the quran wallpaper ones but the same wallpaper app leads both"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p16",
-      "notes": "Live as /blog/quran-wallpaper-iphone (p16, 2026-12-05). SERP-overlap check 2026-12-05: 0 shared top-10 URLs between quran wallpaper iphone and quran verse iphone lock screen. One wallpaper post owns the quran and islamic phrasings and carries the Ayatul Kursi H2."
+      "notes": "Live as /blog/quran-wallpaper-iphone (p16, 2026-12-05). SERP-overlap check 2026-12-05: 0 shared top-10 URLs between quran wallpaper iphone and quran verse iphone lock screen. One wallpaper post owns the quran and islamic phrasings and carries the Ayatul Kursi H2.",
+      "volume_band": "10-100"
     },
     {
       "id": "islamic-lock-screen-wallpaper",
@@ -159,10 +187,17 @@
           "type": "autocomplete",
           "fetched": "2026-11-16",
           "note": "The broad Islamic lock screen seed returned a long tail of image-download phrasings (resolution, device, audience)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p9",
-      "notes": "Mostly people looking for images to download. The roundup answers the app side; no gallery page, and the laptop and Android phrasings are out of scope."
+      "notes": "Mostly people looking for images to download. The roundup answers the app side; no gallery page, and the laptop and Android phrasings are out of scope.",
+      "volume_band": "100-1k"
     },
     {
       "id": "ayatul-kursi-wallpaper",
@@ -184,10 +219,17 @@
           "type": "autocomplete",
           "fetched": "2026-11-16",
           "note": "A single verse as a wallpaper filled the whole suggestion list, all of it image-download phrasing"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "notes": "One famous ayah wanted as an image. Decided 2026-11-30: one section in the wallpaper post (p16), not its own thin page; the SERP is wallpaper-app listings.",
-      "queue_id": "p16"
+      "queue_id": "p16",
+      "volume_band": "100-1k"
     },
     {
       "id": "ayatul-kursi-english",
@@ -203,23 +245,37 @@
         "ayat al kursi meaning",
         "ayat al kursi translation",
         "ayatul kursi transliteration",
-        "ayat al kursi roman english"
+        "ayat al kursi roman english",
+        "ayatul kursi in roman english",
+        "ayatul kursi roman",
+        "ayat ul kursi in roman english",
+        "ayatul kursi meaning in english",
+        "ayatul kursi english translation",
+        "ayatul kursi translation",
+        "ayat kursi transliteration",
+        "ayat kursi translation in english",
+        "what surah is ayatul kursi in"
       ],
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/ayatul-kursi",
-      "decision": "monitor",
+      "decision": "depth-pass",
       "evidence": [
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "The name of the ayah sits in the top demand band; the in english, in arabic, meaning and translation phrasings sit one band lower"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-11",
+          "note": "The whole family reaches the verse page; the Roman English phrasing is the closest to the first results"
         }
       ],
-      "volume_band": "1k-10k",
-      "queue_id": "p44",
-      "notes": "Live as /blog/ayatul-kursi (p44, 2026-12-07, docs/journal/12). First verse page: the ayat block shows the app text from src/data/appAyahs.json. The wallpaper phrasings stay in ayatul-kursi-wallpaper."
+      "volume_band": "10k+",
+      "queue_id": "p55",
+      "notes": "Live as /blog/ayatul-kursi (docs/journal/12). The ayat block shows the app text from src/data/appAyahs.json. The wallpaper phrasings stay in ayatul-kursi-wallpaper. The four draft Ayatul Kursi groups of 2026-12-14 all belong to this page."
     },
     {
       "id": "daily-quran-verse-app",
@@ -242,9 +298,16 @@
           "type": "autocomplete",
           "fetched": "2026-11-16",
           "note": "The daily verse seed returned app-shaped phrasings, the kind searched inside the App Store"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "notes": "App-shaped phrasing goes to the App Store keyword work. The site keeps the product post and the home page for it."
+      "notes": "App-shaped phrasing goes to the App Store keyword work. The site keeps the product post and the home page for it.",
+      "volume_band": "100-1k"
     },
     {
       "id": "best-quran-app-iphone",
@@ -260,15 +323,28 @@
       "intent": "compare",
       "content_type": "compare",
       "target_url": "/blog/best-muslim-app-for-iphone-2026",
-      "decision": "monitor",
+      "decision": "depth-pass",
       "evidence": [
         {
           "type": "autocomplete",
           "fetched": "2026-11-16",
           "note": "Comparison phrasings including ads, price and reddit forms; the free forms are recorded as demand only"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-11",
+          "note": "First rows reach the best Muslim app roundup"
         }
       ],
-      "notes": "No Search Console data yet, so we cannot tell whether the broad roundup already shows for it. Revisit after the first data and the demand test; no dedicated page now, and never a claim that the app is free."
+      "notes": "The broad roundup shows for it, so a section goes there (p58) and no dedicated page; never a claim that the app is free.",
+      "volume_band": "10-100",
+      "queue_id": "p58"
     },
     {
       "id": "best-muslim-app-iphone",
@@ -292,10 +368,17 @@
           "type": "autocomplete",
           "fetched": "2026-11-16",
           "note": "Broad best-app phrasings, with a strong prayer-time and athan side that QuranWall does not serve"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p12",
-      "notes": "The roundup stays honest that prayer times and athan apps do a different job. Dating and friends app phrasings in the same list are out of scope."
+      "notes": "The roundup stays honest that prayer times and athan apps do a different job. Dating and friends app phrasings in the same list are out of scope.",
+      "volume_band": "10-100"
     },
     {
       "id": "quran-verses-for-anxiety",
@@ -323,9 +406,16 @@
           "type": "autocomplete",
           "fetched": "2026-11-16",
           "note": "A wide mood family: anxiety with depression, recovery, Arabic and Urdu forms"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "notes": "A mood page needs quoted ayat and a meanings reviewer. The machine adds none until both exist (TODO-KAROL.md). The lock screen angle is the only one we can own."
+      "notes": "A mood page needs quoted ayat and a meanings reviewer. The machine adds none until both exist (TODO-KAROL.md). The lock screen angle is the only one we can own.",
+      "volume_band": "10-100"
     },
     {
       "id": "dhikr-widget",
@@ -370,17 +460,29 @@
       "content_type": "none",
       "target_url": null,
       "decision": "hold",
-      "hold_reason": "p18 Turkish go/no-go is gated until 2026-12-15",
-      "held_until": "2026-12-15",
+      "hold_reason": "p18 stays gated; language pages are frozen (fixes only) since 2026-12-07",
+      "held_until": "2027-01-11",
       "evidence": [
         {
           "type": "autocomplete",
           "fetched": "2026-11-16",
           "note": "Turkish autocomplete returned lock screen and widget phrasings in the same shapes as the English market"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-11",
+          "note": "The live Turkish home page already shows for several of these phrasings"
         }
       ],
       "queue_id": "p18",
-      "notes": "A market signal for the p18 go or no-go, never content. The Android phrasings are out of scope."
+      "notes": "A market signal for the p18 go or no-go, never content. The Android phrasings are out of scope.",
+      "volume_band": "<10"
     },
     {
       "id": "indonesian-wallpaper-ayat",
@@ -403,9 +505,16 @@
           "type": "autocomplete",
           "fetched": "2026-11-16",
           "note": "Indonesian autocomplete is dominated by aesthetic image phrasings, with one widget phrasing"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "notes": "A market signal only. No Indonesian page is planned, and the Turkish go or no-go (p18) does not cover it."
+      "notes": "A market signal only. No Indonesian page is planned, and the Turkish go or no-go (p18) does not cover it.",
+      "volume_band": "10-100"
     },
     {
       "id": "quran-transliteration-iphone",
@@ -426,10 +535,17 @@
           "type": "autocomplete",
           "fetched": "2026-11-20",
           "note": "A quran in english letters family plus a transliteration app phrasing; Lock Screen and wallpaper phrasings returned nothing, so that angle is the page's own contribution"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p19",
-      "notes": "Live as /blog/quran-transliteration-iphone-lock-screen (p19, 2026-11-30, local autopilot). SERP-overlap check 2026-11-30: 0 shared top-10 URLs with the quran-verse-iphone-lock-screen phrasing. Never name a transliteration source or translators on the page."
+      "notes": "Live as /blog/quran-transliteration-iphone-lock-screen (p19, 2026-11-30, local autopilot). SERP-overlap check 2026-11-30: 0 shared top-10 URLs with the quran-verse-iphone-lock-screen phrasing. Never name a transliteration source or translators on the page.",
+      "volume_band": "10-100"
     },
     {
       "id": "best-dhikr-app",
@@ -451,10 +567,17 @@
           "type": "autocomplete",
           "fetched": "2026-11-23",
           "note": "The best dhikr app seed returned zikr, counter and dua-and-dhikr forms plus two question forms"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p24",
-      "notes": "One roundup owns the family. QuranWall has no dhikr or tasbih counter, so the counter phrasings are answered honestly inside the roundup (other apps count; QuranWall keeps an ayah in view), never with a page of their own."
+      "notes": "One roundup owns the family. QuranWall has no dhikr or tasbih counter, so the counter phrasings are answered honestly inside the roundup (other apps count; QuranWall keeps an ayah in view), never with a page of their own.",
+      "volume_band": "10-100"
     },
     {
       "id": "muslim-morning-routine",
@@ -476,10 +599,17 @@
           "type": "autocomplete",
           "fetched": "2026-11-23",
           "note": "A full family around checklist, islamic morning routine and muslim daily routine; the checklist results are editorial sites, the iPhone form is App Store listings"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p23",
-      "notes": "The existing post adds a checklist section rather than a second URL. Low sales temperature; no rulings, no reward claims, no unsourced hadith. Essay, pdf, chart and for-kids forms are left out of scope."
+      "notes": "The existing post adds a checklist section rather than a second URL. Low sales temperature; no rulings, no reward claims, no unsourced hadith. Essay, pdf, chart and for-kids forms are left out of scope.",
+      "volume_band": "10-100"
     },
     {
       "id": "quran-focus-mode",
@@ -539,21 +669,35 @@
         "random quran verse english",
         "random ayah generator",
         "random ayah",
-        "random ayat generator"
+        "random ayat generator",
+        "random verse from quran",
+        "random ayat quran"
       ],
       "intent": "tool",
       "content_type": "tool-page",
       "target_url": "/random-quran-verse",
-      "decision": "new-tool",
+      "decision": "depth-pass",
       "evidence": [
         {
           "type": "autocomplete",
           "fetched": "2026-12-03",
           "note": "Seeds random quran verse, random ayah and quran verse generator returned generator, with meaning, with translation and english phrasings (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-11",
+          "note": "The English tool page shows for its head phrasings but deep; its other-language versions show much higher"
         }
       ],
-      "queue_id": "p31",
-      "notes": "Live SERP 2026-12-03: a GitHub Pages one-button site, repos, packages, Chrome extensions and small apps, no editorial web tool. Built 2026-12-03 (docs/journal/08): Tanzil Arabic plus Pickthall 1930 English, verbatim, no meanings claimed. The 'for me today' phrasings are left out on purpose."
+      "queue_id": "p56",
+      "notes": "Live SERP 2026-12-03: a GitHub Pages one-button site, repos, packages, Chrome extensions and small apps, no editorial web tool. Built 2026-12-03 (docs/journal/08): Tanzil Arabic plus Pickthall 1930 English, verbatim, no meanings claimed. The 'for me today' phrasings are left out on purpose.",
+      "volume_band": "1k-10k"
     },
     {
       "id": "ramadan-lock-screen",
@@ -583,8 +727,8 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "ramadan wallpapers sits in the second demand band; cute ramadan wallpaper and ramadan mubarak wallpapers sit one band lower"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p32",
@@ -610,10 +754,17 @@
           "type": "autocomplete",
           "fetched": "2026-12-06",
           "note": "Seed short quran verses returned arabic and english translation phrasings; the bio, marriage and salah forms are left out (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p33",
-      "notes": "Original-data page: ayah lengths computed from the Tanzil Arabic the site ships, against the widget length band. SERP 2026-12-06: PDFs, archive pages and a tafsir page; nothing sorts ayahs by length. Pick by length only, never by mood."
+      "notes": "Original-data page: ayah lengths computed from the Tanzil Arabic the site ships, against the widget length band. SERP 2026-12-06: PDFs, archive pages and a tafsir page; nothing sorts ayahs by length. Pick by length only, never by mood.",
+      "volume_band": "100-1k"
     },
     {
       "id": "islamic-widgets-iphone",
@@ -628,16 +779,28 @@
       "intent": "app-install",
       "content_type": "blog",
       "target_url": "/blog/islamic-widgets-iphone",
-      "decision": "new-post",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "autocomplete",
           "fetched": "2026-12-06",
           "note": "Seed islamic widgets returned iphone, ios, best for iphone and app phrasings; the pc, android, mac and notion forms are out of scope (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-11",
+          "note": "The guide and the lock screen roundup both show for the head phrasing; the guide owns it (an internal-links item adds the links)"
         }
       ],
       "queue_id": "p34",
-      "notes": "SERP 2026-12-06: App Store widget apps, no editorial guide; one shared top-10 URL with the islamic lock screen roundup results. A map of widget jobs and sizes, not a ranked list; the roundup names the apps."
+      "notes": "SERP 2026-12-06: App Store widget apps, no editorial guide; one shared top-10 URL with the islamic lock screen roundup results. A map of widget jobs and sizes, not a ranked list; the roundup names the apps.",
+      "volume_band": "10-100"
     },
     {
       "id": "finish-quran-in-ramadan",
@@ -658,10 +821,17 @@
           "type": "autocomplete",
           "fetched": "2026-12-06",
           "note": "Seed finish quran in ramadan returned schedule, plan and completing phrasings; the reward and hadith forms are not targeted (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p35",
-      "notes": "SERP 2026-12-06: editorial schedules (IslamicFinder, GTAF, Yaqeen) and an old shared schedule. The reading-plan post answers this in one FAQ only; that FAQ links here on day one."
+      "notes": "SERP 2026-12-06: editorial schedules (IslamicFinder, GTAF, Yaqeen) and an old shared schedule. The reading-plan post answers this in one FAQ only; that FAQ links here on day one.",
+      "volume_band": "10-100"
     },
     {
       "id": "dua-wallpaper",
@@ -688,10 +858,17 @@
           "type": "autocomplete",
           "fetched": "2026-11-23",
           "note": "dua widget iphone came back with the widget seeds"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p36",
-      "notes": "SERP 2026-12-06: wallpaper apps and unrelated pages, no guide; one shared top-10 URL with the quran wallpaper iphone results. Scope: duas that are ayahs of the Quran, because the app shows ayahs only."
+      "notes": "SERP 2026-12-06: wallpaper apps and unrelated pages, no guide; one shared top-10 URL with the quran wallpaper iphone results. Scope: duas that are ayahs of the Quran, because the app shows ayahs only.",
+      "volume_band": "100-1k"
     },
     {
       "id": "laylatul-qadr-wallpaper",
@@ -711,10 +888,17 @@
           "type": "autocomplete",
           "fetched": "2026-12-06",
           "note": "Seed laylatul qadr wallpaper returned dua and hd phrasings (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p37",
-      "notes": "SERP 2026-12-06: greeting images, reference pages and wallpaper apps; no Lock Screen guide. Seasonal: the last ten nights are expected from about 27 February 2027. The best-known dua is from the hadith, so the app cannot show it."
+      "notes": "SERP 2026-12-06: greeting images, reference pages and wallpaper apps; no Lock Screen guide. Seasonal: the last ten nights are expected from about 27 February 2027. The best-known dua is from the hadith, so the app cannot show it.",
+      "volume_band": "10-100"
     },
     {
       "id": "arabic-quran-wallpaper",
@@ -735,10 +919,17 @@
           "type": "autocomplete",
           "fetched": "2026-12-06",
           "note": "Seed arabic quran wallpaper returned quotes, images and islam phrasings (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p38",
-      "notes": "SERP 2026-12-06: wallpaper sites and apps; no shared top-10 URL with the quran wallpaper iphone results, though two apps appear there on other hosts. Angle: legible Uthmani Arabic and the four Arabic fonts."
+      "notes": "SERP 2026-12-06: wallpaper sites and apps; no shared top-10 URL with the quran wallpaper iphone results, though two apps appear there on other hosts. Angle: legible Uthmani Arabic and the four Arabic fonts.",
+      "volume_band": "10-100"
     },
     {
       "id": "fajr-wake-up",
@@ -760,10 +951,17 @@
           "type": "autocomplete",
           "fetched": "2026-12-06",
           "note": "Seed how to wake up for fajr returned easily, on time, everyday and winter phrasings (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "queue_id": "p39",
-      "notes": "SERP 2026-12-06: Islamic advice sites, none iPhone-specific. Angle: the iPhone side only (alarm drift against Fajr, Sleep Focus). Weakest fit of the batch. Re-check the overlap with the morning-routine post at execution."
+      "notes": "SERP 2026-12-06: Islamic advice sites, none iPhone-specific. Angle: the iPhone side only (alarm drift against Fajr, Sleep Focus). Weakest fit of the batch. Re-check the overlap with the morning-routine post at execution.",
+      "volume_band": "10-100"
     },
     {
       "id": "quran-verse-photo",
@@ -791,9 +989,16 @@
           "type": "autocomplete",
           "fetched": "2026-12-06",
           "note": "Seed quran verse on photo returned photo, cover photo and photo frame phrasings (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "notes": "SERP 2026-12-06: stock, print and image-maker sites, no guide. A how-to page would not match what searchers want today; the wave-2 image pages may."
+      "notes": "SERP 2026-12-06: stock, print and image-maker sites, no guide. A how-to page would not match what searchers want today; the wave-2 image pages may.",
+      "volume_band": "10-100"
     },
     {
       "id": "quran-recitation-app-iphone",
@@ -811,9 +1016,16 @@
           "type": "autocomplete",
           "fetched": "2026-11-20",
           "note": "Seed quran recitation iphone returned a recitation app for iphone phrasing (us)"
+        },
+        {
+          "type": "ads",
+          "fetched": "2026-12-07",
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "notes": "SERP 2026-12-06: App Store listings of full recitation players (Minbar, MP3Quran, Majeed, iQuran). QuranWall recites one ayah at a time, so no page targets this; a line in existing posts at most."
+      "notes": "SERP 2026-12-06: App Store listings of full recitation players (Minbar, MP3Quran, Majeed, iQuran). QuranWall recites one ayah at a time, so no page targets this; a line in existing posts at most.",
+      "volume_band": "10-100"
     },
     {
       "id": "last-two-ayat-baqarah",
@@ -836,8 +1048,8 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "The phrase and its spellings (last two ayat, last 2 verses) sit in the top demand band; several more spellings sit one band lower"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "volume_band": "10k+",
@@ -866,11 +1078,11 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "The first 10 and last 10 phrasings each sit in the second band in four spellings; the bare surah name sits in the top band and is full-text intent"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "volume_band": "1k-10k",
+      "volume_band": "10k+",
       "queue_id": "p46",
       "notes": "Verse page queued as p46 (v4 wave 3, docs/journal/12); brief in src/data/briefs/first-10-ayat-of-surah-kahf.json; ayahs 18:1-10, 18:101-110 in src/data/appAyahs.json."
     },
@@ -895,11 +1107,11 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "The bare surah name sits in the top demand band; the english, al mulk and full phrasings sit one band lower, the meaning phrasings one more"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "volume_band": "1k-10k",
+      "volume_band": "10k+",
       "queue_id": "p47",
       "notes": "Verse page queued as p47 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-mulk.json; ayahs 67 in src/data/appAyahs.json."
     },
@@ -922,8 +1134,8 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "Two phrasings, quran verse about ramadan and ramadan ayat in quran, sit in the third demand band; seasonal, so the yearly average hides the peak"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "volume_band": "100-1k",
@@ -951,8 +1163,8 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "The in english, bare name, meaning and translation phrasings all sit in the second demand band"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "volume_band": "1k-10k",
@@ -979,11 +1191,11 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "The bare surah name sits in the top demand band in four spellings; the in english phrasings sit one band lower; the refrain phrasing was not in the pull"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "volume_band": "1k-10k",
+      "volume_band": "10k+",
       "queue_id": "p50",
       "notes": "Verse page queued as p50 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-rahman-in-english.json; ayahs 55 in src/data/appAyahs.json."
     },
@@ -1008,8 +1220,8 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "surah 4 qul and qul surah 4 sit in the second demand band, as do the in english phrasings of al-Ikhlas and al-Falaq; the pairings with ayatul kursi sit one band lower"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "volume_band": "1k-10k",
@@ -1037,8 +1249,8 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "Six spellings of the english and translation phrasings sit in the second demand band; the meaning phrasing sits one band lower"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "volume_band": "1k-10k",
@@ -1065,8 +1277,8 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "The surah name sits in the top demand band; the english translation, meaning and audio phrasings sit two bands lower"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "volume_band": "10k+",
@@ -1092,8 +1304,8 @@
         {
           "type": "ads",
           "fetched": "2026-12-07",
-          "source": "Google Ads Keyword Planner",
-          "note": "The in english and translation phrasings sit in the second demand band; the full and meaning phrasings one band lower"
+          "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
+          "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
       "volume_band": "1k-10k",

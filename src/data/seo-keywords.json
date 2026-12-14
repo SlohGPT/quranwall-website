@@ -102,5 +102,7 @@
   {"keyword": "surah fatiha in english", "cluster": "daily-quran-lock-screen"},
   {"keyword": "surah rahman in english", "cluster": "daily-quran-lock-screen"},
   {"keyword": "surah 4 qul", "cluster": "daily-quran-lock-screen"},
-  {"keyword": "surah duha english", "cluster": "daily-quran-lock-screen"}
+  {"keyword": "surah duha english", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "ayatul kursi in roman english", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "answered on the live verse page (queue p55): Search Console already shows that page for it. No second URL."},
+  {"keyword": "best quran app for iphone", "cluster": "muslim-app-comparisons", "blocked": true, "used_by": "best-muslim-app-for-iphone-2026", "reason": "a section in the best Muslim app roundup (queue p58); Search Console already shows that page for it. No second URL."}
 ]
