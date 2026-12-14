@@ -9,11 +9,35 @@ import { Scene } from '../components/visuals';
 import { faqPageSchema } from '../data/faqs';
 
 const URL = 'https://quranwall.com/support';
-const TITLE = 'Support | QuranWall';
+const TITLE = 'QuranWall Support: Lock Screen Ayah and Widget Help';
 const DESC =
-  'Need help with QuranWall? Email our team or browse answers to common questions about setup, supported iPhones, and privacy.';
+  'Widget keeps the same ayah? Turn on Auto-rotate ayahs. Wallpaper not changing? Tap Make It Mine. QuranWall fixes for iPhone, plus how to email us.';
 
 const SUPPORT_EMAIL = 'iosnotewall@gmail.com';
+
+// Plain text on purpose: visible in the prerendered HTML, no accordion. Facts: docs/app-knowledge/ (widget, wallpaper, site-claims).
+const quickFixes: { title: string; body: string; link?: { to: string; label: string } }[] = [
+  {
+    title: 'The widget keeps the same ayah',
+    body: 'Auto-rotate ayahs is off until you turn it on. Open Settings in QuranWall, turn it on and choose every day, every 8 hours or every hour.',
+    link: {
+      to: '/blog/quran-verse-iphone-lock-screen#why-isn-t-my-quran-widget-or-wallpaper-updating',
+      label: 'More fixes for a widget that is not updating',
+    },
+  },
+  {
+    title: 'The wallpaper does not change by itself',
+    body: 'That is how it works: your Lock Screen keeps the ayah you chose. Pick a new one in QuranWall and tap Make It Mine, and the Shortcuts app sets it.',
+  },
+  {
+    title: 'No Lock Screen widget or wallpaper option',
+    body: 'The wallpaper and the Lock Screen widget need iOS 16 or later. QuranWall installs on iOS 15.0 or later, where you can still add the Home Screen widget.',
+  },
+  {
+    title: 'The recitation does not play',
+    body: 'The first time you play an ayah, your iPhone needs an internet connection. Connect to Wi-Fi or mobile data and play it again.',
+  },
+];
 
 const helpTopics = [
   {
@@ -94,6 +118,31 @@ export default function Support() {
               </div>
               {/* Fixed 4:3 box: the scene sits below the text on phones and beside the H1 from md up, never above it. */}
               <Scene name="support" className="aspect-[4/3] w-full max-w-[280px] shrink-0 md:max-w-[320px]" />
+            </div>
+          </div>
+        </section>
+
+        {/* Quick fixes */}
+        <section aria-labelledby="quick-fixes" className="container-main pb-10">
+          <div className="mx-auto max-w-5xl">
+            <h2 id="quick-fixes" className="mb-5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Quick fixes
+            </h2>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {quickFixes.map((fix) => (
+                <div key={fix.title} className="rounded-3xl border border-white/5 bg-surface-card p-7 text-left">
+                  <h3 className="mb-2 text-lg font-bold text-white">{fix.title}</h3>
+                  <p className="text-base leading-relaxed text-white/70">{fix.body}</p>
+                  {fix.link && (
+                    <Link
+                      to={fix.link.to}
+                      className="mt-3 inline-block text-base text-primary underline underline-offset-2 hover:text-brand-light"
+                    >
+                      {fix.link.label}
+                    </Link>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </section>
