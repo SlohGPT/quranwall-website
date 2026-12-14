@@ -1,18 +1,18 @@
 {
   "meta": {
     "title": "QuranWall: iPhone Kilit Ekranında Kur'an Ayeti",
-    "description": "Kur'an'dan dilediğiniz ayeti seçin ve iPhone kilit ekranı duvar kağıdı yapın: Arapça ya da meal olarak, toplam 10 dilde. Ana ekrana widget ekleyin. Reklam yok.",
+    "description": "Kur'an'dan dilediğiniz ayeti seçin ve iPhone kilit ekranı duvar kağıdı yapın: Arapça ya da meal olarak, toplam 12 dilde. Ana ekrana widget ekleyin. Reklam yok.",
     "ogImageAlt": "QuranWall: iPhone Kilit Ekranında Kur'an Ayeti"
   },
   "schema": {
     "howToName": "iPhone kilit ekranına Kur'an ayeti nasıl konur",
     "howToDescription": "QuranWall'da bir ayet seçin, iPhone kilit ekranı duvar kağıdı yapın, sonra widget'ı ekleyin.",
     "howToTool": "iOS {minIOS} veya sonrası yüklü iPhone",
-    "appDescription": "QuranWall, bir Kur'an ayetini kilit ekranı duvar kağıdına ve ana ekran widget'ına koyan bir iPhone uygulamasıdır: Arapça ya da meal olarak, toplam 10 dilde."
+    "appDescription": "QuranWall, bir Kur'an ayetini kilit ekranı duvar kağıdına ve ana ekran widget'ına koyan bir iPhone uygulamasıdır: Arapça ya da meal olarak, toplam 12 dilde."
   },
   "whatIs": {
     "heading": "QuranWall nedir?",
-    "text": "{brand} (App Store'daki adı: {storeName}), bir Kur'an ayetini kilit ekranı duvar kağıdınıza ve ana ekran widget'ınıza koyan bir iPhone uygulamasıdır. 114 surenin tamamında sure, ayet ya da kelimeyle arama yapın; ayeti Osmani hatla Arapça ya da meal olarak okuyun, toplam 10 dil var. Reklam göstermez ve Kur'an metni çevrimdışı çalışır."
+    "text": "{brand} (App Store'daki adı: {storeName}), bir Kur'an ayetini kilit ekranı duvar kağıdınıza ve ana ekran widget'ınıza koyan bir iPhone uygulamasıdır. 114 surenin tamamında sure, ayet ya da kelimeyle arama yapın; ayeti Osmani hatla Arapça ya da meal olarak okuyun, toplam 12 dil var. Reklam göstermez ve Kur'an metni çevrimdışı çalışır."
   },
   "hero": {
     "trusted": "{downloads} mümin güveniyor",
@@ -22,7 +22,7 @@
     "cta": "Başlayın",
     "chips": [
       "Kilit ekranı + widget",
-      "10 dil",
+      "12 dil",
       "114 surenin tamamı"
     ],
     "steps": [
@@ -65,9 +65,9 @@
       "artLabel": "Bir iPhone ana ekranında orta ve küçük boyda QuranWall widget'ı; her biri bir ayeti ve kaynağını gösteriyor"
     },
     "languages": {
-      "title": "On dil",
-      "description": "Arapça ya da meal olarak okuyun: 10 dil.",
-      "listLabel": "Uygulamadaki on dil: Arapça ve dokuz meal dili",
+      "title": "On iki dil",
+      "description": "Arapça ya da meal olarak okuyun: 12 dil.",
+      "listLabel": "Uygulamadaki on iki dil: Arapça ve on bir meal dili",
       "uthmani": "Osmani hat",
       "names": [
         "Arapça",
@@ -79,7 +79,9 @@
         "Malayca",
         "Urduca",
         "Bengalce",
-        "Farsça"
+        "Farsça",
+        "Rusça",
+        "Özbekçe"
       ]
     },
     "search": {
@@ -189,7 +191,7 @@
       },
       {
         "question": "QuranWall nasıl çalışır?",
-        "answer": "114 surenin tamamında arama yapın ve bir ayet seçin: Osmani hatla Arapça ya da meal olarak (10 dil). Metni düzenleyin, yazı tipi ve renk seçin, sonra Benim Yap'a dokunun. Kestirmeler uygulaması ayeti kilit ekranı duvar kağıdınız yapar ve sizi QuranWall'a geri getirir. İlk seferde uygulama, QuranWall kısayolunu Apple'ın Kestirmeler uygulamasına eklemeniz için size yol gösterir. Widget, ayetinizi ana ekranda ya da kilit ekranında gösterir. Arka plan için hazır bir seçenek ya da kendi fotoğrafınızı kullanın."
+        "answer": "114 surenin tamamında arama yapın ve bir ayet seçin: Osmani hatla Arapça ya da meal olarak (12 dil). Metni düzenleyin, yazı tipi ve renk seçin, sonra Benim Yap'a dokunun. Kestirmeler uygulaması ayeti kilit ekranı duvar kağıdınız yapar ve sizi QuranWall'a geri getirir. İlk seferde uygulama, QuranWall kısayolunu Apple'ın Kestirmeler uygulamasına eklemeniz için size yol gösterir. Widget, ayetinizi ana ekranda ya da kilit ekranında gösterir. Arka plan için hazır bir seçenek ya da kendi fotoğrafınızı kullanın."
       },
       {
         "question": "QuranWall hangi iPhone'larda çalışır?",
@@ -211,7 +213,7 @@
     "items": [
       {
         "anchor": "QuranWall'un yaptığı her şey",
-        "body": "Kilit ekranı duvar kağıdı, ana ekran widget'ı, 10 dilde metin ve görünümü nasıl düzenleyebileceğiniz."
+        "body": "Kilit ekranı duvar kağıdı, ana ekran widget'ı, 12 dilde metin ve görünümü nasıl düzenleyebileceğiniz."
       },
       {
         "anchor": "iPhone kilit ekranına Kur'an ayeti nasıl konur",

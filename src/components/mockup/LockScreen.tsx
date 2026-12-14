@@ -13,8 +13,8 @@ type Props = {
   verse?: ShowcaseVerse;
   wallpaper?: WallpaperVariant;
   /**
-   * Which text the wallpaper carries. The app renders ONE edition per ayah (WallpaperRenderer: verse, optional
-   * transliteration, reference), never Arabic and a translation together.
+   * Which text the mockup carries: the Arabic or the translation. (The app's Show setting, since 1.4, can also draw the
+   * Arabic with the translation underneath; the site's phone art shows the ayah once.)
    */
   edition?: Edition;
   /** Text colour (the user picks one in the app). Default: gold for Arabic, white for a translation. */
@@ -55,7 +55,7 @@ export function StatusBarIcons({ color = '#fff' }: { color?: string }) {
   );
 }
 
-/** The phone Lock Screen as the app sets it: clock, then one text of the ayah (Arabic or a translation) and its reference. */
+/** The phone Lock Screen as the app sets it: clock, then the ayah (Arabic or a translation) and its reference. */
 export default function LockScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'night', edition: editionProp = 'translation', accent, serif = true, reference, className = '' }: Props) {
   const t = useCopy('home', en).app;
   const edition = useMockupEdition(editionProp);

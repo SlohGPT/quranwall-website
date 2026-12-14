@@ -1,18 +1,18 @@
 {
   "meta": {
     "title": "QuranWall : un verset du Coran sur l'écran verrouillé de l'iPhone",
-    "description": "Choisissez n'importe quel verset du Coran et faites-en le fond d'écran de l'écran verrouillé de votre iPhone, en arabe ou en traduction dans 10 langues. Ajoutez le widget à l'écran d'accueil. Sans publicité.",
+    "description": "Choisissez n'importe quel verset du Coran et faites-en le fond d'écran de l'écran verrouillé de votre iPhone, en arabe ou en traduction dans 12 langues. Ajoutez le widget à l'écran d'accueil. Sans publicité.",
     "ogImageAlt": "QuranWall : un verset du Coran sur l'écran verrouillé de l'iPhone"
   },
   "schema": {
     "howToName": "Comment mettre un verset du Coran sur l'écran verrouillé de l'iPhone",
     "howToDescription": "Choisissez un verset dans QuranWall et faites-en le fond d'écran de l'écran verrouillé de votre iPhone, puis ajoutez le widget.",
     "howToTool": "iPhone sous iOS {minIOS} ou version ultérieure",
-    "appDescription": "QuranWall est une app iPhone qui affiche un verset du Coran sur le fond d'écran de l'écran verrouillé et dans un widget de l'écran d'accueil, en arabe ou en traduction dans 10 langues."
+    "appDescription": "QuranWall est une app iPhone qui affiche un verset du Coran sur le fond d'écran de l'écran verrouillé et dans un widget de l'écran d'accueil, en arabe ou en traduction dans 12 langues."
   },
   "whatIs": {
     "heading": "Qu'est-ce que QuranWall ?",
-    "text": "{brand} (sur l'App Store : {storeName}) est une app iPhone qui affiche un verset du Coran sur le fond d'écran de votre écran verrouillé et dans un widget de l'écran d'accueil. Cherchez dans les 114 sourates par sourate, verset ou mot-clé, et lisez le verset en arabe (graphie othmanienne) ou en traduction, 10 langues en tout. L'app n'affiche aucune publicité, et le texte du Coran fonctionne hors ligne."
+    "text": "{brand} (sur l'App Store : {storeName}) est une app iPhone qui affiche un verset du Coran sur le fond d'écran de votre écran verrouillé et dans un widget de l'écran d'accueil. Cherchez dans les 114 sourates par sourate, verset ou mot-clé, et lisez le verset en arabe (graphie othmanienne) ou en traduction, 12 langues en tout. L'app n'affiche aucune publicité, et le texte du Coran fonctionne hors ligne."
   },
   "hero": {
     "trusted": "{downloads} croyants lui font confiance",
@@ -22,7 +22,7 @@
     "cta": "Commencer",
     "chips": [
       "Écran verrouillé + widget",
-      "10 langues",
+      "12 langues",
       "Les 114 sourates"
     ],
     "steps": [
@@ -65,9 +65,9 @@
       "artLabel": "Le widget QuranWall sur l'écran d'accueil d'un iPhone, en taille moyenne et petite, chacun avec un verset et sa référence"
     },
     "languages": {
-      "title": "Dix langues",
-      "description": "Lisez-le en arabe ou en traduction : 10 langues.",
-      "listLabel": "Les dix langues de l'app : l'arabe et neuf langues de traduction",
+      "title": "Douze langues",
+      "description": "Lisez-le en arabe ou en traduction : 12 langues.",
+      "listLabel": "Les douze langues de l'app : l'arabe et onze langues de traduction",
       "uthmani": "Othmani",
       "names": [
         "Arabe",
@@ -79,7 +79,9 @@
         "Malais",
         "Ourdou",
         "Bengali",
-        "Persan"
+        "Persan",
+        "Russe",
+        "Ouzbek"
       ]
     },
     "search": {
@@ -189,7 +191,7 @@
       },
       {
         "question": "Comment fonctionne QuranWall ?",
-        "answer": "Cherchez dans les 114 sourates et choisissez un verset, en arabe (graphie othmanienne) ou en traduction (10 langues). Modifiez le texte, choisissez une police et une couleur, puis touchez L'adopter. L'app Raccourcis en fait le fond d'écran de votre écran verrouillé et vous ramène dans QuranWall. La première fois, l'app vous guide pour ajouter le raccourci QuranWall à l'app Raccourcis d'Apple. Le widget affiche votre verset sur l'écran d'accueil ou l'écran verrouillé. Pour le fond, prenez un modèle ou votre propre photo."
+        "answer": "Cherchez dans les 114 sourates et choisissez un verset, en arabe (graphie othmanienne) ou en traduction (12 langues). Modifiez le texte, choisissez une police et une couleur, puis touchez L'adopter. L'app Raccourcis en fait le fond d'écran de votre écran verrouillé et vous ramène dans QuranWall. La première fois, l'app vous guide pour ajouter le raccourci QuranWall à l'app Raccourcis d'Apple. Le widget affiche votre verset sur l'écran d'accueil ou l'écran verrouillé. Pour le fond, prenez un modèle ou votre propre photo."
       },
       {
         "question": "Sur quels iPhone QuranWall fonctionne-t-il ?",
@@ -211,7 +213,7 @@
     "items": [
       {
         "anchor": "Tout ce que fait QuranWall",
-        "body": "Le fond d'écran de l'écran verrouillé, le widget de l'écran d'accueil, le texte en 10 langues et les réglages d'apparence."
+        "body": "Le fond d'écran de l'écran verrouillé, le widget de l'écran d'accueil, le texte en 12 langues et les réglages d'apparence."
       },
       {
         "anchor": "Comment mettre un verset du Coran sur l'écran verrouillé de l'iPhone",

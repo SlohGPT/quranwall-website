@@ -97,7 +97,7 @@
       "items": [
         "**Her ayet, sizin için çizilir.** QuranWall duvar kağıdını kendisi çizer: 1290 x 2796 piksellik bir resim, 114 surenin herhangi bir ayetinden. Sureye, ayete ya da anahtar kelimeye göre arayabilirsiniz.",
         "**Sizin görünümünüz.** Arka plan (hazır bir seçenek ya da kendi fotoğrafınız), yazı tipi ve renkler sizin seçiminizdir.",
-        "**Ayet değiştirebilen bir widget.** Duvar kağıdı sabit bir resimdir: siz başka bir ayet seçip Benim Yap'a dokunana kadar ayetiniz kalır. Yalnızca widget ayet değiştirebilir, o da otomatik değiştirmeyi açtığınızda: her gün, 8 saatte bir ya da saatte bir.",
+        "**Ayet değiştirebilen bir widget.** Duvar kağıdı sabit bir resimdir: siz başka bir ayet seçip Benim Yap'a dokunana kadar ayetiniz kalır. Yalnızca widget ayet değiştirebilir, o da otomatik değiştirme açıkken: her gün, 8 saatte bir ya da saatte bir.",
         "**Reklam yok, hesap yok.** Reklam ve oturum açma yoktur; Kur'an metni çevrimdışı çalışır."
       ]
     },
@@ -114,7 +114,7 @@
       "type": "list",
       "items": [
         "Ayetinizi Seçin ekranında Ara sekmesine geçin ve ayeti yazın; örneğin \"94:6\" (94. sure, 6. ayet).",
-        "Metni seçin: Osmani hatla Arapça ya da Diyanet meali. Bir ayet aynı anda tek bir metinle gösterilir; Arapça ile meal yan yana gösterilmez.",
+        "Metni seçin: Osmani hatla Arapça ya da Diyanet meali. Ayarlar'da Kur'an bölümünden Arapça, meal ya da ikisini birden seçebilirsiniz; ikisi seçilirse meal Arapça metnin altında görünür. Aynı anda yalnızca tek bir meal gösterilir.",
         "Arka planı, yazı tipini ve renkleri ayarlayın.",
         "Benim Yap'a dokunun; duvar kağıdını Apple'ın Kestirmeler uygulaması ayarlar."
       ]

@@ -15,7 +15,7 @@ import facts from '../data/facts.json';
 const URL = 'https://quranwall.com/features';
 const TITLE = 'Features | QuranWall';
 const DESC =
-  'Everything QuranWall does: the ayah you choose as your iPhone Lock Screen wallpaper, a Home Screen and Lock Screen widget, Arabic or a translation in 10 languages, your own background, font and colours, and no ads.';
+  'Everything QuranWall does: the ayah you choose as your iPhone Lock Screen wallpaper, a Home Screen and Lock Screen widget, Arabic, a translation or both in 12 languages, your own background, font and colours, and no ads.';
 
 const APP_STORE = appStoreUrl(CAMPAIGNS.features);
 
@@ -110,8 +110,8 @@ export default function FeaturesPage() {
             <p className="mt-3 text-lg text-white/75 leading-relaxed">
               {facts.brand} turns an ayah you choose into your iPhone Lock Screen wallpaper: pick it from any of the 114
               surahs, tap Make It Mine, and Apple&apos;s Shortcuts app sets it. You can also add the QuranWall widget to
-              your Home Screen, and once you turn on auto-rotate it brings a new ayah every day, every 8 hours or every
-              hour. Each ayah shows in Uthmani Arabic or a translation (10 languages in all), with the background, font
+              your Home Screen, and with Auto-rotate ayahs on it brings a new ayah every day, every 8 hours or every
+              hour (switch it off in Settings to keep one ayah). Each ayah shows in Uthmani Arabic, in a translation or in both (12 languages in all), with the background, font
               and colours you pick, and the app shows no ads. {facts.brand} installs on {facts.minIOSText}; the wallpaper and the Lock Screen widget need {facts.wallpaperMinIOSText}.
             </p>
           </div>

@@ -36,3 +36,7 @@ Themed packs (Anxiety, Patience, Gratitude, Mercy), a dua library, dhikr or tasb
 The app began as a copy of FaithWall. Files named Bible* mostly run on Quran data (BibleDatabaseService, BibleModels, BibleBookNames, BibleLanguageManager, BibleLanguageSelectionView). BibleMenuView, BibleExplorerView, BibleSearchView, BibleAPIService and the first-launch Bible setup are compiled but unreachable. BibleVersionSelectionView.swift is not in the build. Users can request a new edition through a form. RequestBibleTranslationView.swift:1-10.
 
 The edition picker footer says versions are about 4-5 MB each and downloaded; in fact they are 0.8-2.5 MB each and bundled. BibleLanguageSelectionView.swift:101-104.
+
+## Update 2026-12-14 (app 1.4)
+Editions are now 13 (Russian by Abu Adel and Uzbek by Muhammad Sadiq added, both credited "Source: QuranEnc.com" in the app). The user still picks one translation; the Show setting adds Arabic, Translation or Both.
+See README.md in this folder for the full 1.4 facts; this line wins over the older text above.

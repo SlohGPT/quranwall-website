@@ -197,12 +197,13 @@ const WALLPAPER_AUTOMATIC = {
     return null;
   },
 };
-// ---- arabic-beside-translation (2026-11-17): the wallpaper shows ONE edition per ayah, Uthmani Arabic OR a translation,
-// never both. Strong phrases ("beside / alongside / next to a translation", "Arabic and English side by side") are bare;
-// the weak connector ("Arabic with / and a translation") counts only in a sentence about the wallpaper, Lock Screen,
-// widget or QuranWall (a blog post may say "read the Arabic with a translation" about reading).
+// ---- arabic-beside-translation (2026-11-17, turned round 2026-12-14 for app 1.4): since 1.4 Settings > Qur'an > Show offers
+// the Arabic, the translation or both, and Both is the Arabic WITH THE TRANSLATION UNDERNEATH (wallpaper and medium Home
+// Screen widget). So "Arabic with a translation" is now true and no longer fails. What stays wrong is the layout: the two
+// texts are stacked, never "beside / alongside / next to" each other and never "side by side". Those phrases are still bare
+// FAILs. The old claim "one text only, never both" is the false one now: see rule one-text-only.
 const TRANS = String.raw`(?:(?:a|an|the|its|your|one|each|every)\s+)?(?:\w+\s+){0,2}translations?\b`;
-const ARABIC_BESIDE = new RegExp(String.raw`\b(?:beside|alongside|next to|together with)\s+(?:a|an|the|its|your|one)\s+(?:\w+\s+){0,2}translations?\b|\b(?:Uthmani\s+)?Arabic\b[^.;]{0,40}\b(?:beside|alongside|next to)\s+(?:${TRANS}|English\b)|\bArabic\b[^.;]{0,30}\b(?:and|with|plus)\s+(?:${TRANS}|English\b)[^.;]{0,30}\bside[- ]by[- ]side\b|\bArabic\b[^.;]{0,30}\bside[- ]by[- ]side\b[^.;]{0,30}\b(?:${TRANS}|English\b)|\bArabic\b[^.;]{0,30}\b(?:and|with|plus|&)\s+(?:English|an? English|its English)\b[^.;]{0,20}\bside[- ]by[- ]side\b|^(?=[\s\S]*\b(?:lock[- ]?screen|wallpaper|widget|Quran ?Wall)\b)[\s\S]*?\bArabic\b[^.;]{0,25}\b(?:and|with|plus|&|together with)\s+${TRANS}`, 'i');
+const ARABIC_BESIDE = new RegExp(String.raw`\b(?:beside|alongside|next to)\s+(?:a|an|the|its|your|one)\s+(?:\w+\s+){0,2}translations?\b|\b(?:Uthmani\s+)?Arabic\b[^.;]{0,40}\b(?:beside|alongside|next to)\s+(?:${TRANS}|English\b)|\bArabic\b[^.;]{0,30}\b(?:and|with|plus)\s+(?:${TRANS}|English\b)[^.;]{0,30}\bside[- ]by[- ]side\b|\bArabic\b[^.;]{0,30}\bside[- ]by[- ]side\b[^.;]{0,30}\b(?:${TRANS}|English\b)|\bArabic\b[^.;]{0,30}\b(?:and|with|plus|&)\s+(?:English|an? English|its English)\b[^.;]{0,20}\bside[- ]by[- ]side\b`, 'i');
 // Another app's feature ("Muslim Pro shows Arabic beside a translation") is not a QuranWall claim.
 const ARABIC_OTHER = /\b(?:Muslim Pro|Quran Majeed|Quran\.com|Tarteel|Athan|iQuran|Al-?Quran|competitors?|other apps?|another app|most apps|many apps|print(?:ed)? mushafs?|mushafs?)\b/i;
 
@@ -213,6 +214,65 @@ const WARN_RULES = new Set();
 // A sentence about another app, not QuranWall ("Quran.com has no audio ...", "Ayat has no widget"): not a QuranWall claim.
 // The brand check mirrors OTHER_APP_ONLY, which is defined further down (hence the late binding).
 const ABOUT_OTHER_APP = { test: (s) => !/Quran ?Wall/i.test(s) && (OTHER_APP_ONLY.test(s) || ARABIC_OTHER.test(s) || COMPETITOR_EXTRA.test(s)) };
+// ---- App 1.4 rules (2026-12-14). Detectors are objects with exec(s), like WALLPAPER_AUTOMATIC. A sentence that states the ban itself
+// is skipped in prompt files (wholeSentenceNeg); in site content these rules are in NEG_BYPASS (a "never both" sentence IS the claim).
+// one-text-only: "one edition at a time", "one text per ayah", "never both together", "the English replaces the Arabic".
+const ONE_TEXT_ONLY_RE = new RegExp([
+  String.raw`\b(?:one|a single|single|only one)\s+(?:edition|text)\s+(?:at a time|per (?:ayah|verse|wallpaper)|for each (?:ayah|verse|wallpaper)|only)\b`,
+  String.raw`\b(?:in|from|with)\s+(?:the\s+)?(?:one|a single)\s+(?:edition|text)\b`,
+  String.raw`\bone edition (?:of the ayah|you (?:pick|choose|chose))\b`,
+  String.raw`\b(?:never|not)\s+(?:both|together|at the same time)\b`,
+  String.raw`\b(?:never|not)\s+(?:the\s+)?Arabic\s+(?:and|with|plus)\s+(?:a|an|the|one)?\s*(?:\w+\s+)?translation\b`,
+  String.raw`\bArabic\s+and\s+(?:a|an|the)\s+(?:\w+\s+)?translation\s+(?:are\s+|is\s+)?(?:never|not)\s+(?:shown\s+|displayed\s+)?(?:together|at once|at the same time|side by side)\b`,
+  String.raw`\b(?:replaces?|instead of)\s+the\s+Arabic\b`,
+  String.raw`\bone\s+text\b(?!\s+(?:size|style|colou?r|box|field|message))`,
+].join('|'), 'i');
+const ONE_TEXT_ONLY = {
+  exec(s) {
+    if (ABOUT_OTHER_APP.test(s)) return null;
+    // Small widgets and Lock Screen widgets do show ONE text even with Both (app 1.4): that sentence must name them.
+    const m = ONE_TEXT_ONLY_RE.exec(s);
+    if (!m) return null;
+    if (/\b(?:small|Lock Screen)\s+(?:and\s+(?:Lock Screen|small)\s+)?widgets?\b|\binline\b/i.test(s) && /\b(?:show|shows|display|displays)\b/i.test(s)) return null;
+    return m;
+  },
+};
+// autorotate-default: any statement of the default (off OR on). "Turn on auto-rotate and ..." and "With Auto-rotate ayahs on ..." are fine.
+const DEFAULT_STATE = /\b(?:off|on|switched on|switched off|turned on|turned off|enabled|disabled)\s+(?:by default|at first|out of the box|from the start|to begin with|until|unless)\b|\b(?:stays?|remains?|starts?|begins?|comes?|ships?|is|are)\s+(?:switched\s+|turned\s+)?(?:off|on)\s+(?:until|unless|by default|at first|when|for new|from the start|out of the box)\b|\b(?:starts?|begins?)\s+(?:switched\s+|turned\s+)?(?:off|on)\b|\b(?:off|on) by default\b|\bdefaults? (?:to|is|are) (?:off|on)\b|\bdefault\b[^.;]{0,25}\bauto-?rotat/i;
+const AUTOROTATE_DEFAULT = {
+  exec(s) {
+    for (const c of s.split(/;\s+/)) {
+      if (!/\bauto-?rotat|\brotat(?:e|es|ing|ion)\b|\bwidgets?\b/i.test(c) || /\btranslit|\bromani[sz]ed\b/i.test(c)) continue;
+      const m = DEFAULT_STATE.exec(c);
+      if (m) return Object.assign([m[0]], { index: s.indexOf(c) + m.index });
+    }
+    return null;
+  },
+};
+// random-draw: the widget rotation follows a fixed list.
+const RANDOM_DRAW = {
+  exec(s) {
+    if (/\b(?:generator|web tool|this site|our tool)\b/i.test(s) && !/\bauto-?rotat/i.test(s)) return null;
+    for (const c of s.split(/;\s+/)) {
+      if (!/\bauto-?rotat|\brotat(?:e|es|ing|ion)\b|\bwidgets?\b/i.test(c)) continue;
+      const m = /\b(?:at random|randomly|a random (?:ayah|verse)|random (?:ayahs?|verses?|order|draw|pick)|drawn at random|shuffled?|shuffles)\b/i.exec(c);
+      if (m && /\b(?:rather than|instead of|not|never|no)\s+(?:\w+\s+){0,2}$/i.test(c.slice(0, m.index))) continue; // "not a random draw", "rather than a random draw"
+      if (m) return Object.assign([m[0]], { index: s.indexOf(c) + m.index });
+    }
+    return null;
+  },
+};
+// edition-count: 13 editions, 12 languages. The old 11 / 10 counts fail unless the sentence is about the app's menus.
+const EDITION_COUNT = new RegExp(String.raw`^(?![^]*\b(?:menus?|interface|UI)\b)[^]*?(?:\b(?:11|eleven)\s+(?:Quran\s+)?(?:editions?|translations?)\b(?!\s+languages?)|\b(?:10|ten)\s+(?:translations?|Quran translations?)\b|\b(?:10|ten)\s+(?:translation\s+)?languages?\b|\b(?:nine|9)\s+(?:other|more|translation)\s+languages\b|\b(?:ten|10)\s+editions?\b)`, 'i');
+// dua-lists: the two source lists may be named only in one neutral sentence each on /features (featureNav.ts, FeaturesPage.tsx, built dist/features), in
+// llms.txt and in facts.json. DUA_LISTS_OK reads the file from opts (lintText passes it as the second argument).
+const DUA_LISTS_RE = /\bDu['’]?as from the Qur['’]?an\b|\bsupplications? in the Qur['’]?an['’]?s own words\b|^(?=[^]*\b(?:Quran ?Wall|widget|Auto-?rotate|Settings)\b)[^]*\bRamadan 2027\b/i;
+const DUA_LISTS = DUA_LISTS_RE;
+const DUA_LIST_FILES = /^(?:src\/data\/featureNav\.ts|src\/pages\/FeaturesPage\.tsx|src\/data\/facts\.json|public\/llms\.txt|dist\/features\/index\.html)$/;
+const DUA_LIST_EXTRAS = /\b(?:vetted|authentic\w*|sahih|scholar\w*|reviewed|recommended|complete|comprehensive|full list|graded|hadith|sunnah|prophetic|rewards?|virtues?|blessed|proven|verified|approved|trusted|certified|endorsed)\b|\b\d+\s+(?:du['’]?as|supplications|days|ayahs?|verses)\b/i;
+const DUA_LISTS_OK = { test: (s, o = {}) => DUA_LIST_FILES.test(o.relPath || '') && !DUA_LIST_EXTRAS.test(s) };
+// dua-lists-claims: wherever the lists are named, never say or suggest they are vetted, authentic-graded, complete or recommended practice.
+const DUA_LISTS_CLAIMS = new RegExp(String.raw`^(?=[^]*(?:\bDu['’]?as from the Qur['’]?an\b|\bRamadan 2027\b|\bsupplications? in the Qur['’]?an['’]?s own words\b))[^]*?(${DUA_LIST_EXTRAS.source})`, 'i');
 // Competitor names the posts use besides the ones in OTHER_APP_NAME / ARABIC_OTHER.
 const COMPETITOR_EXTRA = /\b(?:Ayat|Noor|Quran Quotes|Quran Widgets?|IslamicFinder|Quran Focus)\b/;
 
@@ -368,6 +428,20 @@ const rules = [
   ['arabic-beside-translation', ARABIC_BESIDE, null, [ARABIC_OTHER, DENY]],
   // The wallpaper never changes by itself; only the widget can rotate, and only after the user turns on auto-rotate.
   ['wallpaper-automatic', WALLPAPER_AUTOMATIC, null, DENY],
+  // App 1.4 (2026-12-14), the old claims turned round. These four fail the sentences that were true until 1.4 and are false now.
+  // (1) Settings > Qur'an > Show: Arabic, Translation or Both. So "one text only / never both" is false. One edition per ayah stays
+  //     true for translations (never two translations together): say "one translation", not "one edition".
+  ['one-text-only', ONE_TEXT_ONLY, null, [ABOUT_OTHER_APP]],
+  // (2) Auto-rotate starts switched on in a new setup (1.3) and older setups keep what they had: never state a default, either way.
+  ['autorotate-default', AUTOROTATE_DEFAULT, null, [ABOUT_OTHER_APP]],
+  // (3) The rotation follows a fixed list, not a random draw.
+  ['random-draw', RANDOM_DRAW, null, [ABOUT_OTHER_APP, DENY]],
+  // (4) 13 editions in 12 languages (Arabic plus 12 translations). The app MENUS are in 10 languages: keep the two counts apart.
+  ['edition-count', EDITION_COUNT, null, [ABOUT_OTHER_APP]],
+  // (5) The two source lists (Du'as from the Qur'an, Ramadan 2027): exist, named in one neutral sentence each on /features and in
+  //     llms.txt (and facts.json), nowhere else for now. No scholar has reviewed them: never vetted, authentic, complete or recommended.
+  ['dua-lists', DUA_LISTS, null, [DUA_LISTS_OK]],
+  ['dua-lists-claims', DUA_LISTS_CLAIMS, null, [DENY]],
 ];
 
 // A sentence that states the ban itself ("never write ...", "NOT CONFIRMED ...") is not a violation.
@@ -385,8 +459,8 @@ const PRICING_EXEMPT = /^(?:src\/pages\/(?:TermsOfUse|EULA|PrivacyPolicy)\.tsx|d
 const PRICING_RULES = new Set(['pricing-mention', 'free-download-prose', 'free-use-bare', 'privacy-claims']); // privacy-claims: the legal pages describe the data practices (2026-11-20)
 // Rules whose phrase IS a denial ("no tracking", "does not have audio", "we never track"): NEG ("never", "does not") must not rescue them in site content.
 // Skills and prompts (wholeSentenceNeg) still treat a sentence that states the ban as a mention.
-const NEG_BYPASS = new Set(['audio-denied', 'privacy-claims']);
-const BARE_RULES = new Set(['pricing-mention', 'free-download-prose', 'free-use-bare', 'audio-denied', 'privacy-claims', 'ios15-wallpaper', 'offline-unqualified', 'pin-favourites', 'focus-install-bare', 'setup-60s', 'setup-time', 'premium-name', 'premium-plan-word', 'social-proof', 'social-proof-downloads', 'verse-packs-bare', 'free-app-bare', 'arabic-beside-translation', 'wallpaper-automatic']);
+const NEG_BYPASS = new Set(['audio-denied', 'privacy-claims', 'one-text-only', 'autorotate-default', 'edition-count', 'dua-lists-claims']); // random-draw is not here: "not a random draw" is the true sentence
+const BARE_RULES = new Set(['pricing-mention', 'free-download-prose', 'free-use-bare', 'audio-denied', 'privacy-claims', 'ios15-wallpaper', 'offline-unqualified', 'pin-favourites', 'focus-install-bare', 'setup-60s', 'setup-time', 'premium-name', 'premium-plan-word', 'social-proof', 'social-proof-downloads', 'verse-packs-bare', 'free-app-bare', 'arabic-beside-translation', 'wallpaper-automatic', 'one-text-only', 'autorotate-default', 'random-draw', 'edition-count', 'dua-lists', 'dua-lists-claims']);
 
 /**
  * Files whose negations are rule text, not copy: skills and the SEO queue/keyword notes say "NOT CONFIRMED: do not
@@ -483,7 +557,7 @@ function lintText(text, out, opts = {}) {
         // Scope for negations: the matched clause (site content) or the whole sentence (prompts).
         const scope = opts.wholeSentenceNeg ? s : s.slice(clauseStart(s, m.index), m.index + m[0].length);
         if (allow) {
-          if ([].concat(allow).some((a) => (a === DENY ? DENY.test(scope) : a.test(s)))) continue;
+          if ([].concat(allow).some((a) => (a === DENY ? DENY.test(scope) : a.test(s, opts)))) continue;
         }
         if (!(NEG_BYPASS.has(id) && !opts.wholeSentenceNeg) && NEG.test(scope)) continue;
         if (opts.planText && PLAN_VERBS.test(s)) continue;
@@ -1192,7 +1266,7 @@ const SELF_TEST = [
   ['PASS', 'site', 'Pro tip: pin the widget first.'],
   ['PASS', 'site', 'Search all 114 surahs.'],
   ['PASS', 'site', 'Twenty-four hours a day'],
-  ['PASS', 'site', 'in 10 languages'],
+  ['PASS', 'site', 'in 12 languages'],
   ['PASS', 'site', 'Step 2 installs the widget.'],
   // 2026-11-17 (Karol): no subscription, paywall, trial or price wording on the site; legal pages exempt.
   ['FAIL', 'site', 'A subscription is required to use QuranWall.', 'pricing-mention'],
@@ -1230,7 +1304,7 @@ const SELF_TEST = [
   ['PASS', 'site', 'QuranWall has per-ayah audio recitation by Mishary Alafasy, not a full-surah player.'],
   ['PASS', 'site', 'QuranWall has audio recitation per ayah.'],
   ['PASS', 'site', 'Never miss a verse.'],
-  ['PASS', 'site', 'a translation in 10 languages'],
+  ['PASS', 'site', 'a translation in 12 languages'],
   ['PASS', 'site', 'All 114 surahs, searchable'],
   ['PASS', 'stat', { value: 114, suffix: '', label: 'Surahs, all searchable' }],
   ['PASS', 'site', 'Over 1.8 billion Muslims read the Quran.'],
@@ -1240,6 +1314,57 @@ const SELF_TEST = [
   ['PASS', 'prompt', ['Never call the subscription "Premium".']],
   ['PASS', 'prompt', ['Never write that QuranWall has no audio recitation.']],
 
+  // ---- 2026-12-14: app 1.4 round (Show: Arabic, Translation or Both; Auto-rotate default not stated; fixed list; 13 editions in 12 languages; du'a lists)
+  // one-text-only: the old claim is the FAIL now
+  ['FAIL', 'site', 'QuranWall shows each ayah in one edition at a time, never both together.', 'one-text-only'],
+  ['FAIL', 'site', 'Each wallpaper shows one edition of the ayah, Arabic or a translation.', 'one-text-only'],
+  ['FAIL', 'site', 'Uthmani Arabic or one translation, never the Arabic and a translation together.', 'one-text-only'],
+  ['FAIL', 'site', 'It shows one ayah with its reference in the edition you chose: Uthmani Arabic or one translation, never both.', 'one-text-only'],
+  ['FAIL', 'site', 'The English replaces the Arabic rather than sitting beside it.', 'one-text-only'],
+  ['FAIL', 'site', 'Arabic and a translation are not shown together.', 'one-text-only'],
+  ['FAIL', 'site', 'The widget shows one text plus a reference.', 'one-text-only'],
+  ['FAIL', 'tsx', '<li>Each ayah shows in one edition at a time.</li>', 'one-text-only'],
+  ['PASS', 'site', 'Each ayah shows in one translation at a time, never two translations together.'],
+  ['PASS', 'site', 'Small and Lock Screen widgets show one text; the medium widget can show the Arabic with the translation underneath.'],
+  ['PASS', 'site', 'Muslim Pro shows one text at a time.'],
+  ['PASS', 'prompt', ['Never write "one edition at a time" or "never both together": since app 1.4 the Arabic can show with the translation.']],
+  // autorotate-default: never state the default, off or on
+  ['FAIL', 'site', 'Auto-rotate ayahs is off until you turn it on.', 'autorotate-default'],
+  ['FAIL', 'site', 'Auto-rotate ayahs is a setting that stays off until you turn it on.', 'autorotate-default'],
+  ['FAIL', 'site', 'Auto-rotate is off by default.', 'autorotate-default'],
+  ['FAIL', 'site', 'The widget can show a new ayah daily, but only after you turn on Auto-rotate ayahs, which is off at first.', 'autorotate-default'],
+  ['FAIL', 'site', 'Auto-rotate ayahs starts switched on in a new setup.', 'autorotate-default'],
+  ['FAIL', 'site', 'Auto-rotate is on by default.', 'autorotate-default'],
+  ['PASS', 'site', 'With Auto-rotate ayahs on, the widget changes its ayah every day, every 8 hours or every hour; switch it off in Settings to keep one ayah.'],
+  ['PASS', 'site', 'Turn on auto-rotate and it shows a new ayah every day.'],
+  ['PASS', 'site', 'The optional romanized line is off by default (Settings > Text Style).'],
+  ['PASS', 'prompt', ['Never state a default for auto-rotate, on or off.']],
+  // random-draw
+  ['FAIL', 'site', 'The rotating ayahs are drawn at random from the edition you chose.', 'random-draw'],
+  ['FAIL', 'site', 'The widget shows a random ayah from your edition every day.', 'random-draw'],
+  ['PASS', 'site', 'The widget follows a fixed list of ayahs, not a random draw.'],
+  ['PASS', 'site', 'The widget follows a fixed list of ayahs rather than a random draw.'],
+  ['PASS', 'site', 'Our random Quran verse generator shows one ayah at a time from all 6,236.'],
+  ['PASS', 'site', 'Ayat shows random verses in its widgets.'],
+  // edition-count: 13 editions in 12 languages; the menus are in 10
+  ['FAIL', 'site', 'It includes 11 editions in 10 languages.', 'edition-count'],
+  ['FAIL', 'site', 'Pick one of the 11 editions (10 languages).', 'edition-count'],
+  ['FAIL', 'site', 'Arabic plus translations in 9 more languages.', 'edition-count'],
+  ['FAIL', 'site', 'Read it in Arabic or a translation: ten languages.', 'edition-count'],
+  ['FAIL', 'tsx', "title: 'Arabic or a translation in 10 languages',", 'edition-count'],
+  ['PASS', 'site', 'It includes 13 editions in 12 languages, two of them English.'],
+  ['PASS', 'site', 'The app\'s menus are in 10 languages.'],
+  // dua-lists: allowed only as one neutral sentence on /features, in llms.txt and in facts.json
+  ['PASS', 'site', 'With Auto-rotate on, the widget can follow Du\'as from the Qur\'an, supplications in the Qur\'an\'s own words, one a day.', null, 'src/data/featureNav.ts'],
+  ['PASS', 'site', 'With Auto-rotate on, the widget can follow Ramadan 2027, one ayah for each day of Ramadan, from 8 February to 9 March 2027.', null, 'public/llms.txt'],
+  ['FAIL', 'site', 'With Auto-rotate on, the widget can follow Du\'as from the Qur\'an, supplications in the Qur\'an\'s own words, one a day.', 'dua-lists', 'src/data/posts/selftest.json'],
+  ['FAIL', 'site', 'QuranWall has a Ramadan 2027 list in its widget.', 'dua-lists', 'src/data/posts/selftest.json'],
+  ['FAIL', 'site', 'The widget can follow Du\'as from the Qur\'an, a vetted list.', 'dua-lists-claims', 'src/data/featureNav.ts'],
+  ['FAIL', 'site', 'The widget can follow Du\'as from the Qur\'an, a complete list of authentic supplications.', 'dua-lists-claims', 'src/data/featureNav.ts'],
+  ['FAIL', 'site', 'Ramadan 2027 is the recommended list for the widget.', 'dua-lists-claims', 'public/llms.txt'],
+  ['FAIL', 'site', 'QuranWall has personal duas.', 'duas'],
+  ['FAIL', 'site', 'QuranWall has a dhikr widget.', 'dhikr-widget'],
+  ['FAIL', 'site', 'Themed packs for anxiety, patience, gratitude and mercy.', 'verse-packs-bare'],
   // ---- 2026-11-17: facts round (wallpaper shows ONE edition and never changes by itself; read-along exists; plan names; counts)
   // arabic-beside-translation: FAIL
   ['FAIL', 'site', 'QuranWall puts an ayah on your Lock Screen, with the Arabic beside a translation.', 'arabic-beside-translation'],
@@ -1248,13 +1373,17 @@ const SELF_TEST = [
   ['FAIL', 'site', 'Every wallpaper shows the ayah alongside a translation.', 'arabic-beside-translation'],
   ['FAIL', 'site', 'The Arabic sits next to the translation on your wallpaper.', 'arabic-beside-translation'],
   ['FAIL', 'site', 'QuranWall shows Arabic and English side by side.', 'arabic-beside-translation'],
-  ['FAIL', 'site', 'Your Lock Screen shows the Arabic with a translation underneath.', 'arabic-beside-translation'],
-  ['FAIL', 'site', 'Put Arabic and a translation on your wallpaper.', 'arabic-beside-translation'],
+  // app 1.4: Both = the Arabic with the translation underneath, so these are true now (were FAIL before 1.4)
   ['FAIL', 'tsx', '<p>Arabic beside a translation, in 10 languages</p>', 'arabic-beside-translation'],
   // arabic-beside-translation: PASS
   ['PASS', 'site', 'QuranWall shows the ayah in Uthmani Arabic or a translation.'],
-  ['PASS', 'site', 'Choose Arabic or one of 10 translations for each wallpaper.'],
-  ['PASS', 'site', 'Each wallpaper shows one edition of the ayah, Arabic or a translation.'],
+  ['PASS', 'site', 'Choose Arabic or one of 12 translations for each wallpaper.'],
+  ['PASS', 'site', 'Your Lock Screen shows the Arabic with a translation underneath.'],
+  ['PASS', 'site', 'Put Arabic and a translation on your wallpaper.'],
+  ['PASS', 'site', 'Show the Arabic, the translation or both (Settings > Qur\'an > Show).'],
+  ['PASS', 'site', 'With Both, the Arabic shows with the translation underneath on the wallpaper and on the medium Home Screen widget.'],
+  ['PASS', 'site', 'With Both, small and Lock Screen widgets show the translation only.'],
+  ['PASS', 'site', 'Each ayah shows in one translation at a time, never two translations together.'],
   ['PASS', 'site', "Never write 'Arabic beside a translation' about the wallpaper."],
   ['PASS', 'site', 'QuranWall does not show Arabic beside a translation.'],
   ['PASS', 'site', 'Muslim Pro shows the Arabic beside a translation.'],

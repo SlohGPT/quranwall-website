@@ -29,7 +29,7 @@ export default function Home() {
     const homeUrl = `${SITE}${homePath}`;
     const howToUrl = `${homeUrl}#how-it-works`;
 
-    // The how-to steps are the four storyboard steps of the page plus the widget step: one text, shown and in the schema.
+    // The how-to steps are the four storyboard steps of the page plus the widget step: the same strings are shown and put in the schema.
     const howSteps = [
         ...t.how.steps.map((s) => ({ name: s.title, text: s.description })),
         { name: t.how.widget.title, text: t.how.widget.text },

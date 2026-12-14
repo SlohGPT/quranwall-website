@@ -4,7 +4,7 @@
     "description": "Learn how to set dhikr reminders on iPhone that stick — lock-screen verses, timed Reminders, and Focus modes for daily remembrance.",
     "date": "June 21, 2026",
     "datePublished": "2026-06-21",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-14",
     "readTime": "9 min read",
     "image": "/blog-thumbnails/how-to-set-dhikr-reminders-iphone-cover.jpg",
     "keywords": [
@@ -56,7 +56,7 @@
     },
     {
       "type": "paragraph",
-      "text": "QuranWall shows each ayah in one edition, Uthmani Arabic or a translation, on your wallpaper and in a widget. The wallpaper keeps the ayah you chose until you pick another one in the app and tap **Make It Mine**; Apple's Shortcuts app then sets it. The widget can show a new ayah daily, every 8 hours or hourly, but only after you turn on **Auto-rotate ayahs**, which is off at first. QuranWall installs on iOS 15.0 or later, and the wallpaper and Lock Screen widgets need iOS 16. The full walkthrough is in our guide to putting a [Quran verse on your iPhone Lock Screen](/blog/quran-verse-iphone-lock-screen)."
+      "text": "QuranWall shows each ayah in Uthmani Arabic, a translation or both, on your wallpaper and in a widget. The wallpaper keeps the ayah you chose until you pick another one in the app and tap **Make It Mine**; Apple's Shortcuts app then sets it. The widget can show a new ayah daily, every 8 hours or hourly, with **Auto-rotate ayahs** on; switch it off in Settings to keep one ayah. QuranWall installs on iOS 15.0 or later, and the wallpaper and Lock Screen widgets need iOS 16. The full walkthrough is in our guide to putting a [Quran verse on your iPhone Lock Screen](/blog/quran-verse-iphone-lock-screen)."
     },
     {
       "type": "paragraph",
@@ -173,7 +173,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Two things quietly break most dhikr-reminder setups. The first is fatigue: a notification you have seen a hundred times turns invisible, and you start swiping it away without reading a word. The second is upkeep: re-making and re-setting a dhikr wallpaper image is its own small chore, and by week two you have stopped. A setup that survives leans on the passive Lock Screen layer and makes changing the words as light as possible. QuranWall handles that for the ayah: you pick it in the app and it takes a few taps, with no image to make, and the widget can show a new ayah every day if you turn on auto-rotate. QuranWall can also send an optional daily reminder notification, which you turn on yourself in the app."
+      "text": "Two things quietly break most dhikr-reminder setups. The first is fatigue: a notification you have seen a hundred times turns invisible, and you start swiping it away without reading a word. The second is upkeep: re-making and re-setting a dhikr wallpaper image is its own small chore, and by week two you have stopped. A setup that survives leans on the passive Lock Screen layer and makes changing the words as light as possible. QuranWall handles that for the ayah: you pick it in the app and it takes a few taps, with no image to make, and with Auto-rotate ayahs on, the widget can show a new ayah every day. QuranWall can also send an optional daily reminder notification, which you turn on yourself in the app."
     },
     {
       "type": "heading",
@@ -205,7 +205,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The wallpaper does not: it keeps the ayah you chose until you pick a new one in QuranWall and tap Make It Mine. The widget can change its ayah daily, every 8 hours or hourly, once you turn on Auto-rotate ayahs."
+      "text": "The wallpaper does not: it keeps the ayah you chose until you pick a new one in QuranWall and tap Make It Mine. The widget can change its ayah daily, every 8 hours or hourly, with Auto-rotate ayahs on."
     },
     {
       "type": "heading",
@@ -246,7 +246,7 @@
     {
       "type": "cta",
       "title": "Let QuranWall carry the verse",
-      "description": "QuranWall puts an ayah on your Lock Screen wallpaper and Home Screen widget, in Uthmani Arabic or a translation. Turn on auto-rotate and the widget shows a new ayah every day.",
+      "description": "QuranWall puts an ayah on your Lock Screen wallpaper and Home Screen widget, in Uthmani Arabic or a translation. With Auto-rotate ayahs on, the widget shows a new ayah every day.",
       "buttonText": "Download QuranWall",
       "buttonUrl": "https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080?pt=128303795&ct=qw-web-blog&mt=8"
     }

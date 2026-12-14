@@ -30,3 +30,7 @@ What the code cannot settle.
 - Stale: QuranWall.storekit, APP-DOCUMENTATION.md (says iOS 16, 10 editions, large and circular widgets), the release checklist status block, the "everyayah" comments, the Bible-era comments, the "~4-5 MB downloaded" picker footer.
 - Unused code: Bible browser views, BibleAPIService, voting and user-count services.
 - A Config.swift with a leftover third-party key is in the tree. Rotate and remove it; it was not copied here.
+
+## Update 2026-12-14 (app 1.4)
+Open for Karol: source, publisher and licence of the Russian and Uzbek editions beyond the in-app credit 'Source: QuranEnc.com'. The Du'as from the Qur'an and Ramadan 2027 lists are not scholar-reviewed.
+See README.md in this folder for the full 1.4 facts; this line wins over the older text above.

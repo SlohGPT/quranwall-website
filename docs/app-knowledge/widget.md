@@ -35,3 +35,7 @@ Widget onboarding defaults to Lock Screen instructions with no version check. Wi
 
 ## Small facts
 - The in-app guide tells people to add "QuranWall Verse", but the widget is listed as "QuranWall Ayah". WidgetOnboardingView.swift:953 vs QuranWallWidget.swift:967.
+
+## Update 2026-12-14 (app 1.4)
+The widget now follows a fixed list (not a random draw); Auto-rotate starts on in new setups (never state a default on the site). The medium widget can show Arabic with the translation underneath; small and Lock Screen widgets then show the translation only. Settings > Widget also offers two source lists (Du'as from the Qur'an; Ramadan 2027, 8 Feb to 9 Mar 2027).
+See README.md in this folder for the full 1.4 facts; this line wins over the older text above.

@@ -37,3 +37,7 @@ Evidence paths are in the app repo. Pricing, trial and subscription wording stay
 - "Works offline" without the exception: recitation, purchases and support need internet.
 - A named translator or publisher credit for the nine older editions. Source not recorded in the repo.
 - "Bible", "verse of the day" lists or FaithWall wording: leftovers, not features.
+
+## Update 2026-12-14 (app 1.4)
+Safe now: 'Show the Arabic, the translation or both'; '13 editions in 12 languages'; 'With Auto-rotate ayahs on, ...' (never a default, never 'random'). The app's menus are in 10 languages (a separate count).
+See README.md in this folder for the full 1.4 facts; this line wins over the older text above.

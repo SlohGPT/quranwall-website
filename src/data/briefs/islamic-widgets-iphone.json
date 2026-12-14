@@ -13,7 +13,7 @@
     "Which job does QuranWall's widget do?"
   ],
   "gap": "Every ranking result is an App Store listing selling one app. No page maps the jobs Islamic widgets do (an ayah, prayer times, the Hijri date, dhikr) to the iOS widget sizes each job needs, next to Apple's own steps for adding a widget to the Home Screen and the Lock Screen.",
-  "app_fact": "The QuranWall Ayah widget comes in the Home Screen small and medium sizes and, on iOS 16 or later, the Lock Screen rectangular and inline shapes, plus a Lock Screen widget that shows the ayah reference. It shows one edition at a time. Auto-rotate ayahs stays off until the user turns it on (every day, every 8 hours or every hour).",
+  "app_fact": "The QuranWall Ayah widget comes in the Home Screen small and medium sizes and, on iOS 16 or later, the Lock Screen rectangular and inline shapes, plus a Lock Screen widget that shows the ayah reference. It shows the Arabic, the translation or both (the medium widget shows both, the small and Lock Screen widgets then show the translation only). With Auto-rotate ayahs on, it changes every day, every 8 hours or every hour, following a fixed list, not a random draw; switching it off keeps one ayah.",
   "written": "2026-12-07",
   "sources": [
     { "url": "https://support.apple.com/en-us/118610", "title": "How to add and edit widgets on your iPhone (Apple Support)" },

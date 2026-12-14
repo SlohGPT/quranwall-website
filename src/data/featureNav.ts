@@ -39,11 +39,13 @@ export const featureNav: AppFeature[] = [
     id: 'translations',
     label: 'Arabic or Translation',
     eyebrow: 'Read it in your language',
-    title: 'Arabic or a translation in 10 languages',
+    title: 'Arabic or a translation in 12 languages',
     description:
-      'Read each ayah in Uthmani Arabic or in a translation, and you can search all 114 surahs to find the ayah you want.',
+      'Read each ayah in Uthmani Arabic, in a translation or in both, and you can search all 114 surahs to find the ayah you want.',
     points: [
-      'Arabic plus translations in 9 more languages (11 editions)',
+      'Show the Arabic, the translation or both (Settings, then Qur\'an, then Show), and tap Update Wallpaper Now to apply it to your Lock Screen wallpaper',
+      'Both shows the Arabic with the translation underneath, on the wallpaper and on the medium Home Screen widget; small and Lock Screen widgets then show the translation only',
+      'Arabic plus translations in 11 more languages (13 editions); the Russian (Abu Adel) and Uzbek (Muhammad Sadiq) editions are credited "Source: QuranEnc.com" in the app',
       'Search all 114 surahs by a reference such as Al-Baqarah 255, by surah name or by a keyword in your edition, then pick one ayah (no ranges)',
       'Uthmani Arabic text',
     ],
@@ -86,6 +88,8 @@ export const featureNav: AppFeature[] = [
     points: [
       'Lock Screen wallpaper with your ayah',
       'Widget for the Home Screen and Lock Screen',
+      'With Auto-rotate ayahs on, the widget can follow Du\'as from the Qur\'an, supplications in the Qur\'an\'s own words, one a day',
+      'With Auto-rotate ayahs on, the widget can also follow Ramadan 2027, one ayah for each day of Ramadan, offered from 8 February to 9 March 2027',
       'Browse and search all 114 surahs offline',
     ],
   },

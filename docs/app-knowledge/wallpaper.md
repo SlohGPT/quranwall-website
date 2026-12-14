@@ -45,3 +45,7 @@ When widget rotation is on, the Home screen mirrors the widget's current ayah on
 
 ## iOS versions
 The wallpaper path needs iOS 16 (App Intent, wallpaper picker, Islamic gallery). On iOS 15 Settings shows "Requires iOS 16 or later to save wallpapers". SettingsView.swift:743-780. The setup choice screen has no OS check, so an iOS 15 user could still pick it. OnboardingEnhanced.swift:6148-6200. Not run on a real iOS 15 device.
+
+## Update 2026-12-14 (app 1.4)
+Both = the Arabic with the translation underneath on the wallpaper; Update Wallpaper Now applies a Show change.
+See README.md in this folder for the full 1.4 facts; this line wins over the older text above.

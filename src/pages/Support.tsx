@@ -11,7 +11,7 @@ import { faqPageSchema } from '../data/faqs';
 const URL = 'https://quranwall.com/support';
 const TITLE = 'QuranWall Support: Lock Screen Ayah and Widget Help';
 const DESC =
-  'Widget keeps the same ayah? Turn on Auto-rotate ayahs. Wallpaper not changing? Tap Make It Mine. QuranWall fixes for iPhone, plus how to email us.';
+  'Widget keeps the same ayah? Check Auto-rotate ayahs. Wallpaper not changing? Tap Make It Mine. QuranWall fixes for iPhone, plus how to email us.';
 
 const SUPPORT_EMAIL = 'iosnotewall@gmail.com';
 
@@ -19,7 +19,7 @@ const SUPPORT_EMAIL = 'iosnotewall@gmail.com';
 const quickFixes: { title: string; body: string; link?: { to: string; label: string } }[] = [
   {
     title: 'The widget keeps the same ayah',
-    body: 'Auto-rotate ayahs is off until you turn it on. Open Settings in QuranWall, turn it on and choose every day, every 8 hours or every hour.',
+    body: 'Check that Auto-rotate ayahs is on. Open Settings in QuranWall, turn it on and choose every day, every 8 hours or every hour. With it off, the widget keeps the one ayah you saved.',
     link: {
       to: '/blog/quran-verse-iphone-lock-screen#why-isn-t-my-quran-widget-or-wallpaper-updating',
       label: 'More fixes for a widget that is not updating',

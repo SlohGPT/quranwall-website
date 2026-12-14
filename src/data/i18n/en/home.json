@@ -1,18 +1,18 @@
 {
   "meta": {
     "title": "QuranWall: Quran Verse on Your iPhone Lock Screen",
-    "description": "Choose any ayah of the Quran and set it as your iPhone Lock Screen wallpaper, in Arabic or a translation in 10 languages. Add the widget to your Home Screen. No ads.",
+    "description": "Choose any ayah of the Quran and set it as your iPhone Lock Screen wallpaper, in Arabic or a translation in 12 languages. Add the widget to your Home Screen. No ads.",
     "ogImageAlt": "QuranWall: Quran Verse on Your iPhone Lock Screen"
   },
   "schema": {
     "howToName": "How to put a Quran ayah on your iPhone Lock Screen",
     "howToDescription": "Choose an ayah in QuranWall and set it as your iPhone Lock Screen wallpaper, then add the widget.",
     "howToTool": "iPhone running iOS {minIOS} or later",
-    "appDescription": "QuranWall is an iPhone app that puts an ayah of the Quran on the Lock Screen wallpaper and Home Screen widget, in Arabic or a translation in 10 languages."
+    "appDescription": "QuranWall is an iPhone app that puts an ayah of the Quran on the Lock Screen wallpaper and Home Screen widget, in Arabic or a translation in 12 languages."
   },
   "whatIs": {
     "heading": "What is QuranWall?",
-    "text": "{brand} (listed on the App Store as {storeName}) is an iPhone app that puts an ayah of the Quran on your Lock Screen wallpaper and Home Screen widget. Search all 114 surahs by surah, ayah or keyword, and read the ayah in Uthmani Arabic or a translation, 10 languages in all. It shows no ads, and the Quran text works offline."
+    "text": "{brand} (listed on the App Store as {storeName}) is an iPhone app that puts an ayah of the Quran on your Lock Screen wallpaper and Home Screen widget. Search all 114 surahs by surah, ayah or keyword, and read the ayah in Uthmani Arabic or a translation, 12 languages in all. It shows no ads, and the Quran text works offline."
   },
   "hero": {
     "trusted": "Trusted by {downloads} believers",
@@ -20,7 +20,7 @@
     "titleLine2": "On Your Lock Screen",
     "sub": "With QuranWall, pick any ayah, tap Make It Mine, and it becomes your iPhone Lock Screen wallpaper. Change it whenever you like.",
     "cta": "Get Started",
-    "chips": ["Lock Screen + widget", "10 languages", "All 114 surahs"],
+    "chips": ["Lock Screen + widget", "12 languages", "All 114 surahs"],
     "steps": ["Pick an ayah", "Tap Make It Mine", "Set on your Lock Screen"],
     "stepsReduced": "Pick an ayah, tap Make It Mine",
     "stageLabel": "QuranWall example: the Make It Mine screen of the app and an iPhone Lock Screen that shows the chosen ayah in Arabic or a translation"
@@ -48,16 +48,16 @@
       "artLabel": "The QuranWall widget on an iPhone Home Screen, in a medium and a small size, each showing one ayah and its reference"
     },
     "languages": {
-      "title": "Ten languages",
-      "description": "Read it in Arabic or a translation: 10 languages.",
-      "listLabel": "The ten languages in the app: Arabic and nine translation languages",
+      "title": "Twelve languages",
+      "description": "Read it in Arabic or a translation: 12 languages.",
+      "listLabel": "The twelve languages in the app: Arabic and eleven translation languages",
       "uthmani": "Uthmani",
-      "names": ["Arabic", "English", "French", "German", "Turkish", "Indonesian", "Malay", "Urdu", "Bengali", "Persian"]
+      "names": ["Arabic", "English", "French", "German", "Turkish", "Indonesian", "Malay", "Urdu", "Bengali", "Persian", "Russian", "Uzbek"]
     },
     "search": {
       "title": "All 114 surahs, searchable",
       "description": "Search all 114 surahs by surah, ayah or keyword.",
-      "artLabel": "The search field of the QuranWall Choose Your Ayah screen, with ayah results showing a reference and one text each: {reference1} and {reference2}"
+      "artLabel": "The search field of the QuranWall Choose Your Ayah screen, with ayah results showing a reference and the ayah text each: {reference1} and {reference2}"
     },
     "customise": {
       "title": "Your background, font and colours",
@@ -153,7 +153,7 @@
       },
       {
         "question": "How does QuranWall work?",
-        "answer": "Search all 114 surahs and pick an ayah, in Uthmani Arabic or in a translation (10 languages). Edit the text, choose a font and colour, then tap Make It Mine. The Shortcuts app sets it as your Lock Screen wallpaper and brings you back to QuranWall. The first time, the app walks you through adding the QuranWall shortcut to Apple's Shortcuts app. The widget shows your ayah on the Home Screen or Lock Screen. For the background, use a preset or your own photo."
+        "answer": "Search all 114 surahs and pick an ayah, in Uthmani Arabic or in a translation (12 languages). Edit the text, choose a font and colour, then tap Make It Mine. The Shortcuts app sets it as your Lock Screen wallpaper and brings you back to QuranWall. The first time, the app walks you through adding the QuranWall shortcut to Apple's Shortcuts app. The widget shows your ayah on the Home Screen or Lock Screen. For the background, use a preset or your own photo."
       },
       {
         "question": "Which iPhones does QuranWall work on?",
@@ -165,7 +165,7 @@
       },
       {
         "question": "Does the wallpaper change by itself?",
-        "answer": "No. Your Lock Screen keeps the ayah you chose until you pick another one in QuranWall, which takes a few taps. The widget can change on its own: turn on auto-rotate and it shows a new ayah every day, every 8 hours or every hour."
+        "answer": "No. Your Lock Screen keeps the ayah you chose until you pick another one in QuranWall, which takes a few taps. The widget can change on its own: with Auto-rotate ayahs on, it shows a new ayah every day, every 8 hours or every hour."
       }
     ]
   },
@@ -175,7 +175,7 @@
     "items": [
       {
         "anchor": "Everything QuranWall does",
-        "body": "The Lock Screen wallpaper, the Home Screen widget, translations in 10 languages and how you can customise the look."
+        "body": "The Lock Screen wallpaper, the Home Screen widget, translations in 12 languages and how you can customise the look."
       },
       {
         "anchor": "How to put a Quran verse on your iPhone Lock Screen",

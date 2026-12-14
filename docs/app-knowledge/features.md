@@ -24,3 +24,7 @@ Evidence paths are relative to the app repo (`QuranWall/` and `QuranWallWidget/`
 | Promo code redeem | Enter a code in onboarding, support sheet or Settings | In app | 15 | PromoCode.swift:1-80; SettingsView.swift:1312-1330 |
 
 Not features (do not list): themed verse packs, personal duas, dhikr or tasbih counter or widget, Focus-mode install, favourites, pins, history, iPad or Mac app, iCloud sync, accounts.
+
+## Update 2026-12-14 (app 1.4)
+13 editions in 12 languages (Russian and Uzbek added, credited Source: QuranEnc.com). Show: Arabic, Translation or Both. Auto-rotate follows a fixed list.
+See README.md in this folder for the full 1.4 facts; this line wins over the older text above.

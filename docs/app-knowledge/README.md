@@ -34,3 +34,11 @@ Before writing or editing any claim about the app on the website, look it up her
 
 ## Rule
 The app source wins over the App Store listing and over old docs (including the app repo's own APP-DOCUMENTATION.md and the release checklist, both partly stale). Re-check the source whenever the app ships a new version. Do not put keys, promo codes, revenue or user data in this folder.
+
+## Update 2026-12-14 (app 1.4, live 2026-12-12; commit 2669b67 on release/1.4)
+This update wins over any older line in this folder (older lines stay as history of app 1.2).
+- Text shown: Settings > Qur'an > Show offers Arabic, Translation or Both (default Translation; not offered when the Arabic edition is selected). Both = the Arabic with the translation underneath, on the wallpaper and the medium Home Screen widget; small and Lock Screen widgets then show the translation only. Update Wallpaper Now applies it. One translation per ayah: never two translations together.
+- Editions: 13 (Arabic plus 12 translations: two English, French, German, Turkish, Indonesian, Malay, Urdu, Bengali, Persian, Russian by Abu Adel, Uzbek by Muhammad Sadiq) in 12 languages. The app credits "Source: QuranEnc.com" for the Russian and Uzbek ones. The app's menus are in 10 languages (ar bn de en fa fr id ms tr ur): a separate count.
+- Auto-rotate ayahs: starts switched on in a new setup (since 1.3), older setups keep what they had; the site never states the default. It follows a fixed list, not a random draw. The wallpaper still changes only when the user makes or updates it.
+- Widget source lists (Settings > Widget, with Auto-rotate on): "Du'as from the Qur'an" (supplications in the Qur'an's own words, one a day, always available) and "Ramadan 2027" (one ayah for each day of Ramadan, offered 8 Feb to 9 Mar 2027 only). No scholar reviewed them: the site names each in one neutral sentence on /features and in llms.txt only (hub decision 2026-12-14).
+- Still absent: pin or favourites, large or circular widgets, iPad or Mac, a full-surah audio player.

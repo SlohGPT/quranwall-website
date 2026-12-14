@@ -4,7 +4,7 @@
     "description": "Build a muslim morning routine iphone setup that sticks — Fajr, adhkar, Quran, and a calm lock screen before the day gets loud.",
     "date": "June 25, 2026",
     "datePublished": "2026-06-25",
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-14",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/muslim-morning-routine-iphone-cover.jpg",
     "keywords": [
@@ -127,7 +127,7 @@
     },
     {
       "type": "paragraph",
-      "text": "QuranWall handles the ayah. It puts an ayah on your Lock Screen wallpaper and in a Home Screen or Lock Screen widget, shown in one edition at a time: Uthmani Arabic or a translation in one of 10 languages. All 114 surahs are searchable by surah, ayah or keyword. The wallpaper changes when you pick an ayah in the app and tap Make It Mine, which sets it through the Shortcuts app; the widget can rotate to a new ayah daily once you turn on auto-rotate. QuranWall installs on iOS 15.0 or later, and the wallpaper and Lock Screen widgets need iOS 16."
+      "text": "QuranWall handles the ayah. It puts an ayah on your Lock Screen wallpaper and in a Home Screen or Lock Screen widget, shown in Uthmani Arabic, in a translation or in both, in one of 12 languages. All 114 surahs are searchable by surah, ayah or keyword. The wallpaper changes when you pick an ayah in the app and tap Make It Mine, which sets it through the Shortcuts app; with Auto-rotate ayahs on, the widget can rotate to a new ayah daily. QuranWall installs on iOS 15.0 or later, and the wallpaper and Lock Screen widgets need iOS 16."
     },
     {
       "type": "heading",
@@ -136,7 +136,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Two things break almost every morning routine. The first is the **scroll trap**: you unlock for the alarm, see one notification, and twenty minutes vanish before adhkar. A Morning Focus mode closes that door. The second is **screenshot upkeep** — saving a Quran screenshot as wallpaper, changing it every few days, forgetting by week two. Reading-app screenshots were never designed for the lock-screen surface anyway; they clip awkwardly behind the clock and fade into wallpaper you stop noticing. If you do use a saved image, our [guide to choosing and setting a Quran wallpaper](/blog/quran-wallpaper-iphone) covers what to check in the picture first. QuranWall is designed for the Lock Screen, so there are no screenshots to make, and changing the ayah takes a few taps in the app; turn on auto-rotate and the widget shows a new ayah every day. QuranWall can also send an optional daily reminder notification, which you turn on yourself in the app."
+      "text": "Two things break almost every morning routine. The first is the **scroll trap**: you unlock for the alarm, see one notification, and twenty minutes vanish before adhkar. A Morning Focus mode closes that door. The second is **screenshot upkeep** — saving a Quran screenshot as wallpaper, changing it every few days, forgetting by week two. Reading-app screenshots were never designed for the lock-screen surface anyway; they clip awkwardly behind the clock and fade into wallpaper you stop noticing. If you do use a saved image, our [guide to choosing and setting a Quran wallpaper](/blog/quran-wallpaper-iphone) covers what to check in the picture first. QuranWall is designed for the Lock Screen, so there are no screenshots to make, and changing the ayah takes a few taps in the app; with Auto-rotate ayahs on, the widget shows a new ayah every day. QuranWall can also send an optional daily reminder notification, which you turn on yourself in the app."
     },
     {
       "type": "important",
@@ -166,7 +166,7 @@
     {
       "type": "cta",
       "title": "Start tomorrow's Fajr with Quran on the lock screen",
-      "description": "QuranWall puts an ayah on your Lock Screen wallpaper and Home Screen widget, in Uthmani Arabic or a translation. Turn on auto-rotate and the widget shows a new ayah every day.",
+      "description": "QuranWall puts an ayah on your Lock Screen wallpaper and Home Screen widget, in Uthmani Arabic or a translation. With Auto-rotate ayahs on, the widget shows a new ayah every day.",
       "buttonText": "Download QuranWall",
       "buttonUrl": "https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080?pt=128303795&ct=qw-web-blog&mt=8"
     }

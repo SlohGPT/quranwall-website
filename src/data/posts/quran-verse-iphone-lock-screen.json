@@ -4,7 +4,7 @@
     "description": "How to put a Quran verse on your iPhone Lock Screen as a wallpaper or a widget, where each one shows, and what QuranWall shows. Lock Screen widgets need iOS 16 or later.",
     "date": "June 19, 2026",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-12-05",
+    "dateModified": "2026-12-14",
     "readTime": "12 min read",
     "image": "/blog-thumbnails/quran-verse-iphone-lock-screen-cover.jpg",
     "keywords": [
@@ -114,7 +114,7 @@
     },
     {
       "type": "paragraph",
-      "text": "A widget is the way to see a changing ayah. Add the QuranWall widget to your Lock Screen (iOS 16 or later) or your Home Screen from the iOS widget gallery. Turn on **Auto-rotate ayahs** in QuranWall’s Settings and the widget shows a new ayah every day, every 8 hours or every hour; leave it off and it keeps one ayah."
+      "text": "A widget is the way to see a changing ayah. Add the QuranWall widget to your Lock Screen (iOS 16 or later) or your Home Screen from the iOS widget gallery. With **Auto-rotate ayahs** on in QuranWall’s Settings, the widget shows a new ayah every day, every 8 hours or every hour; switch it off and it keeps one ayah."
     },
     {
       "type": "heading",
@@ -183,7 +183,7 @@
       "type": "list",
       "items": [
         "**Where the ayah shows:** your Lock Screen wallpaper, a Home Screen widget, and a Lock Screen widget on iOS 16 or later.",
-        "**Text:** Uthmani Arabic or one translation, one edition at a time: 11 editions in 10 languages, listed below.",
+        "**Text:** Uthmani Arabic, a translation or both (Settings, Qur'an, Show): 13 editions in 12 languages, listed below.",
         "**Your design:** your own background (a preset or your own photo), font and colours.",
         "**The whole Quran:** all 114 surahs, searchable by surah, ayah or keyword.",
         "**No ads, and the Quran text works offline.**",
@@ -201,7 +201,7 @@
     },
     {
       "type": "paragraph",
-      "text": "QuranWall shows each ayah in one edition at a time: Uthmani Arabic or one translation, never the Arabic and a translation together. It includes 11 editions in 10 languages, two of them English (Saheeh International and Mustafa Khattab's The Clear Quran), and the Lock Screen wallpaper and the widget both use the edition you pick."
+      "text": "QuranWall shows each ayah in Uthmani Arabic, in a translation or in both. You choose under **Settings**, **Qur'an**, **Show**: Arabic, Translation or Both. With Both, the wallpaper and the medium Home Screen widget show the Arabic with the translation underneath, while the small and Lock Screen widgets show the translation only. Only one translation shows at a time. It includes 13 editions in 12 languages, two of them English (Saheeh International and Mustafa Khattab's The Clear Quran), and the Lock Screen wallpaper and the widget both use the edition you pick; tap **Update Wallpaper Now** to apply a change to the wallpaper."
     },
     {
       "type": "list",
@@ -215,7 +215,9 @@
         "**Malay:** Basmeih.",
         "**Urdu:** Jalandhry.",
         "**Bengali:** Muhiuddin Khan.",
-        "**Persian:** Makarem Shirazi."
+        "**Persian:** Makarem Shirazi.",
+        "**Russian:** Abu Adel (the app credits Source: QuranEnc.com).",
+        "**Uzbek:** Muhammad Sadiq (the app credits Source: QuranEnc.com)."
       ]
     },
     {
@@ -265,7 +267,7 @@
     },
     {
       "type": "paragraph",
-      "text": "In most cases nothing is broken. The QuranWall widget shows a new ayah by itself only when **Auto-rotate ayahs** is on, and that setting stays off until you turn it on. The Lock Screen wallpaper never changes by itself: it changes when you pick a new ayah in QuranWall and tap **Make It Mine**."
+      "text": "In most cases nothing is broken. The QuranWall widget shows a new ayah by itself only when **Auto-rotate ayahs** is on, so check that setting in Settings. The Lock Screen wallpaper never changes by itself: it changes when you pick a new ayah in QuranWall and tap **Make It Mine**."
     },
     {
       "type": "heading",
@@ -274,11 +276,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Open QuranWall, go to the **Settings** tab and turn on **Auto-rotate ayahs**, then choose how often the ayah changes: every day, every 8 hours or every hour. With it off, the widget keeps the one ayah you saved. If you tapped **No thanks, keep my verse** when the app asked “Want a fresh verse?” during widget setup, that is why it is off. An ayah of the day widget is simply Auto-rotate set to every day."
+      "text": "Open QuranWall, go to the **Settings** tab and turn on **Auto-rotate ayahs**, then choose how often the ayah changes: every day, every 8 hours or every hour. With it off, the widget keeps the one ayah you saved, which is also what happens if you tapped **No thanks, keep my verse** when the app asked “Want a fresh verse?” during widget setup. An ayah of the day widget is simply Auto-rotate set to every day."
     },
     {
       "type": "paragraph",
-      "text": "The rotating ayahs are drawn at random from the edition you chose, Uthmani Arabic or one translation, so the widget stays in that language. iOS decides exactly when a widget reloads, so the new ayah is not guaranteed to appear on the minute. While Auto-rotate is on, QuranWall will not let you change or delete your saved ayah and shows an alert that points to Settings: turn Auto-rotate off first if you want one fixed ayah again."
+      "text": "The rotating ayahs follow a fixed list, shown in the edition you chose, so the widget stays in that language. iOS decides exactly when a widget reloads, so the new ayah is not guaranteed to appear on the minute. While Auto-rotate is on, QuranWall will not let you change or delete your saved ayah and shows an alert that points to Settings: turn Auto-rotate off first if you want one fixed ayah again."
     },
     {
       "type": "heading",
@@ -317,7 +319,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Yes. Pick one of QuranWall's two English editions, Saheeh International or Mustafa Khattab's The Clear Quran, in the Qur'an section of its Settings tab, and the ayah on your widget shows in English; set the wallpaper again with Make It Mine to update it. The English replaces the Arabic rather than sitting beside it, because the app shows one edition per ayah."
+      "text": "Yes. Pick one of QuranWall's two English editions, Saheeh International or Mustafa Khattab's The Clear Quran, in the Qur'an section of its Settings tab, and the ayah on your widget shows in English; set the wallpaper again with Make It Mine to update it. With Show set to Translation, the ayah shows in English only; with Both, the Arabic sits on top and the English underneath on the wallpaper and the medium widget, and only one translation shows at a time."
     },
     {
       "type": "heading",
@@ -344,7 +346,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The wallpaper keeps the ayah you chose until you pick another one in QuranWall. The widget can change on its own: turn on auto-rotate and it shows a new ayah every day, every 8 hours or every hour."
+      "text": "The wallpaper keeps the ayah you chose until you pick another one in QuranWall. The widget can change on its own: with Auto-rotate ayahs on, it shows a new ayah every day, every 8 hours or every hour."
     },
     {
       "type": "heading",

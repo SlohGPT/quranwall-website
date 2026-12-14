@@ -1,18 +1,18 @@
 {
   "meta": {
     "title": "QuranWall: Koranvers auf dem iPhone-Sperrbildschirm",
-    "description": "Wähle eine beliebige Aya aus dem Koran und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, auf Arabisch oder in einer Übersetzung (10 Sprachen). Dazu das Widget für den Home-Bildschirm. Keine Werbung.",
+    "description": "Wähle eine beliebige Aya aus dem Koran und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, auf Arabisch oder in einer Übersetzung (12 Sprachen). Dazu das Widget für den Home-Bildschirm. Keine Werbung.",
     "ogImageAlt": "QuranWall: Koranvers auf dem iPhone-Sperrbildschirm"
   },
   "schema": {
     "howToName": "So kommt ein Koranvers auf den iPhone-Sperrbildschirm",
     "howToDescription": "Wähle in QuranWall eine Aya und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, dann füge das Widget hinzu.",
     "howToTool": "iPhone mit iOS {minIOS} oder neuer",
-    "appDescription": "QuranWall ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild des Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt, auf Arabisch oder in einer Übersetzung (10 Sprachen)."
+    "appDescription": "QuranWall ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild des Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt, auf Arabisch oder in einer Übersetzung (12 Sprachen)."
   },
   "whatIs": {
     "heading": "Was ist QuranWall?",
-    "text": "{brand} (im App Store: {storeName}) ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild deines Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt. Durchsuche alle 114 Suren nach Sure, Aya oder Stichwort und lies die Aya auf Arabisch in Uthmani-Schrift oder in einer Übersetzung, insgesamt 10 Sprachen. Die App zeigt keine Werbung, und der Korantext funktioniert offline."
+    "text": "{brand} (im App Store: {storeName}) ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild deines Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt. Durchsuche alle 114 Suren nach Sure, Aya oder Stichwort und lies die Aya auf Arabisch in Uthmani-Schrift oder in einer Übersetzung, insgesamt 12 Sprachen. Die App zeigt keine Werbung, und der Korantext funktioniert offline."
   },
   "hero": {
     "trusted": "{downloads} Gläubige vertrauen QuranWall",
@@ -22,7 +22,7 @@
     "cta": "Los geht's",
     "chips": [
       "Sperrbildschirm + Widget",
-      "10 Sprachen",
+      "12 Sprachen",
       "Alle 114 Suren"
     ],
     "steps": [
@@ -65,9 +65,9 @@
       "artLabel": "Das QuranWall-Widget auf einem iPhone-Home-Bildschirm, in mittlerer und kleiner Größe, jeweils mit einer Aya und ihrer Quellenangabe"
     },
     "languages": {
-      "title": "Zehn Sprachen",
-      "description": "Lies auf Arabisch oder in einer Übersetzung: 10 Sprachen.",
-      "listLabel": "Die zehn Sprachen der App: Arabisch und neun Übersetzungssprachen",
+      "title": "Zwölf Sprachen",
+      "description": "Lies auf Arabisch oder in einer Übersetzung: 12 Sprachen.",
+      "listLabel": "Die zwölf Sprachen der App: Arabisch und elf Übersetzungssprachen",
       "uthmani": "Uthmani",
       "names": [
         "Arabisch",
@@ -79,7 +79,9 @@
         "Malaiisch",
         "Urdu",
         "Bengalisch",
-        "Persisch"
+        "Persisch",
+        "Russisch",
+        "Usbekisch"
       ]
     },
     "search": {
@@ -189,7 +191,7 @@
       },
       {
         "question": "Wie funktioniert QuranWall?",
-        "answer": "Durchsuche alle 114 Suren und wähle eine Aya, auf Arabisch in Uthmani-Schrift oder in einer Übersetzung (10 Sprachen). Bearbeite den Text, wähle Schrift und Farbe und tippe dann auf „Zu meinem machen“. Die Kurzbefehle-App setzt sie als Hintergrundbild deines Sperrbildschirms und bringt dich zurück zu QuranWall. Beim ersten Mal führt dich die App durch das Hinzufügen des QuranWall-Kurzbefehls zu Apples Kurzbefehle-App. Das Widget zeigt deine Aya auf dem Home-Bildschirm oder Sperrbildschirm. Für den Hintergrund nimmst du eine Vorlage oder dein eigenes Foto."
+        "answer": "Durchsuche alle 114 Suren und wähle eine Aya, auf Arabisch in Uthmani-Schrift oder in einer Übersetzung (12 Sprachen). Bearbeite den Text, wähle Schrift und Farbe und tippe dann auf „Zu meinem machen“. Die Kurzbefehle-App setzt sie als Hintergrundbild deines Sperrbildschirms und bringt dich zurück zu QuranWall. Beim ersten Mal führt dich die App durch das Hinzufügen des QuranWall-Kurzbefehls zu Apples Kurzbefehle-App. Das Widget zeigt deine Aya auf dem Home-Bildschirm oder Sperrbildschirm. Für den Hintergrund nimmst du eine Vorlage oder dein eigenes Foto."
       },
       {
         "question": "Auf welchen iPhones läuft QuranWall?",
@@ -211,7 +213,7 @@
     "items": [
       {
         "anchor": "Alles, was QuranWall kann",
-        "body": "Das Sperrbildschirm-Hintergrundbild, das Home-Bildschirm-Widget, Text in 10 Sprachen und wie du das Aussehen anpasst."
+        "body": "Das Sperrbildschirm-Hintergrundbild, das Home-Bildschirm-Widget, Text in 12 Sprachen und wie du das Aussehen anpasst."
       },
       {
         "anchor": "So kommt ein Koranvers auf den iPhone-Sperrbildschirm",

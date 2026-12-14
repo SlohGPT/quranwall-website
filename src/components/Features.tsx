@@ -111,7 +111,7 @@ function WidgetArt({ verses }: { verses: ShowcaseVerse[] }) {
   );
 }
 
-/* 3. Ten languages --------------------------------------------------------------- */
+/* 3. Twelve languages --------------------------------------------------------------- */
 function LanguagesArt({ verse: v }: { verse: ShowcaseVerse }) {
   const t = useCopy('home', en).features.languages;
   const [active, setActive] = useState(0);

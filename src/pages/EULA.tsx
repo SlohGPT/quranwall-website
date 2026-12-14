@@ -68,7 +68,7 @@ export default function EULA() {
                         <strong>QuranWall</strong> ("Licensed Application") is a piece of software that places an ayah (verse) of the Quran on the Lock Screen wallpaper and in a Home Screen widget, so that it stays visible throughout the day. It is customized for iOS mobile devices ("Devices").
                     </p>
                     <p>
-                        The Application’s main use is to show an ayah, in the Uthmani Arabic script or in one translation chosen by the user (10 languages), on a Lock Screen wallpaper and in a widget, on a background, font and colours the user chooses, or on the user’s own photo. The widget can show a new ayah on a schedule if the user turns on auto-rotate.
+                        The Application’s main use is to show an ayah, in the Uthmani Arabic script or in a translation chosen by the user (12 languages), or in both, on a Lock Screen wallpaper and in a widget, on a background, font and colours the user chooses, or on the user’s own photo. The widget can show a new ayah on a schedule if the user turns on auto-rotate.
                     </p>
                     <p>Furthermore, it is used to:</p>
                     <ul>

@@ -4,7 +4,7 @@
     "description": "We compared QuranWall with six Quran widget apps from the US App Store, plus the best apps for reading and prayer, to find the best Islamic lock screen app for iPhone.",
     "date": "June 19, 2026",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-12-12",
+    "dateModified": "2026-12-14",
     "readTime": "11 min read",
     "image": "/blog-thumbnails/best-islamic-lock-screen-app-iphone-cover.jpg",
     "keywords": [
@@ -68,7 +68,7 @@
     },
     {
       "type": "paragraph",
-      "text": "| App | What it puts on the Lock Screen | Translation, per the listing | Best for |\n|---|---|---|---|\n| **QuranWall** (our app) | An ayah you choose as the wallpaper, plus Home Screen and Lock Screen widgets; the widget can rotate once you turn that on | Uthmani Arabic or a translation, 10 languages | A verse-only Lock Screen in your own background, font and colours |\n| Quran Widgets: Verses & Duas | Widgets that show a verse, a dua or an Islamic quote; live and static wallpapers inside the app | The Quran with its translation (languages not named) | One app for verse widgets, prayer times, qibla and dhikr |\n| Ayat: Quran Widget & Quotes | Home Screen and Lock Screen widgets with random, chosen or collection verses, changing from hourly to daily | English meanings; more translations to download | A rotating widget plus your own notes on each verse |\n| nur \\| Daily Quran Reminders | A verse in Home Screen and Lock Screen widgets, which can update daily | English (The Clear Quran by Dr. Mustafa Khattab) or Arabic | A plain daily-verse widget with the Clear Quran translation |\n| Wird — Daily Quran Ayah | One ayah for each of the five daily prayers, in Home Screen, Lock Screen and StandBy widgets | English translation, with Arabic and transliteration | A verse that moves on with the five daily prayers |\n| Quran Quotes Widget | Home and Lock Screen widgets, plus a Lock Screen wallpaper its listing says refreshes daily | English, Arabic or bilingual | A wallpaper that changes daily, on iOS 26 |\n| Quran Widgets by Noor | Ayah, dua and dhikr widgets for the Lock Screen, Home Screen and StandBy | Arabic with English, several translations | A reflection feed with widgets, prayer times and a tasbih counter |"
+      "text": "| App | What it puts on the Lock Screen | Translation, per the listing | Best for |\n|---|---|---|---|\n| **QuranWall** (our app) | An ayah you choose as the wallpaper, plus Home Screen and Lock Screen widgets; the widget can rotate when Auto-rotate ayahs is on | Uthmani Arabic, a translation or both, 12 languages | A verse-only Lock Screen in your own background, font and colours |\n| Quran Widgets: Verses & Duas | Widgets that show a verse, a dua or an Islamic quote; live and static wallpapers inside the app | The Quran with its translation (languages not named) | One app for verse widgets, prayer times, qibla and dhikr |\n| Ayat: Quran Widget & Quotes | Home Screen and Lock Screen widgets with random, chosen or collection verses, changing from hourly to daily | English meanings; more translations to download | A rotating widget plus your own notes on each verse |\n| nur \\| Daily Quran Reminders | A verse in Home Screen and Lock Screen widgets, which can update daily | English (The Clear Quran by Dr. Mustafa Khattab) or Arabic | A plain daily-verse widget with the Clear Quran translation |\n| Wird — Daily Quran Ayah | One ayah for each of the five daily prayers, in Home Screen, Lock Screen and StandBy widgets | English translation, with Arabic and transliteration | A verse that moves on with the five daily prayers |\n| Quran Quotes Widget | Home and Lock Screen widgets, plus a Lock Screen wallpaper its listing says refreshes daily | English, Arabic or bilingual | A wallpaper that changes daily, on iOS 26 |\n| Quran Widgets by Noor | Ayah, dua and dhikr widgets for the Lock Screen, Home Screen and StandBy | Arabic with English, several translations | A reflection feed with widgets, prayer times and a tasbih counter |"
     },
     {
       "type": "heading",
@@ -99,11 +99,11 @@
     },
     {
       "type": "paragraph",
-      "text": "**QuranWall** wins because it is built around one job: putting a Quran ayah on the surface you already see all day. It sets the ayah as your Lock Screen wallpaper and Home Screen widget, in Uthmani Arabic or in a translation, in your choice of 10 languages. You choose the background, font and colours — a preset or your own photo — and you can search all 114 surahs by surah, ayah or keyword. There are no ads, and the Quran text works offline."
+      "text": "**QuranWall** wins because it is built around one job: putting a Quran ayah on the surface you already see all day. It sets the ayah as your Lock Screen wallpaper and Home Screen widget, in Uthmani Arabic, in a translation or in both, in your choice of 12 languages. You choose the background, font and colours — a preset or your own photo — and you can search all 114 surahs by surah, ayah or keyword. There are no ads, and the Quran text works offline."
     },
     {
       "type": "paragraph",
-      "text": "To change the wallpaper, pick a new ayah and tap **Make It Mine**; Apple's Shortcuts app applies it. The widget is the part that can change by itself: turn on auto-rotate and it shows a new ayah daily, every 8 hours or hourly."
+      "text": "To change the wallpaper, pick a new ayah and tap **Make It Mine**; Apple's Shortcuts app applies it. The widget is the part that can change by itself: with Auto-rotate ayahs on, it shows a new ayah daily, every 8 hours or hourly."
     },
     {
       "type": "paragraph",
@@ -232,7 +232,7 @@
     },
     {
       "type": "paragraph",
-      "text": "**QuranWall** removes both problems. It is designed for the lock-screen surface, so you are not screenshotting, cropping or exporting images into your Camera Roll. Changing the ayah takes a few taps inside QuranWall, and the widget can show a new ayah every day if you turn on auto-rotate."
+      "text": "**QuranWall** removes both problems. It is designed for the lock-screen surface, so you are not screenshotting, cropping or exporting images into your Camera Roll. Changing the ayah takes a few taps inside QuranWall, and with Auto-rotate ayahs on, the widget can show a new ayah every day."
     },
     {
       "type": "heading",
@@ -283,7 +283,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Quran Quotes Widget's listing says it can refresh the wallpaper daily, on iOS 26. QuranWall's wallpaper changes when you pick an ayah and tap Make It Mine. For a verse that changes on a schedule, use the QuranWall widget with auto-rotate turned on: daily, every 8 hours or hourly."
+      "text": "Quran Quotes Widget's listing says it can refresh the wallpaper daily, on iOS 26. QuranWall's wallpaper changes when you pick an ayah and tap Make It Mine. For a verse that changes on a schedule, use the QuranWall widget with Auto-rotate ayahs on: daily, every 8 hours or hourly."
     },
     {
       "type": "heading",

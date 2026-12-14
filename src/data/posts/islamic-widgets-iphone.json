@@ -4,7 +4,7 @@
     "description": "An islamic widgets iphone guide: the four jobs these widgets do, which iOS size suits each one, Apple's steps to add them, and what QuranWall's ayah widget shows.",
     "date": "December 08, 2026",
     "datePublished": "2026-12-08",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-14",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/islamic-widgets-iphone-cover.jpg",
     "keywords": [
@@ -125,7 +125,7 @@
     },
     {
       "type": "paragraph",
-      "text": "QuranWall's widget does the ayah job and nothing else. In the widget gallery it is listed as **QuranWall Ayah**, and it shows one ayah with its reference in the edition you chose: Uthmani Arabic or one translation, never both. These details come from the app's widget code."
+      "text": "QuranWall's widget does the ayah job and nothing else. In the widget gallery it is listed as **QuranWall Ayah**, and it shows one ayah with its reference in the edition you chose: Uthmani Arabic or a translation, and the medium widget can show both, the Arabic with the translation underneath, when Show is set to Both (the small and Lock Screen widgets then show the translation only). These details come from the app's widget code."
     },
     {
       "type": "list",
@@ -133,7 +133,7 @@
         "**Home Screen:** small and medium. There is no large QuranWall widget.",
         "**Lock Screen (iOS 16 or later):** rectangular and inline, plus a second rectangle that shows the ayah reference, made to sit beside the ayah.",
         "**iOS 15:** QuranWall installs on iOS 15.0 or later, but you get the Home Screen sizes only; the Lock Screen widgets and the wallpaper need iOS 16 or later.",
-        "**Changing ayahs:** **Auto-rotate ayahs** stays off until you turn it on in Settings; then the widget shows a random ayah from your edition every day, every 8 hours or every hour. Off, it keeps your saved ayah."
+        "**Changing ayahs:** With **Auto-rotate ayahs** on in Settings, the widget shows a new ayah from your edition every day, every 8 hours or every hour, following a fixed list. Switch it off and it keeps your saved ayah."
       ]
     },
     {
@@ -174,7 +174,7 @@
         "Choose Uthmani Arabic or a translation in the Qur'an section of the Settings tab.",
         "Find your ayah by surah, ayah or keyword and save it.",
         "Add the **QuranWall Ayah** widget with the steps above.",
-        "Optional: turn on **Auto-rotate ayahs**, or tap **Make It Mine** to set the ayah as your wallpaper too."
+        "Optional: check **Auto-rotate ayahs** in Settings, or tap **Make It Mine** to set the ayah as your wallpaper too."
       ]
     },
     {

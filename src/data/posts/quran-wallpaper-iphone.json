@@ -4,7 +4,7 @@
     "description": "A Quran wallpaper iPhone guide: set one with Apple's Settings steps, what a verse wallpaper must get right, and how Ayatul Kursi works on your Lock Screen.",
     "date": "December 05, 2026",
     "datePublished": "2026-12-05",
-    "dateModified": "2026-12-10",
+    "dateModified": "2026-12-14",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/quran-wallpaper-iphone-cover.jpg",
     "keywords": [
@@ -97,7 +97,7 @@
     },
     {
       "type": "paragraph",
-      "text": "In QuranWall, open Choose Your Ayah, go to the Search tab and type \"Al-Baqarah 255\". Pick one of the 11 editions (10 languages), Uthmani Arabic or a translation: each ayah shows in one edition at a time, never both together. Then tap Make It Mine, and Apple's Shortcuts app sets the wallpaper. The app installs on iOS 15.0 or later; the wallpaper needs iOS 16 or later."
+      "text": "In QuranWall, open Choose Your Ayah, go to the Search tab and type \"Al-Baqarah 255\". Pick one of the 13 editions (12 languages), Uthmani Arabic or a translation, and under Settings, Qur'an, Show choose Arabic, Translation or Both (Both puts the translation under the Arabic); tap Update Wallpaper Now to apply a change. Then tap Make It Mine, and Apple's Shortcuts app sets the wallpaper. The app installs on iOS 15.0 or later; the wallpaper needs iOS 16 or later."
     },
     {
       "type": "paragraph",
@@ -122,7 +122,7 @@
       "items": [
         "**Any ayah, drawn for you.** QuranWall draws the wallpaper itself, as a 1290 by 2796 pixel image, from any of the 114 surahs, searchable by surah, ayah or keyword.",
         "**Your look.** Your own background (a preset or your own photo), font and colours.",
-        "**A widget that can rotate.** The wallpaper is a still image: it keeps your ayah until you pick another and tap Make It Mine. Only the widget can rotate, and only after you turn on auto-rotate: daily, every 8 hours or hourly.",
+        "**A widget that can rotate.** The wallpaper is a still image: it keeps your ayah until you pick another and tap Make It Mine. Only the widget can rotate, and only with Auto-rotate ayahs on: daily, every 8 hours or hourly.",
         "**No ads, no sign-in.** No ads and no account, and the Quran text works offline."
       ]
     },

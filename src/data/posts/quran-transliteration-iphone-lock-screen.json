@@ -4,7 +4,7 @@
     "description": "A Quran transliteration app iPhone setup that skips the reading app: turn on QuranWall's romanized line and keep one ayah readable aloud on your Lock Screen.",
     "date": "November 30, 2026",
     "datePublished": "2026-11-30",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-14",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/quran-transliteration-iphone-lock-screen-cover.jpg",
     "keywords": [
@@ -41,7 +41,7 @@
     {
       "type": "list",
       "items": [
-        "**The ayah**, in Uthmani Arabic or one translation. Each ayah shows in one edition at a time, never Arabic and a translation together.",
+        "**The ayah**, in Uthmani Arabic, in a translation or in both (with Both, the translation sits under the Arabic). Only one translation shows at a time.",
         "**The romanized line**, smaller and softer, directly under the ayah.",
         "**The reference**, the surah name and ayah number, so you always know where the words come from."
       ]

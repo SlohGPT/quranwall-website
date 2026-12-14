@@ -4,7 +4,7 @@
     "description": "Ayatul Kursi in English with the Arabic text and transliteration: Quran 2:255 in full, what it means, when people read it and how to keep it on your iPhone.",
     "date": "December 07, 2026",
     "datePublished": "2026-12-07",
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-14",
     "readTime": "5 min read",
     "image": "/blog-thumbnails/ayatul-kursi-cover.jpg",
     "keywords": [
@@ -140,7 +140,7 @@
       "items": [
         "Install QuranWall. It installs on iOS 15.0 or later; the wallpaper and the Lock Screen widgets need iOS 16 or later.",
         "Open Choose Your Ayah, go to the Search tab and type \"2:255\" (surah 2, ayah 255).",
-        "Pick your edition: Uthmani Arabic, or a translation such as Saheeh International. Each ayah shows in one edition at a time, never Arabic and a translation together.",
+        "Pick your edition: Uthmani Arabic, or a translation such as Saheeh International. Under Settings, Qur'an, Show you can choose the Arabic, the translation or both; with Both the translation sits under the Arabic on the wallpaper and the medium widget, and only one translation shows at a time.",
         "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper.",
         "For a romanized line under the ayah, open the Settings tab, turn on Show transliteration in the Text Style section, then tap Update Wallpaper Now."
       ]

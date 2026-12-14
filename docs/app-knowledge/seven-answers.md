@@ -46,3 +46,7 @@ Evidence paths are in the app repo.
 - Read-along audio: yes, it exists. Per ayah, Mishary Alafasy, word-synced, speed and repeat, streamed from Quran.com then cached, not premium-gated in its code. The website CLAUDE.md line 21 ("no audio recitation") is wrong and should be fixed. Evidence: Recitation.swift:1-66, 322-325; VerseReviewView.swift:70; ContentView.swift:2116.
 - Confidence: high.
 - Needs: nothing for these; whether the shortcut itself touches the Home Screen cannot be read from code.
+
+## Update 2026-12-14 (app 1.4)
+Answer 'one edition per ayah' is now: Arabic, translation or both (Settings > Qur'an > Show), never two translations. Auto-rotate: on from the start in new setups since 1.3; never state a default; fixed list, not random.
+See README.md in this folder for the full 1.4 facts; this line wins over the older text above.

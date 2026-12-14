@@ -4,7 +4,7 @@
     "description": "Set up a Quran or prayer Focus on iPhone: silence notifications, link a Lock Screen with an ayah and schedule it by time. Plus the honest answer on Focus mode versus Quran app blockers (iOS 16 or later).",
     "date": "June 19, 2026",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-14",
     "readTime": "10 min read",
     "image": "/blog-thumbnails/quran-focus-mode-iphone-cover.jpg",
     "keywords": [
@@ -55,7 +55,7 @@
     {
       "type": "list",
       "items": [
-        "**QuranWall**: an ayah on your Lock Screen wallpaper and in Home Screen and Lock Screen widgets, in Uthmani Arabic or a translation (one edition at a time). It locks no apps. QuranWall is our app, so it is listed first; this is the honest case.",
+        "**QuranWall**: an ayah on your Lock Screen wallpaper and in Home Screen and Lock Screen widgets, in Uthmani Arabic, a translation or both. It locks no apps. QuranWall is our app, so it is listed first; this is the honest case.",
         "**Focus** (Settings > Focus): silences notifications from the people and apps you have not allowed, and can switch to a linked Lock Screen or Home Screen page while it is on.",
         "**Screen Time** (Settings > Screen Time): Apple's iPhone User Guide for iOS 26 says \"You can set time limits for certain apps or app categories—like Messages or Games\" (App Limits; the iOS 27 guide calls this Time Allowances).",
         "**A Quran app blocker**: a third-party app that locks the apps you pick until you read or recite a verse inside it."
@@ -134,7 +134,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The ayah on the wallpaper stays the same until you choose another one in QuranWall and tap Make It Mine again; it never changes by itself. If you want a fresh ayah on its own, the QuranWall widget can rotate daily, every 8 hours or hourly once you turn on **Auto-rotate ayahs** (it is off by default)."
+      "text": "The ayah on the wallpaper stays the same until you choose another one in QuranWall and tap Make It Mine again; it never changes by itself. If you want a fresh ayah on its own, the QuranWall widget can rotate daily, every 8 hours or hourly with **Auto-rotate ayahs** on (you can switch it off in Settings)."
     },
     {
       "type": "tip",

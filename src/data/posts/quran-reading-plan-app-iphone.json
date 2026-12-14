@@ -4,7 +4,7 @@
     "description": "Choosing a quran reading plan app iphone setup that survives past week two — how to pick a pace, track your streak, and keep it visible on your iPhone.",
     "date": "July 02, 2026",
     "datePublished": "2026-07-02",
-    "dateModified": "2026-12-10",
+    "dateModified": "2026-12-14",
     "readTime": "10 min read",
     "image": "/blog-thumbnails/quran-reading-plan-app-iphone-cover.jpg",
     "keywords": [
@@ -129,7 +129,7 @@
     },
     {
       "type": "paragraph",
-      "text": "This is where **QuranWall** earns its place next to a reading-plan app rather than instead of one. It puts a [Quran verse on your iPhone lock screen](/blog/quran-verse-iphone-lock-screen), the one screen you check before opening any app: you pick the ayah in the app and set it as your wallpaper with Make It Mine, through the Shortcuts app. Its Home Screen and Lock Screen widgets can show a different ayah daily, every 8 hours or hourly once you turn on auto-rotate. It has no plan, tracker, streak or bookmark: it is the prompt, and the plan app is the plan. Pair it with a **Quiet Time Focus mode**, and the moment you sit down to read, your phone is already quiet. The full walkthrough is in our guide to [building a Quran Focus mode on iPhone](/blog/quran-focus-mode-iphone)."
+      "text": "This is where **QuranWall** earns its place next to a reading-plan app rather than instead of one. It puts a [Quran verse on your iPhone lock screen](/blog/quran-verse-iphone-lock-screen), the one screen you check before opening any app: you pick the ayah in the app and set it as your wallpaper with Make It Mine, through the Shortcuts app. Its Home Screen and Lock Screen widgets can show a different ayah daily, every 8 hours or hourly with Auto-rotate ayahs on. It has no plan, tracker, streak or bookmark: it is the prompt, and the plan app is the plan. Pair it with a **Quiet Time Focus mode**, and the moment you sit down to read, your phone is already quiet. The full walkthrough is in our guide to [building a Quran Focus mode on iPhone](/blog/quran-focus-mode-iphone)."
     },
     {
       "type": "verse",
@@ -205,7 +205,7 @@
     },
     {
       "type": "paragraph",
-      "text": "No. QuranWall shows one ayah at a time on the iPhone Lock Screen wallpaper and in Home Screen and Lock Screen widgets, in Uthmani Arabic or one of its translations (one edition at a time). All 114 surahs are searchable by surah, ayah or keyword, and each ayah has read-along recitation by Mishary Alafasy (the first play needs internet). It installs on iOS 15.0 or later; the wallpaper and Lock Screen widgets need iOS 16."
+      "text": "No. QuranWall shows one ayah at a time on the iPhone Lock Screen wallpaper and in Home Screen and Lock Screen widgets, in Uthmani Arabic or one of its translations, or both together. All 114 surahs are searchable by surah, ayah or keyword, and each ayah has read-along recitation by Mishary Alafasy (the first play needs internet). It installs on iOS 15.0 or later; the wallpaper and Lock Screen widgets need iOS 16."
     },
     {
       "type": "paragraph",

@@ -97,7 +97,7 @@
       "items": [
         "**N'importe quel verset, dessiné pour vous.** QuranWall dessine lui-même le fond d'écran, une image de 1290 x 2796 pixels, à partir de n'importe quel verset des 114 sourates. La recherche se fait par sourate, par verset ou par mot-clé.",
         "**Votre style.** Votre arrière-plan (un modèle ou votre propre photo), votre police et vos couleurs.",
-        "**Un widget qui peut changer de verset.** Le fond d'écran est une image fixe : il garde votre verset jusqu'à ce que vous en choisissiez un autre et touchiez L'adopter. Seul le widget peut changer de verset, et seulement une fois la rotation automatique activée : chaque jour, toutes les 8 heures ou toutes les heures.",
+        "**Un widget qui peut changer de verset.** Le fond d'écran est une image fixe : il garde votre verset jusqu'à ce que vous en choisissiez un autre et touchiez L'adopter. Seul le widget peut changer de verset, et seulement quand la rotation automatique est activée : chaque jour, toutes les 8 heures ou toutes les heures.",
         "**Sans publicité, sans compte.** Pas de publicité ni de connexion, et le texte du Coran fonctionne hors ligne."
       ]
     },
@@ -114,7 +114,7 @@
       "type": "list",
       "items": [
         "Sur l'écran Choisissez votre verset, ouvrez l'onglet Rechercher et tapez le verset, par exemple « 94:6 » (sourate 94, verset 6).",
-        "Choisissez le texte : l'arabe en graphie othmanienne ou la traduction Hamidullah. Un verset s'affiche dans un seul texte à la fois ; l'arabe et la traduction ne s'affichent pas côte à côte.",
+        "Choisissez le texte : l'arabe en graphie othmanienne ou la traduction Hamidullah. Dans Réglages, section Coran, choisissez d'afficher l'arabe, la traduction ou les deux ; avec les deux, la traduction apparaît sous l'arabe. Une seule traduction s'affiche à la fois.",
         "Réglez l'arrière-plan, la police et les couleurs.",
         "Touchez L'adopter ; l'app Raccourcis d'Apple règle le fond d'écran."
       ]
