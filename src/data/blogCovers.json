@@ -182,6 +182,21 @@
       },
       "file": "/blog-thumbnails/islamic-widgets-iphone-cover.jpg",
       "alt": "iPhone lock screen with Quran 33:41 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "ramadan-lock-screen-iphone",
+      "wallpaper": "night",
+      "ayah": {
+        "key": "2:183",
+        "text": "O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous"
+      },
+      "hook": "Set it before *Ramadan*",
+      "tag": "Ramadan 2027",
+      "icon": "Moon",
+      "badge": "Expected 8 Feb 2027",
+      "layout": "fan",
+      "file": "/blog-thumbnails/ramadan-lock-screen-iphone-cover.jpg",
+      "alt": "iPhone lock screen with Quran 2:183 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }
