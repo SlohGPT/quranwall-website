@@ -253,6 +253,7 @@ Secondary — trust and setup content that feeds the primary pages; read for ind
 - `/blog/quran-transliteration-iphone-lock-screen` (p19, 2026-11-30)
 - `/blog/quran-wallpaper-iphone` (p16, 2026-12-05)
 - `/blog/ayatul-kursi` (p44, 2026-12-07; the first verse page, text from `src/data/appAyahs.json`)
+- `/blog/ramadan-lock-screen-iphone` (p32, 2026-12-15; seasonal, Ramadan 2027 expected about 8 February; refresh the date line each year, the slug is year-free)
 
 New pages join this list in the same commit that ships them.
 
