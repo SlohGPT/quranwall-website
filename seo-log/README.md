@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-15)
-Gate 29 merged the Ramadan Lock Screen post (p32, `/blog/ramadan-lock-screen-iphone`), the first seasonal post. Day-one links added from the wallpaper and widgets posts. All v4 gates, religious accuracy and product-fact checks passed. Pipeline clear, no unmerged `claude/*` branch. Next refresh: 2026-12-21.
+## Status (2026-12-16)
+Gate 30 merged p17 (`295193d`): Ramadan 2027 passages on the home page (English only) and the three money posts, each linking the Ramadan Lock Screen post. All v4 gates, religious accuracy and product-fact checks passed. Pipeline clear, no unmerged `claude/*` branch. Next refresh: 2026-12-21.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -39,3 +39,4 @@ Gate 29 merged the Ramadan Lock Screen post (p32, `/blog/ramadan-lock-screen-iph
 - [27 - Merge gate, 2026-12-14](27-merge-gate-2026-12-14.md): p43 `/support` title, description and Quick fixes block merged (`b36f675`), all gates passed, no verses touched
 - [28 - Weekly SEO refresh, 2026-12-14](28-weekly-seo-refresh-2026-12-14.md): biggest week so far, app 1.4 fact drift found (p53 and p54 first), p55-p58 queued, pending items put in run order, ten eligible
 - [29 - Merge gate, 2026-12-15](29-merge-gate-2026-12-15.md): p32 new post `/blog/ramadan-lock-screen-iphone` merged (`cc56431`), all gates passed, 2:183, 2:255 and 33:41 verified, IndexNow `--all` accepted
+- [30 - Merge gate, 2026-12-16](30-merge-gate-2026-12-16.md): p17 Ramadan passages on home and three money posts merged (`295193d`), all gates passed, 2:152, 13:28 and 51:55 unchanged and verified, IndexNow `--all` accepted
