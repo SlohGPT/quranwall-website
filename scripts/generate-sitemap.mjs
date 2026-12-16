@@ -16,7 +16,7 @@ const today = new Date().toISOString().slice(0, 10);
 // Real last-edit dates per route. Bump when content materially changes —
 // Google ignores `lastmod` that always equals "today".
 const STATIC_ROUTES = [
-  { path: '/', lastmod: '2026-11-20', changefreq: 'weekly', priority: '1.0' },
+  { path: '/', lastmod: '2026-12-16', changefreq: 'weekly', priority: '1.0' },
   { path: '/features', lastmod: '2026-12-01', changefreq: 'monthly', priority: '0.8' },
   { path: '/support', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.5' },
   { path: '/blog', lastmod: '2026-11-17', changefreq: 'weekly', priority: '0.9' },
