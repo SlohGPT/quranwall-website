@@ -4,7 +4,7 @@
     "description": "How to put a Quran verse on your iPhone Lock Screen as a wallpaper or a widget, where each one shows, and what QuranWall shows. Lock Screen widgets need iOS 16 or later.",
     "date": "June 19, 2026",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-16",
     "readTime": "12 min read",
     "image": "/blog-thumbnails/quran-verse-iphone-lock-screen-cover.jpg",
     "keywords": [
@@ -35,7 +35,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Most of us check our phones dozens of times a day. The lock screen is the one surface you see every single time, before any app, notification, or feed. Putting a verse there means the first thing you read is the Quran, not a red badge. You are not relying on willpower to open another app. The reminder simply meets you where you already are. For timed reminders alongside it, see [how to set dhikr reminders on iPhone](/blog/how-to-set-dhikr-reminders-iphone)."
+      "text": "Most of us check our phones dozens of times a day. The lock screen is the one surface you see every single time, before any app, notification, or feed. Putting a verse there means the first thing you read is the Quran, not a red badge. You are not relying on willpower to open another app. The reminder simply meets you where you already are."
     },
     {
       "type": "verse",
@@ -169,6 +169,19 @@
     {
       "type": "paragraph",
       "text": "While that Focus is on, the linked Lock Screen shows. Switching to a different Lock Screen also switches your Focus, as Apple's guide notes. For a fuller quiet-time setup with a schedule, see [how to set up a Quran Focus mode on your iPhone](/blog/quran-focus-mode-iphone)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How do you keep an ayah on your Lock Screen through Ramadan?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Set one ayah as your Lock Screen wallpaper before the month begins, and let a QuranWall widget carry a second, changing ayah next to it. Ramadan 2027 is expected to start around 8 February 2027. The moon sighting settles the day, and some countries may begin a day later, so a wallpaper set in early February is ready either way."
+    },
+    {
+      "type": "paragraph",
+      "text": "A simple rhythm for the month is to move the wallpaper to a new ayah once a week, or each time you finish a juz. That step is yours to take: pick the next ayah in QuranWall and tap **Make It Mine**, because the wallpaper never changes on its own. The widget is the part that moves, with Auto-rotate ayahs on. For which ayat suit the month and a step-by-step setup, read our [Ramadan Lock Screen wallpaper guide for iPhone](/blog/ramadan-lock-screen-iphone)."
     },
     {
       "type": "heading",

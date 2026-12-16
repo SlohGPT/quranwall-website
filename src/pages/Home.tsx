@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
 import SocialProof from '../components/SocialProof';
@@ -10,6 +11,7 @@ import ExploreMore from '../components/ExploreMore';
 import { faqPageSchemaOf } from '../data/faqs';
 import Footer from '../components/Footer';
 import facts from '../data/facts.json';
+import ramadan from '../data/homeRamadan.json';
 import en from '../data/i18n/en/home.json';
 import { fill, parts } from '../i18n/format';
 import { SITE } from '../i18n/langs';
@@ -119,6 +121,27 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+            {/* Seasonal answer-first passage (SEO queue p17): English page only, because the language files are frozen
+                (fixes only). Text in src/data/homeRamadan.json; refresh its date line each year. */}
+            {!localized && (
+                <section aria-labelledby="ramadan-lock-screen" className="bg-surface pt-10 sm:pt-12">
+                    <div className="container-main">
+                        <div className="mx-auto max-w-3xl text-center">
+                            <h2 id="ramadan-lock-screen" className="text-sm font-semibold uppercase tracking-widest text-brand">
+                                {ramadan.heading}
+                            </h2>
+                            <p className="mt-4 text-base leading-relaxed text-white/70 sm:text-lg">{ramadan.text}</p>
+                            <p className="mt-3 text-base leading-relaxed text-white/70 sm:text-lg">
+                                {ramadan.linkLead}{' '}
+                                <Link to={ramadan.href} className="text-brand underline underline-offset-4 hover:text-white">
+                                    {ramadan.linkText}
+                                </Link>
+                                .
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            )}
             <SocialProof />
             <Features />
             <HowItWorksAndPreview />

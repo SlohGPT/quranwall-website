@@ -1,0 +1,8 @@
+{
+  "$note": "English home page only (src/pages/Home.tsx renders it when the page is not localized; the language files stay frozen). SEO queue p17, 2026-12-16. Refresh the date line each year.",
+  "heading": "Ramadan 2027 on your Lock Screen",
+  "text": "Ramadan 2027 is expected to begin around 8 February 2027, and the moon sighting sets the exact day. To keep the Quran in view all month, choose an ayah in QuranWall and tap Make It Mine before the month starts: it stays on your Lock Screen wallpaper until you choose another. With Auto-rotate ayahs on, a QuranWall widget brings a changing ayah to your Home Screen as well.",
+  "linkLead": "Which ayah to pick, and how to set it:",
+  "linkText": "the Ramadan Lock Screen guide",
+  "href": "/blog/ramadan-lock-screen-iphone"
+}
