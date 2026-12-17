@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-16)
-Gate 30 merged p17 (`295193d`): Ramadan 2027 passages on the home page (English only) and the three money posts, each linking the Ramadan Lock Screen post. All v4 gates, religious accuracy and product-fact checks passed. Pipeline clear, no unmerged `claude/*` branch. Next refresh: 2026-12-21.
+## Status (2026-12-17)
+Gate 31 merged p55 (`74bc69c`): an "Ayatul Kursi in Roman English" section (letter guide, recitation note, three-question FAQ) on `/blog/ayatul-kursi`, with the transliteration post re-anchored to it. All v4 gates, religious accuracy and product-fact checks passed; every romanized example checked against the app line. Pipeline clear, no unmerged `claude/*` branch. Open for Karol: the app's "mww" typo in 2:255. Next refresh: 2026-12-21.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -40,3 +40,4 @@ Gate 30 merged p17 (`295193d`): Ramadan 2027 passages on the home page (English 
 - [28 - Weekly SEO refresh, 2026-12-14](28-weekly-seo-refresh-2026-12-14.md): biggest week so far, app 1.4 fact drift found (p53 and p54 first), p55-p58 queued, pending items put in run order, ten eligible
 - [29 - Merge gate, 2026-12-15](29-merge-gate-2026-12-15.md): p32 new post `/blog/ramadan-lock-screen-iphone` merged (`cc56431`), all gates passed, 2:183, 2:255 and 33:41 verified, IndexNow `--all` accepted
 - [30 - Merge gate, 2026-12-16](30-merge-gate-2026-12-16.md): p17 Ramadan passages on home and three money posts merged (`295193d`), all gates passed, 2:152, 13:28 and 51:55 unchanged and verified, IndexNow `--all` accepted
+- [31 - Merge gate, 2026-12-17](31-merge-gate-2026-12-17.md): p55 Ayatul Kursi in Roman English depth pass merged (`74bc69c`), all gates passed, 2:255 and 54:17 unchanged and verified, romanized examples checked, IndexNow accepted
