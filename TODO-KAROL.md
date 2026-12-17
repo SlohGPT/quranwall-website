@@ -34,6 +34,7 @@ Items the SEO machine can't do itself. Newest first inside each section; the fir
 
 ## When convenient
 
+- **2026-12-17 — The merge gate's post field check doesn't know the `ayat` block (a gap in the scheduled task's prompt, not a page fault).** Its field list (`~/.claude/scheduled-tasks/quranwall-merge-bot/SKILL.md`, step 3.c) predates the `ayat` block from `docs/journal/12`, so it prints "unknown type ayat" for `/blog/ayatul-kursi` (main has the same block; it builds and renders fine). The gate treats it as pre-existing and merges. If you want it quiet, add `ayat:["ref","edition","title","editionName","rows"]` to that list in the task prompt.
 - **2026-12-07 — Verse pages (`/blog/ayatul-kursi` and queue p45–p52): one thing for you, and one note.** Details in `docs/journal/12`.
   - **Note, nothing to do: the Indonesian edition has raw footnote marks** (for example `Kursi-Nya96)` in 2:255). The app file stays as it is (your rule of 2026-12-07: no translation is removed or changed). When the Indonesian pages are built, the site takes the marks out when it shows the text.
   - **Read the Ayatul Kursi page once and say if the pattern is right:** Arabic (Tanzil), the romanized line and the app’s Saheeh International text in one block, hadith with numbers, then the Lock Screen steps. The next pages quote more (Al-Mulk is 30 ayat, Ar-Rahman 78); this rests on your 2026-12-07 answer that quoting is fine. The app’s Saheeh wording is an older revision than quran.com’s (the page says that copies differ).
