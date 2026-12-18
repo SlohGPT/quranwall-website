@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-17)
-Gate 31 merged p55 (`74bc69c`): an "Ayatul Kursi in Roman English" section (letter guide, recitation note, three-question FAQ) on `/blog/ayatul-kursi`, with the transliteration post re-anchored to it. All v4 gates, religious accuracy and product-fact checks passed; every romanized example checked against the app line. Pipeline clear, no unmerged `claude/*` branch. Open for Karol: the app's "mww" typo in 2:255. Next refresh: 2026-12-21.
+## Status (2026-12-18)
+Gate 32 merged p57 (`d42a25f`): one link each to `/blog/islamic-widgets-iphone` from the lock-screen roundup and the lock-screen how-to, one weaker link unlinked in each to respect the cap. All v4 gates, religious accuracy and product-fact checks passed. Before it, Karol's `AGENTS.md` and `.agents/skills/` were committed (`ddc5888`) at his request, which had held the run at the clean-tree guard. Pipeline clear, no unmerged `claude/*` branch. Open: the how-to is one link over the cap; the app's "mww" typo in 2:255. Next refresh: 2026-12-21.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -41,3 +41,4 @@ Gate 31 merged p55 (`74bc69c`): an "Ayatul Kursi in Roman English" section (lett
 - [29 - Merge gate, 2026-12-15](29-merge-gate-2026-12-15.md): p32 new post `/blog/ramadan-lock-screen-iphone` merged (`cc56431`), all gates passed, 2:183, 2:255 and 33:41 verified, IndexNow `--all` accepted
 - [30 - Merge gate, 2026-12-16](30-merge-gate-2026-12-16.md): p17 Ramadan passages on home and three money posts merged (`295193d`), all gates passed, 2:152, 13:28 and 51:55 unchanged and verified, IndexNow `--all` accepted
 - [31 - Merge gate, 2026-12-17](31-merge-gate-2026-12-17.md): p55 Ayatul Kursi in Roman English depth pass merged (`74bc69c`), all gates passed, 2:255 and 54:17 unchanged and verified, romanized examples checked, IndexNow accepted
+- [32 - Merge gate, 2026-12-18](32-merge-gate-2026-12-18.md): p57 links to the Islamic widgets guide merged (`d42a25f`), all gates passed, 2:152 and 51:55 unchanged and verified, IndexNow accepted; Codex files committed first (`ddc5888`)
