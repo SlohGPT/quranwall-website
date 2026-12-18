@@ -523,13 +523,14 @@
       "id": "p57",
       "rank": 58,
       "type": "internal-links",
-      "status": "pending",
+      "status": "done",
       "cluster": "daily-quran-lock-screen",
       "cluster_id": "islamic-widgets-iphone",
       "target_url": "/blog/islamic-widgets-iphone (from best-islamic-lock-screen-app-iphone and quran-verse-iphone-lock-screen)",
       "target_keyword": "islamic widgets iphone",
       "reason": "Two of our pages now show for the same widget phrasing, the roundup deep and the widgets guide higher. The roundup is our strongest page and does not link to the guide, so Google gets no hint which page owns the topic.",
-      "notes": "PRODUCT FACTS and RELIGIOUS ACCURACY binding (CLAUDE.md hard rules, SEO-STRATEGY.md section 5). No pricing words. In the roundup, link once to /blog/islamic-widgets-iphone with an anchor close to 'Islamic widgets for iPhone' where the text speaks of widget sizes or jobs; do the same once in /blog/quran-verse-iphone-lock-screen in its widget section. Keep the roundup on 'lock screen app' wording: do not add widget-guide headings to it. Respect the five-link cap; replace the weakest link if needed and say which. No verse quotes added."
+      "notes": "PRODUCT FACTS and RELIGIOUS ACCURACY binding (CLAUDE.md hard rules, SEO-STRATEGY.md section 5). No pricing words. In the roundup, link once to /blog/islamic-widgets-iphone with an anchor close to 'Islamic widgets for iPhone' where the text speaks of widget sizes or jobs; do the same once in /blog/quran-verse-iphone-lock-screen in its widget section. Keep the roundup on 'lock screen app' wording: do not add widget-guide headings to it. Respect the five-link cap; replace the weakest link if needed and say which. No verse quotes added. EXECUTED (local autopilot): one link each to /blog/islamic-widgets-iphone with the anchor \"Islamic widgets for iPhone\". Roundup: added in the QuranWall section paragraph on the auto-rotating widget (widget sizes and jobs); it was at the five-link cap, so the weakest link, the Quiet Time Focus mode link to /blog/quran-focus-mode-iphone in the next paragraph, was unlinked (text kept; the Focus page keeps four inbound post links, the lock-screen how-to among them). No widget-guide headings added. How-to: added at the end of the widget section intro. It already carried six in-body links before this run (over the cap), so the weakest one was replaced to keep the count at six: the /blog/quran-wallpaper-iphone link in the What QuranWall puts on your iPhone section (an aside the page own FAQ already covers; the wallpaper post keeps four inbound post links). Trimming the how-to to five is left to the weekly refresh. No verse quotes added. dateModified bumped to 2026-12-18 in both posts and the registry.",
+      "completed": "2026-12-18"
     },
     {
       "id": "p48",
