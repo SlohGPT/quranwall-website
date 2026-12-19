@@ -18,6 +18,9 @@ const AuthorKarol = lazyPage(() => import('./pages/AuthorKarol'));
 const Blog = lazyPage(() => import('./pages/Blog'));
 const BlogPost = lazyPage(() => import('./pages/BlogPost'));
 const RandomAyah = lazyPage(() => import('./pages/RandomAyah'));
+const Wallpapers = lazyPage(() => import('./pages/Wallpapers'));
+const WallpaperPage = lazyPage(() => import('./pages/WallpaperPage'));
+const AyahOfTheDay = lazyPage(() => import('./pages/AyahOfTheDay'));
 // Every translated page (src/data/i18n/routes.json) goes through one lazy route component per language prefix.
 const Localized = lazyPage(() => import('./pages/Localized'));
 // NOTE: Pillar and Compare page components remain in src/pages for when topic
@@ -42,6 +45,9 @@ export default function App() {
         <Route path="/eula" element={page(<EULA />)} />
         <Route path="/about/karol-billik" element={page(<AuthorKarol />)} />
         <Route path="/random-quran-verse" element={page(<RandomAyah />)} />
+        <Route path="/ayah-of-the-day" element={page(<AyahOfTheDay />)} />
+        <Route path="/wallpapers" element={page(<Wallpapers />)} />
+        <Route path="/wallpapers/:slug" element={page(<WallpaperPage />)} />
         <Route path="/blog" element={page(<Blog />)} />
         <Route path="/blog/:slug" element={page(<BlogPost />)} />
         {LOCAL_LANGS.map((lang) => (

@@ -200,6 +200,10 @@
       "translit": "Qul innamaaa ana basharum mislukum yoohaaa ilaiya annamaa ilaahukum Ilaahunw Waahid; faman kaana yarjoo liqaaa'a Rabbihee falya'mal 'amalan saalihanw wa laa yushrik bi'ibaadati Rabbiheee ahadaa",
       "en": "Say, \"I am only a man like you, to whom has been revealed that your god is one God. So whoever would hope for the meeting with his Lord - let him do righteous work and not associate in the worship of his Lord anyone"
     },
+    "36:58": {
+      "translit": "Salaamun qawlam mir Rabbir Raheem",
+      "en": "[And] \"Peace,\" a word from a Merciful Lord"
+    },
     "55:1": {
       "translit": "Ar Rahmaan",
       "en": "The Most Merciful"
@@ -693,14 +697,16 @@
       "fr": "A côté de la difficulté est, certes, une facilité",
       "de": "Also gewiß, mit der Erschwernis ist Erleichterung",
       "tr": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır",
-      "id": "Maka sesungguhnya bersama kesulitan ada kemudahan"
+      "id": "Maka sesungguhnya bersama kesulitan ada kemudahan",
+      "en": "For indeed, with hardship [will be] ease"
     },
     "94:6": {
       "translit": "Inna ma'al 'usri yusra",
       "fr": "A côté de la difficulté est, certes, une facilité",
       "de": "gewiß, mit der Erschwernis ist Erleichterung",
       "tr": "Gerçekten, güçlükle beraber bir kolaylık vardır",
-      "id": "sesungguhnya bersama kesulitan ada kemudahan"
+      "id": "sesungguhnya bersama kesulitan ada kemudahan",
+      "en": "Indeed, with hardship [will be] ease"
     },
     "97:1": {
       "translit": "Innaa anzalnaahu fee lailatil qadr",
@@ -721,6 +727,18 @@
     "97:5": {
       "translit": "Salaamun hiya hattaa mat la'il fajr",
       "en": "Peace it is until the emergence of dawn"
+    },
+    "108:1": {
+      "translit": "Innaa a'taina kal kauthar",
+      "en": "Indeed, We have granted you, [O Muhammad], al-Kawthar"
+    },
+    "108:2": {
+      "translit": "Fa salli li rabbika wanhar",
+      "en": "So pray to your Lord and sacrifice [to Him alone]"
+    },
+    "108:3": {
+      "translit": "Inna shani-aka huwal abtar",
+      "en": "Indeed, your enemy is the one cut off"
     },
     "109:1": {
       "translit": "Qul yaa-ai yuhal kaafiroon",

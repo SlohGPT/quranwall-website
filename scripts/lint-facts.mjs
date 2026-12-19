@@ -1031,7 +1031,8 @@ function runDist(distArg) {
   const dl = (abs) => 'dist/' + relative(DIST, abs).split(sep).join('/');
   if (!existsSync(DIST)) { fail('dist-missing', distArg || 'dist/', 'directory does not exist: run `npm run build` first'); return; }
 
-  const htmlFiles = walk(DIST).filter((f) => f.endsWith('.html'));
+  // dist/embed/ holds the noindex iframe page of the embeddable ayah of the day (docs/journal/17): a widget, not a site page.
+  const htmlFiles = walk(DIST).filter((f) => f.endsWith('.html') && !dl(f).startsWith('dist/embed/'));
   const apps = []; // { file, node }
   const bannerMissing = [];
   const bannerWrongCt = [];

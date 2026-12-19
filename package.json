@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-i18n.mjs && node scripts/i18n-verses.mjs check && node scripts/ayah-data.mjs check && node scripts/quran-editions.mjs check && node scripts/gen-llms-guides.mjs && node scripts/generate-sitemap.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "node scripts/check-i18n.mjs && node scripts/i18n-verses.mjs check && node scripts/ayah-data.mjs check && node scripts/wallpapers.mjs check && node scripts/embed-data.mjs check && node scripts/quran-editions.mjs check && node scripts/gen-llms-guides.mjs && node scripts/generate-sitemap.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "generate-sitemap": "node scripts/generate-sitemap.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "gsc-dump": "node scripts/gsc-dump.mjs",

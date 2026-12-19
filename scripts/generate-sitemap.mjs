@@ -21,6 +21,8 @@ const STATIC_ROUTES = [
   { path: '/support', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.5' },
   { path: '/blog', lastmod: '2026-11-17', changefreq: 'weekly', priority: '0.9' },
   { path: '/random-quran-verse', lastmod: '2026-12-03', changefreq: 'monthly', priority: '0.8' },
+  { path: '/ayah-of-the-day', lastmod: '2026-12-19', changefreq: 'monthly', priority: '0.7' },
+  { path: '/wallpapers', lastmod: '2026-12-19', changefreq: 'weekly', priority: '0.8' },
   { path: '/about/karol-billik', lastmod: '2026-11-17', changefreq: 'monthly', priority: '0.5' },
   { path: '/privacy-policy', lastmod: '2026-11-16', changefreq: 'monthly', priority: '0.3' },
   { path: '/terms-of-use', lastmod: '2026-11-16', changefreq: 'monthly', priority: '0.3' },
@@ -41,6 +43,31 @@ const comparisons = JSON.parse(
 const posts = JSON.parse(
   readFileSync(join(root, 'src/data/blogPosts.json'), 'utf-8')
 ).filter((p) => p.isPublished !== false);
+
+// Wallpaper library (src/data/wallpapers.json, docs/journal/17): one URL per page, with an image entry for every full-size
+// picture of it (Google Images reads the image sitemap extension). Titles and captions are the page's own copy.
+const wallpaperData = JSON.parse(readFileSync(join(root, 'src/data/wallpapers.json'), 'utf-8'));
+const wallpaperImages = JSON.parse(readFileSync(join(root, 'src/data/wallpaperImages.json'), 'utf-8'));
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function wallpaperBlock(w) {
+  const imgs = wallpaperImages.pages[w.slug] || [];
+  const images = imgs
+    .map(
+      (i) => `
+    <image:image>
+      <image:loc>${SITE}/${wallpaperImages.dir}/${esc(i.file)}</image:loc>
+      <image:title>${esc(w.name)} iPhone wallpaper</image:title>
+      <image:caption>${esc(`${w.name}: ${i.says}, on ${i.look}`)}</image:caption>
+    </image:image>`,
+    )
+    .join('');
+  return `  <url>
+    <loc>${SITE}/wallpapers/${w.slug}</loc>
+    <lastmod>${w.lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>${images}
+  </url>`;
+}
 
 // hreflang in the sitemap: every URL of a page with live language twins lists all twins + x-default
 // (src/data/i18n/routes.json). A page without live twins gets none, exactly like its HTML head.
@@ -80,16 +107,17 @@ const blocks = [
     const lastmod = modified.slice(0, 10) || today;
     return urlBlock(`/blog/${p.slug}`, lastmod, 'monthly', '0.7');
   }),
+  ...wallpaperData.pages.map(wallpaperBlock),
   // Translated pages, after all English URLs.
   ...localized.map((r) => urlBlock(r.path, r.lastmod, 'monthly', LOCAL_PRIORITY[r.type] ?? '0.6', r.id)),
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${localized.length > 0 ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''}>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"${localized.length > 0 ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''}>
 ${blocks.join('\n')}
 </urlset>
 `;
 
 const out = join(root, 'public/sitemap.xml');
 writeFileSync(out, xml);
-console.log(`Sitemap written: ${out} (${STATIC_ROUTES.length} static + ${PILLARS.length} pillars + ${posts.length} posts + ${localized.length} translated)`);
+console.log(`Sitemap written: ${out} (${STATIC_ROUTES.length} static + ${PILLARS.length} pillars + ${posts.length} posts + ${wallpaperData.pages.length} wallpapers + ${localized.length} translated)`);

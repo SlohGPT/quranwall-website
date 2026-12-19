@@ -1,0 +1,157 @@
+/**
+ * Data for the embeddable ayah of the day (2026-12-19, docs/journal/17).
+ *
+ *   node scripts/embed-data.mjs build     choose the day list and write the two copies of it
+ *   node scripts/embed-data.mjs check     offline: every ayah in the list equals the Tanzil Arabic and Pickthall's English
+ *                                         in public/quran/surah (runs at the start of `npm run build`)
+ *
+ * The list: about 150 short ayahs that read well on their own, one per day: day number since START (UTC), modulo the
+ * list length, so every site that embeds the widget shows the same ayah on the same day. They are chosen by hand, by
+ * reference only (REFS below), then shuffled with a fixed seed so the widget does not walk through the Quran in order. Nothing
+ * is typed here: the text is read from the files of the random verse tool. Arabic from Tanzil (CC BY 3.0, verbatim; only the
+ * basmala that Tanzil prints in front of ayah 1 of most surahs is left off), English from Pickthall (1930, public domain;
+ * this is the random tool's translation, not the app's Saheeh).
+ *
+ * Files: src/data/ayahOfTheDay.json (read by /ayah-of-the-day) and public/embed/ayah-days.json (read by the iframe page
+ * public/embed/ayah-of-the-day/index.html). They are identical; never edit them by hand.
+ */
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { splitBasmala, skeleton } from './ayah-data.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SRC_FILE = join(ROOT, 'src/data/ayahOfTheDay.json');
+const PUB_FILE = join(ROOT, 'public/embed/ayah-days.json');
+export const START = '2026-01-01';
+const SEED = 20261219;
+
+const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'));
+const surahs = readJson(join(ROOT, 'src/data/quranSurahs.json')).surahs;
+const fail = (m) => {
+  console.error(`embed-data: ${m}`);
+  process.exit(1);
+};
+
+const surahCache = new Map();
+const surahRows = (s) => {
+  if (!surahCache.has(s)) surahCache.set(s, readJson(join(ROOT, `public/quran/surah/${s}.json`)).a);
+  return surahCache.get(s);
+};
+
+/** [arabic without the basmala, english] of one ayah, straight from the site's data files. */
+function ayah(s, a) {
+  const [ar, en] = surahRows(s)[a - 1];
+  return [splitBasmala(s, a, ar).text, en];
+}
+
+/**
+ * The pool is chosen by hand (ayahs that read well on their own: a prayer, a reminder, a promise), by reference only;
+ * the text is never typed, it is read from public/quran/surah. Each must have at most MAX_EN English characters and
+ * MAX_AR Arabic words so the fixed-height widget always fits it.
+ */
+const REFS = `
+1:2 1:5 2:45 2:127 2:152 2:153 2:156 2:177 2:186 2:195 2:201 2:255
+2:277 2:286 3:8 3:9 3:26 3:31 3:92 3:102 3:103 3:133 3:134 3:139
+3:159 3:185 3:190 3:191 3:200 4:28 4:36 4:58 4:110 5:8 6:54 6:59
+6:162 6:163 7:23 7:56 7:199 8:46 9:51 9:71 9:129 10:57 10:62 10:107
+11:90 11:114 12:86 12:101 13:11 13:19 13:22 13:28 14:7 14:24 14:40 14:41
+15:49 15:98 16:18 16:90 16:97 16:98 16:125 16:128 17:23 17:24 17:80 17:82
+17:84 17:110 17:111 18:10 18:24 18:30 18:46 18:109 19:96 20:14 20:46 20:114
+20:132 21:83 21:87 21:107 22:77 23:1 23:97 23:98 23:118 24:22 24:35 24:51
+25:63 25:67 25:74 26:83 26:84 28:24 28:77 29:45 29:56 29:69 30:21 30:30
+30:60 31:17 31:22 33:41 33:42 33:43 33:56 33:70 35:2 35:29 36:58 36:82
+39:10 39:53 40:7 40:44 41:30 41:34 41:35 42:19 42:36 42:43 47:7 47:19
+48:4 49:10 49:11 49:12 49:13 50:16 51:56 55:13 55:60 55:27 57:4 57:20
+57:21 58:11 59:18 59:19 59:22 59:23 59:24 61:13 62:10 64:11 64:16 65:2
+65:3 66:8 67:1 67:2 67:15 73:8 73:9 76:9 87:14 87:15 89:27 89:28
+89:29 89:30 93:3 93:4 93:5 93:6 93:7 93:8 93:9 93:10 93:11 94:5
+94:6 94:7 94:8 97:3 103:2 103:3 108:1 108:2 110:3 112:1 112:2 112:3
+112:4 113:1 114:1
+`.split(/\s+/).filter(Boolean);
+const MAX_EN = 190;
+const MAX_AR = 20;
+
+function candidates() {
+  const out = [];
+  const seenEn = new Set();
+  for (const ref of REFS) {
+    const [s, a] = ref.split(':').map(Number);
+    const [ar, en] = ayah(s, a);
+    if (ar.trim().split(/\s+/).length > MAX_AR || en.length > MAX_EN) continue;
+    if (seenEn.has(en)) continue;
+    seenEn.add(en);
+    out.push([s, a, ar, en]);
+  }
+  return out;
+}
+
+function mulberry32(seed) {
+  let t = seed >>> 0;
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function build() {
+  const pool = candidates();
+  const rand = mulberry32(SEED);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const days = pool;
+  if (days.length < 100) fail(`only ${days.length} ayahs pass the filter (need at least 100)`);
+  const out = {
+    _note: 'Generated by scripts/embed-data.mjs build (do not edit by hand). One ayah per day: day number since "start" (UTC), modulo the list length. Row: [surah, ayah, Arabic (Tanzil, verbatim, no basmala), English (Pickthall, 1930)].',
+    start: START,
+    credit: { arabic: 'Tanzil Quran Text (Uthmani, version 1.1), tanzil.net, CC BY 3.0', english: 'Marmaduke Pickthall, The Meaning of the Glorious Koran (1930), public domain' },
+    names: surahs.map((s) => s.name),
+    days,
+  };
+  mkdirSync(dirname(PUB_FILE), { recursive: true });
+  const text = JSON.stringify(out) + '\n';
+  writeFileSync(SRC_FILE, text);
+  writeFileSync(PUB_FILE, text);
+  console.log(`embed-data: ${days.length} ayahs, ${(text.length / 1024).toFixed(0)} KB`);
+}
+
+function check() {
+  const errors = [];
+  let src;
+  let pub;
+  try { src = readFileSync(SRC_FILE, 'utf8'); pub = readFileSync(PUB_FILE, 'utf8'); } catch (e) { fail(`${e.message} (run: node scripts/embed-data.mjs build)`); }
+  if (src !== pub) errors.push('src/data/ayahOfTheDay.json and public/embed/ayah-days.json differ');
+  const data = JSON.parse(src);
+  if (data.days.length < 120) errors.push(`${data.days.length} ayahs, expected at least 100`);
+  if (data.start !== START) errors.push(`start is ${data.start}, expected ${START}`);
+  if (JSON.stringify(data.names) !== JSON.stringify(surahs.map((s) => s.name))) errors.push('surah names differ from src/data/quranSurahs.json');
+  const seen = new Set();
+  for (const [s, a, ar, en] of data.days) {
+    const key = `${s}:${a}`;
+    if (seen.has(key)) errors.push(`${key}: listed twice`);
+    seen.add(key);
+    try {
+      const [wantAr, wantEn] = ayah(s, a);
+      if (ar !== wantAr) errors.push(`${key}: Arabic differs from the Tanzil text`);
+      if (en !== wantEn) errors.push(`${key}: English differs from Pickthall's text`);
+      if (skeleton(ar).length === 0) errors.push(`${key}: no Arabic letters`);
+    } catch (e) {
+      errors.push(`${key}: ${e.message}`);
+    }
+  }
+  if (errors.length) {
+    console.error(`embed-data: ${errors.length} problem(s)`);
+    for (const e of errors.slice(0, 30)) console.error(`  - ${e}`);
+    process.exit(1);
+  }
+  console.log(`embed-data: ok (${data.days.length} ayahs equal the Tanzil Arabic and Pickthall's English; both files identical)`);
+}
+
+const cmd = process.argv[2];
+if (cmd === 'build') build();
+else if (cmd === 'check') check();
+else fail('usage: embed-data.mjs build | check');

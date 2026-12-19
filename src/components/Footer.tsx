@@ -55,6 +55,9 @@ export default function Footer() {
         resources: [
           { name: t.blog, href: '/blog' },
           { name: t.randomVerse, href: '/random-quran-verse' },
+          // English branch only (the translated pages are frozen): the wallpaper library and the embeddable daily ayah.
+          { name: 'Quran wallpapers', href: '/wallpapers' },
+          { name: 'Ayah of the day', href: '/ayah-of-the-day' },
           { name: t.howItWorks, href: '/#how-it-works' },
           { name: t.faq, href: '/support#faq' },
         ],

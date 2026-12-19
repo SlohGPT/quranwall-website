@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<title>Daily ayah by QuranWall</title>
+<style>
+  /* Embeddable ayah of the day (docs/journal/17). No cookies, no storage, no tracking script: one font and one small JSON file, both from quranwall.com. */
+  @font-face { font-family: 'Amiri Quran Tool'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/amiri-quran-tool.woff2') format('woff2'); }
+  @font-face { font-family: 'QW Verse Serif'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/qw-verse-serif-latin-var.woff2') format('woff2'); }
+  :root { --bg: #14110d; --card: #1d1812; --line: rgba(217,185,104,.28); --text: #f6f1e6; --soft: rgba(246,241,230,.78); --dim: rgba(246,241,230,.55); --gold: #d9b968; }
+  :root[data-theme='light'] { --bg: #fbf8f1; --card: #fffdf8; --line: rgba(122,92,22,.25); --text: #1f1a12; --soft: rgba(31,26,18,.82); --dim: rgba(31,26,18,.62); --gold: #7a5c16; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
+  body { font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: 6px; }
+  .card { height: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 12px 14px 8px; }
+  .label span { white-space: nowrap; }
+  @media (max-width: 339px) { .label { font-size: 10px; letter-spacing: .04em; flex-wrap: wrap; } .card { padding: 10px 10px 6px; } .src { font-size: 9px; } }
+  .label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); display: flex; justify-content: space-between; gap: 8px; }
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 4px 0; }
+  .ar { margin: 0; font-family: 'Amiri Quran Tool', 'Amiri Quran', serif; font-size: 26px; line-height: 2.05; overflow-wrap: anywhere; }
+  .en { margin: 6px 0 0; font-family: 'QW Verse Serif', Georgia, serif; font-size: 15px; line-height: 1.5; color: var(--soft); }
+  .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--dim); border-top: 1px solid var(--line); padding-top: 6px; }
+  .foot a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+  .foot a.brand { font-weight: 700; }
+  .src { font-size: 10px; color: var(--dim); }
+  .src a { color: inherit; }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="label"><span>Ayah of the day</span><span id="ref"></span></div>
+  <div class="body" id="body">
+    <p class="ar" id="ar" lang="ar" dir="rtl"></p>
+    <p class="en" id="en" lang="en"></p>
+  </div>
+  <div class="foot">
+    <a class="brand" href="https://quranwall.com/" target="_blank" rel="nofollow noopener">Daily ayah by QuranWall</a>
+    <span class="src">Arabic: <a href="https://tanzil.net" target="_blank" rel="nofollow noopener">Tanzil</a> &middot; English: Pickthall</span>
+  </div>
+</main>
+<noscript><p style="position:fixed;inset:0;margin:0;padding:14px;background:#14110d;color:#f6f1e6;font:14px system-ui">The ayah of the day needs JavaScript. <a style="color:#d9b968" href="https://quranwall.com/ayah-of-the-day" target="_blank" rel="nofollow noopener">Daily ayah by QuranWall</a></p></noscript>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  var body = document.getElementById('body');
+  var ar = document.getElementById('ar');
+  var en = document.getElementById('en');
+  // Shrink the text until it fits the fixed height of the frame, whatever the width.
+  function fit() {
+    var size = 26, esize = 15;
+    ar.style.fontSize = size + 'px';
+    en.style.fontSize = esize + 'px';
+    while ((body.scrollHeight > body.clientHeight + 1) && size > 12) {
+      size -= 1; esize = Math.max(11, esize - 0.5);
+      ar.style.fontSize = size + 'px';
+      en.style.fontSize = esize + 'px';
+    }
+  }
+  fetch('/embed/ayah-days.json').then(function (r) { return r.json(); }).then(function (d) {
+    var p = d.start.split('-');
+    var start = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    var now = new Date();
+    var today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    var n = d.days.length;
+    var i = (((Math.round((today - start) / 86400000)) % n) + n) % n;
+    var day = d.days[i];
+    var force = parseInt(q.get('day') || '', 10);
+    if (force >= 0 && force < n) day = d.days[force];
+    ar.textContent = day[2];
+    en.textContent = day[3];
+    document.getElementById('ref').textContent = d.names[day[0] - 1] + ' ' + day[0] + ':' + day[1];
+    document.fonts.ready.then(fit);
+    fit();
+    window.addEventListener('resize', fit);
+  });
+})();
+</script>
+</body>
+</html>

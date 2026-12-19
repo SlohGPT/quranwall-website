@@ -19,7 +19,7 @@ const root = join(__dirname, '..');
 const distDir = join(root, 'dist');
 const ssrEntry = join(root, 'dist-ssr', 'entry-server.js');
 
-const STATIC_ROUTES = ['/', '/features', '/support', '/privacy-policy', '/terms-of-use', '/eula', '/about/karol-billik', '/blog', '/random-quran-verse'];
+const STATIC_ROUTES = ['/', '/features', '/support', '/privacy-policy', '/terms-of-use', '/eula', '/about/karol-billik', '/blog', '/random-quran-verse', '/ayah-of-the-day', '/wallpapers'];
 // Topic-hub (pillar) and competitor-comparison routes are added back here once
 // pillars.json / comparisons.json are populated. Empty for the initial launch.
 const PILLARS = [];
@@ -28,6 +28,8 @@ const COMPARISONS = [];
 const posts = JSON.parse(
   readFileSync(join(root, 'src/data/blogPosts.json'), 'utf-8'),
 ).filter((p) => p.isPublished !== false);
+/** One page per wallpaper (src/data/wallpapers.json, docs/journal/17). */
+const wallpapers = JSON.parse(readFileSync(join(root, 'src/data/wallpapers.json'), 'utf-8')).pages;
 
 /** Lazy page chunk per route (the page components App.tsx loads with React.lazy). Home and the 404 are in the entry. */
 const ROUTE_PAGE = {
@@ -39,7 +41,10 @@ const ROUTE_PAGE = {
   '/about/karol-billik': 'src/pages/AuthorKarol.tsx',
   '/blog': 'src/pages/Blog.tsx',
   '/random-quran-verse': 'src/pages/RandomAyah.tsx',
+  '/ayah-of-the-day': 'src/pages/AyahOfTheDay.tsx',
+  '/wallpapers': 'src/pages/Wallpapers.tsx',
 };
+const WALLPAPER_PAGE = 'src/pages/WallpaperPage.tsx';
 const POST_PAGE = 'src/pages/BlogPost.tsx';
 /** Every translated page is rendered by one route component; its text files are their own chunks. */
 const LOCAL_PAGE = 'src/pages/Localized.tsx';
@@ -61,6 +66,7 @@ const routes = [
   ...PILLARS,
   ...COMPARISONS,
   ...posts.map((p) => `/blog/${p.slug}`),
+  ...wallpapers.map((w) => `/wallpapers/${w.slug}`),
   // Translated pages that are live (src/data/i18n/routes.json). Held twins are not rendered.
   ...LOCAL_ROUTES.map((r) => r.path),
 ];
@@ -88,7 +94,7 @@ const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath
 function routeChunks(route, template) {
   if (!manifest) return [];
   const local = localRoute(route);
-  const page = local ? LOCAL_PAGE : route.startsWith('/blog/') ? POST_PAGE : ROUTE_PAGE[route];
+  const page = local ? LOCAL_PAGE : route.startsWith('/blog/') ? POST_PAGE : route.startsWith('/wallpapers/') ? WALLPAPER_PAGE : ROUTE_PAGE[route];
   if (!page) return [];
   const entry = manifest[page];
   if (!entry) throw new Error(`${page} is not in the Vite manifest (route ${route})`);

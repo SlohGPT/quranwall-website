@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://quranwall.com/</loc>
     <lastmod>2026-12-16</lastmod>
@@ -43,6 +43,18 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://quranwall.com/tr/rastgele-ayet"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://quranwall.com/id/ayat-al-quran-random"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quranwall.com/random-quran-verse"/>
+  </url>
+  <url>
+    <loc>https://quranwall.com/ayah-of-the-day</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://quranwall.com/about/karol-billik</loc>
@@ -165,6 +177,301 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/ramadan-month-of-the-quran</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ramadan-month-of-the-quran-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Ramadan, the month of the Quran (2:185) iPhone wallpaper</image:title>
+      <image:caption>Ramadan, the month of the Quran (2:185): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ramadan-month-of-the-quran-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Ramadan, the month of the Quran (2:185) iPhone wallpaper</image:title>
+      <image:caption>Ramadan, the month of the Quran (2:185): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/ramadan-fasting-ayah</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ramadan-fasting-ayah-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Ramadan, fasting (2:183) iPhone wallpaper</image:title>
+      <image:caption>Ramadan, fasting (2:183): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ramadan-fasting-ayah-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Ramadan, fasting (2:183) iPhone wallpaper</image:title>
+      <image:caption>Ramadan, fasting (2:183): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ramadan-fasting-ayah-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Ramadan, fasting (2:183) iPhone wallpaper</image:title>
+      <image:caption>Ramadan, fasting (2:183): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-al-qadr</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-qadr-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Al-Qadr (97:1-5) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Qadr (97:1-5): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-qadr-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Al-Qadr (97:1-5) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Qadr (97:1-5): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/ramadan-dua-ayah</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ramadan-dua-ayah-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Ramadan, the ayah of nearness (2:186) iPhone wallpaper</image:title>
+      <image:caption>Ramadan, the ayah of nearness (2:186): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ramadan-dua-ayah-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Ramadan, the ayah of nearness (2:186) iPhone wallpaper</image:title>
+      <image:caption>Ramadan, the ayah of nearness (2:186): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ramadan-dua-ayah-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Ramadan, the ayah of nearness (2:186) iPhone wallpaper</image:title>
+      <image:caption>Ramadan, the ayah of nearness (2:186): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/ayatul-kursi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ayatul-kursi-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Ayatul Kursi (2:255) iPhone wallpaper</image:title>
+      <image:caption>Ayatul Kursi (2:255): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/ayatul-kursi-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Ayatul Kursi (2:255) iPhone wallpaper</image:title>
+      <image:caption>Ayatul Kursi (2:255): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-al-ikhlas</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-ikhlas-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Al-Ikhlas (112) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Ikhlas (112): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-ikhlas-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Al-Ikhlas (112) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Ikhlas (112): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-ikhlas-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Surah Al-Ikhlas (112) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Ikhlas (112): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-al-fatiha</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-fatiha-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Al-Fatihah (1) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Fatihah (1): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-fatiha-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Al-Fatihah (1) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Fatihah (1): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-al-kawthar</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-kawthar-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Al-Kawthar (108) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Kawthar (108): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-kawthar-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Al-Kawthar (108) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Kawthar (108): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-kawthar-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Surah Al-Kawthar (108) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Kawthar (108): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-al-falaq</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-falaq-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Al-Falaq (113) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Falaq (113): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-falaq-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Al-Falaq (113) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Falaq (113): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-falaq-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Surah Al-Falaq (113) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Falaq (113): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-ar-rahman-ayah-13</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-ar-rahman-ayah-13-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Ar-Rahman (55:13) iPhone wallpaper</image:title>
+      <image:caption>Surah Ar-Rahman (55:13): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-ar-rahman-ayah-13-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Ar-Rahman (55:13) iPhone wallpaper</image:title>
+      <image:caption>Surah Ar-Rahman (55:13): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-ar-rahman-ayah-13-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Surah Ar-Rahman (55:13) iPhone wallpaper</image:title>
+      <image:caption>Surah Ar-Rahman (55:13): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/with-hardship-comes-ease</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/with-hardship-comes-ease-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Ash-Sharh (94:5-6) iPhone wallpaper</image:title>
+      <image:caption>Surah Ash-Sharh (94:5-6): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/with-hardship-comes-ease-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Ash-Sharh (94:5-6) iPhone wallpaper</image:title>
+      <image:caption>Surah Ash-Sharh (94:5-6): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/with-hardship-comes-ease-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Surah Ash-Sharh (94:5-6) iPhone wallpaper</image:title>
+      <image:caption>Surah Ash-Sharh (94:5-6): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-ad-duha-ayah-3-5</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-ad-duha-ayah-3-5-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Ad-Duha (93:3-5) iPhone wallpaper</image:title>
+      <image:caption>Surah Ad-Duha (93:3-5): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-ad-duha-ayah-3-5-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Ad-Duha (93:3-5) iPhone wallpaper</image:title>
+      <image:caption>Surah Ad-Duha (93:3-5): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-ad-duha-ayah-3-5-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Surah Ad-Duha (93:3-5) iPhone wallpaper</image:title>
+      <image:caption>Surah Ad-Duha (93:3-5): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-yasin-ayah-58</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-yasin-ayah-58-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Ya-Sin (36:58) iPhone wallpaper</image:title>
+      <image:caption>Surah Ya-Sin (36:58): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-yasin-ayah-58-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Ya-Sin (36:58) iPhone wallpaper</image:title>
+      <image:caption>Surah Ya-Sin (36:58): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-yasin-ayah-58-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Surah Ya-Sin (36:58) iPhone wallpaper</image:title>
+      <image:caption>Surah Ya-Sin (36:58): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-al-kahf-ayah-10</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-kahf-ayah-10-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Al-Kahf (18:10) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Kahf (18:10): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-kahf-ayah-10-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Al-Kahf (18:10) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Kahf (18:10): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-kahf-ayah-10-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Surah Al-Kahf (18:10) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Kahf (18:10): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://quranwall.com/wallpapers/surah-al-mulk-ayah-1-2</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-mulk-ayah-1-2-wallpaper-iphone-night-english.jpg</image:loc>
+      <image:title>Surah Al-Mulk (67:1-2) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Mulk (67:1-2): in English, on a night sky with a crescent moon and a mosque skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-mulk-ayah-1-2-wallpaper-iphone-emerald-arabic.jpg</image:loc>
+      <image:title>Surah Al-Mulk (67:1-2) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Mulk (67:1-2): in Arabic, on a deep green background with a star lattice</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quranwall.com/wallpaper-images/v1/surah-al-mulk-ayah-1-2-wallpaper-iphone-dusk-arabic-english.jpg</image:loc>
+      <image:title>Surah Al-Mulk (67:1-2) iPhone wallpaper</image:title>
+      <image:caption>Surah Al-Mulk (67:1-2): in Arabic with the English underneath, on a warm dusk sky</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://quranwall.com/ar</loc>
