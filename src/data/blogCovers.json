@@ -197,6 +197,22 @@
       "layout": "fan",
       "file": "/blog-thumbnails/ramadan-lock-screen-iphone-cover.jpg",
       "alt": "iPhone lock screen with Quran 2:183 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "quran-verses-about-ramadan",
+      "wallpaper": "emerald",
+      "ayah": {
+        "key": "97:3",
+        "text": "The Night of Decree is better than a thousand months."
+      },
+      "hook": "1 mention of *Ramadan*",
+      "number": "1",
+      "tag": "Ramadan verses",
+      "icon": "ScrollText",
+      "badge": "In Quran 2:185",
+      "layout": "number",
+      "file": "/blog-thumbnails/quran-verses-about-ramadan-cover.jpg",
+      "alt": "iPhone lock screen with Quran 97:3 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }
