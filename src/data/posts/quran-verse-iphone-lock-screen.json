@@ -4,7 +4,7 @@
     "description": "How to put a Quran verse on your iPhone Lock Screen as a wallpaper or a widget, where each one shows, and what QuranWall shows. Lock Screen widgets need iOS 16 or later.",
     "date": "June 19, 2026",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-12-18",
+    "dateModified": "2026-12-19",
     "readTime": "12 min read",
     "image": "/blog-thumbnails/quran-verse-iphone-lock-screen-cover.jpg",
     "keywords": [
@@ -22,7 +22,35 @@
   "sections": [
     {
       "type": "paragraph",
-      "text": "There are two ways to put a Quran verse on your iPhone Lock Screen: set the ayah as your Lock Screen wallpaper, or add a Quran widget to the Lock Screen (iOS 16 or later). QuranWall is an iPhone app that does both (the wallpaper and the Lock Screen widget need iOS 16 or later), with the ayah in Uthmani Arabic or a translation."
+      "text": "QuranWall is an iPhone app that puts a Quran verse with its English translation on your Lock Screen, as a wallpaper or in a widget. It shows the Arabic, a translation or both, from 13 editions in 12 languages, two of them English (Saheeh International and Mustafa Khattab's The Clear Quran)."
+    },
+    {
+      "type": "paragraph",
+      "text": "**Last updated 19 December 2026.** The app facts on this page follow QuranWall 1.4, which went live on 12 December 2026."
+    },
+    {
+      "type": "paragraph",
+      "text": "There are two ways to put a Quran verse on your iPhone Lock Screen: set the ayah as your Lock Screen wallpaper, or add a Quran widget to the Lock Screen (iOS 16 or later). QuranWall does both. The wallpaper and the Lock Screen widget need iOS 16 or later, and the app installs on iOS 15.0 or later."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Which app shows Quran verses with English translation on the Lock Screen?"
+    },
+    {
+      "type": "paragraph",
+      "text": "QuranWall is one: it is our app, and the facts below come from its code and its settings, not from a listing."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Text:** under Settings, Qur'an, Show, choose Arabic, Translation or Both. One translation shows at a time; the English ones are Saheeh International and The Clear Quran.",
+        "**Editions:** 13 editions in 12 languages (Arabic plus 12 translations).",
+        "**Wallpaper:** the app draws a 1290 by 2796 image and Apple's Shortcuts app sets it as your Lock Screen. It changes only after you act in the app (Make It Mine, editing the ayah, or Update Wallpaper); no timer or background task re-draws it.",
+        "**Widget:** Home Screen small and medium; Lock Screen rectangular and inline on iOS 16 or later. With Auto-rotate ayahs on it shows a new ayah every day, every 8 hours or every hour, from a fixed list in your edition.",
+        "**Needs:** iOS 15.0 or later to install; iOS 16 or later for the wallpaper and the Lock Screen widgets.",
+        "**Does not do:** prayer times, tafsir or an Android or iPad version."
+      ]
     },
     {
       "type": "paragraph",
@@ -190,7 +218,7 @@
     },
     {
       "type": "paragraph",
-      "text": "QuranWall is an iPhone app, listed on the App Store as \"Quran Widget: QuranWall\", that puts an ayah of the Quran on your Lock Screen wallpaper and in a Home Screen or Lock Screen widget. The facts below follow its App Store listing as read on 17 November 2026."
+      "text": "QuranWall is an iPhone app, listed on the App Store as \"Quran Widget: QuranWall\", that puts an ayah of the Quran on your Lock Screen wallpaper and in a Home Screen or Lock Screen widget. The facts below follow QuranWall 1.4, which went live on 12 December 2026."
     },
     {
       "type": "list",
