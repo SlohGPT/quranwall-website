@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-18)
-Gate 32 merged p57 (`d42a25f`): one link each to `/blog/islamic-widgets-iphone` from the lock-screen roundup and the lock-screen how-to, one weaker link unlinked in each to respect the cap. All v4 gates, religious accuracy and product-fact checks passed. Before it, Karol's `AGENTS.md` and `.agents/skills/` were committed (`ddc5888`) at his request, which had held the run at the clean-tree guard. Pipeline clear, no unmerged `claude/*` branch. Open: the how-to is one link over the cap; the app's "mww" typo in 2:255. Next refresh: 2026-12-21.
+## Status (2026-12-19)
+Gate 33 merged p48, the new verse page `/blog/quran-verses-about-ramadan` (`891c402`), after one gate-fix round: an unsupported "UAE astronomers" attribution for the Ramadan 2027 date was changed to the "astronomical calculations" Gulf News reports (`31c90c9`). All v4 gates, religious accuracy (2:183-187, 97:1-5, Bukhari 6) and product-fact checks passed. IndexNow `--all` accepted. No unmerged branches remain.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -42,3 +42,4 @@ Gate 32 merged p57 (`d42a25f`): one link each to `/blog/islamic-widgets-iphone` 
 - [30 - Merge gate, 2026-12-16](30-merge-gate-2026-12-16.md): p17 Ramadan passages on home and three money posts merged (`295193d`), all gates passed, 2:152, 13:28 and 51:55 unchanged and verified, IndexNow `--all` accepted
 - [31 - Merge gate, 2026-12-17](31-merge-gate-2026-12-17.md): p55 Ayatul Kursi in Roman English depth pass merged (`74bc69c`), all gates passed, 2:255 and 54:17 unchanged and verified, romanized examples checked, IndexNow accepted
 - [32 - Merge gate, 2026-12-18](32-merge-gate-2026-12-18.md): p57 links to the Islamic widgets guide merged (`d42a25f`), all gates passed, 2:152 and 51:55 unchanged and verified, IndexNow accepted; Codex files committed first (`ddc5888`)
+- [33 - Merge gate, 2026-12-19](33-merge-gate-2026-12-19.md): p48 new post `/blog/quran-verses-about-ramadan` merged after one gate-fix round (`891c402`), all gates passed, 2:183-187, 97:1-5 and Bukhari 6 verified, IndexNow `--all` accepted
