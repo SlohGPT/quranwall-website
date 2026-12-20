@@ -213,6 +213,21 @@
       "layout": "number",
       "file": "/blog-thumbnails/quran-verses-about-ramadan-cover.jpg",
       "alt": "iPhone lock screen with Quran 97:3 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "last-2-ayat-of-surah-baqarah",
+      "wallpaper": "dusk",
+      "ayah": {
+        "key": "2:286",
+        "text": "Our Lord, do not impose blame upon us if we have forgotten or erred."
+      },
+      "hook": "Two ayat for the *night*",
+      "tag": "Al-Baqarah 2:285-286",
+      "icon": "Moon",
+      "badge": "Hadith numbers checked",
+      "layout": "left",
+      "file": "/blog-thumbnails/last-2-ayat-of-surah-baqarah-cover.jpg",
+      "alt": "iPhone lock screen with Quran 2:286 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }
