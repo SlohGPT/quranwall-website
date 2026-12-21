@@ -1,0 +1,45 @@
+{
+  "query": "finish quran in ramadan schedule",
+  "page_types": [
+    "guide",
+    "list",
+    "video",
+    "other"
+  ],
+  "must_answer": [
+    "How many pages or juz to read each day to finish the Quran in Ramadan",
+    "How to fit the daily portion into the day"
+  ],
+  "sub_questions": [
+    "How much to read each day to finish the Quran in a 30-day or a 29-day Ramadan?",
+    "Where does each juz start?",
+    "How many ayahs are in each juz?",
+    "How do you split one juz around the five daily prayers?",
+    "How can the iPhone Lock Screen keep today's juz in view?"
+  ],
+  "gap": "None of the ranking schedules lists where each of the 30 juz starts, with its first ayah, Madani page and ayah count, and none shows why counting ayahs misleads (juz 6 holds 110 ayahs, juz 30 holds 564). This page gives that list, read from quran.com's verse data and checked against Tanzil's Quran metadata, with the 29-day pace worked out.",
+  "app_fact": "In QuranWall you find an ayah by typing its numbers (for example 2:142) in the Search tab of Choose Your Ayah, choose the Arabic, the translation or both under Settings > Qur'an > Show, and tap Make It Mine; the Shortcuts app sets the wallpaper, which changes only when you pick another ayah. With Auto-rotate ayahs on, the widget follows the app's own list, not a reading plan. The app installs on iOS 15.0 or later; the wallpaper needs iOS 16.",
+  "written": "2026-12-21",
+  "sources": [
+    {
+      "url": "https://gtaf.org/blog/how-to-finish-quran-in-ramadan",
+      "title": "How to finish Quran in Ramadan (GTAF)"
+    },
+    {
+      "url": "https://islamicfinder.org/news/how-to-complete-the-recitation-of-the-holy-quran-in-ramadan",
+      "title": "How to complete the recitation of the Holy Quran in Ramadan (IslamicFinder)"
+    },
+    {
+      "url": "https://www.amaliah.com/post/61993/how-to-finish-the-quran-in-30-days",
+      "title": "Tips for completing the Quran in Ramadan (Amaliah)"
+    },
+    {
+      "url": "https://yaqeeninstitute.org/watch/series/taraweeh-reflections/how-much-quran-should-i-read-in-ramadan",
+      "title": "How much Quran should I read in Ramadan? (Yaqeen Institute)"
+    },
+    {
+      "url": "https://tanzil.net/docs/quran_metadata",
+      "title": "Quran metadata (Tanzil)"
+    }
+  ]
+}

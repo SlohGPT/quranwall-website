@@ -228,6 +228,26 @@
       "layout": "left",
       "file": "/blog-thumbnails/last-2-ayat-of-surah-baqarah-cover.jpg",
       "alt": "iPhone lock screen with Quran 2:286 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "finish-quran-in-ramadan",
+      "wallpaper": "night",
+      "ayah": {
+        "key": "73:20",
+        "text": "So recite what is easy [for you] of the Qur'an."
+      },
+      "hook": "One *juz* a day",
+      "tag": "Ramadan khatm",
+      "icon": "CalendarDays",
+      "badge": "All 30 juz starts",
+      "layout": "right",
+      "float": {
+        "icon": "CalendarDays",
+        "title": "Day 2 of 30",
+        "text": "Juz 2 starts at 2:142"
+      },
+      "file": "/blog-thumbnails/finish-quran-in-ramadan-cover.jpg",
+      "alt": "iPhone lock screen with Quran 73:20 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }

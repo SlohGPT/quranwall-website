@@ -85,7 +85,7 @@
   {"keyword": "ramadan lock screen wallpaper iphone", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ramadan-lock-screen-iphone"},
   {"keyword": "short quran verses", "cluster": "daily-quran-lock-screen"},
   {"keyword": "islamic widgets iphone", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "islamic-widgets-iphone"},
-  {"keyword": "finish quran in ramadan schedule", "cluster": "quran-study-tools-ios"},
+  {"keyword": "finish quran in ramadan schedule", "cluster": "quran-study-tools-ios", "blocked": true, "used_by": "finish-quran-in-ramadan"},
   {"keyword": "dua wallpaper", "cluster": "dua-and-dhikr-iphone"},
   {"keyword": "laylatul qadr wallpaper", "cluster": "daily-quran-lock-screen"},
   {"keyword": "arabic quran wallpaper", "cluster": "daily-quran-lock-screen"},
