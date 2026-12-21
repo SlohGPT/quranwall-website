@@ -104,5 +104,6 @@
   {"keyword": "surah 4 qul", "cluster": "daily-quran-lock-screen"},
   {"keyword": "surah duha english", "cluster": "daily-quran-lock-screen"},
   {"keyword": "ayatul kursi in roman english", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "answered on the live verse page (queue p55): Search Console already shows that page for it. No second URL."},
-  {"keyword": "best quran app for iphone", "cluster": "muslim-app-comparisons", "blocked": true, "used_by": "best-muslim-app-for-iphone-2026", "reason": "a section in the best Muslim app roundup (queue p58); Search Console already shows that page for it. No second URL."}
+  {"keyword": "best quran app for iphone", "cluster": "muslim-app-comparisons", "blocked": true, "used_by": "best-muslim-app-for-iphone-2026", "reason": "a section in the best Muslim app roundup (queue p58); Search Console already shows that page for it. No second URL."},
+  {"keyword": "ayatul kursi surah", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "answered on the live verse page; Search Console already shows that page for it near the first results (snippet fix p68, 2026-12-21). No second URL."}
 ]

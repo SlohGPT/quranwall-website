@@ -1,7 +1,7 @@
 {
   "engine_version": "1.0.0",
   "site": "quranwall.com",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "clusters": [
     {
       "id": "quran-lock-screen-app",
@@ -254,12 +254,16 @@
         "ayatul kursi translation",
         "ayat kursi transliteration",
         "ayat kursi translation in english",
-        "what surah is ayatul kursi in"
+        "what surah is ayatul kursi in",
+        "ayatul kursi surah",
+        "surah ayatul kursi",
+        "ayatul kursi in which surah",
+        "ayatul kursi verse number"
       ],
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/ayatul-kursi",
-      "decision": "depth-pass",
+      "decision": "ctr-fix",
       "evidence": [
         {
           "type": "ads",
@@ -271,11 +275,16 @@
           "type": "gsc",
           "fetched": "2026-12-11",
           "note": "The whole family reaches the verse page; the Roman English phrasing is the closest to the first results"
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-18",
+          "note": "The surah phrasings reach the first results on the verse page with no clicks, mostly in AI Overviews; the rest of the family moved up"
         }
       ],
       "volume_band": "10k+",
-      "queue_id": "p55",
-      "notes": "Live as /blog/ayatul-kursi (docs/journal/12). The ayat block shows the app text from src/data/appAyahs.json. The wallpaper phrasings stay in ayatul-kursi-wallpaper. The four draft Ayatul Kursi groups of 2026-12-14 all belong to this page."
+      "queue_id": "p68",
+      "notes": "Live as /blog/ayatul-kursi (docs/journal/12). The ayat block shows the app text from src/data/appAyahs.json. The wallpaper phrasings stay in ayatul-kursi-wallpaper. 2026-12-21: the snippet never names Surah Al-Baqarah, so p68 rewrites title, description and first passage."
     },
     {
       "id": "daily-quran-verse-app",
@@ -796,10 +805,15 @@
           "type": "gsc",
           "fetched": "2026-12-11",
           "note": "The guide and the lock screen roundup both show for the head phrasing; the guide owns it (an internal-links item adds the links)"
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-18",
+          "note": "Top ten with no clicks yet; the title and description read keyword-led"
         }
       ],
-      "queue_id": "p34",
-      "notes": "SERP 2026-12-06: App Store widget apps, no editorial guide; one shared top-10 URL with the islamic lock screen roundup results. A map of widget jobs and sizes, not a ranked list; the roundup names the apps.",
+      "queue_id": "p70",
+      "notes": "SERP 2026-12-06: App Store widget apps, no editorial guide; one shared top-10 URL with the islamic lock screen roundup results. A map of widget jobs and sizes, not a ranked list; the roundup names the apps. 2026-12-21: p70 snippet rewrite, dated after p57 and p61.",
       "volume_band": "10-100"
     },
     {
@@ -1310,6 +1324,234 @@
       ],
       "volume_band": "1k-10k",
       "notes": "Held 2026-12-07 (docs/journal/12). Look again only if the weekly refresh finds a query for one ayah of it. Sound mention that is not a benefit claim: Jami` at-Tirmidhi 3297."
+    },
+    {
+      "id": "ar-random-ayah",
+      "name": "Random ayah in Arabic",
+      "head_keyword": "آية عشوائية من القرآن",
+      "members": [
+        "آية عشوائية من القرآن",
+        "اعطني اية عشوائية من القران",
+        "سورة عشوائية من القرآن",
+        "ايه عشوائيه",
+        "اية عشوائية",
+        "آية عشوائية",
+        "اختر لي آية من القرآن",
+        "اية قرانية عشوائية",
+        "ايات عشوائية"
+      ],
+      "intent": "informational",
+      "content_type": "tool-page",
+      "target_url": "/ar/ayah-ashwaiya",
+      "decision": "ctr-fix",
+      "evidence": [
+        {
+          "type": "gsc",
+          "fetched": "2026-12-18",
+          "note": "Many phrasings in the lower half of the first results page, the second most shown page on the site, with a click-through below its place"
+        }
+      ],
+      "queue_id": "p69",
+      "notes": "Language layer page (journal 15): fixes only. The tool gives one ayah with its surah, never a whole random surah; the snippet must not promise one."
+    },
+    {
+      "id": "tr-ayet-wallpaper-app",
+      "name": "Ayah wallpaper app in Turkish",
+      "head_keyword": "duvar kağıdı ayet uygulaması",
+      "members": [
+        "duvar kağıdı ayet uygulaması",
+        "iphone ayet duvar kağıdı",
+        "ayetli duvar kağıdı",
+        "duvar kağıdı ayet",
+        "kilit ekranı ayet",
+        "kilit ekranına ayet"
+      ],
+      "intent": "app-install",
+      "content_type": "blog",
+      "target_url": "/tr/ayetli-duvar-kagitlari",
+      "decision": "ctr-fix",
+      "evidence": [
+        {
+          "type": "gsc",
+          "fetched": "2026-12-18",
+          "note": "The wallpaper guide and the Turkish home page share the app phrasing; the guide shows on the first results page with no clicks"
+        }
+      ],
+      "queue_id": "p71",
+      "notes": "Language layer page (journal 15): fixes only. The guide owns the wallpaper phrasing and links to /tr for the app; /tr keeps it too."
+    },
+    {
+      "id": "tr-ayetel-kursi",
+      "name": "Ayetel Kürsi in Turkish",
+      "head_keyword": "ayetel kürsi",
+      "members": [
+        "ayetel kürsi",
+        "ayetel kursi",
+        "ayet el kürsi",
+        "ayetel kürsi okunuşu",
+        "ayetel kürsi türkçe okunuşu",
+        "ayetel kürsi in english",
+        "allahü la ilahe illa"
+      ],
+      "intent": "informational",
+      "content_type": "blog",
+      "target_url": "/tr/ayetel-kursi",
+      "decision": "monitor",
+      "evidence": [
+        {
+          "type": "gsc",
+          "fetched": "2026-12-18",
+          "note": "The Turkish verse page shows for the whole family but deep, several pages down"
+        }
+      ],
+      "notes": "Language layer is frozen (fixes only, hub 2026-12-07), and the deep positions point at the page as a whole rather than a snippet; read again before any change. The reading (okunuşu) phrasings want a Turkish romanized line, which the app data may not have."
+    },
+    {
+      "id": "wallpaper-batch-1",
+      "name": "Wallpaper library, batch 1",
+      "head_keyword": "surah an nas",
+      "members": [
+        "surah an nas",
+        "last ayah of surah baqarah",
+        "last 2 ayat of baqarah wallpaper",
+        "quran verse about peace wallpaper",
+        "quran verse about hope wallpaper",
+        "surah asr"
+      ],
+      "intent": "app-install",
+      "content_type": "tool-page",
+      "target_url": "/wallpapers",
+      "decision": "new-tool",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-19",
+          "note": "Planned in the wallpaper library session (docs/journal/17); one page per ayah or surah under /wallpapers"
+        }
+      ],
+      "queue_id": "p62",
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+    },
+    {
+      "id": "wallpaper-batch-2",
+      "name": "Wallpaper library, batch 2",
+      "head_keyword": "quran verse about patience wallpaper",
+      "members": [
+        "quran verse about patience wallpaper",
+        "quran verse about strength wallpaper",
+        "quran verse about trust in allah wallpaper",
+        "rabbana atina dua wallpaper"
+      ],
+      "intent": "app-install",
+      "content_type": "tool-page",
+      "target_url": "/wallpapers",
+      "decision": "new-tool",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-19",
+          "note": "Planned in the wallpaper library session (docs/journal/17); one page per ayah or surah under /wallpapers"
+        }
+      ],
+      "queue_id": "p63",
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+    },
+    {
+      "id": "wallpaper-batch-3",
+      "name": "Wallpaper library, batch 3",
+      "head_keyword": "surah kafirun",
+      "members": [
+        "surah kafirun",
+        "surah nasr",
+        "surah quraysh",
+        "surah fil",
+        "surah takathur"
+      ],
+      "intent": "app-install",
+      "content_type": "tool-page",
+      "target_url": "/wallpapers",
+      "decision": "new-tool",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-19",
+          "note": "Planned in the wallpaper library session (docs/journal/17); one page per ayah or surah under /wallpapers"
+        }
+      ],
+      "queue_id": "p64",
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+    },
+    {
+      "id": "wallpaper-batch-4",
+      "name": "Wallpaper library, batch 4",
+      "head_keyword": "dua of yunus wallpaper",
+      "members": [
+        "dua of yunus wallpaper",
+        "dua of musa wallpaper",
+        "quran dua wallpaper",
+        "dua of ibrahim wallpaper"
+      ],
+      "intent": "app-install",
+      "content_type": "tool-page",
+      "target_url": "/wallpapers",
+      "decision": "new-tool",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-19",
+          "note": "Planned in the wallpaper library session (docs/journal/17); one page per ayah or surah under /wallpapers"
+        }
+      ],
+      "queue_id": "p65",
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+    },
+    {
+      "id": "wallpaper-batch-5",
+      "name": "Wallpaper library, batch 5",
+      "head_keyword": "last three ayahs of surah hashr wallpaper",
+      "members": [
+        "last three ayahs of surah hashr wallpaper",
+        "ayat an nur",
+        "light verse wallpaper",
+        "quran verse about remembrance wallpaper",
+        "hasbunallah wallpaper",
+        "hasbiyallah wallpaper"
+      ],
+      "intent": "app-install",
+      "content_type": "tool-page",
+      "target_url": "/wallpapers",
+      "decision": "new-tool",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-19",
+          "note": "Planned in the wallpaper library session (docs/journal/17); one page per ayah or surah under /wallpapers"
+        }
+      ],
+      "queue_id": "p66",
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+    },
+    {
+      "id": "wallpaper-batch-6",
+      "name": "Wallpaper library, batch 6",
+      "head_keyword": "surah zalzalah",
+      "members": [
+        "surah zalzalah",
+        "quran verse wallpaper"
+      ],
+      "intent": "app-install",
+      "content_type": "tool-page",
+      "target_url": "/wallpapers",
+      "decision": "new-tool",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-19",
+          "note": "Planned in the wallpaper library session (docs/journal/17); one page per ayah or surah under /wallpapers"
+        }
+      ],
+      "queue_id": "p67",
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
     }
   ]
 }

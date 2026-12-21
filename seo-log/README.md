@@ -7,7 +7,7 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
 ## Status (2026-12-21)
-Gate 35 merged p35, the seasonal data page `/blog/finish-quran-in-ramadan` (`ce71b45`), on the first pass into an unmoved main. All v4 gates, religious accuracy (73:20; all 30 juz starts, pages and counts checked against quran.com) and product-fact checks passed. IndexNow `--all` accepted. No unmerged branches remain.
+Weekly refresh 36: visibility up again and held through the December core update (complete 18 December). The Ayatul Kursi page is the most shown page but earns almost no clicks, so p68 (snippet fix) leads the queue, followed by p58, p56 and two language snippet fixes (p69, p71); nine items are eligible. Gate 35 merged p35 earlier today. No unmerged branches remain.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -45,3 +45,4 @@ Gate 35 merged p35, the seasonal data page `/blog/finish-quran-in-ramadan` (`ce7
 - [33 - Merge gate, 2026-12-19](33-merge-gate-2026-12-19.md): p48 new post `/blog/quran-verses-about-ramadan` merged after one gate-fix round (`891c402`), all gates passed, 2:183-187, 97:1-5 and Bukhari 6 verified, IndexNow `--all` accepted
 - [34 - Merge gate, 2026-12-20](34-merge-gate-2026-12-20.md): p45 new post `/blog/last-2-ayat-of-surah-baqarah` merged on the first pass (`1bf43fe`), all gates passed, 2:285-286 and five hadith verified on sunnah.com, IndexNow `--all` accepted
 - [35 - Merge gate, 2026-12-21](35-merge-gate-2026-12-21.md): p35 new post `/blog/finish-quran-in-ramadan` merged (`ce71b45`), all gates passed, 73:20 verified, 30/30 juz starts checked on quran.com, IndexNow `--all` accepted
+- [36 - Weekly SEO refresh, 2026-12-21](36-weekly-seo-refresh-2026-12-21.md): lift held through the December core update, Ayatul Kursi page most shown but unclicked, p68-p71 ctr-fixes queued, p1-p12 to done[], nine eligible
