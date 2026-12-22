@@ -96,7 +96,7 @@
   {"keyword": "ayat al kursi in english", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "verse page /blog/ayatul-kursi (queue p44, docs/journal/12, 2026-12-07): the whole ayah in Arabic, the romanized line and English from the app data. Keyword Planner 2026-12-07, bands only."},
   {"keyword": "ayatul kursi meaning", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "ayatul-kursi", "reason": "verse page /blog/ayatul-kursi (queue p44, docs/journal/12, 2026-12-07): the whole ayah in Arabic, the romanized line and English from the app data. Keyword Planner 2026-12-07, bands only."},
   {"keyword": "last 2 ayat of surah baqarah", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "last-2-ayat-of-surah-baqarah"},
-  {"keyword": "first 10 ayat of surah kahf", "cluster": "daily-quran-lock-screen"},
+  {"keyword": "first 10 ayat of surah kahf", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "first-10-ayat-of-surah-kahf"},
   {"keyword": "surah mulk english", "cluster": "daily-quran-lock-screen"},
   {"keyword": "quran verses about ramadan", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "quran-verses-about-ramadan", "reason": "verse page /blog/quran-verses-about-ramadan (queue p48, 2026-12-19): 2:183-187 and 97:1-5 from the app data; the word Ramadan counted once (2:185) in the Tanzil text. Keyword Planner 2026-12-07, bands only."},
   {"keyword": "surah fatiha in english", "cluster": "daily-quran-lock-screen"},
