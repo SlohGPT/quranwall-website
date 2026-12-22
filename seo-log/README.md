@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-21)
-Weekly refresh 36: visibility up again and held through the December core update (complete 18 December). The Ayatul Kursi page is the most shown page but earns almost no clicks, so p68 (snippet fix) leads the queue, followed by p58, p56 and two language snippet fixes (p69, p71); nine items are eligible. Gate 35 merged p35 earlier today. No unmerged branches remain.
+## Status (2026-12-22)
+Gate 37 merged p46, the new post on the first and last ten ayat of Surah Al-Kahf; it is live. The latest refresh (36) found visibility up and held through the December core update. The Ayatul Kursi page is the most shown page but earns almost no clicks, so p68 (snippet fix) leads the queue, followed by p58, p56 and two language snippet fixes (p69, p71). No unmerged branches remain.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -46,3 +46,4 @@ Weekly refresh 36: visibility up again and held through the December core update
 - [34 - Merge gate, 2026-12-20](34-merge-gate-2026-12-20.md): p45 new post `/blog/last-2-ayat-of-surah-baqarah` merged on the first pass (`1bf43fe`), all gates passed, 2:285-286 and five hadith verified on sunnah.com, IndexNow `--all` accepted
 - [35 - Merge gate, 2026-12-21](35-merge-gate-2026-12-21.md): p35 new post `/blog/finish-quran-in-ramadan` merged (`ce71b45`), all gates passed, 73:20 verified, 30/30 juz starts checked on quran.com, IndexNow `--all` accepted
 - [36 - Weekly SEO refresh, 2026-12-21](36-weekly-seo-refresh-2026-12-21.md): lift held through the December core update, Ayatul Kursi page most shown but unclicked, p68-p71 ctr-fixes queued, p1-p12 to done[], nine eligible
+- [37 - Merge gate, 2026-12-22](37-merge-gate-2026-12-22.md): p46 new post `/blog/first-10-ayat-of-surah-kahf` merged (`571db71`), all gates passed, 18:1-10, 18:101-110 and six hadith verified, IndexNow `--all` accepted
