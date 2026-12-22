@@ -248,6 +248,21 @@
       },
       "file": "/blog-thumbnails/finish-quran-in-ramadan-cover.jpg",
       "alt": "iPhone lock screen with Quran 73:20 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "first-10-ayat-of-surah-kahf",
+      "wallpaper": "emerald",
+      "ayah": {
+        "key": "18:10",
+        "text": "Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance."
+      },
+      "hook": "Ten ayat by *heart*",
+      "tag": "Surah Al-Kahf",
+      "icon": "BookOpen",
+      "badge": "First and last ten",
+      "layout": "closeup",
+      "file": "/blog-thumbnails/first-10-ayat-of-surah-kahf-cover.jpg",
+      "alt": "iPhone lock screen with Quran 18:10 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }
