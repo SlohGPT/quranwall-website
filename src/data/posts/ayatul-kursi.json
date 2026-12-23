@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Ayatul Kursi in English, Arabic and Transliteration (2:255)",
-    "description": "Ayatul Kursi in English, Arabic and Roman English: Quran 2:255 in full, how to read the transliteration, what it means and how to keep it on your iPhone.",
+    "title": "Ayatul Kursi (Surah Al-Baqarah 2:255) in English and Arabic",
+    "description": "Ayatul Kursi is ayah 255 of Surah Al-Baqarah. Read Quran 2:255 in full in English, Arabic and Roman English (transliteration), with what it means.",
     "date": "December 07, 2026",
     "datePublished": "2026-12-07",
-    "dateModified": "2026-12-22",
+    "dateModified": "2026-12-23",
     "readTime": "7 min read",
     "image": "/blog-thumbnails/ayatul-kursi-cover.jpg",
     "keywords": [
@@ -16,6 +16,7 @@
       "ayatul kursi in arabic",
       "ayatul kursi meaning",
       "ayatul kursi in roman english",
+      "ayatul kursi surah",
       "quranwall"
     ],
     "cluster": "daily-quran-lock-screen"
@@ -25,7 +26,7 @@
       "type": "callout",
       "icon": "zap",
       "title": "Quick Answer",
-      "content": "**Ayatul Kursi in English** begins: \"Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence.\" It is one ayah, Quran 2:255, in Surah Al-Baqarah. The full Arabic, a romanized line (Roman English) and the English follow. The English is Saheeh International, word for word as the QuranWall app shows it."
+      "content": "**Ayatul Kursi is one ayah of Surah Al-Baqarah**, the second surah of the Quran: ayah 255 (2:255), also called the Throne Verse. It is not a surah of its own. In English (Saheeh International) it begins: \"Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence.\" The full Arabic, Roman English and English follow."
     },
     {
       "type": "paragraph",
@@ -38,7 +39,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The whole ayah is below. The Arabic is the Uthmani text. Under it is the transliteration: a romanized line, the Arabic sounds written in English letters (some call it Roman English), for reading aloud. The English is Saheeh International."
+      "text": "The whole ayah is below. The Arabic is the Uthmani text. Under it is the transliteration: a romanized line, the Arabic sounds written in English letters (some call it Roman English), for reading aloud. The English is Saheeh International, word for word as the QuranWall app shows it."
     },
     {
       "type": "ayat",
@@ -218,6 +219,15 @@
       "type": "heading",
       "level": 2,
       "text": "Questions about Ayatul Kursi in English"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Is Ayatul Kursi a surah or a verse?"
+    },
+    {
+      "type": "paragraph",
+      "text": "It is a verse. People often search for \"Surah Ayatul Kursi\", but there is no surah with that name. To find it in a printed Quran, open Surah Al-Baqarah, the surah right after Al-Fatihah, and go to ayah 255. In an app or on a website, the reference 2:255 (surah 2, ayah 255) takes you to it."
     },
     {
       "type": "heading",
