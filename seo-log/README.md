@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-22)
-Gate 37 merged p46, the new post on the first and last ten ayat of Surah Al-Kahf; it is live. The latest refresh (36) found visibility up and held through the December core update. The Ayatul Kursi page is the most shown page but earns almost no clicks, so p68 (snippet fix) leads the queue, followed by p58, p56 and two language snippet fixes (p69, p71). No unmerged branches remain.
+## Status (2026-12-23)
+Gate 38 merged p68 after one gate-fix round: the Ayatul Kursi page now says in its title, description and Quick Answer that the ayah is 2:255 in Surah Al-Baqarah; it is live. The latest refresh (36) found visibility up and held through the December core update, with that page the most shown but almost unclicked, so the next refresh checks the new snippet. Next in the queue: p58, p56 and two language snippet fixes (p69, p71). No unmerged branches remain.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -47,3 +47,4 @@ Gate 37 merged p46, the new post on the first and last ten ayat of Surah Al-Kahf
 - [35 - Merge gate, 2026-12-21](35-merge-gate-2026-12-21.md): p35 new post `/blog/finish-quran-in-ramadan` merged (`ce71b45`), all gates passed, 73:20 verified, 30/30 juz starts checked on quran.com, IndexNow `--all` accepted
 - [36 - Weekly SEO refresh, 2026-12-21](36-weekly-seo-refresh-2026-12-21.md): lift held through the December core update, Ayatul Kursi page most shown but unclicked, p68-p71 ctr-fixes queued, p1-p12 to done[], nine eligible
 - [37 - Merge gate, 2026-12-22](37-merge-gate-2026-12-22.md): p46 new post `/blog/first-10-ayat-of-surah-kahf` merged (`571db71`), all gates passed, 18:1-10, 18:101-110 and six hadith verified, IndexNow `--all` accepted
+- [38 - Merge gate, 2026-12-23](38-merge-gate-2026-12-23.md): p68 Ayatul Kursi snippet and Quick Answer name Surah Al-Baqarah, merged after one gate-fix round (`21edc7e`; translation name restored), all gates passed, 2:255 verified, IndexNow accepted
