@@ -263,6 +263,21 @@
       "layout": "closeup",
       "file": "/blog-thumbnails/first-10-ayat-of-surah-kahf-cover.jpg",
       "alt": "iPhone lock screen with Quran 18:10 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "short-quran-verses",
+      "wallpaper": "dusk",
+      "ayah": {
+        "key": "94:6",
+        "text": "Indeed, with hardship [will be] ease."
+      },
+      "hook": "Short ayahs, by *length*",
+      "tag": "Short Quran verses",
+      "icon": "Ruler",
+      "badge": "6,236 ayahs counted",
+      "layout": "fan",
+      "file": "/blog-thumbnails/short-quran-verses-cover.jpg",
+      "alt": "iPhone lock screen with Quran 94:6 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }

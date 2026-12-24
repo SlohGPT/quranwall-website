@@ -1,0 +1,35 @@
+{
+  "query": "short quran verses",
+  "page_types": [
+    "guide",
+    "list",
+    "other"
+  ],
+  "must_answer": [
+    "Which Quran verses are short enough to remember or quote?",
+    "What do they say in English?"
+  ],
+  "sub_questions": [
+    "What are the shortest verses in the Quran?",
+    "How short is a short ayah?",
+    "Which short Quran verses have an English translation to copy?",
+    "Which short verses suit an iPhone Lock Screen?"
+  ],
+  "gap": "The ranking pages list short surahs by their number of ayahs, or quotes by theme; none sorts single ayahs by length. This page counts all 6,236 ayahs of the Tanzil Uthmani text (772 are under 20 characters, 28 are one written word), names the two surahs whose every ayah is that short, and measures QuranWall's own 365-ayah widget list.",
+  "app_fact": "With Auto-rotate ayahs on, the QuranWall widget follows a fixed daily list of 365 ayahs; in the Tanzil Arabic they run from 10 (112:2) to 108 (39:53) characters. Settings > Qur'an > Show offers the Arabic, the translation or both; the wallpaper changes only when you pick an ayah and tap Make It Mine.",
+  "written": "2026-12-24",
+  "sources": [
+    {
+      "url": "https://www.islamweb.net/en/fatwa/116616",
+      "title": "The shortest verse in the Quran (Islamweb)"
+    },
+    {
+      "url": "https://riwaqalquran.com/blog/quran-verses-to-memorize/",
+      "title": "Quran Verses to Memorize (Riwaq Al Quran)"
+    },
+    {
+      "url": "https://www.muslim-expert.app/en/blog/10-shortest-surahs-beginners",
+      "title": "10 Shortest Surahs of the Quran for Beginners (Muslim Expert)"
+    }
+  ]
+}
