@@ -101,7 +101,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Only two surahs keep every ayah under 20 characters: Al-Kawthar (108), with three ayahs, and Ash-Sharh (94), with eight. Here is Ash-Sharh in full, in Arabic, a romanized line and English. The English is the QuranWall app's Saheeh International text, whose punctuation differs slightly from quran.com's."
+      "text": "Only two surahs keep every ayah under 20 characters: Al-Kawthar (108), with three ayahs, and Ash-Sharh (94), with eight. Here is Ash-Sharh in full, in Arabic, a romanized line and English. The English is the QuranWall app's Saheeh International text, which differs from quran.com's in punctuation and leaves out its bracketed note \"[i.e., relief]\" in 94:5."
     },
     {
       "type": "ayat",
@@ -186,7 +186,7 @@
     {
       "type": "list",
       "items": [
-        "**Arabic only:** every ayah on the list above is two to five words.",
+        "**Arabic only:** every ayah on the list above is two to four words.",
         "**Translation only:** 112:2, 89:30 and 20:26 stay under 30 characters in English as well.",
         "**Both:** the translation sits under the Arabic on the wallpaper and the medium widget. The small widget and the Lock Screen widgets show the translation only."
       ]
