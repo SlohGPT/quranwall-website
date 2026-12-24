@@ -1,5 +1,25 @@
 [
   {
+    "slug": "short-quran-verses",
+    "title": "Short Quran Verses in Arabic and English, Sorted by Length",
+    "description": "Short Quran verses sorted by length: the shortest ayahs in the Quran by our count, eleven short ones with their English, and a surah made only of short ayahs.",
+    "thumbnail": "/blog-thumbnails/short-quran-verses-cover.jpg",
+    "date": "December 24, 2026",
+    "datePublished": "2026-12-24",
+    "cluster": "daily-quran-lock-screen",
+    "keywords": [
+      "short quran verses",
+      "short quran verses in arabic",
+      "short quran verses with english translation",
+      "shortest verse in the quran",
+      "short ayah",
+      "short ayat",
+      "quranwall"
+    ],
+    "readTime": "5 min read",
+    "isPublished": true
+  },
+  {
     "slug": "first-10-ayat-of-surah-kahf",
     "title": "First 10 Ayat of Surah Kahf (and the Last 10) in Arabic and English",
     "description": "The first 10 ayat of Surah Kahf (18:1-10) and the last 10 (18:101-110) in Arabic, English and transliteration, and what the Dajjal hadith says about each.",
@@ -60,7 +80,7 @@
     ],
     "readTime": "6 min read",
     "isPublished": true,
-    "dateModified": "2026-12-22"
+    "dateModified": "2026-12-24"
   },
   {
     "slug": "quran-verses-about-ramadan",
@@ -82,7 +102,7 @@
     ],
     "readTime": "5 min read",
     "isPublished": true,
-    "dateModified": "2026-12-21"
+    "dateModified": "2026-12-24"
   },
   {
     "slug": "ramadan-lock-screen-iphone",

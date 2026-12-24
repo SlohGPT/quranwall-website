@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "title": "Short Quran Verses in Arabic and English, Sorted by Length",
+    "description": "Short Quran verses sorted by length: the shortest ayahs in the Quran by our count, eleven short ones with their English, and a surah made only of short ayahs.",
+    "date": "December 24, 2026",
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "readTime": "5 min read",
+    "image": "/blog-thumbnails/short-quran-verses-cover.jpg",
+    "keywords": [
+      "short quran verses",
+      "short quran verses in arabic",
+      "short quran verses with english translation",
+      "shortest verse in the quran",
+      "short ayah",
+      "short ayat",
+      "quranwall"
+    ],
+    "cluster": "daily-quran-lock-screen"
+  },
+  "sections": [
+    {
+      "type": "callout",
+      "icon": "zap",
+      "title": "Quick Answer",
+      "content": "The shortest ayahs in the Quran are two letters long, such as 20:1 and 36:1. Among short Quran verses that are full phrases, 112:2 is \"Allāh, the Eternal Refuge\" (Sahih International). Eleven are listed below by length. QuranWall can put any of them on your iPhone Lock Screen, in Arabic, a translation or both."
+    },
+    {
+      "type": "paragraph",
+      "text": "Lists of **short Quran verses** usually mean short surahs, or favourite quotes in no clear order. This page sorts by one thing only: length. We counted every ayah in the Uthmani Arabic text this site carries from the Tanzil project, all 6,236 of them."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What are the shortest verses in the Quran?"
+    },
+    {
+      "type": "paragraph",
+      "text": "By characters, nine ayahs tie at two letters: 20:1, 36:1, and the first ayah of each surah from 40 to 46. They are among the separate letters that open some surahs. By words, 28 ayahs are a single written word. Twenty of those are opening letters, and eight are ordinary words:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "52:1, 55:1, 69:1, 89:1, 93:1 and 103:1: six characters each",
+        "101:1: seven characters",
+        "55:64: eight characters, \"Dark green [in color]\" in Sahih International"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Which one is \"the shortest\" depends on the count. Islamweb's fatwa 116616 gives 55:64 as the shortest one that is an ayah of its own without dispute, since scholars differed on whether some others, such as 55:1, 103:1 and the opening letters, stand as separate ayahs. The numbering here is the one Tanzil and quran.com use."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How short is a short ayah?"
+    },
+    {
+      "type": "stat",
+      "number": "772",
+      "label": "of the Quran's 6,236 ayahs are under 20 characters in Arabic",
+      "description": "Our count of the Tanzil Uthmani text, 24 December 2026: about one ayah in eight."
+    },
+    {
+      "type": "paragraph",
+      "text": "The middle ayah, if you line all of them up by length, has 53 characters. The longest, 2:282, has 696. We counted letters and the spaces between words; vowel marks sit on their letters and add nothing, and the basmala printed above a surah is left out. So \"short\" on this page means under 20."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Eleven short Quran verses with English translation"
+    },
+    {
+      "type": "paragraph",
+      "text": "The QuranWall widget has a daily list of 365 ayahs, which it follows with Auto-rotate ayahs on. We measured that list too: it runs from 10 to 108 characters, and no opening letters are on it. These are its **short Quran verses** of 14 characters or fewer, in Sahih International as quran.com shows it. Length picked them, not theme."
+    },
+    {
+      "type": "list",
+      "items": [
+        "112:2 (10 characters): \"Allāh, the Eternal Refuge.\"",
+        "89:30 (11): \"And enter My Paradise.\"",
+        "20:26 (12): \"And ease for me my task\"",
+        "1:3 (13): \"The Entirely Merciful, the Especially Merciful,\"",
+        "1:4 (13): \"Sovereign of the Day of Recompense.\"",
+        "87:8 (13): \"And We will ease you toward ease.\"",
+        "87:10 (13): \"He who fears [Allāh] will be reminded.\"",
+        "89:29 (14): \"And enter among My [righteous] servants\"",
+        "94:4 (14): \"And raised high for you your repute.\"",
+        "94:8 (14): \"And to your Lord direct [your] longing.\"",
+        "112:1 (14): \"Say, 'He is Allāh, [who is] One,\""
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The words in square brackets are the translators' additions, so keep them if you copy a line."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "A whole surah of short Quran verses in Arabic"
+    },
+    {
+      "type": "paragraph",
+      "text": "Only two surahs keep every ayah under 20 characters: Al-Kawthar (108), with three ayahs, and Ash-Sharh (94), with eight. Here is Ash-Sharh in full, in Arabic, a romanized line and English. The English is the QuranWall app's Saheeh International text, which differs from quran.com's in punctuation and leaves out its bracketed note \"[i.e., relief]\" in 94:5."
+    },
+    {
+      "type": "ayat",
+      "ref": "94",
+      "edition": "en",
+      "title": "Surah Ash-Sharh (94:1-8)",
+      "editionName": "Saheeh International",
+      "rows": [
+        {
+          "n": 1,
+          "arabic": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+          "transliteration": "Alam nashrah laka sadrak",
+          "translation": "Did We not expand for you, [O Muhammad], your breast"
+        },
+        {
+          "n": 2,
+          "arabic": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+          "transliteration": "Wa wa d'ana 'anka wizrak",
+          "translation": "And We removed from you your burden"
+        },
+        {
+          "n": 3,
+          "arabic": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+          "transliteration": "Allazee anqada zahrak",
+          "translation": "Which had weighed upon your back"
+        },
+        {
+          "n": 4,
+          "arabic": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+          "transliteration": "Wa raf 'ana laka zikrak",
+          "translation": "And raised high for you your repute"
+        },
+        {
+          "n": 5,
+          "arabic": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+          "transliteration": "Fa inna ma'al usri yusra",
+          "translation": "For indeed, with hardship [will be] ease"
+        },
+        {
+          "n": 6,
+          "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+          "transliteration": "Inna ma'al 'usri yusra",
+          "translation": "Indeed, with hardship [will be] ease"
+        },
+        {
+          "n": 7,
+          "arabic": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+          "transliteration": "Fa iza faragh ta fansab",
+          "translation": "So when you have finished [your duties], then stand up [for worship]"
+        },
+        {
+          "n": 8,
+          "arabic": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+          "transliteration": "Wa ilaa rabbika far ghab",
+          "translation": "And to your Lord direct [your] longing"
+        }
+      ],
+      "basmala": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Its sixth ayah, 16 characters in Arabic, on its own:"
+    },
+    {
+      "type": "verse",
+      "reference": "Quran 94:6 (Sahih International)",
+      "text": "Indeed, with hardship [will be] ease."
+    },
+    {
+      "type": "paragraph",
+      "text": "You can save it with the ayah before it as an image from our [94:5-6 wallpaper page](/wallpapers/with-hardship-comes-ease)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Which short verses suit an iPhone Lock Screen?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Check the language you will read, not only the Arabic. English runs longer: the middle ayah goes from 53 characters in Arabic to 115 in Sahih International. The order changes too. Ayah 93:3 has 19 characters in Arabic and 78 in English."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Arabic only:** every ayah on the list above is two to four words.",
+        "**Translation only:** 112:2, 89:30 and 20:26 stay under 30 characters in English as well.",
+        "**Both:** the translation sits under the Arabic on the wallpaper and the medium widget. The small widget and the Lock Screen widgets show the translation only."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "To put one on your phone with **QuranWall**:"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Install the app on iOS 15.0 or later. The wallpaper and the Lock Screen widgets need iOS 16 or later.",
+        "Open Choose Your Ayah, go to the Search tab and type the numbers, for example \"112:2\".",
+        "Under Settings, Qur'an, Show, pick the Arabic, the translation or both.",
+        "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper, and it stays until you choose another ayah."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "For the widget steps, see [how to put a Quran verse on your iPhone Lock Screen](/blog/quran-verse-iphone-lock-screen)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Where this gets hard"
+    },
+    {
+      "type": "paragraph",
+      "text": "A short ayah often leans on its neighbours. 89:29 and 89:30 are one sentence split across two ayahs, and 112:1 ends on a comma in English because 112:2 carries on. Read the ayahs around your choice before you set it. Length tells you what fits, never what an ayah means; for that, go to a tafsir or a teacher."
+    },
+    {
+      "type": "paragraph",
+      "text": "Finding them is the other problem. The two guides to short passages we read on 24 December 2026 count how many ayahs a surah has, not how long each ayah is. In QuranWall, all 114 surahs are searchable by surah, ayah or keyword, so a number from this page is enough. To meet an ayah you did not plan for, try the [random Quran verse page](/random-quran-verse)."
+    },
+    {
+      "type": "highlight",
+      "content": "Start with one of these **short Quran verses**, read it in its surah, and give it a week on your Lock Screen before you pick the next."
+    },
+    {
+      "type": "cta",
+      "title": "A few words, seen all day",
+      "description": "Type 112:2, or any ayah you like, and QuranWall sets it on your iPhone Lock Screen in Uthmani Arabic, a translation or both. No ads, and the Quran text works offline.",
+      "buttonText": "Download QuranWall",
+      "buttonUrl": "https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080?pt=128303795&ct=qw-web-blog&mt=8"
+    }
+  ]
+}
