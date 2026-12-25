@@ -482,13 +482,14 @@
       "id": "p56",
       "rank": 63,
       "type": "internal-links",
-      "status": "pending",
+      "status": "done",
       "cluster": "daily-quran-lock-screen",
       "cluster_id": "random-quran-verse",
       "target_url": "/random-quran-verse (from ayatul-kursi, quran-wallpaper-iphone and quran-reading-plan-app-iphone)",
       "target_keyword": "random quran verse",
       "reason": "The tool page is indexed and now shows for its head phrasings, but deep (around position 30 to 50), while its Arabic, French and Indonesian versions already sit on or near the first results. Its demand band is among the largest of any page we have live, the English results are extensions, code packages and small apps, and only one post links to it.",
-      "notes": "PRODUCT FACTS and RELIGIOUS ACCURACY binding (CLAUDE.md hard rules, SEO-STRATEGY.md section 5). Add one natural in-body link to /random-quran-verse in each of the three named posts, with different descriptive anchors (for example 'get a random Quran verse', 'random ayah generator'), where the text already speaks of choosing an ayah. Respect the five-link cap per post; replace a weaker link if a post is full and say which. The tool shows Tanzil Arabic with Pickthall's English and is separate from the app: do not describe it as an app feature. No verse quotes added. No change to the tool page itself."
+      "notes": "PRODUCT FACTS and RELIGIOUS ACCURACY binding (CLAUDE.md hard rules, SEO-STRATEGY.md section 5). Add one natural in-body link to /random-quran-verse in each of the three named posts, with different descriptive anchors (for example 'get a random Quran verse', 'random ayah generator'), where the text already speaks of choosing an ayah. Respect the five-link cap per post; replace a weaker link if a post is full and say which. The tool shows Tanzil Arabic with Pickthall's English and is separate from the app: do not describe it as an app feature. No verse quotes added. No change to the tool page itself. EXECUTED (manual repair run, hub): 2026-12-25: one in-body link to /random-quran-verse in each named post, three different anchors. All three posts were at the five-link cap, so one link was replaced in each: the wallpaper-guide pointer (ayatul-kursi), the Ramadan wallpaper pointer (quran-wallpaper-iphone), the Focus mode pointer (quran-reading-plan-app-iphone). No verse text added; the tool page unchanged; dateModified bumped.",
+      "completed": "2026-12-25"
     },
     {
       "id": "p69",
