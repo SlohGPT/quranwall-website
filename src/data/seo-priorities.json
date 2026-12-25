@@ -469,13 +469,14 @@
       "id": "p58",
       "rank": 62,
       "type": "depth-pass",
-      "status": "pending",
+      "status": "done",
       "cluster": "muslim-app-comparisons",
       "cluster_id": "best-quran-app-iphone",
       "target_url": "/blog/best-muslim-app-for-iphone-2026",
       "target_keyword": "best quran app for iphone",
       "reason": "First Search Console rows for the Quran-app phrasing, around position 11 on this page (few rows, so a small bet), and one for the Islamic-app phrasing at the top. The post answers only the broad Muslim-app question, and the results for the Quran-app one are App Store listings without an editorial answer.",
-      "notes": "PRODUCT FACTS and RELIGIOUS ACCURACY binding (CLAUDE.md hard rules, SEO-STRATEGY.md section 5). No pricing words. Run after p54 (same file). Add one answer-first H2, 'What is the best Quran app for iPhone?', that splits by job: reading the whole Quran, memorising, and keeping one ayah in view; pick from the apps the post already ranks and say plainly that QuranWall is not a mushaf reader. Re-check every app fact against its live US listing the same day; give ratings without a people count (the --dist lint rejects it, see p12) and say nothing about what other apps cost beyond what the post has. An FAQ line may cover 'best Quran app for iOS'. Same slug, same title head words, no new URL: the cluster map sends the Quran-app phrasings here. The existing verse stays word for word with its named translation. Cover: best quran app for ios; best quran app for iphone without ads; best islamic app for iphone."
+      "notes": "PRODUCT FACTS and RELIGIOUS ACCURACY binding (CLAUDE.md hard rules, SEO-STRATEGY.md section 5). No pricing words. Run after p54 (same file). Add one answer-first H2, 'What is the best Quran app for iPhone?', that splits by job: reading the whole Quran, memorising, and keeping one ayah in view; pick from the apps the post already ranks and say plainly that QuranWall is not a mushaf reader. Re-check every app fact against its live US listing the same day; give ratings without a people count (the --dist lint rejects it, see p12) and say nothing about what other apps cost beyond what the post has. An FAQ line may cover 'best Quran app for iOS'. Same slug, same title head words, no new URL: the cluster map sends the Quran-app phrasings here. The existing verse stays word for word with its named translation. Cover: best quran app for ios; best quran app for iphone without ads; best islamic app for iphone. EXECUTED (manual repair run, hub): 2026-12-25: added the answer-first H2 'What is the best Quran app for iPhone?' (split by job: reading, memorizing, one ayah in view; QuranWall named as not a mushaf reader) and an FAQ for 'best Quran app for iOS'; re-read the five live US listings the same day and updated the dated lines and last-update column; aligned two QuranWall lines with app 1.4 (Arabic, translation or both). Title, slug, description and the verse unchanged.",
+      "completed": "2026-12-25"
     },
     {
       "id": "p56",
