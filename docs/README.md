@@ -2,7 +2,9 @@
 
 Public repo: qualitative only, never raw Search Console numbers.
 
-## Status (2026-12-19)
+## Status (2026-12-25)
+**2026-12-25 (journal 19):** the four overdue repair items are live (p58, p56, p69, p71): a "best Quran app for iPhone" answer on the Muslim app post, links to the random verse tool from three posts, and new snippets on the Arabic random-verse page and the Turkish wallpaper guide. Queue p58, p56, p69, p71 closed.
+
 **2026-12-19 (journal 18):** the three ChatGPT answer pages are done: the Ramadan, Lock Screen and Islamic widgets posts now answer in their first two sentences, name QuranWall with its 1.4 facts (13 editions in 12 languages; Arabic, a translation or both), carry a visible last-updated line and question-worded headings with an at-a-glance list, and the widgets post has numbered Lock Screen steps right under the intro. Queue p59 to p61 closed.
 
 **2026-12-19 (journal 17):** the wallpaper library and the embeddable ayah of the day are built. `/wallpapers` lists 15 pages (four Ramadan pages first); each shows the Arabic (Tanzil, credited), the app's Saheeh text (credited), a short note, two or three iPhone wallpapers drawn by our own code, an install card and ImageObject schema, with image entries in the sitemap. `/ayah-of-the-day` shows the widget and a copy-paste iframe snippet (`/embed/ayah-of-the-day/`, no cookies, fixed height). The next pages are queued as p62 to p67 (5 a week from 2026-12-26). Never type verse text: `scripts/wallpapers.mjs` and `scripts/embed-data.mjs` copy and check it on every build.
@@ -81,3 +83,4 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [16 — The site follows app 1.4 (facts, counts, lint), 2026-12-14](journal/16-app-1-4-facts-2026-12-14.md): Show Arabic, translation or both; 13 editions in 12 languages; auto-rotate worded without a default; the two widget lists named only on /features and in llms.txt; lint rules, posts, five languages, prompts; p18, p53, p54 closed.
 - [17 — Wallpaper library and embeddable ayah of the day, 2026-12-19](journal/17-wallpaper-library-embed-2026-12-19.md): `/wallpapers` (15 pages, Ramadan first, Tanzil + Saheeh, own images, ImageObject and image sitemap), `/ayah-of-the-day` with an iframe snippet (`/embed/ayah-of-the-day/`), `vercel.json` frame rule for `/embed/` only, queue p62 to p67.
 - [18 — ChatGPT answer pages p59 to p61, 2026-12-19](journal/18-chatgpt-answer-pages-2026-12-19.md): Ramadan widget question, English translation on the Lock Screen, Lock Screen widget steps; facts from facts.json and the app code; no table block exists, so at-a-glance lists.
+- [19 — Overdue repairs p58, p56, p69, p71, 2026-12-25](journal/19-overdue-repairs-p58-p56-p69-p71-2026-12-25.md): best-Quran-app answer on the Muslim app post, random verse tool links from three posts, Arabic and Turkish snippets; gates, live and language checks, IndexNow.
