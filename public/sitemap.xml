@@ -81,6 +81,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://quranwall.com/blog/surah-mulk</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://quranwall.com/blog/short-quran-verses</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -88,19 +94,19 @@
   </url>
   <url>
     <loc>https://quranwall.com/blog/first-10-ayat-of-surah-kahf</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://quranwall.com/blog/finish-quran-in-ramadan</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://quranwall.com/blog/last-2-ayat-of-surah-baqarah</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -478,7 +484,7 @@
   </url>
   <url>
     <loc>https://quranwall.com/wallpapers/surah-al-mulk-ayah-1-2</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>

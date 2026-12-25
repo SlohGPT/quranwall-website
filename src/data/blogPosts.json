@@ -1,5 +1,28 @@
 [
   {
+    "slug": "surah-mulk",
+    "title": "Surah Mulk English Translation: All 30 Ayat with Arabic",
+    "description": "Read Surah Mulk in English (Saheeh International) with Arabic and transliteration, all 30 ayat, and how each hadith about reading it before sleep is graded.",
+    "thumbnail": "/blog-thumbnails/surah-mulk-cover.jpg",
+    "date": "December 25, 2026",
+    "datePublished": "2026-12-25",
+    "cluster": "daily-quran-lock-screen",
+    "keywords": [
+      "surah mulk english",
+      "surah al mulk english",
+      "surah mulk",
+      "surah al mulk",
+      "english translation of surah mulk",
+      "meaning of surah mulk",
+      "surah al mulk arabic",
+      "surah mulk transliteration",
+      "quran 67",
+      "quranwall"
+    ],
+    "readTime": "6 min read",
+    "isPublished": true
+  },
+  {
     "slug": "short-quran-verses",
     "title": "Short Quran Verses in Arabic and English, Sorted by Length",
     "description": "Short Quran verses sorted by length: the shortest ayahs in the Quran by our count, eleven short ones with their English, and a surah made only of short ayahs.",
@@ -38,7 +61,8 @@
       "quranwall"
     ],
     "readTime": "6 min read",
-    "isPublished": true
+    "isPublished": true,
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "finish-quran-in-ramadan",
@@ -58,7 +82,8 @@
       "quranwall"
     ],
     "readTime": "7 min read",
-    "isPublished": true
+    "isPublished": true,
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "last-2-ayat-of-surah-baqarah",
@@ -80,7 +105,7 @@
     ],
     "readTime": "6 min read",
     "isPublished": true,
-    "dateModified": "2026-12-24"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "quran-verses-about-ramadan",

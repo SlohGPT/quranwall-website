@@ -261,6 +261,7 @@ Secondary — trust and setup content that feeds the primary pages; read for ind
 - `/blog/finish-quran-in-ramadan` (p35, 2026-12-21; seasonal data page: where each of the 30 juz starts, from quran.com and checked against Tanzil's metadata)
 - `/blog/first-10-ayat-of-surah-kahf` (p46, 2026-12-22; verse page: 18:1-10 and 18:101-110 from `src/data/appAyahs.json`, hadith numbers read on sunnah.com)
 - `/blog/short-quran-verses` (p33, 2026-12-24; data page: ayah lengths counted from the site's Tanzil Arabic; 94:1-8 from `src/data/appAyahs.json`)
+- `/blog/surah-mulk` (p47, 2026-12-25; verse page: all 30 ayat of surah 67 from `src/data/appAyahs.json`, hadith numbers and grades read on sunnah.com)
 
 New pages join this list in the same commit that ships them.
 

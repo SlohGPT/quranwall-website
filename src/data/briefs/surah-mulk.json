@@ -3,8 +3,7 @@
   "page_types": [
     "other",
     "help",
-    "guide",
-    "news"
+    "product"
   ],
   "must_answer": [
     "What does Surah Al-Mulk say in English, with the Arabic and a transliteration?",
@@ -18,29 +17,29 @@
     "does surah mulk protect from the punishment of the grave",
     "how to keep an ayah of surah mulk on your iphone lock screen"
   ],
-  "gap": "The text pages give 30 ayat with no hadith, and the answer pages give gradings with no text. This page shows the whole surah in one named English translation, with the romanized line and the Arabic text above it, copied by script and checked on every build, and it says next to each bedtime claim which collection holds it and how it is graded, including where the graders disagree.",
+  "gap": "The text pages we read give 30 ayat with no hadith, and an answer page on the surah's virtues gives the reports with no numbers and no gradings. This page shows the whole surah in one named English translation, with the romanized line and the Arabic, copied by script and checked on every build, and it says next to each bedtime claim which collection holds it and how it is graded, including where the graders disagree.",
   "app_fact": "QuranWall shows one ayah at a time, in Uthmani Arabic, a translation such as Saheeh International or both (Settings, Qur'an, Show), with an optional romanized line. The Lock Screen holds one ayah, not a surah: pick one ayah of Al-Mulk (search \"67:1\", or any ayah up to \"67:30\") and tap Make It Mine. The wallpaper needs iOS 16 or later.",
-  "written": "2026-12-07",
+  "written": "2026-12-25",
   "sources": [
-    {
-      "url": "https://islamqa.info/en/answers/228366",
-      "title": "Listening to Surat al-Mulk before sleep (IslamQA 228366)"
-    },
-    {
-      "url": "https://makkahlive.net/en/quran/al-mulk",
-      "title": "Surah Al-Mulk: Full Text in Clear Arabic Script"
-    },
-    {
-      "url": "https://seekersguidance.org/answers/quran/what-are-some-of-the-virtues-of-reciting-surat-al-mulk/",
-      "title": "What Are Some of the Virtues of Reciting Surat al-Mulk?"
-    },
     {
       "url": "https://surahquran.com/surah-67-en.html",
       "title": "Surah Al-Mulk with English meaning (Sahih International)"
     },
     {
-      "url": "https://quran.com/67/info",
+      "url": "https://quranpedia.net/en/translations/67/13604",
+      "title": "Translation of Surah Al-Mulk from Pickthall"
+    },
+    {
+      "url": "https://quran.com/surah/67/info?locale=en",
       "title": "Surah Al-Mulk, surah info (Quran.com)"
+    },
+    {
+      "url": "https://islamqa.info/en/answers/228366",
+      "title": "Ruling on Listening to Surat Al-Mulk before Sleeping (IslamQA 228366)"
+    },
+    {
+      "url": "https://seekersguidance.org/answers/quran/what-are-some-of-the-virtues-of-reciting-surat-al-mulk/",
+      "title": "What Are Some of the Virtues of Reciting Surat al-Mulk?"
     }
   ]
 }

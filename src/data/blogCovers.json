@@ -278,6 +278,22 @@
       "layout": "fan",
       "file": "/blog-thumbnails/short-quran-verses-cover.jpg",
       "alt": "iPhone lock screen with Quran 94:6 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "surah-mulk",
+      "wallpaper": "night",
+      "ayah": {
+        "key": "67:1",
+        "text": "Blessed is He in whose hand is dominion, and He is over all things competent"
+      },
+      "hook": "30 ayat in *English*",
+      "number": "30",
+      "tag": "Surah Al-Mulk",
+      "icon": "Moon",
+      "badge": "Hadith grades checked",
+      "layout": "number",
+      "file": "/blog-thumbnails/surah-mulk-cover.jpg",
+      "alt": "iPhone lock screen with Quran 67:1 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }
