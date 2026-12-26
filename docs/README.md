@@ -2,7 +2,9 @@
 
 Public repo: qualitative only, never raw Search Console numbers.
 
-## Status (2026-12-25)
+## Status (2026-12-26)
+**2026-12-26 (journal 20):** the dua wallpaper post (p36) waits on its branch for the 11:15 merge gate, with the p56 random-verse link kept. The gate and autopilot field check now knows the `ayat` block. All SEO task prompts carry Karol's rule: fix it without asking, write it down, archive the session.
+
 **2026-12-25 (journal 19):** the four overdue repair items are live (p58, p56, p69, p71): a "best Quran app for iPhone" answer on the Muslim app post, links to the random verse tool from three posts, and new snippets on the Arabic random-verse page and the Turkish wallpaper guide. Queue p58, p56, p69, p71 closed.
 
 **2026-12-19 (journal 18):** the three ChatGPT answer pages are done: the Ramadan, Lock Screen and Islamic widgets posts now answer in their first two sentences, name QuranWall with its 1.4 facts (13 editions in 12 languages; Arabic, a translation or both), carry a visible last-updated line and question-worded headings with an at-a-glance list, and the widgets post has numbered Lock Screen steps right under the intro. Queue p59 to p61 closed.
@@ -84,3 +86,4 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [17 — Wallpaper library and embeddable ayah of the day, 2026-12-19](journal/17-wallpaper-library-embed-2026-12-19.md): `/wallpapers` (15 pages, Ramadan first, Tanzil + Saheeh, own images, ImageObject and image sitemap), `/ayah-of-the-day` with an iframe snippet (`/embed/ayah-of-the-day/`), `vercel.json` frame rule for `/embed/` only, queue p62 to p67.
 - [18 — ChatGPT answer pages p59 to p61, 2026-12-19](journal/18-chatgpt-answer-pages-2026-12-19.md): Ramadan widget question, English translation on the Lock Screen, Lock Screen widget steps; facts from facts.json and the app code; no table block exists, so at-a-glance lists.
 - [19 — Overdue repairs p58, p56, p69, p71, 2026-12-25](journal/19-overdue-repairs-p58-p56-p69-p71-2026-12-25.md): best-Quran-app answer on the Muslim app post, random verse tool links from three posts, Arabic and Turkish snippets; gates, live and language checks, IndexNow.
+- [20 — Dua wallpaper, `ayat` field check, working rule, 2026-12-26](journal/20-field-check-and-working-rule-2026-12-26.md): p36 on its branch, a link swap undone, the field check fixed in two prompts, "fix it, write it down, archive" in every SEO task.
