@@ -294,6 +294,21 @@
       "layout": "number",
       "file": "/blog-thumbnails/surah-mulk-cover.jpg",
       "alt": "iPhone lock screen with Quran 67:1 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "dua-wallpaper-iphone",
+      "wallpaper": "emerald",
+      "ayah": {
+        "key": "14:41",
+        "text": "Our Lord, forgive me and my parents and the believers the Day the account is established."
+      },
+      "hook": "A dua that *fits* one ayah",
+      "tag": "Dua wallpaper",
+      "icon": "Image",
+      "badge": "16 open with Rabbana",
+      "layout": "right",
+      "file": "/blog-thumbnails/dua-wallpaper-iphone-cover.jpg",
+      "alt": "iPhone lock screen with Quran 14:41 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }
