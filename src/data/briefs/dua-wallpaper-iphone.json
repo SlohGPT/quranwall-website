@@ -1,0 +1,39 @@
+{
+  "query": "dua wallpaper",
+  "page_types": [
+    "other",
+    "product",
+    "guide"
+  ],
+  "must_answer": [
+    "Which dua can I use as a wallpaper, and what does it say?",
+    "How do I put it on my phone?"
+  ],
+  "sub_questions": [
+    "Which Quran duas work as a wallpaper?",
+    "Which Quran duas are a whole ayah, and which are inside a longer ayah?",
+    "How do you set a dua wallpaper on iPhone?",
+    "Should a dua wallpaper be in Arabic, English or both?"
+  ],
+  "gap": "The results are image galleries and a print shop; the Rabbana lists that rank for the duas do not say which entries are only part of an ayah. This page counts the ayahs of the Tanzil Uthmani text whose first word is Rabbana (16) or Rabbi spoken to Allah (8), sorts familiar duas into whole ayah, part of an ayah and several ayahs, and names the three openers spoken by people facing punishment.",
+  "app_fact": "QuranWall's Search and Explore tabs pick one whole ayah at a time, never a range; Settings > Qur'an > Show offers the Arabic, the translation or both; the wallpaper changes only when you pick an ayah and tap Make It Mine.",
+  "written": "2026-12-26",
+  "sources": [
+    {
+      "url": "https://quran.com/duas",
+      "title": "Quran.com, collection of supplications by theme"
+    },
+    {
+      "url": "https://tarteel.ai/blog/rabbana-duas-in-the-quran/",
+      "title": "Rabbana Duas in the Quran (Tarteel)"
+    },
+    {
+      "url": "https://www.fiveprayer.app/blog/40-rabbana-duas",
+      "title": "40 Rabbana Duas (FivePrayer)"
+    },
+    {
+      "url": "https://selar.com/tvwa02",
+      "title": "Sunset Dua, printable wall decor and phone wallpaper (Selar)"
+    }
+  ]
+}

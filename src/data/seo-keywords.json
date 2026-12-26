@@ -86,7 +86,7 @@
   {"keyword": "short quran verses", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "short-quran-verses"},
   {"keyword": "islamic widgets iphone", "cluster": "daily-quran-lock-screen", "blocked": true, "used_by": "islamic-widgets-iphone"},
   {"keyword": "finish quran in ramadan schedule", "cluster": "quran-study-tools-ios", "blocked": true, "used_by": "finish-quran-in-ramadan"},
-  {"keyword": "dua wallpaper", "cluster": "dua-and-dhikr-iphone"},
+  {"keyword": "dua wallpaper", "cluster": "dua-and-dhikr-iphone", "blocked": true, "used_by": "dua-wallpaper-iphone"},
   {"keyword": "laylatul qadr wallpaper", "cluster": "daily-quran-lock-screen"},
   {"keyword": "arabic quran wallpaper", "cluster": "daily-quran-lock-screen"},
   {"keyword": "how to wake up for fajr", "cluster": "muslim-productivity-iphone"},
