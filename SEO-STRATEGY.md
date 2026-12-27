@@ -263,6 +263,7 @@ Secondary — trust and setup content that feeds the primary pages; read for ind
 - `/blog/short-quran-verses` (p33, 2026-12-24; data page: ayah lengths counted from the site's Tanzil Arabic; 94:1-8 from `src/data/appAyahs.json`)
 - `/blog/surah-mulk` (p47, 2026-12-25; verse page: all 30 ayat of surah 67 from `src/data/appAyahs.json`, hadith numbers and grades read on sunnah.com)
 - `/blog/dua-wallpaper-iphone` (p36, 2026-12-26; the "dua wallpaper" phrasings: which Quran duas fill one ayah, counted from the site's Tanzil Arabic; 3:8 from `src/data/appAyahs.json`)
+- `/blog/arabic-quran-wallpaper` (p38, 2026-12-27; the "arabic quran wallpaper" phrasings: marks counted in the site's Tanzil Arabic, the four Arabic fonts measured from the app's font files; 12:2 from `src/data/appAyahs.json`)
 
 New pages join this list in the same commit that ships them.
 
