@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-26)
-Gate 41 merged p36 after one gate-fix round: the new post `/blog/dua-wallpaper-iphone`, sorting the Quran's duas by whether they fill one ayah, is live. The overdue repairs p58, p56, p69 and p71 were landed by hand on 25 December. The latest refresh (36) found visibility up and held through the December core update; the next one checks the new Ayatul Kursi snippet (p68, gate 38). Next in the queue: p62 (wallpaper pages). No unmerged branches remain.
+## Status (2026-12-27)
+Gate 42 merged p38 after one gate-fix round: the new post `/blog/arabic-quran-wallpaper`, on what keeps Arabic Quran text legible and how the app's four Arabic fonts compare, is live. The latest refresh (36) found visibility up and held through the December core update; the next one checks the new Ayatul Kursi snippet (p68, gate 38). Next in the queue: p62 (wallpaper pages). No unmerged branches remain.
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -51,3 +51,4 @@ Gate 41 merged p36 after one gate-fix round: the new post `/blog/dua-wallpaper-i
 - [39 - Merge gate, 2026-12-24](39-merge-gate-2026-12-24.md): p33 new post `/blog/short-quran-verses` merged after one gate-fix round (`674f722`; word count and 94:5 note corrected), all gates passed, all quoted ayahs and length counts verified, IndexNow `--all` accepted
 - [40 - Merge gate, 2026-12-25](40-merge-gate-2026-12-25.md): p47 new post `/blog/surah-mulk` merged after one gate-fix round (`3388a63`; 31-ayat count and 67:23 wording note corrected), all gates passed, 67:1-30 and six hadith verified, IndexNow `--all` accepted
 - [41 - Merge gate, 2026-12-26](41-merge-gate-2026-12-26.md): p36 new post `/blog/dua-wallpaper-iphone` merged after one gate-fix round (`f602d41`; "Rabbi" count corrected to eight), all gates passed, 14:41, 3:8 and nine inline quotes verified, IndexNow `--all` accepted
+- [42 - Merge gate, 2026-12-27](42-merge-gate-2026-12-27.md): p38 new post `/blog/arabic-quran-wallpaper` merged after one gate-fix round (`d9b32c3`; an unverifiable claim about other galleries removed), all gates passed, 39:28 and 12:2 verified, mark counts and font measurements reproduced, IndexNow `--all` accepted
