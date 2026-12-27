@@ -309,6 +309,21 @@
       "layout": "right",
       "file": "/blog-thumbnails/dua-wallpaper-iphone-cover.jpg",
       "alt": "iPhone lock screen with Quran 14:41 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "arabic-quran-wallpaper",
+      "wallpaper": "photo",
+      "ayah": {
+        "key": "39:28",
+        "text": "[It is] an Arabic Qur’ān, without any deviance that they might become righteous."
+      },
+      "hook": "Keep every *mark* clear",
+      "tag": "Arabic Quran wallpaper",
+      "icon": "Type",
+      "badge": "Four fonts compared",
+      "layout": "left",
+      "file": "/blog-thumbnails/arabic-quran-wallpaper-cover.jpg",
+      "alt": "iPhone lock screen with Quran 39:28 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }

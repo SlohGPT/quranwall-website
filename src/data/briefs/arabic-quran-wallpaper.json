@@ -1,0 +1,43 @@
+{
+  "query": "arabic quran wallpaper",
+  "page_types": [
+    "other",
+    "product"
+  ],
+  "must_answer": [
+    "Where can I get a Quran wallpaper in Arabic?",
+    "How do I put it on my phone?"
+  ],
+  "sub_questions": [
+    "What makes an Arabic Quran wallpaper easy to read?",
+    "Is Uthmani script different from typed Arabic?",
+    "Which Arabic font suits a Quran wallpaper?",
+    "Should the wallpaper be Arabic only, or Arabic with a translation?",
+    "How do you set an Arabic ayah on an iPhone Lock Screen?"
+  ],
+  "gap": "The results are image galleries and wallpaper apps; none explains what keeps Arabic Quran text legible. This page counts the marks in the whole Tanzil Uthmani text (92 per 100 letters), checks that four Arabic fonts hold every character of it, and measures how their size and line height differ.",
+  "app_fact": "QuranWall has four Arabic fonts for the wallpaper (Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef). The font list shows them when the Arabic edition is chosen; style changes reach the wallpaper after Update Wallpaper Now.",
+  "written": "2026-12-27",
+  "sources": [
+    {
+      "url": "https://wallpapers.com/quran-pictures",
+      "title": "Quran Pictures (wallpapers.com)"
+    },
+    {
+      "url": "https://tanzil.net/docs/quran_text_types",
+      "title": "Quran Text Types (Tanzil)"
+    },
+    {
+      "url": "https://software.sil.org/scheherazade/",
+      "title": "Scheherazade New (SIL)"
+    },
+    {
+      "url": "https://software.sil.org/lateef/",
+      "title": "Lateef (SIL)"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "title": "Understanding Contrast (Minimum), WCAG 2.2 (W3C)"
+    }
+  ]
+}

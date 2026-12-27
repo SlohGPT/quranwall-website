@@ -4,7 +4,7 @@
     "description": "A Quran transliteration app iPhone setup that skips the reading app: turn on QuranWall's romanized line and keep one ayah readable aloud on your Lock Screen.",
     "date": "November 30, 2026",
     "datePublished": "2026-11-30",
-    "dateModified": "2026-12-17",
+    "dateModified": "2026-12-27",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/quran-transliteration-iphone-lock-screen-cover.jpg",
     "keywords": [
@@ -89,7 +89,7 @@
     },
     {
       "type": "important",
-      "content": "Transliteration is a reading aid, not a tajweed lesson. Latin letters have no exact match for several Arabic sounds, so a romanized line can only approximate how an ayah is recited. Use it alongside a teacher or a recitation, and keep learning the Arabic script if that is your goal. QuranWall does not teach tajweed or memorisation."
+      "content": "Transliteration is a reading aid, not a tajweed lesson. Latin letters have no exact match for several Arabic sounds, so a romanized line can only approximate how an ayah is recited. Use it alongside a teacher or a recitation, and keep learning the Arabic script if that is your goal. A clear font helps there: see [which Arabic fonts keep every mark](/blog/arabic-quran-wallpaper). QuranWall does not teach tajweed or memorisation."
     },
     {
       "type": "heading",
@@ -102,7 +102,7 @@
     },
     {
       "type": "paragraph",
-      "text": "For daily reading through whole surahs, a reading app is still the right tool, and our guide to a [Quran reading plan app on iPhone](/blog/quran-reading-plan-app-iphone) covers that job. QuranWall's job is the ayah you see before you have opened anything."
+      "text": "For daily reading through whole surahs, a reading app is still the right tool, and QuranWall does not replace one. QuranWall's job is the ayah you see before you have opened anything."
     },
     {
       "type": "heading",

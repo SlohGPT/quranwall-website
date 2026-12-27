@@ -81,6 +81,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://quranwall.com/blog/arabic-quran-wallpaper</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://quranwall.com/blog/dua-wallpaper-iphone</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -94,13 +100,13 @@
   </url>
   <url>
     <loc>https://quranwall.com/blog/short-quran-verses</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://quranwall.com/blog/first-10-ayat-of-surah-kahf</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -162,7 +168,7 @@
   </url>
   <url>
     <loc>https://quranwall.com/blog/quran-transliteration-iphone-lock-screen</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

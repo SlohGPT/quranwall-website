@@ -1,5 +1,27 @@
 [
   {
+    "slug": "arabic-quran-wallpaper",
+    "title": "Arabic Quran Wallpaper: Four Fonts That Keep Every Mark",
+    "description": "Choosing an Arabic Quran wallpaper? See why the small marks decide how well it reads, how four Arabic fonts compare, and how to set one on your iPhone.",
+    "thumbnail": "/blog-thumbnails/arabic-quran-wallpaper-cover.jpg",
+    "date": "December 27, 2026",
+    "datePublished": "2026-12-27",
+    "cluster": "daily-quran-lock-screen",
+    "keywords": [
+      "arabic quran wallpaper",
+      "arabic quran wallpaper iphone",
+      "arabic ayat wallpaper",
+      "uthmani script",
+      "quran arabic font",
+      "amiri quran",
+      "scheherazade new",
+      "noto naskh arabic",
+      "quranwall"
+    ],
+    "readTime": "6 min read",
+    "isPublished": true
+  },
+  {
     "slug": "dua-wallpaper-iphone",
     "title": "Dua Wallpaper for iPhone: Which Quran Duas Fill One Ayah",
     "description": "Choosing a dua wallpaper for iPhone? See which Quran duas are a whole ayah, which sit inside a longer one, and how to set yours in Arabic, English or both.",
@@ -62,7 +84,8 @@
       "quranwall"
     ],
     "readTime": "5 min read",
-    "isPublished": true
+    "isPublished": true,
+    "dateModified": "2026-12-27"
   },
   {
     "slug": "first-10-ayat-of-surah-kahf",
@@ -84,7 +107,7 @@
     ],
     "readTime": "6 min read",
     "isPublished": true,
-    "dateModified": "2026-12-25"
+    "dateModified": "2026-12-27"
   },
   {
     "slug": "finish-quran-in-ramadan",
@@ -249,7 +272,7 @@
     "thumbnail": "/blog-thumbnails/quran-transliteration-iphone-lock-screen-cover.jpg",
     "date": "November 30, 2026",
     "datePublished": "2026-11-30",
-    "dateModified": "2026-12-17",
+    "dateModified": "2026-12-27",
     "cluster": "daily-quran-lock-screen",
     "keywords": [
       "quran transliteration app iphone",

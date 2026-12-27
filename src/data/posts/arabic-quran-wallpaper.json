@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "Arabic Quran Wallpaper: Four Fonts That Keep Every Mark",
+    "description": "Choosing an Arabic Quran wallpaper? See why the small marks decide how well it reads, how four Arabic fonts compare, and how to set one on your iPhone.",
+    "date": "December 27, 2026",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "readTime": "6 min read",
+    "image": "/blog-thumbnails/arabic-quran-wallpaper-cover.jpg",
+    "keywords": [
+      "arabic quran wallpaper",
+      "arabic quran wallpaper iphone",
+      "arabic ayat wallpaper",
+      "uthmani script",
+      "quran arabic font",
+      "amiri quran",
+      "scheherazade new",
+      "noto naskh arabic",
+      "quranwall"
+    ],
+    "cluster": "daily-quran-lock-screen"
+  },
+  "sections": [
+    {
+      "type": "callout",
+      "icon": "zap",
+      "title": "Quick Answer",
+      "content": "A good Arabic Quran wallpaper keeps every vowel mark sharp, on a plain background with strong contrast, and names its surah and ayah. QuranWall draws the ayah you choose in Uthmani Arabic on your iPhone Lock Screen, in one of four fonts: Amiri Quran, Scheherazade New, Noto Naskh Arabic or Lateef."
+    },
+    {
+      "type": "paragraph",
+      "text": "Search for an **Arabic Quran wallpaper** and you get galleries and wallpaper apps, sorted by colour or theme. Many do not say which ayah you are looking at, and the two we read do not explain why one image is clear and the next is a blur. This page is about the letters: the script, the marks and the font."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What makes an Arabic Quran wallpaper easy to read?"
+    },
+    {
+      "type": "paragraph",
+      "text": "The marks decide it. Quran text has almost one sign for every letter: vowels, doubling signs, pause signs. They are far smaller than the letters. When an image is shrunk, squeezed or laid over a busy photo, they go first."
+    },
+    {
+      "type": "stat",
+      "number": "92",
+      "label": "marks for every 100 letters in the Uthmani Arabic text of the Quran",
+      "description": "Our count of the Tanzil Uthmani text, 27 December 2026: 301,698 marks and 327,514 letters."
+    },
+    {
+      "type": "paragraph",
+      "text": "So judge an **Arabic Quran wallpaper** by its smallest parts. Four checks, in order:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Size.** Can you tell the marks apart at arm's length? If not, choose a shorter ayah, not a smaller font.",
+        "**Contrast.** The W3C's web guideline (WCAG 2.2) asks for at least 4.5 to 1 between text and background, or 3 to 1 for large text. Thin marks need the stronger figure.",
+        "**Background.** A flat colour or a soft gradient. Leaves, tiles and stars look like dots, and dots are part of the letters.",
+        "**Reference.** The surah and ayah number, so you can open the Quran and compare."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Is Uthmani script different from typed Arabic?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Yes, in spelling as well as style. The Tanzil project, whose text this site uses, publishes both: a Uthmani text, which it calls similar to the Medina Mushaf, and a Simple text in the modern way of writing. The words are the same. Some of them are written differently."
+    },
+    {
+      "type": "paragraph",
+      "text": "Two signs show the difference. The Uthmani text writes 13,819 alifs with a small wasla sign on top, and uses a small raised alif 9,838 times, often where modern spelling has a full letter. Here is an ayah about the Arabic Quran itself, in that script:"
+    },
+    {
+      "type": "ayat",
+      "ref": "12:2",
+      "edition": "en",
+      "title": "Surah Yusuf, ayah 2",
+      "editionName": "Saheeh International",
+      "rows": [
+        {
+          "n": 2,
+          "arabic": "إِنَّآ أَنزَلْنَٰهُ قُرْءَٰنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ",
+          "transliteration": "Innaaa anzalnaahu quraanan 'Arabiyyal la 'allakum ta'qiloon",
+          "translation": "Indeed, We have sent it down as an Arabic Qur'an that you might understand"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The English in this block is the QuranWall app's Saheeh International text, which leaves off the closing full stop. If an image of an ayah does not match the Uthmani text letter for letter, it may simply be in the modern spelling. Compare it with a text of the same kind before you call it a mistake."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Which Arabic font suits a Quran wallpaper?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Any of the four in QuranWall, as far as the text goes. We checked the font files that ship in the app against the whole Tanzil text: all 70 different characters and signs in it are present in each one. What changes is the look and the size."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Amiri Quran.** From the Amiri project, a revival of the typeface of the Bulaq Press in Cairo. It asks for the tallest lines of the four, which gives stacked marks room.",
+        "**Scheherazade New.** Made by SIL in a traditional Naskh style, with simple joins between letters. Its lines are the second tallest.",
+        "**Noto Naskh Arabic.** The Naskh face of the Noto family. It sets 12:2 the widest of the four, with less line height than the first two.",
+        "**Lateef.** Also from SIL, made for Sindhi and other South Asian languages. It is the smallest: at the same size setting, 12:2 comes out about a quarter shorter than in Amiri Quran."
+      ]
+    },
+    {
+      "type": "tip",
+      "content": "If you choose Lateef, raise the text size before you judge it. If you choose a long ayah, expect smaller letters in any font, because QuranWall fits the whole ayah to the screen."
+    },
+    {
+      "type": "paragraph",
+      "text": "No font here is more correct than another. If you learned from a printed mushaf, pick the one closest to the page you know."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Should the wallpaper be Arabic only, or Arabic with a translation?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Arabic only gives the letters the most room, so it suits you if you read the script or know the ayah by heart. If you want the meaning too, QuranWall can put a translation under the Arabic, and both have to share the same space. This is what the English of one short ayah looks like on its own:"
+    },
+    {
+      "type": "verse",
+      "reference": "Quran 39:28 (Sahih International)",
+      "text": "[It is] an Arabic Qur’ān, without any deviance that they might become righteous."
+    },
+    {
+      "type": "paragraph",
+      "text": "For Arabic you are still learning to read, a [romanized line under the ayah](/blog/quran-transliteration-iphone-lock-screen) can help with the sounds."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How do you set an Arabic ayah on your iPhone Lock Screen?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Choose the Arabic edition first, because that is what brings up the Arabic fonts. The app installs on iOS 15.0 or later, and the wallpaper needs iOS 16 or later."
+    },
+    {
+      "type": "steps",
+      "items": [
+        "In QuranWall, open Settings and choose the Arabic edition in the Qur'an section.",
+        "Under Text Style, open the font list. The four Arabic fonts appear as a sample word, not by name, and Amiri Quran comes first.",
+        "Set the colour and text size, and turn the shadow on if your background is a photo.",
+        "Choose your ayah and tap Make It Mine. If you change the style later, tap Update Wallpaper Now."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Prefer to keep a translation edition? Set Show to Arabic or Both. The Arabic is drawn in Amiri Quran, and the font list offers fonts for the translation instead. For Apple's own route with a saved picture, use our [Quran wallpaper guide for iPhone](/blog/quran-wallpaper-iphone). We also have a small [library of ayah wallpapers](/wallpapers) in Arabic to save."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Where this gets hard"
+    },
+    {
+      "type": "paragraph",
+      "text": "A saved image is finished. If the marks are too small or the clock sits on the first line, you cannot fix it, only look for another. Many gallery pictures also leave out the ayah number, so you cannot check them without already knowing the words. Be most careful with AI-made pictures: shapes that look like Arabic may not be an ayah at all."
+    },
+    {
+      "type": "paragraph",
+      "text": "QuranWall takes that part away. The text comes from the Quran in the app, all 114 surahs are searchable, and you change the font without touching the words. The limit is the screen: one ayah at a time, and a very long one will still be small."
+    },
+    {
+      "type": "highlight",
+      "content": "Pick the ayah first, then the font, then the background. An **Arabic Quran wallpaper** works when you can read the smallest mark on it."
+    },
+    {
+      "type": "cta",
+      "title": "See your ayah in Uthmani Arabic",
+      "description": "Choose an ayah, one of four Arabic fonts and your own background, and QuranWall sets it on your iPhone Lock Screen. No ads, and the Quran text works offline.",
+      "buttonText": "Download QuranWall",
+      "buttonUrl": "https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080?pt=128303795&ct=qw-web-blog&mt=8"
+    }
+  ]
+}
