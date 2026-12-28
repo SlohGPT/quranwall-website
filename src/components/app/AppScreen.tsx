@@ -17,6 +17,10 @@ const APP_CSS = `.app-press { transition: transform .15s ease-out; -webkit-tap-h
 @keyframes appHint { 0% { box-shadow: 0 0 0 0 rgba(217,185,104,.7) } 100% { box-shadow: 0 0 0 calc(var(--u) * 14) rgba(217,185,104,0) } }
 @media (prefers-reduced-motion: reduce) { .app-page, .app-hint { animation: none } .app-press { transition: none } }`;
 
+/** The app sets the four feelings two beside each other only where the widest name fits half a line (CalmVersePage.swift:
+ * name + 28 > 180 points = one per line). Measured in SF semibold 16: ar 100, tr 133, id 153, en 161, fr 179, de 186. */
+const TWO_BESIDE = ['ar', 'tr'];
+
 export type Page = { at: 'choices' } | { at: 'list'; feeling: Feeling } | { at: 'picked'; ayah: DemoAyah; from: Page };
 
 function Row({ emoji, title, value, last }: { emoji: string; title: string; value?: string; last?: boolean }) {
@@ -115,7 +119,7 @@ export default function AppScreen({ d, date, look, set, onSet, justSet, previewL
                     <Header>{d.l('Well-loved')}</Header>
                     {d.loved.map((a) => <Card key={a.key} ayah={a} onPick={() => setPage({ at: 'picked', ayah: a, from: { at: 'choices' } })} />)}
                     <Header>{d.l('How are you today?')}</Header>
-                    <div className="grid flex-none grid-cols-2" style={{ gap: u(6) }}>
+                    <div data-moods className="grid flex-none" style={{ gap: u(6), gridTemplateColumns: TWO_BESIDE.includes(d.lang) ? '1fr 1fr' : '1fr' }}>
                       {FEELINGS.map((f, i) => (
                         <button key={f.id} type="button" onClick={() => setPage({ at: 'list', feeling: f.id })} className={`app-press truncate ${hint && i === 0 ? 'app-hint' : ''}`} style={{ ...type(16, 600, 21), minHeight: u(46), padding: `0 ${u(5)}`, borderRadius: u(14), background: C.surface }}>
                           {f.emoji} {d.l(f.label)}

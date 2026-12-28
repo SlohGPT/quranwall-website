@@ -379,7 +379,11 @@ function OfflineArt({ verse }: { verse: ShowcaseVerse }) {
 /* Section ------------------------------------------------------------------------------ */
 export default function Features() {
   const t = useCopy('home', en).features;
-  const verses = useShowcaseVerses();
+  const shown = useShowcaseVerses();
+  const lang = useLang().code;
+  // Ash-Sharh 5 in these tiles, not 6: the app's own text of 94:6 has a gap inside a word (docs/journal/23).
+  const sharh = VERSE_94_5_TRANSLATIONS.find((x) => x.lang === lang);
+  const verses = sharh ? [{ ...shown[0], key: '94:5', arabic: VERSE_94_5.arabic, translation: sharh.text }, ...shown.slice(1)] : shown;
   return (
     <section id="features" className="section-space relative bg-surface">
       <div
