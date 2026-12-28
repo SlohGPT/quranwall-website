@@ -115,7 +115,7 @@ export default function Support() {
                   </a>
                 </div>
                 <p className="mt-5 text-sm text-white/70">
-                  We usually reply within a day at{' '}
+                  You can also write to{' '}
                   <a href={`mailto:${SUPPORT_EMAIL}`} className="text-primary underline underline-offset-2 hover:text-brand-light">
                     {SUPPORT_EMAIL}
                   </a>
