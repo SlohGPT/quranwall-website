@@ -97,7 +97,7 @@
       "items": [
         "**Her ayet, sizin için çizilir.** QuranWall duvar kağıdını kendisi çizer: 1290 piksel genişliğinde, iPhone'unuzun ekran oranında bir resim, 114 surenin herhangi bir ayetinden. Sureye, ayete ya da anahtar kelimeye göre arayabilirsiniz.",
         "**Sizin görünümünüz.** Arka plan (hazır bir seçenek ya da kendi fotoğrafınız), yazı tipi ve renkler sizin seçiminizdir.",
-        "**Ayet değiştirebilen bir widget.** Duvar kağıdı sabit bir resimdir: siz başka bir ayet seçip Benim Yap'a dokunana kadar ayetiniz kalır. Yalnızca widget ayet değiştirebilir, o da otomatik değiştirme açıkken: her gün, 8 saatte bir ya da saatte bir.",
+        "**Ayet değiştirebilen bir widget.** Duvar kağıdı sabit bir resimdir: siz başka bir ayet seçip Benim Yap'a dokunana kadar ayetiniz kalır. Widget, otomatik değiştirme açıkken ayeti değiştirir: her gün, 8 saatte bir ya da saatte bir. iOS 27'de, siz açtıktan sonra duvar kağıdı da günde bir kez yeni bir ayet getirebilir.",
         "**Reklam yok, hesap yok.** Reklam ve oturum açma yoktur; Kur'an metni çevrimdışı çalışır."
       ]
     },

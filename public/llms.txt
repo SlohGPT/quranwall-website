@@ -19,10 +19,12 @@
 - 13 editions in 12 languages: Arabic plus 12 translations (two English, French, German, Turkish, Indonesian, Malay, Urdu, Bengali, Persian, Russian by Abu Adel and Uzbek by Muhammad Sadiq; the app credits "Source: QuranEnc.com" for the Russian and Uzbek ones). One translation shows at a time, never two together. The app's menus are in 10 languages
 - Optional romanized (transliteration) line under the ayah on the wallpaper, off by default (Settings > Text Style > Show transliteration, then Update Wallpaper Now)
 - Read-along recitation per ayah by Mishary Alafasy (the speaker icon on the saved ayah, or Listen in Arabic): the Arabic words highlight in sync, a romanized transcript shows for non-Arabic editions, three speeds (Slow, 0.75x, Normal) and a repeat toggle. The audio comes from Quran.com and is cached, so the first play of each ayah needs internet
-- The Lock Screen wallpaper keeps the ayah you chose until you pick another; with Auto-rotate ayahs on, the widget switches to a new ayah every day, every 8 hours or every hour, following a fixed list rather than a random draw (switch it off in Settings to keep one ayah)
-- With Auto-rotate ayahs on, Settings > Widget lets the widget follow Du'as from the Qur'an, supplications in the Qur'an's own words, one a day
-- With Auto-rotate ayahs on, Settings > Widget also offers Ramadan 2027, one ayah for each day of Ramadan, from 8 February to 9 March 2027 (from 25 January it can be set to start by itself on 8 February), after which the daily ayah returns
-- Lets you choose your own background (one of 12 colour presets, one of 15 Islamic images or your own photo), font and colours
+- The Lock Screen wallpaper keeps the ayah you chose until you pick another. With "A new ayah each day" on, it brings a new one once a day: on iOS 27 by itself, after you also switch on the daily time in Apple's Shortcuts app; on iOS 16 to iOS 26 with the first update of the day. It has no hourly option and does not change at each unlock
+- With Auto-rotate ayahs on, the widget switches to a new ayah every day, every 8 hours or every hour, following a fixed list rather than a random draw (switch it off in Settings to keep one ayah)
+- The daily ayah and the widget (with Auto-rotate ayahs on) can follow Du'as from the Qur'an, supplications in the Qur'an's own words, one a day
+- The widget and the daily ayah can also follow Ramadan 2027, one ayah for each day of Ramadan, from 8 February to 9 March 2027 (it can be chosen ahead of time from 25 January), after which the daily ayah returns
+- Lets you choose your own background (one of 12 colour presets, one of 31 Islamic photographs or your own photo), font and colours
+- The set-up shows each tap before you make it, for the iOS on your iPhone; the help looks for the reason when the ayah is not on the Lock Screen
 - All 114 surahs are searchable by a reference such as Al-Baqarah 255, by surah name, or by a keyword in the selected edition; you pick one ayah at a time (no ranges)
 - No ads and no account or sign-in. The Quran text in every edition ships inside the app, so browsing, search and the widget work offline
 
@@ -34,6 +36,9 @@ No tafsir, hifz tools, prayer times or qibla. There is no full-surah audio playe
 
 - Homepage: https://quranwall.com/
 - Features: https://quranwall.com/features
+- Daily ayah on the Lock Screen, per iOS version: https://quranwall.com/daily-ayah-lock-screen
+- Set up QuranWall on iOS 27, 26, 18 and older: https://quranwall.com/support/set-up
+- Ayah not showing on the Lock Screen, the reasons: https://quranwall.com/support/ayah-not-showing
 - Blog index: https://quranwall.com/blog
 - Random Quran verse generator, a web tool on this site that is separate from the app (one random ayah from all 6,236, in Tanzil's Uthmani Arabic with Marmaduke Pickthall's 1930 English translation; the user picks the edition in the app and can show the Arabic, the translation or both): https://quranwall.com/random-quran-verse
 - About the founder (Karol Billik): https://quranwall.com/about/karol-billik

@@ -1,5 +1,7 @@
 # QuranWall app knowledge base
 
+**Start with [app-map.md](app-map.md) (app 1.6). It wins over everything else in this folder.** The other files describe older versions and stay as background.
+
 Read from source on 2026-11-20. Source commit: `4e45bc1 Journal 01: WhatsApp support thread with Amadou (v1.2, French)` (main, v1.2 build 28; last code change is merge 1fce0ef).
 
 ## The app in 10 lines

@@ -3,6 +3,8 @@
 Public repo: qualitative only, never raw Search Console numbers.
 
 ## Status (2026-12-28)
+**2026-12-28 (journal 22, app 1.6):** the site follows app 1.6: a daily ayah on the wallpaper, a set-up shown tap by tap, help that finds the reason, 31 photographs. New pages `/daily-ayah-lock-screen`, `/support/set-up`, `/support/ayah-not-showing`. `docs/app-knowledge/app-map.md` is now the product truth. Queue p80 to p85 added.
+
 **2026-12-28 (journal 21):** every page was compared with the released app 1.5.1 and the wrong lines are repaired: backgrounds (12 colour presets, 15 Islamic images, own photo) on the home page in all six languages, the wallpaper size, the start of the Ramadan list, the reminder switch, the set-up label and the App Store address. `docs/app-knowledge/` has a 1.5.1 update block and no longer describes plans or offers.
 
 **2026-12-26 (journal 20):** the dua wallpaper post (p36) waits on its branch for the 11:15 merge gate, with the p56 random-verse link kept. The gate and autopilot field check now knows the `ayat` block. All SEO task prompts carry Karol's rule: fix it without asking, write it down, archive the session.
@@ -90,3 +92,4 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [19 — Overdue repairs p58, p56, p69, p71, 2026-12-25](journal/19-overdue-repairs-p58-p56-p69-p71-2026-12-25.md): best-Quran-app answer on the Muslim app post, random verse tool links from three posts, Arabic and Turkish snippets; gates, live and language checks, IndexNow.
 - [21 — Site facts brought to app 1.5.1, 2026-12-28](journal/21-app-1-5-1-facts-2026-12-28.md): what was wrong on which page, what is repaired, two open points for Karol.
 - [20 — Dua wallpaper, `ayat` field check, working rule, 2026-12-26](journal/20-field-check-and-working-rule-2026-12-26.md): p36 on its branch, a link swap undone, the field check fixed in two prompts, "fix it, write it down, archive" in every SEO task.
+- [22 — The site prepared for app 1.6, 2026-12-28](journal/22-app-1-6-pages-2026-12-28.md): every page against the app, three new pages, changed rules, go-live steps.

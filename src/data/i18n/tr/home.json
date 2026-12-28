@@ -91,7 +91,7 @@
     },
     "customise": {
       "title": "Arka plan, yazı tipi ve renkler sizin",
-      "description": "12 renk ön ayarından birini, 15 İslami görselden biri veya kendi fotoğrafınızı seçin; sonra yazı tipini, renkleri, boyutu ve hizalamayı belirleyin.",
+      "description": "12 renk ön ayarından birini, 31 İslami fotoğraftan birini veya kendi fotoğrafınızı seçin; sonra yazı tipini, renkleri, boyutu ve hizalamayı belirleyin.",
       "artLabel": "Örnek bir arka plan, yazı tipi ve renkle, {edition} mealiyle {reference} gösteren bir kilit ekranı önizlemesi",
       "background": "Arka plan",
       "font": "Yazı tipi",
@@ -203,7 +203,7 @@
       },
       {
         "question": "Duvar kağıdı kendiliğinden değişir mi?",
-        "answer": "Hayır. Kilit ekranınız, QuranWall'da başka bir ayet seçene kadar seçtiğiniz ayeti gösterir; değiştirmek birkaç dokunuş sürer. Widget ise kendiliğinden değişebilir: otomatik değiştirmeyi açın, her gün, 8 saatte bir ya da saatte bir yeni bir ayet göstersin."
+        "answer": "iOS 27'de evet: \"Her gün yeni bir ayet\" seçeneğini ve Kestirmeler uygulamasındaki günlük saati açtıktan sonra günde bir kez değişir. iOS 16 ile iOS 26 arasında sıradaki ayet, günün ilk güncellemesiyle gelir. Seçenek kapalıysa kilit ekranınız seçtiğiniz ayeti gösterir. Widget ise kendiliğinden değişebilir: otomatik değiştirmeyi açın, her gün, 8 saatte bir ya da saatte bir yeni bir ayet göstersin."
       }
     ]
   },

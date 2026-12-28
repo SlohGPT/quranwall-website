@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import Reveal from '../components/ui/Reveal';
 import { Link } from 'react-router-dom';
-import { Sparkles, BookOpen, Smartphone, Heart, ShieldCheck, Check, Headphones, Languages, type LucideIcon } from 'lucide-react';
+import { CalendarDays, ListChecks, Sparkles, BookOpen, Smartphone, Heart, ShieldCheck, Check, Headphones, Languages, type LucideIcon } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
@@ -10,6 +10,7 @@ import { appStoreUrl, CAMPAIGNS } from '../lib/app-store';
 import AppStoreButton from '../components/AppStoreButton';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { breadcrumbSchema } from '../lib/breadcrumbs';
+import PhotoGallery from '../components/PhotoGallery';
 import facts from '../data/facts.json';
 
 const URL = 'https://quranwall.com/features';
@@ -22,6 +23,8 @@ const APP_STORE = appStoreUrl(CAMPAIGNS.features);
 // Icon per feature id (kept here so the shared data file stays free of JSX).
 const ICONS: Record<string, LucideIcon> = {
   'daily-verses': Sparkles,
+  'daily-ayah': CalendarDays,
+  'set-up': ListChecks,
   translations: BookOpen,
   recitation: Headphones,
   transliteration: Languages,
@@ -109,7 +112,7 @@ export default function FeaturesPage() {
             </h2>
             <p className="mt-3 text-lg text-white/75 leading-relaxed">
               {facts.brand} turns an ayah you choose into your iPhone Lock Screen wallpaper: pick it from any of the 114
-              surahs, tap Make It Mine, and Apple&apos;s Shortcuts app sets it. You can also add the QuranWall widget to
+              surahs, tap Make It Mine, and Apple&apos;s Shortcuts app sets it. On iOS 27 it can also bring a new ayah once a day by itself, after you switch it on. You can also add the QuranWall widget to
               your Home Screen, and with Auto-rotate ayahs on it brings a new ayah every day, every 8 hours or every
               hour (switch it off in Settings to keep one ayah). Each ayah shows in Uthmani Arabic, in a translation or in both (12 languages in all), with the background, font
               and colours you pick, and the app shows no ads. {facts.brand} installs on {facts.minIOSText}; the wallpaper and the Lock Screen widget need {facts.wallpaperMinIOSText}.
@@ -128,7 +131,7 @@ export default function FeaturesPage() {
                   key={feature.id}
                   id={feature.id}
                   y={16}
-                  className="scroll-mt-28 py-12 md:py-16 grid md:grid-cols-[auto_1fr] gap-6 md:gap-10"
+                  className="scroll-mt-28 py-12 md:py-16 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[auto_1fr] gap-6 md:gap-10"
                 >
                   <div className="flex md:block items-center gap-4">
                     <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0">
@@ -139,7 +142,7 @@ export default function FeaturesPage() {
                     </span>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <p className="hidden md:block text-brand text-sm font-semibold uppercase tracking-widest mb-3">
                       {feature.eyebrow}
                     </p>
@@ -166,6 +169,7 @@ export default function FeaturesPage() {
                         </li>
                       ))}
                     </ul>
+                    {feature.gallery && <PhotoGallery />}
                   </div>
                 </Reveal>
               );

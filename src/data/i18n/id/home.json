@@ -91,7 +91,7 @@
     },
     "customise": {
       "title": "Latar, font, dan warna pilihan Anda",
-      "description": "Pilih salah satu dari 12 preset warna, salah satu dari 15 gambar Islami, atau foto Anda sendiri, lalu tentukan font, warna, ukuran, dan perataan.",
+      "description": "Pilih salah satu dari 12 preset warna, salah satu dari 31 foto Islami, atau foto Anda sendiri, lalu tentukan font, warna, ukuran, dan perataan.",
       "artLabel": "Pratinjau Layar Terkunci yang menampilkan {reference} dalam terjemahan {edition}, dengan contoh latar, font, dan warna",
       "background": "Latar",
       "font": "Font",
@@ -203,7 +203,7 @@
       },
       {
         "question": "Apakah wallpaper berganti sendiri?",
-        "answer": "Tidak. Layar Terkunci Anda tetap menampilkan ayat yang Anda pilih sampai Anda memilih ayat lain di QuranWall, cukup dengan beberapa ketukan. Widget bisa berganti sendiri: nyalakan putar otomatis dan widget menampilkan ayat baru setiap hari, setiap 8 jam, atau setiap jam."
+        "answer": "Bisa di iOS 27: sekali sehari, setelah Anda menyalakan \"Ayat baru setiap hari\" dan waktu harian di aplikasi Pintasan. Di iOS 16 sampai iOS 26, pembaruan pertama hari itu membawa ayat berikutnya. Jika opsi ini dimatikan, Layar Terkunci tetap menampilkan ayat pilihan Anda. Widget bisa berganti sendiri: nyalakan putar otomatis dan widget menampilkan ayat baru setiap hari, setiap 8 jam, atau setiap jam."
       }
     ]
   },

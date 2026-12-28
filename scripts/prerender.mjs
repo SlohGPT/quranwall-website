@@ -19,7 +19,7 @@ const root = join(__dirname, '..');
 const distDir = join(root, 'dist');
 const ssrEntry = join(root, 'dist-ssr', 'entry-server.js');
 
-const STATIC_ROUTES = ['/', '/features', '/support', '/privacy-policy', '/terms-of-use', '/eula', '/about/karol-billik', '/blog', '/random-quran-verse', '/ayah-of-the-day', '/wallpapers'];
+const STATIC_ROUTES = ['/', '/features', '/support', '/privacy-policy', '/terms-of-use', '/eula', '/about/karol-billik', '/blog', '/random-quran-verse', '/ayah-of-the-day', '/daily-ayah-lock-screen', '/support/set-up', '/support/ayah-not-showing', '/wallpapers'];
 // Topic-hub (pillar) and competitor-comparison routes are added back here once
 // pillars.json / comparisons.json are populated. Empty for the initial launch.
 const PILLARS = [];
@@ -42,6 +42,9 @@ const ROUTE_PAGE = {
   '/blog': 'src/pages/Blog.tsx',
   '/random-quran-verse': 'src/pages/RandomAyah.tsx',
   '/ayah-of-the-day': 'src/pages/AyahOfTheDay.tsx',
+  '/daily-ayah-lock-screen': 'src/pages/DailyAyah.tsx',
+  '/support/set-up': 'src/pages/SetUp.tsx',
+  '/support/ayah-not-showing': 'src/pages/AyahNotShowing.tsx',
   '/wallpapers': 'src/pages/Wallpapers.tsx',
 };
 const WALLPAPER_PAGE = 'src/pages/WallpaperPage.tsx';

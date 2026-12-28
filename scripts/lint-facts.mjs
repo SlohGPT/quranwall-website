@@ -126,6 +126,15 @@ const DENY = /\b(?:no|not(?!\s+only\b)|never|without|lacks?|has no|(?:don|doesn|
 // (daily / every 8 hours / hourly). So "a new ayah each day", "automatic", "on its own", "nothing to change by hand" about the
 // wallpaper or Lock Screen are wrong; the same words about the widget with the opt-in are true. The rule is a detector object
 // (exec like a RegExp) because it needs per-clause logic: a clause is a sentence part between ';'.
+// 2026-12-28 (app 1.6, docs/journal/22): the wallpaper CAN bring a new ayah once a day. On iOS 27 by itself, after the user
+// switches it on; on iOS 16 to 26 with the first update of the day. DAILY_CONDITION lets such a sentence pass only when it names
+// iOS 27 together with the switch or "once a day", or the app's own switch, or the first update of the day. Hourly, every-unlock,
+// background and "nothing to do" claims about the wallpaper stay FAILs, condition or not.
+const DAILY_CONDITION = { test: (s) =>
+  !/\b(?:hourly|every\s+(?:hour|few|\d+)|each\s+hour|unlock\w*|in the background|behind the scenes|hands[- ](?:free|off)|nothing to (?:do|tap|open|change))\b/i.test(s) &&
+  ((/\biOS 27\b/.test(s) && /\b(?:switch\w*|turn\w*\s+(?:it\s+)?on|once a day|daily time)\b/i.test(s)) ||
+   /\bA new ayah each day\b["'\u201d\u2019\\]*/.test(s) && /["'\u201c\u2018]A new ayah each day/.test(s) ||
+   /\bfirst update\b[^.;]{0,20}\bday\b/i.test(s)) };
 const TIME_S = String.raw`(?:every|each)\s+(?:day|morning|night|evening|hour|few\s+(?:hours|minutes)|\d+\s*(?:minutes?|mins?|hours?|hrs?))\b|\bdaily\b|\bonce\s+(?:a|per)\s+day\b|\bat\s+night\b|\bovernight\b|\bnightly\b|\bhourly\b|\bwhile\s+you(?:['’]re|\s+are)?\s+(?:sleep\w*|asleep)\b`;
 const AUTO_TIME = new RegExp(String.raw`\b(?:${TIME_S})`, 'i');
 // "a new ayah", "fresh verse", "the next ayah", "a different wallpaper".
@@ -186,6 +195,7 @@ function autoClaimInClause(c) {
 }
 const WALLPAPER_AUTOMATIC = {
   exec(s) {
+    if (DAILY_CONDITION.test(s)) return null; // names iOS 27 and the switch, or the first update of the day (app 1.6)
     if (/\?["'’)\]}`,\s]*$/.test(s)) return null; // a question (also one quoted in a TS/JSON string: 'Does it ...?',)
     let from = 0;
     for (const c of s.split(/;\s+/)) {
@@ -268,7 +278,9 @@ const EDITION_COUNT = new RegExp(String.raw`^(?![^]*\b(?:menus?|interface|UI)\b)
 // llms.txt and in facts.json. DUA_LISTS_OK reads the file from opts (lintText passes it as the second argument).
 const DUA_LISTS_RE = /\bDu['’]?as from the Qur['’]?an\b|\bsupplications? in the Qur['’]?an['’]?s own words\b|^(?=[^]*\b(?:Quran ?Wall|widget|Auto-?rotate|Settings)\b)[^]*\bRamadan 2027\b/i;
 const DUA_LISTS = DUA_LISTS_RE;
-const DUA_LIST_FILES = /^(?:src\/data\/featureNav\.ts|src\/pages\/FeaturesPage\.tsx|src\/data\/facts\.json|public\/llms\.txt|dist\/features\/index\.html)$/;
+// 2026-12-28 (app 1.6, docs/journal/22): the lists work on the wallpaper too, so the daily ayah page, the home page's Ramadan block and the
+// Ramadan guide may name them as well. The bans on vetted, complete or recommended (DUA_LIST_EXTRAS) are unchanged.
+const DUA_LIST_FILES = /^(?:src\/data\/(?:featureNav\.ts|appGuides\.ts|homeRamadan\.json|facts\.json|posts\/ramadan-lock-screen-iphone\.json)|src\/pages\/FeaturesPage\.tsx|public\/llms\.txt|dist\/(?:features\/|daily-ayah-lock-screen\/|blog\/ramadan-lock-screen-iphone\/)?index\.html)$/;
 const DUA_LIST_EXTRAS = /\b(?:vetted|authentic\w*|sahih|scholar\w*|reviewed|recommended|complete|comprehensive|full list|graded|hadith|sunnah|prophetic|rewards?|virtues?|blessed|proven|verified|approved|trusted|certified|endorsed)\b|\b\d+\s+(?:du['’]?as|supplications|days|ayahs?|verses)\b/i;
 const DUA_LISTS_OK = { test: (s, o = {}) => DUA_LIST_FILES.test(o.relPath || '') && !DUA_LIST_EXTRAS.test(s) };
 // dua-lists-claims: wherever the lists are named, never say or suggest they are vetted, authentic-graded, complete or recommended practice.
@@ -965,7 +977,7 @@ function checkMachineFiles() {
     if (!txt.includes(facts.minIOSText)) fail('dist-machine-file', r, `does not say "${facts.minIOSText}"`);
     if (facts.wallpaperMinIOSText && !txt.includes(facts.wallpaperMinIOSText)) fail('dist-machine-file', r, `does not say "${facts.wallpaperMinIOSText}" (the wallpaper and Lock Screen widgets need it)`);
     for (const m of txt.matchAll(/\biOS\s?(\d+(?:\.\d+)?)/g)) {
-      if (parseFloat(m[1]) !== minNum && parseFloat(m[1]) !== parseFloat(facts.wallpaperMinIOS)) fail('dist-machine-file', r, `names iOS ${m[1]}, facts.json minIOS is ${facts.minIOS} and wallpaperMinIOS is ${facts.wallpaperMinIOS}`);
+      if (parseFloat(m[1]) !== minNum && parseFloat(m[1]) !== parseFloat(facts.wallpaperMinIOS) && !(facts.setupIOS || []).includes(m[1])) fail('dist-machine-file', r, `names iOS ${m[1]}, facts.json minIOS is ${facts.minIOS} and wallpaperMinIOS is ${facts.wallpaperMinIOS}`);
     }
     txt.split('\n').forEach((ln, i) => {
       if (/[$€£]\s?\d|\b\d+(?:[.,]\d+)?\s?(?:USD|EUR|GBP)\b|\b\d+[- ]days?\s+(?:free\s+)?trial\b|\bfree trial\b|\bper (?:week|month|year)\b|\/(?:wk|week|mo|month|yr|year)\b/i.test(ln)) {
@@ -1409,7 +1421,13 @@ const SELF_TEST = [
   ['FAIL', 'site', 'QuranWall keeps your wallpaper fresh with a new verse every hour.', 'wallpaper-automatic'],
   ['FAIL', 'tsx', '<p>Fresh and automatic. A new verse each day</p>', 'wallpaper-automatic'],
   ['FAIL', 'site', 'Set it and forget it: QuranWall refreshes your Lock Screen ayah.', 'wallpaper-automatic'],
+  ['FAIL', 'site', 'On iOS 27 QuranWall changes your wallpaper every hour with the switch on.', 'wallpaper-automatic'],
+  ['FAIL', 'site', 'On iOS 27 your wallpaper changes every day.', 'wallpaper-automatic'],
+  ['FAIL', 'site', 'QuranWall puts a new ayah on your Lock Screen once a day.', 'wallpaper-automatic'],
   // wallpaper-automatic: PASS
+  ['PASS', 'site', 'On iOS 27, QuranWall can put a new ayah on your Lock Screen wallpaper once a day by itself, after you switch it on.', 'wallpaper-automatic'],
+  ['PASS', 'site', 'On iOS 16 to iOS 26 the first update you make each day brings the next ayah to your Lock Screen.', 'wallpaper-automatic'],
+  ['PASS', 'site', 'Switch on "A new ayah each day" and your wallpaper follows the daily list.', 'wallpaper-automatic'],
   ['PASS', 'site', 'The widget can change on its own: turn on auto-rotate and it shows a new ayah every day, every 8 hours or every hour.'],
   ['PASS', 'site', 'Turn on auto-rotate and the widget shows a new ayah every day.'],
   ['PASS', 'site', 'The widget shows a new ayah every day if you turn on auto-rotate.'],

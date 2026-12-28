@@ -91,7 +91,7 @@
     },
     "customise": {
       "title": "Votre fond, votre police, vos couleurs",
-      "description": "Choisissez l'une des 12 couleurs prédéfinies, l'une des 15 images islamiques ou votre propre photo, puis réglez la police, les couleurs, la taille et l'alignement.",
+      "description": "Choisissez l'une des 12 couleurs prédéfinies, l'une des 31 photos islamiques ou votre propre photo, puis réglez la police, les couleurs, la taille et l'alignement.",
       "artLabel": "Aperçu d'un écran verrouillé qui affiche {reference} dans la traduction {edition}, avec un exemple de fond, de police et de couleur",
       "background": "Fond",
       "font": "Police",
@@ -203,7 +203,7 @@
       },
       {
         "question": "Le fond d'écran change-t-il tout seul ?",
-        "answer": "Non. Votre écran verrouillé garde le verset choisi jusqu'à ce que vous en choisissiez un autre dans QuranWall, en quelques touches. Le widget, lui, peut changer tout seul : activez la rotation automatique et il affiche un nouveau verset chaque jour, toutes les 8 heures ou toutes les heures."
+        "answer": "Oui, sous iOS 27 : une fois par jour, après avoir activé « Une nouvelle ayah chaque jour » et l'heure quotidienne dans l'app Raccourcis. D'iOS 16 à iOS 26, la première mise à jour de la journée apporte le verset suivant. Si l'option reste désactivée, votre écran verrouillé garde le verset choisi. Le widget, lui, peut changer tout seul : activez la rotation automatique et il affiche un nouveau verset chaque jour, toutes les 8 heures ou toutes les heures."
       }
     ]
   },

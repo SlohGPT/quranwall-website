@@ -26,7 +26,7 @@
     },
     {
       "type": "paragraph",
-      "text": "**Last updated 28 December 2026.** The app facts on this page follow QuranWall 1.5.1, which went live on 23 December 2026."
+      "text": "**Last updated 28 December 2026.** The app facts on this page follow QuranWall 1.6."
     },
     {
       "type": "paragraph",
@@ -46,7 +46,7 @@
       "items": [
         "**Text:** under Settings, Qur'an, Show, choose Arabic, Translation or Both. One translation shows at a time; the English ones are Saheeh International and The Clear Quran.",
         "**Editions:** 13 editions in 12 languages (Arabic plus 12 translations).",
-        "**Wallpaper:** the app draws an image in the shape of your iPhone's screen (1290 by 2796 pixels on iPhones with Face ID) and Apple's Shortcuts app sets it as your Lock Screen. It changes only after you act in the app (Make It Mine, editing the ayah, or Update Wallpaper); no timer or background task re-draws it.",
+        "**Wallpaper:** the app draws an image in the shape of your iPhone's screen (1290 by 2796 pixels on iPhones with Face ID) and Apple's Shortcuts app sets it as your Lock Screen. It changes when you act in the app (Make It Mine, editing the ayah, or Update Wallpaper Now). On iOS 27 it can also bring a new ayah once a day by itself, after you switch it on.",
         "**Widget:** Home Screen small and medium; Lock Screen rectangular and inline on iOS 16 or later. With Auto-rotate ayahs on it shows a new ayah every day, every 8 hours or every hour, from a fixed list in your edition.",
         "**Needs:** iOS 15.0 or later to install; iOS 16 or later for the wallpaper and the Lock Screen widgets.",
         "**Does not do:** prayer times, tafsir or an Android or iPad version."
@@ -54,7 +54,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The two are not the same thing. The wallpaper fills the whole screen behind the clock and keeps the ayah you chose until you pick another. A widget is a smaller box near the time, and it can switch to a new ayah on a schedule. This guide covers both, step by step, plus how to show the verse only at set times."
+      "text": "The two are not the same thing. The wallpaper fills the whole screen behind the clock and keeps the ayah you chose until you pick another, unless you switch on the [daily ayah](/daily-ayah-lock-screen). A widget is a smaller box near the time, and it can switch to a new ayah daily, every 8 hours or hourly. This guide covers both, step by step, plus how to show the verse only at set times."
     },
     {
       "type": "heading",
@@ -99,7 +99,7 @@
     },
     {
       "type": "paragraph",
-      "text": "QuranWall sets the wallpaper through Apple's Shortcuts app: you choose and style the ayah in QuranWall, and Shortcuts applies it to your Lock Screen. The first time, the app walks you through adding its shortcut. After that, the wallpaper keeps the ayah you chose until you pick another one."
+      "text": "QuranWall sets the wallpaper through Apple's Shortcuts app: you choose and style the ayah in QuranWall, and Shortcuts applies it to your Lock Screen. The first time, the app walks you through adding its shortcut; our [set-up guide](/support/set-up) has every tap for each iOS version. After that, the wallpaper keeps the ayah you chose until you pick another one."
     },
     {
       "type": "steps",
@@ -113,7 +113,7 @@
     },
     {
       "type": "tip",
-      "content": "To change the ayah later, pick a new one in QuranWall and tap **Make It Mine** again. The wallpaper does not change by itself, so if you want a verse that moves on, add the widget as well."
+      "content": "To change the ayah later, pick a new one in QuranWall and tap **Make It Mine** again. If you want a verse that moves on, the [daily ayah](/daily-ayah-lock-screen) changes the wallpaper once a day on iOS 27 after you switch it on, and the widget changes by itself on older iOS too."
     },
     {
       "type": "heading",
@@ -209,7 +209,7 @@
     },
     {
       "type": "paragraph",
-      "text": "A simple rhythm for the month is to move the wallpaper to a new ayah once a week, or each time you finish a juz. That step is yours to take: pick the next ayah in QuranWall and tap **Make It Mine**, because the wallpaper never changes on its own. The widget is the part that moves, with Auto-rotate ayahs on. For which ayat suit the month and a step-by-step setup, read our [Ramadan Lock Screen wallpaper guide for iPhone](/blog/ramadan-lock-screen-iphone)."
+      "text": "A simple rhythm for the month is to move the wallpaper to a new ayah once a week, or each time you finish a juz. That step is yours to take: pick the next ayah in QuranWall and tap **Make It Mine**. If you would rather have one ayah a day, switch on the [daily ayah](/daily-ayah-lock-screen), or add the widget with Auto-rotate ayahs on. For which ayat suit the month and a step-by-step setup, read our [Ramadan Lock Screen wallpaper guide for iPhone](/blog/ramadan-lock-screen-iphone)."
     },
     {
       "type": "heading",
@@ -218,7 +218,7 @@
     },
     {
       "type": "paragraph",
-      "text": "QuranWall is an iPhone app, listed on the App Store as \"Quran Widget: QuranWall\", that puts an ayah of the Quran on your Lock Screen wallpaper and in a Home Screen or Lock Screen widget. The facts below follow QuranWall 1.5.1, which went live on 23 December 2026."
+      "text": "QuranWall is an iPhone app, listed on the App Store as \"Quran Widget: QuranWall\", that puts an ayah of the Quran on your Lock Screen wallpaper and in a Home Screen or Lock Screen widget. The facts below follow QuranWall 1.6."
     },
     {
       "type": "list",
@@ -263,7 +263,7 @@
     },
     {
       "type": "paragraph",
-      "text": "QuranWall starts with the edition that matches its app language, and you can change it in the **Qur'an** section of the **Settings** tab. Switching rewrites the ayah you saved in the new edition, and the widget's rotating ayahs follow it. The wallpaper is a still image, so it keeps the old wording until you set it again with **Make It Mine**."
+      "text": "QuranWall starts with the edition that matches its app language, and you can change it in the **Qur'an** section of the **Settings** tab. Switching rewrites the ayah you saved in the new edition, and the widget's rotating ayahs follow it. The wallpaper is a still image, so it keeps the old wording until you tap **Update Wallpaper Now**. The app tells you when your Lock Screen still shows the old words."
     },
     {
       "type": "paragraph",
@@ -298,7 +298,7 @@
         "If tapping **Make It Mine** does not change your wallpaper, open the Shortcuts app and check that the QuranWall shortcut is still there, since that shortcut is what sets the wallpaper.",
         "If QuranWall is missing from the widget list, open the app once, then try again.",
         "If a widget is blank, remove it and add it again from the Lock Screen editor.",
-        "If the wrong wallpaper shows, check which Lock Screen is selected and whether a Focus linked to another Lock Screen is on."
+        "If the wrong wallpaper shows, check which Lock Screen is selected and whether a Focus linked to another Lock Screen is on. Every other reason is in [ayah not showing](/support/ayah-not-showing)."
       ]
     },
     {
@@ -308,7 +308,7 @@
     },
     {
       "type": "paragraph",
-      "text": "In most cases nothing is broken. The QuranWall widget shows a new ayah by itself only when **Auto-rotate ayahs** is on, so check that setting in Settings. The Lock Screen wallpaper never changes by itself: it changes when you pick a new ayah in QuranWall and tap **Make It Mine**."
+      "text": "In most cases nothing is broken. The QuranWall widget shows a new ayah by itself only when **Auto-rotate ayahs** is on, so check that setting in Settings. The Lock Screen wallpaper changes when you pick a new ayah in QuranWall and tap **Make It Mine**. On iOS 27 it can also change once a day by itself, after you switch it on."
     },
     {
       "type": "heading",
@@ -330,7 +330,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The wallpaper is a still image: QuranWall draws it and Apple’s Shortcuts app sets it, so it stays the same until you act in the app. Auto-rotate never touches it, because rotation changes the widget’s ayah, not the wallpaper image. To change the wallpaper, pick a new ayah and tap **Make It Mine**. If you changed only the font, colours or text size, tap **Update Wallpaper** on the Home tab or in Settings to put the new style on your Lock Screen."
+      "text": "The wallpaper is a still image: QuranWall draws it and Apple’s Shortcuts app sets it, so it stays the same until a new one is set. Auto-rotate changes the widget’s ayah, not the wallpaper. For the wallpaper there is a separate switch, \"A new ayah each day\": see [the daily ayah on each iOS](/daily-ayah-lock-screen). To change the wallpaper yourself, pick a new ayah and tap **Make It Mine**. If you changed only the font, colours or text size, tap **Update Wallpaper Now** in Settings to put the new style on your Lock Screen."
     },
     {
       "type": "heading",
@@ -387,7 +387,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The wallpaper keeps the ayah you chose until you pick another one in QuranWall. The widget can change on its own: with Auto-rotate ayahs on, it shows a new ayah every day, every 8 hours or every hour."
+      "text": "The wallpaper keeps the ayah you chose until you pick another one in QuranWall. On iOS 27 it can bring a new one once a day by itself, after you switch it on. The widget can change on its own: with Auto-rotate ayahs on, it shows a new ayah every day, every 8 hours or every hour."
     },
     {
       "type": "heading",
@@ -405,7 +405,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Lock Screen wallpapers and widgets are standard iOS features, and iOS itself decides when a widget refreshes. A wallpaper is a still image, so it does not refresh at all."
+      "text": "Lock Screen wallpapers and widgets are standard iOS features, and iOS itself decides when a widget refreshes. A wallpaper is a still image, so it stays as it is until a new one is set."
     },
     {
       "type": "heading",

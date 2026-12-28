@@ -11,12 +11,17 @@ import { faqPageSchema } from '../data/faqs';
 const URL = 'https://quranwall.com/support';
 const TITLE = 'QuranWall Support: Lock Screen Ayah and Widget Help';
 const DESC =
-  'Widget keeps the same ayah? Check Auto-rotate ayahs. Wallpaper not changing? Tap Make It Mine. QuranWall fixes for iPhone, plus how to email us.';
+  'Ayah not on your Lock Screen? Find the reason. Set up QuranWall for your iOS version, switch on the daily ayah, or email us.';
 
 const SUPPORT_EMAIL = 'iosnotewall@gmail.com';
 
 // Plain text on purpose: visible in the prerendered HTML, no accordion. Facts: docs/app-knowledge/ (widget, wallpaper, site-claims).
 const quickFixes: { title: string; body: string; link?: { to: string; label: string } }[] = [
+  {
+    title: 'The ayah is not on my Lock Screen',
+    body: 'Open Settings in QuranWall, tap "Help & FAQ", then "Fix my lock screen". It looks for the reason and shows you what to tap.',
+    link: { to: '/support/ayah-not-showing', label: 'All the reasons, one by one' },
+  },
   {
     title: 'The widget keeps the same ayah',
     body: 'Check that Auto-rotate ayahs is on. Open Settings in QuranWall, turn it on and choose every day, every 8 hours or every hour. With it off, the widget keeps the one ayah you saved.',
@@ -26,8 +31,9 @@ const quickFixes: { title: string; body: string; link?: { to: string; label: str
     },
   },
   {
-    title: 'The wallpaper does not change by itself',
-    body: 'That is how it works: your Lock Screen keeps the ayah you chose. Pick a new one in QuranWall and tap Make It Mine, and the Shortcuts app sets it.',
+    title: 'Can I get a new ayah every day?',
+    body: 'On iOS 27 your Lock Screen can bring one once a day by itself, after you switch on "A new ayah each day" and the daily time. On iOS 16 to iOS 26, the first update of the day brings it.',
+    link: { to: '/daily-ayah-lock-screen', label: 'The taps for your iOS version' },
   },
   {
     title: 'No Lock Screen widget or wallpaper option',
@@ -43,8 +49,8 @@ const helpTopics = [
   {
     icon: 'setup' as IconName,
     title: 'Setting it up',
-    body: 'How QuranWall puts an ayah on your Lock Screen wallpaper and Home Screen widget.',
-    to: '/features#widgets',
+    body: 'Every tap, for iOS 27, 26, 18 and older, and for the widget.',
+    to: '/support/set-up',
   },
   {
     icon: 'questions' as IconName,

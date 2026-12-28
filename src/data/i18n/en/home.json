@@ -61,7 +61,7 @@
     },
     "customise": {
       "title": "Your background, font and colours",
-      "description": "Pick one of 12 colour presets, one of 15 Islamic images or your own photo, then choose the font, colours, size and alignment.",
+      "description": "Pick one of 12 colour presets, one of 31 Islamic photographs or your own photo, then choose the font, colours, size and alignment.",
       "artLabel": "Preview of a Lock Screen showing {reference} in the {edition} translation, with an example background, font and colour",
       "background": "Background",
       "font": "Font",
@@ -165,7 +165,7 @@
       },
       {
         "question": "Does the wallpaper change by itself?",
-        "answer": "No. Your Lock Screen keeps the ayah you chose until you pick another one in QuranWall, which takes a few taps. The widget can change on its own: with Auto-rotate ayahs on, it shows a new ayah every day, every 8 hours or every hour."
+        "answer": "No. It can on iOS 27: once a day, after you switch on \"A new ayah each day\" and the daily time in Apple's Shortcuts app. On iOS 16 to iOS 26 the first update of the day brings the next ayah. With the switch off, your Lock Screen keeps the ayah you chose. The widget can change on its own: with Auto-rotate ayahs on, it shows a new ayah every day, every 8 hours or every hour."
       }
     ]
   },

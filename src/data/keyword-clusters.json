@@ -14,11 +14,9 @@
         "quran verse lock screen",
         "quran verse lock screen widget",
         "quran verse lock screen app",
-        "daily quran verse lock screen",
         "quran verse on iphone lock screen",
         "quran quotes lock screen",
         "quran quotes lock screen widget",
-        "daily quran verse widget lock screen",
         "islam lock screen",
         "quran verse lock screen in english"
       ],
@@ -45,7 +43,7 @@
         }
       ],
       "queue_id": "p28",
-      "notes": "The product page owns the install intent against App Store listings, so it needs depth and a clear answer, not a second URL. The English phrasing shares most top results with it, so a languages and editions section goes here (p28).",
+      "notes": "Owns the install intent against App Store listings: depth and a clear answer, not a second URL. The English phrasing shares most top results, so languages and editions go here (p28). Since app 1.6 the two daily phrasings sit in daily-ayah-lock-screen.",
       "volume_band": "10-100"
     },
     {
@@ -1591,6 +1589,49 @@
       "queue_id": "p67",
       "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17.",
       "hold_reason": "SEO hub journal 32 (2026-12-28): the wallpaper pages are the most alike group on our sites, so the group does not grow. Live pages stay."
+    },
+    {
+      "id": "daily-ayah-lock-screen",
+      "name": "Daily ayah on the Lock Screen",
+      "head_keyword": "daily quran verse lock screen",
+      "members": [
+        "daily quran verse lock screen",
+        "daily quran verse widget lock screen"
+      ],
+      "intent": "how-to",
+      "content_type": "none",
+      "target_url": "/daily-ayah-lock-screen",
+      "decision": "monitor",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-28",
+          "note": "Seed daily quran verse lock screen returned five suggestions (us)"
+        }
+      ],
+      "queue_id": "p80",
+      "notes": "App 1.6 page for the daily ayah, answered per iOS version. The Lock Screen guide owns how to put one verse there. Not /ayah-of-the-day, which is the widget for other people's websites."
+    },
+    {
+      "id": "iphone-wallpaper-change-daily",
+      "name": "iPhone wallpaper on a timer",
+      "head_keyword": "change iphone wallpaper automatically every day",
+      "members": [
+        "change iphone wallpaper automatically every day"
+      ],
+      "intent": "how-to",
+      "content_type": "blog",
+      "target_url": "/blog/iphone-wallpaper-on-a-timer",
+      "decision": "new-post",
+      "evidence": [
+        {
+          "type": "autocomplete",
+          "fetched": "2026-12-28",
+          "note": "Seed change iphone wallpaper automatically every day returned no suggestions (us); shorter forms are to be tested before anything is written"
+        }
+      ],
+      "queue_id": "p84",
+      "notes": "Demand not proven. Gate in p84."
     }
   ]
 }
