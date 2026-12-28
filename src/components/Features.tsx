@@ -242,7 +242,7 @@ function CustomiserArt() {
   const t = useCopy('home', en);
   const c = t.features.customise;
   const { ayah, edition } = useAppAyah();
-  const [look, setLook] = useState<Look>(23);
+  const [look, setLook] = useState<Look>(29);
   const [font, setFont] = useState<(typeof FONTS)[number]['id']>('Classic');
   const [colour, setColour] = useState<(typeof COLOURS)[number]['id']>('white');
 

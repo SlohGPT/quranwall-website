@@ -33,7 +33,7 @@ export default function HowItWorksAndPreview() {
     // The four beats of the real app flow. Each one is shown as a coded mini screen of the app.
     const screens: ReactNode[] = [
         <AppStoreScreen
-            pictures={[['13:28', 18], ['2:152', 23]].map(([key, look]) => (
+            pictures={[['13:28', 18], ['2:152', 29]].map(([key, look]) => (
                 <div key={key} className="h-full"><LockPicture ayah={app.ayah(key as string)} look={look as Look} date={home.demo.date} label={home.demo.preview} /></div>
             ))}
         />,
