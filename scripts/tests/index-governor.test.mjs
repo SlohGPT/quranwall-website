@@ -161,20 +161,23 @@ test('run: too few window posts gives slow with a null rate', async () => {
 // ---------------------------------------------------------------- caps
 
 test('caps table and allowed count', () => {
-  assert.deepEqual(gov.CAPS.young, { day: 1, week: 4 });
+  assert.deepEqual(gov.CAPS.young, { day: 1, week: 2 });
   assert.deepEqual(gov.CAPS.hold, { day: 0, week: 0 });
-  assert.deepEqual(gov.CAPS.slow, { day: 1, week: 3 });
-  assert.deepEqual(gov.CAPS.normal, { day: 1, week: 7 });
-  assert.deepEqual(gov.CAPS.fast, { day: 2, week: 14 });
+  assert.deepEqual(gov.CAPS.slow, { day: 1, week: 1 });
+  assert.deepEqual(gov.CAPS.normal, { day: 1, week: 2 });
+  assert.deepEqual(gov.CAPS.fast, { day: 1, week: 2 });
   assert.deepEqual(gov.CAPS.brake, { day: 0, week: 0 });
   assert.equal(gov.computeAllowed('normal', 0, 0), 1);
   assert.equal(gov.computeAllowed('normal', 1, 1), 0);
-  assert.equal(gov.computeAllowed('fast', 0, 0), 2);
-  assert.equal(gov.computeAllowed('fast', 1, 3), 1);
-  assert.equal(gov.computeAllowed('fast', 2, 5), 0);
-  assert.equal(gov.computeAllowed('slow', 0, 3), 0);
-  assert.equal(gov.computeAllowed('slow', 0, 2), 1);
-  assert.equal(gov.computeAllowed('young', 0, 4), 0);
+  assert.equal(gov.computeAllowed('normal', 0, 2), 0);
+  assert.equal(gov.computeAllowed('fast', 0, 0), 1);
+  assert.equal(gov.computeAllowed('fast', 0, 1), 1);
+  assert.equal(gov.computeAllowed('fast', 1, 1), 0);
+  assert.equal(gov.computeAllowed('fast', 0, 2), 0);
+  assert.equal(gov.computeAllowed('slow', 0, 1), 0);
+  assert.equal(gov.computeAllowed('slow', 0, 0), 1);
+  assert.equal(gov.computeAllowed('young', 0, 1), 1);
+  assert.equal(gov.computeAllowed('young', 0, 2), 0);
   assert.equal(gov.computeAllowed('hold', 0, 0), 0);
   assert.equal(gov.computeAllowed('brake', 0, 0), 0);
   assert.equal(gov.computeAllowed('slow', 5, 9), 0); // never negative
@@ -383,7 +386,7 @@ test('run: fast needs a fresh dump; stale dump gives normal', async () => {
   writeFileSync(join(site.gscDir, `gsc-data-${ago(3)}.json`), JSON.stringify({ pages28 }));
   const fresh = await runSite(site, {}, { fetch: fakeGoogle({ indexed }) });
   assert.equal(fresh.tier, 'fast');
-  assert.equal(fresh.allowed, 2);
+  assert.equal(fresh.allowed, 1);
 
   writeFileSync(join(site.gscDir, `gsc-data-${ago(15)}.json`), JSON.stringify({ pages28 }));
   rmSync(join(site.gscDir, `gsc-data-${ago(3)}.json`));
@@ -583,7 +586,7 @@ test('parseArgs accepts the documented flags and rejects the rest', () => {
   assert.ok(gov.parseArgs(['--now', 'yesterday']).error);
   assert.ok(gov.parseArgs(['--live', 'x.test']).error);
   assert.ok(gov.parseArgs(['--live', 'https://x.test', '--dist', 'd']).error);
-  assert.equal(gov.VERSION, '1.1.0');
+  assert.equal(gov.VERSION, '1.1.1');
   const l = gov.parseArgs(['--languages', '--languages-file', 'x.json']);
   assert.equal(l.opts.languages, true);
   assert.equal(l.opts.languagesFile, 'x.json');
@@ -593,10 +596,10 @@ test('parseArgs accepts the documented flags and rejects the rest', () => {
   assert.ok(gov.parseArgs(['--languages=yes']).error);
 });
 
-test('CLI: --version prints 1.1.0; bad usage exits 64 with usage on stderr', () => {
+test('CLI: --version prints 1.1.1; bad usage exits 64 with usage on stderr', () => {
   const v = spawnSync(process.execPath, [SCRIPT, '--version'], { encoding: 'utf8' });
   assert.equal(v.status, 0);
-  assert.equal(v.stdout.trim(), '1.1.0');
+  assert.equal(v.stdout.trim(), '1.1.1');
   const bad = spawnSync(process.execPath, [SCRIPT, '--nope'], { encoding: 'utf8' });
   assert.equal(bad.status, 64);
   assert.equal(bad.stdout, '');
@@ -792,13 +795,13 @@ test('languages: per-language and all-languages day limits, in the order of the 
   r = await runLang(site, { languages: true }, { fetch: fakeGoogle({ indexed: new Set(EN_INDEXED) }) });
   assert.deepEqual(r.languages.map((l) => l.allowed), [2, 2, 1]);
 
-  // the per-language limit caps a tier that would allow more (fast: 2 a day)
+  // the per-language limit caps a tier that would allow more (fast: 1 a day, per-language limit 0)
   const posts = [{ url: langUrl('es', 'a'), published: ago(100) }, ...['b', 'c', 'd'].map((s, i) => ({ url: langUrl('es', s), published: ago(30 + i) })), ...['e', 'f', 'g'].map((s, i) => ({ url: langUrl('es', s), published: ago(10 + i) }))];
   const cache = { urls: Object.fromEntries(posts.map((p) => [p.url, { verdict: 'PASS', checkedAt: NOW }])) };
   const impressions = new Map(posts.map((p) => [p.url, 5]));
   const verdict = (perLanguage) => gov.languageVerdict({ lang: LANG('es'), posts, win: gov.computeWindow(posts, NOW), warnings: [], transient: false, unread: false, noAccess: false }, { now: NOW, brake: false, cache, impressions, dumpFresh: true, prevState: null, perLanguage }).entry;
-  assert.deepEqual([verdict(1).tier, verdict(1).allowed, verdict(1).limitedBy], ['fast', 1, 'per-language']);
-  assert.deepEqual([verdict(3).tier, verdict(3).allowed, verdict(3).limitedBy], ['fast', 2, undefined]);
+  assert.deepEqual([verdict(1).tier, verdict(1).allowed, verdict(1).limitedBy], ['fast', 1, undefined]);
+  assert.deepEqual([verdict(3).tier, verdict(3).allowed, verdict(3).limitedBy], ['fast', 1, undefined]);
   assert.deepEqual([verdict(0).allowed, verdict(0).limitedBy], [0, 'per-language']);
 });
 

@@ -1,5 +1,5 @@
 /**
- * index-governor 1.1.0: decides how many new blog posts an SEO autopilot run may write, from how many
+ * index-governor 1.1.1: decides how many new blog posts an SEO autopilot run may write, from how many
  * recent posts Google has indexed. Every autopilot run calls it first. Shared engine: the same file is
  * copied byte-for-byte to every sister site, so nothing here is site-specific. Identity (site, origin,
  * private dir, Search Console property) comes from the site's kw-config.json, the rest from flags.
@@ -73,7 +73,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { langOfPath, loadLanguages, noLanguages, stripLangPath } from './seo-lang.mjs';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.1.1';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
@@ -86,12 +86,14 @@ export const DUMP_MAX_AGE_DAYS = 14;
 export const MIN_WINDOW_POSTS = 3;
 export const YOUNG_AGE_DAYS = 42;
 export const FAST_AGE_DAYS = 90;
+// 2 a week since 2026-12-28 (Karol: "make sure ... it will actually be safe"; SEO hub journal 32): our own
+// limit, Google names no number; indexed pages do not prove that Google shows them.
 export const CAPS = {
-  young: { day: 1, week: 4 },
+  young: { day: 1, week: 2 },
   hold: { day: 0, week: 0 },
-  slow: { day: 1, week: 3 },
-  normal: { day: 1, week: 7 },
-  fast: { day: 2, week: 14 },
+  slow: { day: 1, week: 1 },
+  normal: { day: 1, week: 2 },
+  fast: { day: 1, week: 2 },
   brake: { day: 0, week: 0 },
 };
 
