@@ -30,7 +30,7 @@ Evidence paths are in the app repo. Pricing, trial and subscription wording stay
 - "Themed packs", "anxiety, patience, gratitude, mercy collections", "personal duas", "dhikr" or "tasbih" widget or counter. None exist.
 - "Focus mode install" or "automatic with Focus". Only an unreferenced tip mentions it. (OnboardingView.swift:8425-8460)
 - "60-second setup" as a fact. It is loose in-app copy, unmeasured. Use "a few taps" or "about a minute" only if Karol agrees. (OnboardingView.swift:1262)
-- "Free to use", "free tier", "try it free" about the app. New users hit a hard paywall. (OnboardingView.swift:801-902)
+- "Free to use", "free tier", "try it free" about the app. See monetization.md.
 - "Works on iPad or Mac". (project.pbxproj:923-927)
 - "Syncs across devices" or "iCloud". None. (entitlements)
 - "Large widget" or "circular widget". Not registered. (QuranWallWidget.swift:944-971)

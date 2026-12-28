@@ -4,7 +4,7 @@
     "description": "Build a muslim morning routine iphone setup that sticks — Fajr, adhkar, Quran, and a calm lock screen before the day gets loud.",
     "date": "June 25, 2026",
     "datePublished": "2026-06-25",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-28",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/muslim-morning-routine-iphone-cover.jpg",
     "keywords": [
@@ -136,7 +136,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Two things break almost every morning routine. The first is the **scroll trap**: you unlock for the alarm, see one notification, and twenty minutes vanish before adhkar. A Morning Focus mode closes that door. The second is **screenshot upkeep** — saving a Quran screenshot as wallpaper, changing it every few days, forgetting by week two. Reading-app screenshots were never designed for the lock-screen surface anyway; they clip awkwardly behind the clock and fade into wallpaper you stop noticing. If you do use a saved image, our [guide to choosing and setting a Quran wallpaper](/blog/quran-wallpaper-iphone) covers what to check in the picture first. QuranWall is designed for the Lock Screen, so there are no screenshots to make, and changing the ayah takes a few taps in the app; with Auto-rotate ayahs on, the widget shows a new ayah every day. QuranWall can also send an optional daily reminder notification, which you turn on yourself in the app."
+      "text": "Two things break almost every morning routine. The first is the **scroll trap**: you unlock for the alarm, see one notification, and twenty minutes vanish before adhkar. A Morning Focus mode closes that door. The second is **screenshot upkeep** — saving a Quran screenshot as wallpaper, changing it every few days, forgetting by week two. Reading-app screenshots were never designed for the lock-screen surface anyway; they clip awkwardly behind the clock and fade into wallpaper you stop noticing. If you do use a saved image, our [guide to choosing and setting a Quran wallpaper](/blog/quran-wallpaper-iphone) covers what to check in the picture first. QuranWall is designed for the Lock Screen, so there are no screenshots to make, and changing the ayah takes a few taps in the app; with Auto-rotate ayahs on, the widget shows a new ayah every day. QuranWall can also send one short reminder a day if you allow notifications; you switch it on or off in iPhone Settings > Notifications > QuranWall, and it comes at a varying time of day."
     },
     {
       "type": "important",

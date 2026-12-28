@@ -26,7 +26,7 @@ Karol also publishes a manual daily post through the `quranwall-blog` skill. The
 - **Pushing needs the right GitHub account:** if a push 403s, run `gh auth switch -h github.com -u SlohGPT` first.
 - **This repo is public:** never commit raw Search Console numbers (clicks, impressions, CTR) or `gsc-data*.json` (gitignored); positions and direction words only.
 - `.env.local` holds secrets (Unsplash key): never print, copy or commit it.
-- **App Store links go through `src/lib/app-store.ts`** (`appStoreUrl(CAMPAIGNS.<type>)` → `https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080?pt=128303795&ct=qw-web-<type>&mt=8`). Post JSON files are static, so they carry the literal `qw-web-blog` URL; `public/llms.txt` carries `qw-web-llms`. Structured data keeps the plain App Store URL. Leave `apps.apple.com/account/subscriptions` (Apple's page) alone.
+- **App Store links go through `src/lib/app-store.ts`** (`appStoreUrl(CAMPAIGNS.<type>)` → `https://apps.apple.com/us/app/quran-widget-quranwall/id6781802080?pt=128303795&ct=qw-web-<type>&mt=8`; post JSON literals may keep the older slug, the page code rebuilds them). Post JSON files are static, so they carry the literal `qw-web-blog` URL; `public/llms.txt` carries `qw-web-llms`. Structured data keeps the plain App Store URL. Leave `apps.apple.com/account/subscriptions` (Apple's page) alone.
 - **Blog posts follow `.claude/skills/quranwall-blog/SKILL.md`.** Field names in post JSON must match `src/types/blog.ts` and what `src/components/BlogRenderer.tsx` reads, or the prerender crashes or renders blanks.
 - Do not touch `docs/` (Karol's journal) from the SEO machine; `docs/app-knowledge/` is read-only product truth for it.
 

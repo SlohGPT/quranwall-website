@@ -3,10 +3,7 @@
 Evidence paths are in the app repo.
 
 ## 1. Free tier? Plans? Trial?
-- Answer: No usable free tier for a new install. Onboarding ends in a hard paywall with no close button; the app opens only after a purchase or a valid promo code. Plans in code: weekly and yearly, no trial, in the main offering. No monthly. No live lifetime plan. The only trial is 3 days on yearly, shown only in the exit offer after the user cancels Apple's purchase sheet, and only if the Apple ID is intro-eligible. A discounted yearly is the fallback exit offer and the cancel-save offer. A live limit of 3 free wallpaper saves applies to non-premium users who already finished setup (lapsed subscribers, pre-paywall installs); new installs never reach it (corrected by the verify pass). Promo codes grant premium without a purchase.
-- Evidence: OnboardingView.swift:801-902; PaywallManager.swift:85-89, 261-296, 676, 1315-1362; RevenueCatPaywallView.swift:448-456.
-- Confidence: high on gating and structure; medium on the free limit's real reach.
-- Needs App Store Connect or Karol: real prices, whether the three subscriptions are approved and live, which RevenueCat offering is current, the hosted paywall's design.
+- Answer: not a topic for the site, and not described in this public folder since 2026-12-28 (see monetization.md). Never write that using QuranWall is free, and never mention price, plans or trials.
 
 ## 2. Focus-mode install, themed packs, personal duas, 60-second setup?
 - Answer: None of the first three exist. Focus appears only in an unreferenced tip about Shortcuts automations. Packs and duas are absent ("Anxiety" is a quiz answer). The Write tab lets a user type their own text. "60 seconds" is loose in-app copy after the shortcut install, never measured; an internal estimate is about two minutes.

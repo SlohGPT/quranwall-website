@@ -89,7 +89,7 @@ export const featureNav: AppFeature[] = [
       'Lock Screen wallpaper with your ayah',
       'Widget for the Home Screen and Lock Screen',
       'With Auto-rotate ayahs on, the widget can follow Du\'as from the Qur\'an, supplications in the Qur\'an\'s own words, one a day',
-      'With Auto-rotate ayahs on, the widget can also follow Ramadan 2027, one ayah for each day of Ramadan, offered from 8 February to 9 March 2027',
+      'With Auto-rotate ayahs on, the widget can also follow Ramadan 2027, one ayah for each day of Ramadan from 8 February to 9 March 2027; from 25 January you can set it to start by itself on 8 February',
       'Browse and search all 114 surahs offline',
     ],
   },
@@ -101,7 +101,7 @@ export const featureNav: AppFeature[] = [
     description:
       'Pick a preset background or use your own photo, then choose the font and colours that suit you, so the ayah looks the way you want it to.',
     points: [
-      'A preset background or your own photo',
+      '12 colour presets, 15 Islamic images or your own photo',
       'Choose your font',
       'Choose your colours',
     ],

@@ -91,7 +91,7 @@
     },
     "customise": {
       "title": "Arka plan, yazı tipi ve renkler sizin",
-      "description": "Düz beyaz ya da gri bir arka plan, 15 İslami görselden biri veya kendi fotoğrafınızı seçin; sonra yazı tipini, renkleri, boyutu ve hizalamayı belirleyin.",
+      "description": "12 renk ön ayarından birini, 15 İslami görselden biri veya kendi fotoğrafınızı seçin; sonra yazı tipini, renkleri, boyutu ve hizalamayı belirleyin.",
       "artLabel": "Örnek bir arka plan, yazı tipi ve renkle, {edition} mealiyle {reference} gösteren bir kilit ekranı önizlemesi",
       "background": "Arka plan",
       "font": "Yazı tipi",

@@ -91,7 +91,7 @@
     },
     "customise": {
       "title": "Votre fond, votre police, vos couleurs",
-      "description": "Choisissez un fond uni blanc ou gris, l'une des 15 images islamiques ou votre propre photo, puis réglez la police, les couleurs, la taille et l'alignement.",
+      "description": "Choisissez l'une des 12 couleurs prédéfinies, l'une des 15 images islamiques ou votre propre photo, puis réglez la police, les couleurs, la taille et l'alignement.",
       "artLabel": "Aperçu d'un écran verrouillé qui affiche {reference} dans la traduction {edition}, avec un exemple de fond, de police et de couleur",
       "background": "Fond",
       "font": "Police",

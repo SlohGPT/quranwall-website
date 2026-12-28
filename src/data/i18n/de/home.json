@@ -91,7 +91,7 @@
     },
     "customise": {
       "title": "Dein Hintergrund, deine Schrift, deine Farben",
-      "description": "Wähle einen schlichten weißen oder grauen Hintergrund, eines von 15 islamischen Bildern oder dein eigenes Foto, dann Schrift, Farben, Größe und Ausrichtung.",
+      "description": "Wähle eine von 12 Farbvorlagen, eines von 15 islamischen Bildern oder dein eigenes Foto, dann Schrift, Farben, Größe und Ausrichtung.",
       "artLabel": "Vorschau eines Sperrbildschirms mit {reference} in der Übersetzung {edition}, mit einem Beispiel für Hintergrund, Schrift und Farbe",
       "background": "Hintergrund",
       "font": "Schrift",

@@ -1,23 +1,20 @@
 # Onboarding and settings
 
 ## Onboarding order
-Quiz first, paywall second, setup third. OnboardingView.swift:189-242, 1098-1297.
+Quiz first, setup after it. OnboardingView.swift:189-242, 1098-1297.
 1. Hook: typewriter reveal of a verse, then a phone mockup.
 2. Pain-point stat, name input, quiz intro.
 3. Quiz: age bracket, motivation, what they forget most, phone checks per day, distractions, how they found the app.
 4. "Analyzing your answers", reframe, results preview, what changes, how the app helps.
 5. Choose your ayah, then an overview mockup with the button to add it to the Lock Screen.
-6. Hard paywall (no close button in Release). OnboardingView.swift:801-880.
 
-After payment:
+Set-up:
 1. Welcome, then an optional transliteration screen (only for English app plus English edition).
 2. "Choose Your Setup": Lock Screen Wallpaper or Lock Screen Widget. Changeable later. OnboardingEnhanced.swift:6148-6200.
 3. Notification permission.
 4. Widget path: pick verse, rotation question, add-widget guide, verify. WidgetOnboardingView.swift.
 5. Wallpaper path: install-guide video, install shortcut, choose background, allow permissions, done.
 6. A one-time spotlight tour of verse search and text style or auto-rotate. FirstBuyerTour.swift.
-
-A relaunch before purchase skips the hook and shows the paywall again. OnboardingView.swift:560-562.
 
 ## Main app
 Two tabs: Home and Settings. MainTabView.swift:67-85.

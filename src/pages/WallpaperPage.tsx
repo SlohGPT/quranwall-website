@@ -254,7 +254,7 @@ export default function WallpaperPage() {
               <li>Check the preview and tap Add. The clock sits over the top of the image, and the text sits below it, so the two do not meet.</li>
             </ol>
             <p className="mt-4 text-white/60 leading-relaxed">
-              The images are {imgs[0].width} by {imgs[0].height} pixels, the size QuranWall draws for the iPhone. On another model iOS fits the picture to the
+              The images are {imgs[0].width} by {imgs[0].height} pixels, the size QuranWall draws for iPhones with Face ID. On another model iOS fits the picture to the
               screen, and you can move and scale it in the preview.
             </p>
           </div>

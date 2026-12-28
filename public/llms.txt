@@ -6,7 +6,7 @@
 
 - **What it is**: an iPhone app that shows an ayah of the Quran on the Lock Screen wallpaper and Home Screen widget
 - **Platform**: iPhone only. Installs on iOS 15.0 or later; the Lock Screen wallpaper and Lock Screen widgets need iOS 16 or later
-- **App Store**: https://apps.apple.com/us/app/quran-verse-lock-screen/id6781802080?pt=128303795&ct=qw-web-llms&mt=8
+- **App Store**: https://apps.apple.com/us/app/quran-widget-quranwall/id6781802080?pt=128303795&ct=qw-web-llms&mt=8
 - **Website**: https://quranwall.com
 - **Author / Founder**: Karol Billik
 - **Built by**: karchi. (https://www.karchi.xyz/)
@@ -21,8 +21,8 @@
 - Read-along recitation per ayah by Mishary Alafasy (the speaker icon on the saved ayah, or Listen in Arabic): the Arabic words highlight in sync, a romanized transcript shows for non-Arabic editions, three speeds (Slow, 0.75x, Normal) and a repeat toggle. The audio comes from Quran.com and is cached, so the first play of each ayah needs internet
 - The Lock Screen wallpaper keeps the ayah you chose until you pick another; with Auto-rotate ayahs on, the widget switches to a new ayah every day, every 8 hours or every hour, following a fixed list rather than a random draw (switch it off in Settings to keep one ayah)
 - With Auto-rotate ayahs on, Settings > Widget lets the widget follow Du'as from the Qur'an, supplications in the Qur'an's own words, one a day
-- With Auto-rotate ayahs on, Settings > Widget also offers Ramadan 2027, one ayah for each day of Ramadan, available only from 8 February to 9 March 2027, after which the daily ayah returns
-- Lets you choose your own background (a preset or your own photo), font and colours
+- With Auto-rotate ayahs on, Settings > Widget also offers Ramadan 2027, one ayah for each day of Ramadan, from 8 February to 9 March 2027 (from 25 January it can be set to start by itself on 8 February), after which the daily ayah returns
+- Lets you choose your own background (one of 12 colour presets, one of 15 Islamic images or your own photo), font and colours
 - All 114 surahs are searchable by a reference such as Al-Baqarah 255, by surah name, or by a keyword in the selected edition; you pick one ayah at a time (no ranges)
 - No ads and no account or sign-in. The Quran text in every edition ships inside the app, so browsing, search and the widget work offline
 
@@ -83,4 +83,4 @@ No tafsir, hifz tools, prayer times or qibla. There is no full-surah audio playe
 
 ## Last updated
 
-2026-12-14
+2026-12-28

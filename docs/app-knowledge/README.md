@@ -11,7 +11,7 @@ Read from source on 2026-11-20. Source commit: `4e45bc1 Journal 01: WhatsApp sup
 6. One edition per ayah. Arabic or a translation, not both. An optional romanized line can sit under it.
 7. The wallpaper only changes after an action inside the app. Only the widget can rotate ayahs, and only when the user turns it on.
 8. A per-ayah read-along recitation exists (Mishary Alafasy, streamed from Quran.com, then cached).
-9. New users hit a hard paywall at the end of onboarding. There is no usable free tier for a new install.
+9. Price, plans and offers are not a topic for the site (see monetization.md).
 10. Minimum iOS is 15.0, but the wallpaper and Lock Screen widgets need iOS 16.
 
 ## How it was built and checked
@@ -25,7 +25,7 @@ Before writing or editing any claim about the app on the website, look it up her
 - `wallpaper.md`: how the wallpaper is made and applied.
 - `widget.md`: the widget, rotation, iOS versions.
 - `content-and-translations.md`: editions, search, browsing, audio.
-- `monetization.md`: paywall, plans, trial, promo codes (no secrets).
+- `monetization.md`: what the site may and may not say about money (nothing else).
 - `platform-and-privacy.md`: iOS support, SDKs, data, permissions.
 - `onboarding-and-settings.md`: the journey, tabs, settings, support.
 - `site-claims.md`: safe to say / never say.
@@ -42,3 +42,14 @@ This update wins over any older line in this folder (older lines stay as history
 - Auto-rotate ayahs: starts switched on in a new setup (since 1.3), older setups keep what they had; the site never states the default. It follows a fixed list, not a random draw. The wallpaper still changes only when the user makes or updates it.
 - Widget source lists (Settings > Widget, with Auto-rotate on): "Du'as from the Qur'an" (supplications in the Qur'an's own words, one a day, always available) and "Ramadan 2027" (one ayah for each day of Ramadan, offered 8 Feb to 9 Mar 2027 only). No scholar reviewed them: the site names each in one neutral sentence on /features and in llms.txt only (hub decision 2026-12-14).
 - Still absent: pin or favourites, large or circular widgets, iPad or Mac, a full-surah audio player.
+
+## Update 2026-12-28 (app 1.5.1, live 2026-12-23; read from the released commit)
+This update wins over any older line in this folder.
+- Backgrounds: the picker offers Photo Library, Islamic Wallpapers (15 images) and Color Presets (12 gradients) or a colour of your own. Plain white and grey are no longer offered, and there is no camera button.
+- Wallpaper size: 1290 pixels wide, and as tall as the iPhone's own screen shape asks for. That is about 2796 on iPhones with Face ID and shorter on iPhones with a Home button. Do not write "1290 by 2796" as the size for every iPhone.
+- Set-up choice: the screen is called "Choose Your Setup" and the two choices are "Wallpaper" and "Widget". Settings > Change Setup Mode opens it again.
+- Ramadan 2027 (widget list): 8 February to 9 March 2027. From 25 January it can be accepted ahead of time, and it then starts by itself on 8 February. Fixed calendar dates.
+- Streak: Settings shows a small badge with the days in a row the app was opened. It is not a reading streak, so never write "no streak" and never sell it as a reading tracker.
+- Daily reminder: one short message a day at a varying time between 7:00 and 22:00. Switched on or off in iPhone Settings > Notifications > QuranWall; the app has no switch or time picker of its own.
+- "Make It Mine" is still the button that confirms an ayah for the wallpaper.
+- App Store address: https://apps.apple.com/us/app/quran-widget-quranwall/id6781802080 (the older one redirects to it).

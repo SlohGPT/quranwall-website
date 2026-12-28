@@ -4,7 +4,7 @@
     "description": "Choosing a quran reading plan app iphone setup that survives past week two — how to pick a pace, track your streak, and keep it visible on your iPhone.",
     "date": "July 02, 2026",
     "datePublished": "2026-07-02",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-28",
     "readTime": "10 min read",
     "image": "/blog-thumbnails/quran-reading-plan-app-iphone-cover.jpg",
     "keywords": [
@@ -129,7 +129,7 @@
     },
     {
       "type": "paragraph",
-      "text": "This is where **QuranWall** earns its place next to a reading-plan app rather than instead of one. It puts a [Quran verse on your iPhone lock screen](/blog/quran-verse-iphone-lock-screen), the one screen you check before opening any app: you pick the ayah in the app and set it as your wallpaper with Make It Mine, through the Shortcuts app. Its Home Screen and Lock Screen widgets can show a different ayah daily, every 8 hours or hourly with Auto-rotate ayahs on. It has no plan, tracker, streak or bookmark: it is the prompt, and the plan app is the plan. Pair it with a **Quiet Time Focus mode**, and the moment you sit down to read, your phone is already quiet. For an ayah to reflect on between portions, you can also [draw a random ayah](/random-quran-verse) on this site."
+      "text": "This is where **QuranWall** earns its place next to a reading-plan app rather than instead of one. It puts a [Quran verse on your iPhone lock screen](/blog/quran-verse-iphone-lock-screen), the one screen you check before opening any app: you pick the ayah in the app and set it as your wallpaper with Make It Mine, through the Shortcuts app. Its Home Screen and Lock Screen widgets can show a different ayah daily, every 8 hours or hourly with Auto-rotate ayahs on. It has no plan, reading tracker or bookmark: it is the prompt, and the plan app is the plan. Pair it with a **Quiet Time Focus mode**, and the moment you sit down to read, your phone is already quiet. For an ayah to reflect on between portions, you can also [draw a random ayah](/random-quran-verse) on this site."
     },
     {
       "type": "verse",
@@ -187,7 +187,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Yes. Qalil: Quran Habit Tracker describes itself as one and tracks daily reading time and progress juz by juz; Wird charts your reading against your plan; QuranPlanner shows streaks and daily goals (all per their US listings on 4 December 2026). QuranWall does not log your reading or keep a streak. It keeps an ayah in view so you remember to open the tracker you chose."
+      "text": "Yes. Qalil: Quran Habit Tracker describes itself as one and tracks daily reading time and progress juz by juz; Wird charts your reading against your plan; QuranPlanner shows streaks and daily goals (all per their US listings on 4 December 2026). QuranWall does not log your reading: the small streak badge in its Settings counts days you opened the app, not pages you read. It keeps an ayah in view so you remember to open the tracker you chose."
     },
     {
       "type": "heading",

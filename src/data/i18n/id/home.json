@@ -91,7 +91,7 @@
     },
     "customise": {
       "title": "Latar, font, dan warna pilihan Anda",
-      "description": "Pilih latar polos putih atau abu-abu, salah satu dari 15 gambar Islami, atau foto Anda sendiri, lalu tentukan font, warna, ukuran, dan perataan.",
+      "description": "Pilih salah satu dari 12 preset warna, salah satu dari 15 gambar Islami, atau foto Anda sendiri, lalu tentukan font, warna, ukuran, dan perataan.",
       "artLabel": "Pratinjau Layar Terkunci yang menampilkan {reference} dalam terjemahan {edition}, dengan contoh latar, font, dan warna",
       "background": "Latar",
       "font": "Font",
