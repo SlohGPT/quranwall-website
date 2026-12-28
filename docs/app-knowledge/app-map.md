@@ -55,7 +55,7 @@ Always On Display: "Show Wallpaper" on, "Blur Wallpaper Photo" off. Blurry Home 
 
 ## It does not have
 Prayer times, adhan, qibla, Hijri calendar, tasbih counter, hadith, tafsir, word-by-word translation, whole-surah audio, hifz tools, a reading plan, accounts, sync, an iPad, Watch, Mac, Android or web app. It does not change the Home Screen wallpaper. Never "no data collected".
-Never write on a page that the ayah or a person's own words are never sent: app versions up to 1.5.1 send the reference and a short piece of the first saved ayah to the analytics service (platform-and-privacy.md); since 1.6 the app does not. The privacy policy is changed only with Karol.
+Never write on a page that the ayah or a person's own words are never sent: app versions up to 1.5.1 have code that may send the reference and a short piece of the first saved ayah to the analytics service. None was found there on 2026-12-28; why is not known. The reference of a suggested ayah someone tapped did arrive, without own words. Since 1.6 the app sends neither. The privacy policy is changed only with Karol.
 
 ## Not proven, so not on the site
 - That the daily change also happens while the iPhone is locked (asked on 2026-12-28: not yet seen with QuranWall's own shortcut on a real iPhone).
