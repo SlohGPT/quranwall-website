@@ -1,7 +1,7 @@
 {
   "engine_version": "1.0.0",
   "site": "quranwall.com",
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "clusters": [
     {
       "id": "quran-lock-screen-app",
@@ -138,12 +138,13 @@
         "islamic wallpaper iphone",
         "islamic wallpaper iphone aesthetic",
         "islamic wallpaper iphone 4k",
-        "islamic wallpaper iphone hd"
+        "islamic wallpaper iphone hd",
+        "quran iphone wallpaper"
       ],
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/quran-wallpaper-iphone",
-      "decision": "monitor",
+      "decision": "depth-pass",
       "evidence": [
         {
           "type": "autocomplete",
@@ -160,10 +161,15 @@
           "fetched": "2026-12-07",
           "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
           "note": "Band only (Keyword Planner range for the best member of this cluster)."
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-25",
+          "note": "The plain wallpaper phrasings land on the wallpaper library, not on the guide"
         }
       ],
-      "queue_id": "p16",
-      "notes": "Live as /blog/quran-wallpaper-iphone (p16, 2026-12-05). SERP-overlap check 2026-12-05: 0 shared top-10 URLs between quran wallpaper iphone and quran verse iphone lock screen. One wallpaper post owns the quran and islamic phrasings and carries the Ayatul Kursi H2.",
+      "queue_id": "p72",
+      "notes": "Live as /blog/quran-wallpaper-iphone (p16, 2026-12-05). 2026-12-28: the guide is not indexed yet; the plain wallpaper phrasings land on the library page /wallpapers, so the guide is re-aimed at setting and legibility (p72).",
       "volume_band": "10-100"
     },
     {
@@ -181,7 +187,7 @@
       "intent": "informational",
       "content_type": "compare",
       "target_url": "/blog/best-islamic-lock-screen-app-iphone",
-      "decision": "monitor",
+      "decision": "depth-pass",
       "evidence": [
         {
           "type": "autocomplete",
@@ -195,8 +201,8 @@
           "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "queue_id": "p9",
-      "notes": "Mostly people looking for images to download. The roundup answers the app side; no gallery page, and the laptop and Android phrasings are out of scope.",
+      "queue_id": "p74",
+      "notes": "Mostly people looking for images to download. The roundup answers the app side; no gallery page, and the laptop and Android phrasings are out of scope. 2026-12-28: widget-or-wallpaper answer and fresh listing facts (p74).",
       "volume_band": "100-1k"
     },
     {
@@ -258,12 +264,15 @@
         "ayatul kursi surah",
         "surah ayatul kursi",
         "ayatul kursi in which surah",
-        "ayatul kursi verse number"
+        "ayatul kursi verse number",
+        "ayatul kursi in quran page number",
+        "ayatul kursi ayat number",
+        "ayatul kursi in english and arabic"
       ],
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/ayatul-kursi",
-      "decision": "ctr-fix",
+      "decision": "refresh",
       "evidence": [
         {
           "type": "ads",
@@ -280,11 +289,16 @@
           "type": "gsc",
           "fetched": "2026-12-18",
           "note": "The surah phrasings reach the first results on the verse page with no clicks, mostly in AI Overviews; the rest of the family moved up"
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-25",
+          "note": "The where-is-it questions (page number, ayat number) reach the verse page; first clicks after the new snippet"
         }
       ],
       "volume_band": "10k+",
-      "queue_id": "p68",
-      "notes": "Live as /blog/ayatul-kursi (docs/journal/12). The ayat block shows the app text from src/data/appAyahs.json. The wallpaper phrasings stay in ayatul-kursi-wallpaper. 2026-12-21: the snippet never names Surah Al-Baqarah, so p68 rewrites title, description and first passage."
+      "queue_id": "p79",
+      "notes": "Live as /blog/ayatul-kursi (docs/journal/12). The ayat block shows the app text from src/data/appAyahs.json. The wallpaper phrasings stay in ayatul-kursi-wallpaper. 2026-12-28: the p68 snippet is live and the first clicks came; the page-number question gets an answer (p79)."
     },
     {
       "id": "daily-quran-verse-app",
@@ -385,8 +399,8 @@
           "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "queue_id": "p12",
-      "notes": "The roundup stays honest that prayer times and athan apps do a different job. Dating and friends app phrasings in the same list are out of scope.",
+      "queue_id": "p78",
+      "notes": "The roundup stays honest that prayer times and athan apps do a different job. Dating and friends app phrasings in the same list are out of scope. 2026-12-28: yearly roll with fresh listing facts (p78).",
       "volume_band": "10-100"
     },
     {
@@ -565,12 +579,14 @@
         "best dhikr app for iphone",
         "best zikr app",
         "best dhikr counter app",
-        "best dua and dhikr app"
+        "best dua and dhikr app",
+        "how to set dhikr reminders iphone",
+        "daily dhikr reminder iphone"
       ],
       "intent": "compare",
       "content_type": "compare",
       "target_url": "/blog/best-dhikr-app-for-iphone",
-      "decision": "depth-pass",
+      "decision": "refresh",
       "evidence": [
         {
           "type": "autocomplete",
@@ -584,8 +600,8 @@
           "note": "Band only (Keyword Planner range for the best member of this cluster)."
         }
       ],
-      "queue_id": "p24",
-      "notes": "One roundup owns the family. QuranWall has no dhikr or tasbih counter, so the counter phrasings are answered honestly inside the roundup (other apps count; QuranWall keeps an ayah in view), never with a page of their own.",
+      "queue_id": "p76",
+      "notes": "One roundup owns the family. QuranWall has no dhikr or tasbih counter, so the counter phrasings are answered honestly inside the roundup (other apps count; QuranWall keeps an ayah in view), never with a page of their own. 2026-12-28: the reminders post is merged into this roundup (p76).",
       "volume_band": "10-100"
     },
     {
@@ -726,7 +742,7 @@
       "intent": "how-to",
       "content_type": "blog",
       "target_url": "/blog/ramadan-lock-screen-iphone",
-      "decision": "new-post",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "autocomplete",
@@ -741,7 +757,7 @@
         }
       ],
       "queue_id": "p32",
-      "notes": "SERP 2026-12-06: App Store wallpaper apps and a live-wallpaper site, no editorial guide; one shared top-10 URL with the quran wallpaper iphone results. Seasonal: Ramadan 1448 is expected about 8 February 2027. The p17 passages link here.",
+      "notes": "SERP 2026-12-06: App Store wallpaper apps and a live-wallpaper site, no editorial guide; one shared top-10 URL with the quran wallpaper iphone results. Seasonal: Ramadan 1448 is expected about 8 February 2027. 2026-12-28: the page is live; no decision before it has four weeks of data.",
       "volume_band": "1k-10k"
     },
     {
@@ -757,7 +773,7 @@
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/short-quran-verses",
-      "decision": "new-post",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "autocomplete",
@@ -772,7 +788,7 @@
         }
       ],
       "queue_id": "p33",
-      "notes": "Original-data page: ayah lengths computed from the Tanzil Arabic the site ships, against the widget length band. SERP 2026-12-06: PDFs, archive pages and a tafsir page; nothing sorts ayahs by length. Pick by length only, never by mood.",
+      "notes": "Original-data page: ayah lengths computed from the Tanzil Arabic the site ships, against the widget length band. SERP 2026-12-06: PDFs, archive pages and a tafsir page; nothing sorts ayahs by length. 2026-12-28: the page is live; no decision before it has four weeks of data.",
       "volume_band": "100-1k"
     },
     {
@@ -829,7 +845,7 @@
       "intent": "how-to",
       "content_type": "blog",
       "target_url": "/blog/finish-quran-in-ramadan",
-      "decision": "new-post",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "autocomplete",
@@ -844,7 +860,7 @@
         }
       ],
       "queue_id": "p35",
-      "notes": "SERP 2026-12-06: editorial schedules (IslamicFinder, GTAF, Yaqeen) and an old shared schedule. The reading-plan post answers this in one FAQ only; that FAQ links here on day one.",
+      "notes": "SERP 2026-12-06: editorial schedules (IslamicFinder, GTAF, Yaqeen) and an old shared schedule. The reading-plan post answers this in one FAQ only; that FAQ links here on day one. 2026-12-28: the page is live; no decision before it has four weeks of data.",
       "volume_band": "10-100"
     },
     {
@@ -861,7 +877,7 @@
       "intent": "how-to",
       "content_type": "blog",
       "target_url": "/blog/dua-wallpaper-iphone",
-      "decision": "new-post",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "autocomplete",
@@ -881,7 +897,7 @@
         }
       ],
       "queue_id": "p36",
-      "notes": "SERP 2026-12-06: wallpaper apps and unrelated pages, no guide; one shared top-10 URL with the quran wallpaper iphone results. Scope: duas that are ayahs of the Quran, because the app shows ayahs only.",
+      "notes": "SERP 2026-12-06: wallpaper apps and unrelated pages, no guide; one shared top-10 URL with the quran wallpaper iphone results. Scope: duas that are ayahs of the Quran, because the app shows ayahs only. 2026-12-28: the page is live; no decision before it has four weeks of data.",
       "volume_band": "100-1k"
     },
     {
@@ -927,7 +943,7 @@
       "intent": "how-to",
       "content_type": "blog",
       "target_url": "/blog/arabic-quran-wallpaper",
-      "decision": "new-post",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "autocomplete",
@@ -942,7 +958,7 @@
         }
       ],
       "queue_id": "p38",
-      "notes": "SERP 2026-12-06: wallpaper sites and apps; no shared top-10 URL with the quran wallpaper iphone results, though two apps appear there on other hosts. Angle: legible Uthmani Arabic and the four Arabic fonts.",
+      "notes": "SERP 2026-12-06: wallpaper sites and apps; no shared top-10 URL with the quran wallpaper iphone results, though two apps appear there on other hosts. Angle: legible Uthmani Arabic and the four Arabic fonts. 2026-12-28: the page is live; no decision before it has four weeks of data.",
       "volume_band": "10-100"
     },
     {
@@ -959,7 +975,7 @@
       "intent": "how-to",
       "content_type": "blog",
       "target_url": "/blog/how-to-wake-up-for-fajr",
-      "decision": "new-post",
+      "decision": "hold",
       "evidence": [
         {
           "type": "autocomplete",
@@ -975,7 +991,8 @@
       ],
       "queue_id": "p39",
       "notes": "SERP 2026-12-06: Islamic advice sites, none iPhone-specific. Angle: the iPhone side only (alarm drift against Fajr, Sleep Focus). Weakest fit of the batch. Re-check the overlap with the morning-routine post at execution.",
-      "volume_band": "10-100"
+      "volume_band": "10-100",
+      "hold_reason": "Queue item p39 retired 2026-12-28: weak product fit and nothing in it that only we have."
     },
     {
       "id": "quran-verse-photo",
@@ -1057,7 +1074,7 @@
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/last-2-ayat-of-surah-baqarah",
-      "decision": "new-post",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "ads",
@@ -1068,7 +1085,7 @@
       ],
       "volume_band": "10k+",
       "queue_id": "p45",
-      "notes": "Verse page queued as p45 (v4 wave 3, docs/journal/12); brief in src/data/briefs/last-2-ayat-of-surah-baqarah.json; ayahs 2:285-286 in src/data/appAyahs.json."
+      "notes": "Verse page queued as p45 (v4 wave 3, docs/journal/12); brief in src/data/briefs/last-2-ayat-of-surah-baqarah.json; ayahs 2:285-286 in src/data/appAyahs.json. 2026-12-28: the page is live; no decision before it has four weeks of data."
     },
     {
       "id": "surah-kahf-first-last-ten",
@@ -1082,23 +1099,30 @@
         "last 10 verses of surah kahf",
         "last ten ayat of surah kahf",
         "surah al kahf friday",
-        "surah kahf"
+        "surah kahf",
+        "surah kahf first 10 ayat",
+        "surah kahf starting 10 ayat and last 10 ayat"
       ],
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/first-10-ayat-of-surah-kahf",
-      "decision": "new-post",
+      "decision": "refresh",
       "evidence": [
         {
           "type": "ads",
           "fetched": "2026-12-07",
           "source": "Google Keyword Planner (US, English), pulled by the SEO hub, tools/demand.py",
           "note": "Band only (Keyword Planner range for the best member of this cluster)."
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-25",
+          "note": "The first ten phrasings already reach the new page, just below the first results"
         }
       ],
       "volume_band": "10k+",
-      "queue_id": "p46",
-      "notes": "Verse page queued as p46 (v4 wave 3, docs/journal/12); brief in src/data/briefs/first-10-ayat-of-surah-kahf.json; ayahs 18:1-10, 18:101-110 in src/data/appAyahs.json."
+      "queue_id": "p75",
+      "notes": "Verse page queued as p46 (v4 wave 3, docs/journal/12); brief in src/data/briefs/first-10-ayat-of-surah-kahf.json; ayahs 18:1-10, 18:101-110 in src/data/appAyahs.json. 2026-12-28: live and indexed; internal links (p75)."
     },
     {
       "id": "surah-mulk-before-sleep",
@@ -1116,7 +1140,7 @@
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/surah-mulk",
-      "decision": "new-post",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "ads",
@@ -1127,7 +1151,7 @@
       ],
       "volume_band": "10k+",
       "queue_id": "p47",
-      "notes": "Verse page queued as p47 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-mulk.json; ayahs 67 in src/data/appAyahs.json."
+      "notes": "Verse page queued as p47 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-mulk.json; ayahs 67 in src/data/appAyahs.json. 2026-12-28: the page is live; no decision before it has four weeks of data."
     },
     {
       "id": "quran-verses-about-ramadan",
@@ -1143,7 +1167,7 @@
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/quran-verses-about-ramadan",
-      "decision": "new-post",
+      "decision": "refresh",
       "evidence": [
         {
           "type": "ads",
@@ -1153,8 +1177,8 @@
         }
       ],
       "volume_band": "100-1k",
-      "queue_id": "p48",
-      "notes": "Verse page queued as p48 (v4 wave 3, docs/journal/12); brief in src/data/briefs/quran-verses-about-ramadan.json; ayahs 2:183-187, 97:1-5 in src/data/appAyahs.json. Seasonal: live by 2027-01-11."
+      "queue_id": "p73",
+      "notes": "Verse page queued as p48 (v4 wave 3, docs/journal/12); brief in src/data/briefs/quran-verses-about-ramadan.json; ayahs 2:183-187, 97:1-5 in src/data/appAyahs.json. Seasonal: live by 2027-01-11. 2026-12-28: live and indexed; links from the other Ramadan pages (p73)."
     },
     {
       "id": "surah-fatiha-english",
@@ -1258,7 +1282,7 @@
       "intent": "informational",
       "content_type": "blog",
       "target_url": "/blog/surah-duha-in-english",
-      "decision": "new-post",
+      "decision": "hold",
       "evidence": [
         {
           "type": "ads",
@@ -1269,7 +1293,8 @@
       ],
       "volume_band": "1k-10k",
       "queue_id": "p52",
-      "notes": "Verse page queued as p52 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-duha-in-english.json; ayahs 93 in src/data/appAyahs.json."
+      "notes": "Verse page queued as p52 (v4 wave 3, docs/journal/12); brief in src/data/briefs/surah-duha-in-english.json; ayahs 93 in src/data/appAyahs.json.",
+      "hold_reason": "Queue item p52 retired 2026-12-28: one more short-surah page on the same pattern; the live Ad-Duha wallpaper page serves the wallpaper intent."
     },
     {
       "id": "surah-yasin",
@@ -1338,21 +1363,29 @@
         "آية عشوائية",
         "اختر لي آية من القرآن",
         "اية قرانية عشوائية",
-        "ايات عشوائية"
+        "ايات عشوائية",
+        "آية عشوائية من القرآن الكريم",
+        "آية عشوائية من القران",
+        "ايات قرانية عشوائية"
       ],
       "intent": "informational",
       "content_type": "tool-page",
       "target_url": "/ar/ayah-ashwaiya",
-      "decision": "ctr-fix",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "gsc",
           "fetched": "2026-12-18",
           "note": "Many phrasings in the lower half of the first results page, the second most shown page on the site, with a click-through below its place"
+        },
+        {
+          "type": "gsc",
+          "fetched": "2026-12-25",
+          "note": "More phrasings of the same request reach the Arabic tool, with more clicks than the week before"
         }
       ],
       "queue_id": "p69",
-      "notes": "Language layer page (journal 15): fixes only. The tool gives one ayah with its surah, never a whole random surah; the snippet must not promise one."
+      "notes": "Language layer page (journal 15): fixes only. The tool gives one ayah with its surah, never a whole random surah; the snippet must not promise one. 2026-12-28: the new snippet went live on 2026-12-25; too early to read."
     },
     {
       "id": "tr-ayet-wallpaper-app",
@@ -1369,7 +1402,7 @@
       "intent": "app-install",
       "content_type": "blog",
       "target_url": "/tr/ayetli-duvar-kagitlari",
-      "decision": "ctr-fix",
+      "decision": "monitor",
       "evidence": [
         {
           "type": "gsc",
@@ -1378,7 +1411,7 @@
         }
       ],
       "queue_id": "p71",
-      "notes": "Language layer page (journal 15): fixes only. The guide owns the wallpaper phrasing and links to /tr for the app; /tr keeps it too."
+      "notes": "Language layer page (journal 15): fixes only. The guide owns the wallpaper phrasing and links to /tr for the app; /tr keeps it too. 2026-12-28: the new snippet went live on 2026-12-25; too early to read."
     },
     {
       "id": "tr-ayetel-kursi",
@@ -1421,7 +1454,7 @@
       "intent": "app-install",
       "content_type": "tool-page",
       "target_url": "/wallpapers",
-      "decision": "new-tool",
+      "decision": "hold",
       "evidence": [
         {
           "type": "autocomplete",
@@ -1430,7 +1463,8 @@
         }
       ],
       "queue_id": "p62",
-      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17.",
+      "hold_reason": "SEO hub journal 32 (2026-12-28): the wallpaper pages are the most alike group on our sites, so the group does not grow. Live pages stay."
     },
     {
       "id": "wallpaper-batch-2",
@@ -1445,7 +1479,7 @@
       "intent": "app-install",
       "content_type": "tool-page",
       "target_url": "/wallpapers",
-      "decision": "new-tool",
+      "decision": "hold",
       "evidence": [
         {
           "type": "autocomplete",
@@ -1454,7 +1488,8 @@
         }
       ],
       "queue_id": "p63",
-      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17.",
+      "hold_reason": "SEO hub journal 32 (2026-12-28): the wallpaper pages are the most alike group on our sites, so the group does not grow. Live pages stay."
     },
     {
       "id": "wallpaper-batch-3",
@@ -1470,7 +1505,7 @@
       "intent": "app-install",
       "content_type": "tool-page",
       "target_url": "/wallpapers",
-      "decision": "new-tool",
+      "decision": "hold",
       "evidence": [
         {
           "type": "autocomplete",
@@ -1479,7 +1514,8 @@
         }
       ],
       "queue_id": "p64",
-      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17.",
+      "hold_reason": "SEO hub journal 32 (2026-12-28): the wallpaper pages are the most alike group on our sites, so the group does not grow. Live pages stay."
     },
     {
       "id": "wallpaper-batch-4",
@@ -1494,7 +1530,7 @@
       "intent": "app-install",
       "content_type": "tool-page",
       "target_url": "/wallpapers",
-      "decision": "new-tool",
+      "decision": "hold",
       "evidence": [
         {
           "type": "autocomplete",
@@ -1503,7 +1539,8 @@
         }
       ],
       "queue_id": "p65",
-      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17.",
+      "hold_reason": "SEO hub journal 32 (2026-12-28): the wallpaper pages are the most alike group on our sites, so the group does not grow. Live pages stay."
     },
     {
       "id": "wallpaper-batch-5",
@@ -1520,7 +1557,7 @@
       "intent": "app-install",
       "content_type": "tool-page",
       "target_url": "/wallpapers",
-      "decision": "new-tool",
+      "decision": "hold",
       "evidence": [
         {
           "type": "autocomplete",
@@ -1529,7 +1566,8 @@
         }
       ],
       "queue_id": "p66",
-      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17.",
+      "hold_reason": "SEO hub journal 32 (2026-12-28): the wallpaper pages are the most alike group on our sites, so the group does not grow. Live pages stay."
     },
     {
       "id": "wallpaper-batch-6",
@@ -1542,7 +1580,7 @@
       "intent": "app-install",
       "content_type": "tool-page",
       "target_url": "/wallpapers",
-      "decision": "new-tool",
+      "decision": "hold",
       "evidence": [
         {
           "type": "autocomplete",
@@ -1551,7 +1589,8 @@
         }
       ],
       "queue_id": "p67",
-      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17."
+      "notes": "Added 2026-12-21 by the weekly refresh so every queue item names a cluster; the batch plan and its demand reasons are in the queue item and docs/journal/17.",
+      "hold_reason": "SEO hub journal 32 (2026-12-28): the wallpaper pages are the most alike group on our sites, so the group does not grow. Live pages stay."
     }
   ]
 }
