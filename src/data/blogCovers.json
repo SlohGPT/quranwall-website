@@ -324,6 +324,21 @@
       "layout": "left",
       "file": "/blog-thumbnails/arabic-quran-wallpaper-cover.jpg",
       "alt": "iPhone lock screen with Quran 39:28 (Saheeh International) on a QuranWall wallpaper"
+    },
+    {
+      "slug": "surah-fatiha-in-english",
+      "wallpaper": "dusk",
+      "ayah": {
+        "key": "1:5",
+        "text": "It is You we worship and You we ask for help."
+      },
+      "hook": "The Opening, line by *line*",
+      "tag": "Surah Al-Fatiha",
+      "icon": "BookOpen",
+      "badge": "29 Arabic words",
+      "layout": "closeup",
+      "file": "/blog-thumbnails/surah-fatiha-in-english-cover.jpg",
+      "alt": "iPhone lock screen with Quran 1:5 (Saheeh International) on a QuranWall wallpaper"
     }
   ]
 }

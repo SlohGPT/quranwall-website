@@ -16,9 +16,9 @@
     "how many verses are in surah fatiha and is bismillah one of them",
     "why is surah fatiha recited in every prayer"
   ],
-  "gap": "The reference pages skip the transliteration and the guides skip the hadith numbers. This page shows the seven ayat one by one in one named English translation, with the romanized line and the Arabic text above it, copied by script and checked on every build, and ties each well-known saying about the surah to its collection and number.",
+  "gap": "The full-text page we read has the transliteration but no hadith and no word count, and the encyclopedia page covers the virtues without a word count. This page puts the seven ayat in one named translation, counts the words in the Tanzil text, sets Allah's answers in Sahih Muslim 395a against the ayah each one belongs to, names a slip in the common romanized line of 1:5, and gives a number for every report.",
   "app_fact": "QuranWall shows one ayah at a time, in Uthmani Arabic, a translation such as Saheeh International or both (Settings, Qur'an, Show), with an optional romanized line. Each ayah of Al-Fatiha is its own pick: search \"1:5\" (or any ayah from \"1:1\" to \"1:7\") and tap Make It Mine. The wallpaper needs iOS 16 or later.",
-  "written": "2026-12-07",
+  "written": "2026-12-28",
   "sources": [
     {
       "url": "https://surahquran.com/surah-1-en.html",
@@ -29,16 +29,16 @@
       "title": "Surah Al-Fatihah (The Opener) - Quran.com"
     },
     {
-      "url": "https://mishkahacademy.com/surah-fatiha-transliteration-and-translation/",
-      "title": "Surah Fatiha Transliteration and Translation"
+      "url": "https://quran.com/1:1/tafsirs/en-tafisr-ibn-kathir",
+      "title": "Tafsir Ibn Kathir on 1:1 (number of ayat, words, the Bismillah)"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Al-Fatiha",
       "title": "Al-Fatiha (Wikipedia)"
     },
     {
-      "url": "https://sunnah.com/bukhari:4474",
-      "title": "Sahih al-Bukhari 4474"
+      "url": "https://islamqa.info/en/answers/129170",
+      "title": "IslamQA 129170, on the Basmalah and Al-Fatihah"
     }
   ]
 }
