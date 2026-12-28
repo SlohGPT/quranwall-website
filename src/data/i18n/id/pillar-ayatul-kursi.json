@@ -104,8 +104,8 @@
       "type": "steps",
       "items": [
         "Pasang QuranWall. Aplikasi ini dapat dipasang di iOS 15.0 atau lebih baru; wallpaper dan widget Layar Terkunci memerlukan iOS 16 atau lebih baru.",
-        "Buka layar Pilih Ayat Anda, masuk ke tab Cari, lalu ketik \"2:255\" (surah 2, ayat 255).",
         "Pilih teksnya: Arab rasm Utsmani atau terjemahan Kemenag. Di Pengaturan, bagian Al-Qur'an, pilih menampilkan Arab, terjemahan, atau keduanya; jika keduanya, terjemahan tampil di bawah teks Arab. Hanya satu terjemahan yang tampil pada satu waktu.",
+        "Di tab Beranda, ketuk \"Ubah ayat Anda\", ketik \"2:255\" di kolom pencarian (surah 2, ayat 255), lalu ketuk ayatnya.",
         "Ketuk Jadikan Milikku. Aplikasi Pintasan dari Apple memasang wallpapernya.",
         "Jika ingin baris Latin di bawah ayat, nyalakan transliterasi di pengaturan aplikasi, lalu perbarui wallpaper."
       ]

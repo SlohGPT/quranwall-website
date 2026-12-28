@@ -113,9 +113,9 @@
     {
       "type": "list",
       "items": [
-        "Ayetinizi Seçin ekranında Ara sekmesine geçin ve ayeti yazın; örneğin \"94:6\" (94. sure, 6. ayet).",
         "Metni seçin: Osmani hatla Arapça ya da Diyanet meali. Ayarlar'da Kur'an bölümünden Arapça, meal ya da ikisini birden seçebilirsiniz; ikisi seçilirse meal Arapça metnin altında görünür. Aynı anda yalnızca tek bir meal gösterilir.",
         "Arka planı, yazı tipini ve renkleri ayarlayın.",
+        "Ana Sayfa sekmesinde \"Ayetinizi değiştirin\" düğmesine dokunun, arama alanına \"94:6\" yazın (94. sure, 6. ayet) ve ayete dokunun.",
         "Benim Yap'a dokunun; duvar kağıdını Apple'ın Kestirmeler uygulaması ayarlar."
       ]
     },

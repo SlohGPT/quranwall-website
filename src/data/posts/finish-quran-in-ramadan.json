@@ -159,8 +159,8 @@
       "type": "steps",
       "items": [
         "Install QuranWall. It installs on iOS 15.0 or later; the Lock Screen wallpaper needs iOS 16 or later.",
-        "Each morning, open Choose Your Ayah, go to the Search tab and type the day's first ayah as numbers, for example \"2:142\" on day 2.",
         "Under Settings, Qur'an, Show, choose the Arabic, the translation or both.",
+        "Each morning, tap \"Change your ayah\" on the Home tab, type the day's first ayah as numbers in the search field, for example \"2:142\" on day 2, and tap it.",
         "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper, and it keeps that ayah until you pick the next day's."
       ]
     },

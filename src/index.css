@@ -77,6 +77,15 @@
 html:not([lang='en']) .font-quran {
   font-family: 'Amiri Quran Tool', 'Amiri Quran', serif;
 }
+/* The drawn app (src/components/app): Amiri Quran (OFL) from the app itself, subset to the ayahs in src/data/appDemo.json. Rebuild with
+   pyftsubset --layout-features='*' after scripts/app-demo-data.py. */
+@font-face {
+  font-family: 'Amiri Quran App';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/amiri-quran-app.woff2') format('woff2');
+}
 @font-face {
   font-family: 'QW Verse Serif';
   font-style: normal;
@@ -293,3 +302,4 @@ html.vv-zoomed .chrome-pin { position: absolute; }
   color: #D9B968;
   font-variant-numeric: tabular-nums;
 }
+

@@ -234,8 +234,8 @@
       "type": "steps",
       "items": [
         "Install QuranWall. It installs on iOS 15.0 or later; the wallpaper and the Lock Screen widgets need iOS 16 or later.",
-        "Open Choose Your Ayah, go to the Search tab and type the numbers, for example \"2:186\" for surah 2, ayah 186.",
         "Under Settings, Qur'an, Show, choose the Arabic, the translation or both. With Both, the translation sits under the Arabic on the wallpaper and the medium widget.",
+        "On the Home tab, tap \"Change your ayah\", type the numbers in the search field, for example \"2:186\" for surah 2, ayah 186, and tap the ayah.",
         "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper, and it keeps that ayah until you pick another."
       ]
     },

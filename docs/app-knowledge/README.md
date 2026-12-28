@@ -1,6 +1,6 @@
 # QuranWall app knowledge base
 
-**Start with [app-map.md](app-map.md) (app 1.6). It wins over everything else in this folder.** The other files describe older versions and stay as background.
+**Start with [app-map.md](app-map.md) (app 3.0). It wins over everything else in this folder.** The other files describe older versions and stay as background.
 
 Read from source on 2026-11-20. Source commit: `4e45bc1 Journal 01: WhatsApp support thread with Amadou (v1.2, French)` (main, v1.2 build 28; last code change is merge 1fce0ef).
 
@@ -50,7 +50,7 @@ This update wins over any older line in this folder.
 - Backgrounds: the picker offers Photo Library, Islamic Wallpapers (15 images) and Color Presets (12 gradients) or a colour of your own. Plain white and grey are no longer offered, and there is no camera button.
 - Wallpaper size: 1290 pixels wide, and as tall as the iPhone's own screen shape asks for. That is about 2796 on iPhones with Face ID and shorter on iPhones with a Home button. Do not write "1290 by 2796" as the size for every iPhone.
 - Set-up choice: the screen is called "Choose Your Setup" and the two choices are "Wallpaper" and "Widget". Settings > Change Setup Mode opens it again.
-- Ramadan 2027 (widget list): 8 February to 9 March 2027. From 25 January it can be accepted ahead of time, and it then starts by itself on 8 February. Fixed calendar dates.
+- Ramadan 2027 (widget list): 8 February to 9 March 2027. From 25 January it can be accepted ahead of time, only through the link quranwall://ramadan (nothing inside the app offers it, so site pages do not say it), and it then starts by itself on 8 February. Fixed calendar dates.
 - Streak: Settings shows a small badge with the days in a row the app was opened. It is not a reading streak, so never write "no streak" and never sell it as a reading tracker.
 - Daily reminder: one short message a day at a varying time between 7:00 and 22:00. Switched on or off in iPhone Settings > Notifications > QuranWall; the app has no switch or time picker of its own.
 - "Make It Mine" is still the button that confirms an ayah for the wallpaper.

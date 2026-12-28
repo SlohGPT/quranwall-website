@@ -4,7 +4,7 @@
     "description": "The last 2 ayat of Surah Baqarah, Quran 2:285-286, in Arabic, Roman English and a named translation, with the night hadith and its correct numbers.",
     "date": "December 20, 2026",
     "datePublished": "2026-12-20",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-28",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/last-2-ayat-of-surah-baqarah-cover.jpg",
     "keywords": [
@@ -140,8 +140,8 @@
       "type": "steps",
       "items": [
         "Get QuranWall on your iPhone (iOS 15.0 or later). Setting the wallpaper and adding Lock Screen widgets takes iOS 16 or later.",
-        "In Choose Your Ayah, open Search and enter \"2:285\" or \"2:286\": the number before the colon is the surah, the one after it the ayah.",
         "Decide what the wallpaper shows in Settings, Qur'an, Show: the Arabic, the translation or both. Both puts the translation under the Arabic on the wallpaper and the medium widget.",
+        "Tap \"Change your ayah\" on the Home tab, enter \"2:285\" or \"2:286\" in the search field and tap the ayah: the number before the colon is the surah, the one after it the ayah.",
         "Tap Make It Mine, and Apple's Shortcuts app applies the wallpaper.",
         "Want the romanized line too? In the Settings tab, under Text Style, switch on Show transliteration and tap Update Wallpaper Now."
       ]

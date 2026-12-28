@@ -1,16 +1,17 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Ban, Image as ImageIcon, Plane, Search, WifiOff } from 'lucide-react';
-import { VERSE_94_6_TRANSLATIONS, type ShowcaseVerse } from '../data/showcaseVerses';
+import { Ban, Plane, Search, WifiOff } from 'lucide-react';
+import { VERSE_94_5, VERSE_94_5_TRANSLATIONS, type ShowcaseVerse } from '../data/showcaseVerses';
 import PhoneFrame from './mockup/PhoneFrame';
-import LockScreen from './mockup/LockScreen';
 import QuranWidget, { referenceOf, refDir } from './mockup/QuranWidget';
-import Wallpaper, { type WallpaperVariant } from './mockup/Wallpaper';
 import { usePrefersReducedMotion } from './mockup/utils';
+import { appData, type AppLang } from './app/data';
+import { CLASSIC, ROUNDED } from './app/kit';
+import { LockPicture, LockScreenReal, LOOKS, lookSrc, type Look } from './app/LockWall';
 import Reveal from './ui/Reveal';
 import Icon, { type IconName } from './visuals/icons';
 import en from '../data/i18n/en/home.json';
 import { fill } from '../i18n/format';
-import { useCopy } from '../i18n/LangContext';
+import { useCopy, useLang, useLangSite } from '../i18n/LangContext';
 import { useMockupEdition, useShowcaseVerses } from '../i18n/verses';
 import { useRtl } from './copyVars';
 
@@ -55,15 +56,17 @@ function Tile({ title, description, icon, className = '', textClassName = '', ba
 }
 
 /* 1. Lock Screen ---------------------------------------------------------------- */
-/** The label of a mockup that shows one verse: its reference and the edition it is in. */
-function artVars(v: ShowcaseVerse, arabic: boolean, editionArabic: string) {
-  return { reference: referenceOf(v, arabic), edition: arabic ? editionArabic : v.translationName };
+/** The ayah the drawn app shows in this section, in the page's language, and the name of its edition. */
+function useAppAyah() {
+  const site = useLangSite();
+  const t = useCopy('home', en);
+  return { ayah: appData(useLang().code as AppLang).ayah('2:152'), edition: site.edition.id === 'ar' ? t.app.editionArabic : site.edition.name };
 }
 
-function LockScreenArt({ verse }: { verse: ShowcaseVerse }) {
+function LockScreenArt() {
   const t = useCopy('home', en);
   const rtl = useRtl();
-  const arabic = useMockupEdition('translation') === 'arabic';
+  const { ayah, edition } = useAppAyah();
   return (
     <>
       <div
@@ -73,11 +76,11 @@ function LockScreenArt({ verse }: { verse: ShowcaseVerse }) {
       />
       <div
         role="img"
-        aria-label={fill(t.features.lock.artLabel, artVars(verse, arabic, t.app.editionArabic))}
+        aria-label={fill(t.features.lock.artLabel, { reference: ayah.ref, edition })}
         className={`absolute left-1/2 top-[214px] z-10 w-[250px] -translate-x-1/2 sm:w-[270px] ${rtl ? 'md:right-auto md:left-[7%]' : 'md:left-auto md:right-[7%]'} md:top-[44px] md:translate-x-0 lg:left-1/2 lg:right-auto lg:top-[240px] lg:w-[300px] lg:-translate-x-1/2`}
       >
         <PhoneFrame>
-          <LockScreen verse={verse} wallpaper="night" edition="translation" />
+          <LockScreenReal ayah={ayah} look={18} date={t.demo.date} />
         </PhoneFrame>
       </div>
     </>
@@ -93,7 +96,7 @@ function WidgetArt({ verses }: { verses: ShowcaseVerse[] }) {
       aria-label={t.artLabel}
       className="relative flex flex-wrap items-center justify-center gap-3 overflow-hidden rounded-2xl border border-white/[0.08] p-4"
     >
-      <Wallpaper variant="dusk" />
+      <img src={lookSrc(23)} alt="" width={720} height={1564} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       {/* soft, out-of-focus home screen icons behind the widgets */}
       <div aria-hidden="true" className="absolute inset-0 flex items-end justify-between px-5 pb-4 opacity-70">
         {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -120,14 +123,14 @@ function LanguagesArt({ verse: v }: { verse: ShowcaseVerse }) {
 
   useEffect(() => {
     if (hover || reduced) return;
-    const t = setInterval(() => setActive((i) => (i + 1) % (VERSE_94_6_TRANSLATIONS.length + 1)), 3600);
+    const t = setInterval(() => setActive((i) => (i + 1) % (VERSE_94_5_TRANSLATIONS.length + 1)), 3600);
     return () => clearInterval(t);
   }, [hover, reduced]);
 
   // The app writes the surah name in the edition's language: Arabic script for the Arabic and Urdu editions.
   const choices = [
     { key: 'ar', lang: 'ar', dir: 'rtl', language: t.names[0], name: t.uthmani, text: v.arabic, arabic: true, arabicRef: true },
-    ...VERSE_94_6_TRANSLATIONS.map((t) => ({ key: t.lang, lang: t.lang, dir: t.dir, language: t.language, name: t.name, text: t.text, arabic: false, arabicRef: t.lang === 'ur' })),
+    ...VERSE_94_5_TRANSLATIONS.map((t) => ({ key: t.lang, lang: t.lang, dir: t.dir, language: t.language, name: t.name, text: t.text, arabic: false, arabicRef: t.lang === 'ur' })),
   ];
   // The tile cycles through the app's languages in the same order as the list of names under it (Arabic first, then English, French ...).
 
@@ -221,12 +224,10 @@ function SearchArt({ verses }: { verses: ShowcaseVerse[] }) {
 }
 
 /* 5. Customiser -------------------------------------------------------------------- */
-// The labels of the backgrounds and fonts are in the language files (features.customise), in this order.
-const BACKGROUNDS: { id: WallpaperVariant }[] = [{ id: 'night' }, { id: 'emerald' }, { id: 'dusk' }, { id: 'photo' }];
 const FONTS = [
-  { id: 'serif', cls: 'font-serif' },
-  { id: 'sans', cls: 'font-sans' },
-] as const;
+  { id: 'Classic', family: CLASSIC },
+  { id: 'Rounded', family: ROUNDED },
+] as const; // the app's own names and faces (WallpaperRenderer.swift)
 const COLOURS = [
   { id: 'gold', value: '#E3C46B' },
   { id: 'white', value: '#FFFFFF' },
@@ -237,26 +238,24 @@ function GroupLabel({ children }: { children: ReactNode }) {
   return <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">{children}</p>;
 }
 
-function CustomiserArt({ verse }: { verse: ShowcaseVerse }) {
+function CustomiserArt() {
   const t = useCopy('home', en);
   const c = t.features.customise;
-  const arabic = useMockupEdition('translation') === 'arabic';
-  const [bg, setBg] = useState<WallpaperVariant>('night');
-  const [font, setFont] = useState<'serif' | 'sans'>('serif');
-  const [colour, setColour] = useState<(typeof COLOURS)[number]['id']>('gold');
-  const accent = COLOURS.find((c) => c.id === colour)!.value;
+  const { ayah, edition } = useAppAyah();
+  const [look, setLook] = useState<Look>(23);
+  const [font, setFont] = useState<(typeof FONTS)[number]['id']>('Classic');
+  const [colour, setColour] = useState<(typeof COLOURS)[number]['id']>('white');
 
   return (
     <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-8">
       <div
         role="img"
-        aria-label={fill(c.artLabel, artVars(verse, arabic, t.app.editionArabic))}
-        className="relative aspect-[3/4] w-[190px] shrink-0 overflow-hidden rounded-2xl border border-white/[0.14] shadow-[0_20px_40px_-16px_rgba(0,0,0,0.7)]"
+        aria-label={fill(c.artLabel, { reference: ayah.ref, edition })}
+        className="h-[340px] shrink-0"
+        style={{ ['--u' as string]: 'calc(157px / 402)' }}
       >
-        <div className="absolute inset-0 overflow-hidden rounded-[15px] isolate [clip-path:inset(0_round_15px)]">
-          <div className="absolute left-0 top-0 w-full" style={{ aspectRatio: '1 / 2.17' }}>
-            <LockScreen verse={verse} wallpaper={bg} edition="translation" accent={accent} serif={font === 'serif'} />
-          </div>
+        <div aria-hidden="true" className="h-full">
+          <LockPicture ayah={ayah} look={look} date={t.demo.date} label="" font={FONTS.find((f) => f.id === font)!.family} color={COLOURS.find((x) => x.id === colour)!.value} />
         </div>
       </div>
 
@@ -264,33 +263,20 @@ function CustomiserArt({ verse }: { verse: ShowcaseVerse }) {
         <div role="group" aria-label={c.background}>
           <GroupLabel>{c.background}</GroupLabel>
           <div className="flex gap-2.5">
-            {BACKGROUNDS.map((b, bi) => {
-              const on = bg === b.id;
-              return (
-                <button
-                  key={b.id}
-                  type="button"
-                  aria-label={fill(c.backgroundOption, { name: c.backgrounds[bi] })}
-                  aria-pressed={on}
-                  onClick={() => setBg(b.id)}
-                  className="group/sw flex flex-col items-center gap-1.5 focus:outline-none"
-                >
-                  <span
-                    className={`relative block h-[58px] w-11 overflow-hidden rounded-xl transition-all duration-200 group-focus-visible/sw:ring-2 group-focus-visible/sw:ring-brand ${
-                      on ? 'ring-2 ring-brand ring-offset-2 ring-offset-[#241647]' : 'ring-1 ring-white/15 group-hover/sw:ring-white/40'
-                    }`}
-                  >
-                    <Wallpaper variant={b.id} />
-                    {b.id === 'photo' && (
-                      <span className="absolute inset-0 grid place-items-center bg-black/25 text-white">
-                        <ImageIcon size={16} />
-                      </span>
-                    )}
-                  </span>
-                  <span className={`text-[10px] font-medium ${on ? 'text-brand-light' : 'text-white/45'}`}>{c.backgrounds[bi]}</span>
-                </button>
-              );
-            })}
+            {LOOKS.map((l, i) => (
+              <button
+                key={l}
+                type="button"
+                aria-label={fill(c.backgroundOption, { name: t.demo.lookNames[i] })}
+                aria-pressed={look === l}
+                onClick={() => setLook(l)}
+                className={`block h-[72px] w-11 overflow-hidden rounded-xl transition-shadow duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${
+                  look === l ? 'ring-2 ring-brand ring-offset-2 ring-offset-[#241647]' : 'ring-1 ring-white/15 hover:ring-white/40'
+                }`}
+              >
+                <img src={lookSrc(l)} alt="" width={720} height={1564} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              </button>
+            ))}
           </div>
         </div>
 
@@ -298,21 +284,21 @@ function CustomiserArt({ verse }: { verse: ShowcaseVerse }) {
           <div role="group" aria-label={c.font}>
             <GroupLabel>{c.font}</GroupLabel>
             <div className="flex gap-2">
-              {FONTS.map((f, fi) => {
+              {FONTS.map((f) => {
                 const on = font === f.id;
                 return (
                   <button
                     key={f.id}
                     type="button"
-                    aria-label={fill(c.fontOption, { name: c.fonts[fi] })}
+                    aria-label={fill(c.fontOption, { name: f.id })}
                     aria-pressed={on}
                     onClick={() => setFont(f.id)}
                     className={`flex h-11 min-w-[56px] flex-col items-center justify-center rounded-xl border px-3 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${
                       on ? 'border-brand/60 bg-brand/15 text-brand-light' : 'border-white/[0.1] bg-white/[0.04] text-white/70 hover:border-white/30'
                     }`}
                   >
-                    <span className={`${f.cls} text-lg font-semibold leading-none`}>{c.sample}</span>
-                    <span className="mt-1 text-[9px] font-medium uppercase tracking-wider opacity-70">{c.fonts[fi]}</span>
+                    <span className="text-lg font-semibold leading-none" style={{ fontFamily: f.family }}>{c.sample}</span>
+                    <span className="mt-1 text-[9px] font-medium uppercase tracking-wider opacity-70">{f.id}</span>
                   </button>
                 );
               })}
@@ -423,7 +409,7 @@ export default function Features() {
               className="min-h-[594px] md:col-span-2 md:min-h-[480px] lg:row-span-2 lg:min-h-[645px]"
               // md only: the phone sits at right-[7%] w-[270px]; stop the text 16px short of its left edge (93% of the tile minus 270 + 28 padding + 16)
               textClassName="md:max-w-[calc(93%-262px)] lg:max-w-none"
-              backdrop={<LockScreenArt verse={verses[0]} />}
+              backdrop={<LockScreenArt />}
             />
 
             <Tile index={1} icon="widget"
@@ -435,7 +421,7 @@ export default function Features() {
             </Tile>
 
             <Tile index={2} icon="globe" title={t.languages.title} description={t.languages.description} className="lg:col-span-2">
-              <LanguagesArt verse={verses[0]} />
+              <LanguagesArt verse={VERSE_94_5} />
             </Tile>
 
             <Tile index={3} icon="search" title={t.search.title} description={t.search.description}>
@@ -447,7 +433,7 @@ export default function Features() {
               description={t.customise.description}
               className="md:col-span-2 lg:col-span-2"
             >
-              <CustomiserArt verse={verses[0]} />
+              <CustomiserArt />
             </Tile>
 
             <Tile index={5} icon="offline" title={t.offline.title} description={t.offline.description}>

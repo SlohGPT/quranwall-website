@@ -6,6 +6,7 @@
     "thumbnail": "/blog-thumbnails/arabic-quran-wallpaper-cover.jpg",
     "date": "December 27, 2026",
     "datePublished": "2026-12-27",
+    "dateModified": "2026-12-28",
     "cluster": "daily-quran-lock-screen",
     "keywords": [
       "arabic quran wallpaper",
@@ -28,6 +29,7 @@
     "thumbnail": "/blog-thumbnails/dua-wallpaper-iphone-cover.jpg",
     "date": "December 26, 2026",
     "datePublished": "2026-12-26",
+    "dateModified": "2026-12-28",
     "cluster": "dua-and-dhikr-iphone",
     "keywords": [
       "dua wallpaper",
@@ -50,6 +52,7 @@
     "thumbnail": "/blog-thumbnails/surah-mulk-cover.jpg",
     "date": "December 25, 2026",
     "datePublished": "2026-12-25",
+    "dateModified": "2026-12-28",
     "cluster": "daily-quran-lock-screen",
     "keywords": [
       "surah mulk english",
@@ -85,7 +88,7 @@
     ],
     "readTime": "5 min read",
     "isPublished": true,
-    "dateModified": "2026-12-27"
+    "dateModified": "2026-12-28"
   },
   {
     "slug": "first-10-ayat-of-surah-kahf",
@@ -107,7 +110,7 @@
     ],
     "readTime": "6 min read",
     "isPublished": true,
-    "dateModified": "2026-12-27"
+    "dateModified": "2026-12-28"
   },
   {
     "slug": "finish-quran-in-ramadan",
@@ -150,7 +153,7 @@
     ],
     "readTime": "6 min read",
     "isPublished": true,
-    "dateModified": "2026-12-25"
+    "dateModified": "2026-12-28"
   },
   {
     "slug": "quran-verses-about-ramadan",
@@ -225,7 +228,7 @@
     "thumbnail": "/blog-thumbnails/ayatul-kursi-cover.jpg",
     "date": "December 07, 2026",
     "datePublished": "2026-12-07",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-28",
     "cluster": "daily-quran-lock-screen",
     "keywords": [
       "ayatul kursi in english",

@@ -113,9 +113,9 @@
     {
       "type": "list",
       "items": [
-        "Sur l'écran Choisissez votre verset, ouvrez l'onglet Rechercher et tapez le verset, par exemple « 94:6 » (sourate 94, verset 6).",
         "Choisissez le texte : l'arabe en graphie othmanienne ou la traduction Hamidullah. Dans Réglages, section Coran, choisissez d'afficher l'arabe, la traduction ou les deux ; avec les deux, la traduction apparaît sous l'arabe. Une seule traduction s'affiche à la fois.",
         "Réglez l'arrière-plan, la police et les couleurs.",
+        "Dans l'onglet Accueil, touchez « Changez votre verset », tapez « 94:6 » (sourate 94, verset 6) dans le champ de recherche, puis touchez le verset.",
         "Touchez L'adopter ; l'app Raccourcis d'Apple règle le fond d'écran."
       ]
     },

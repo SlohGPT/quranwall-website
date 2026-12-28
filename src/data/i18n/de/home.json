@@ -1,14 +1,14 @@
 {
   "meta": {
     "title": "QuranWall: Koranvers auf dem iPhone-Sperrbildschirm",
-    "description": "Wähle eine beliebige Aya aus dem Koran und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, auf Arabisch oder in einer Übersetzung (12 Sprachen). Dazu das Widget für den Home-Bildschirm. Keine Werbung.",
+    "description": "Wähle eine beliebige Aya aus dem Koran und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, auf Arabisch oder in einer Übersetzung (insgesamt 12 Sprachen). Dazu das Widget für den Home-Bildschirm. Keine Werbung.",
     "ogImageAlt": "QuranWall: Koranvers auf dem iPhone-Sperrbildschirm"
   },
   "schema": {
     "howToName": "So kommt ein Koranvers auf den iPhone-Sperrbildschirm",
     "howToDescription": "Wähle in QuranWall eine Aya und mach sie zum Hintergrundbild deines iPhone-Sperrbildschirms, dann füge das Widget hinzu.",
     "howToTool": "iPhone mit iOS {minIOS} oder neuer",
-    "appDescription": "QuranWall ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild des Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt, auf Arabisch oder in einer Übersetzung (12 Sprachen)."
+    "appDescription": "QuranWall ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild des Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt, auf Arabisch oder in einer Übersetzung (insgesamt 12 Sprachen)."
   },
   "whatIs": {
     "heading": "Was ist QuranWall?",
@@ -66,7 +66,7 @@
     },
     "languages": {
       "title": "Zwölf Sprachen",
-      "description": "Lies auf Arabisch oder in einer Übersetzung: 12 Sprachen.",
+      "description": "Lies auf Arabisch oder in einer Übersetzung: insgesamt 12 Sprachen.",
       "listLabel": "Die zwölf Sprachen der App: Arabisch und elf Übersetzungssprachen",
       "uthmani": "Uthmani",
       "names": [
@@ -87,7 +87,7 @@
     "search": {
       "title": "Alle 114 Suren, durchsuchbar",
       "description": "Durchsuche alle 114 Suren nach Sure, Aya oder Stichwort.",
-      "artLabel": "Das Suchfeld des QuranWall-Bildschirms „Wähle deine Aya“, mit Treffern, die je eine Quellenangabe und einen Text zeigen: {reference1} und {reference2}"
+      "artLabel": "Das Suchfeld des QuranWall-Bildschirms „Deine Aya ändern“, mit Treffern, die je eine Quellenangabe und einen Text zeigen: {reference1} und {reference2}"
     },
     "customise": {
       "title": "Dein Hintergrund, deine Schrift, deine Farben",
@@ -136,13 +136,13 @@
       },
       {
         "title": "Wähle deine Aya",
-        "description": "Durchsuche alle 114 Suren nach Sure, Aya oder Stichwort und lies sie dann auf Arabisch oder in einer Übersetzung.",
-        "label": "Der QuranWall-Bildschirm „Wähle deine Aya“ mit geöffnetem Tab „Suchen“ und ausgewählter Stelle {reference}"
+        "description": "Wähle nach deinem Gefühl, blättere durch die Suren oder durchsuche den ganzen Koran.",
+        "label": "Die QuranWall-Seite „Deine Aya ändern“ mit zwei Ayat und vier Gefühlen zur Auswahl"
       },
       {
         "title": "Mach sie zu deiner",
-        "description": "Bearbeite den Text, wähle Schrift und Farbe, prüfe die Vorschau und tippe dann auf „Zu meinem machen“.",
-        "label": "Der Prüfbildschirm von QuranWall mit dem Aya-Text, den Stiloptionen und der Taste „Zu meinem machen“"
+        "description": "Sieh sie dir zuerst auf deinem Sperrbildschirm an. Ändere Schrift oder Farbe, wenn du magst, und tippe dann auf „Zu meinem machen“.",
+        "label": "Die Aya in der Vorschau des Sperrbildschirms von QuranWall mit der Taste „Zu meinem machen“"
       },
       {
         "title": "Sie ist auf deinem Sperrbildschirm",
@@ -191,7 +191,7 @@
       },
       {
         "question": "Wie funktioniert QuranWall?",
-        "answer": "Durchsuche alle 114 Suren und wähle eine Aya, auf Arabisch in Uthmani-Schrift oder in einer Übersetzung (12 Sprachen). Bearbeite den Text, wähle Schrift und Farbe und tippe dann auf „Zu meinem machen“. Die Kurzbefehle-App setzt sie als Hintergrundbild deines Sperrbildschirms und bringt dich zurück zu QuranWall. Beim ersten Mal führt dich die App durch das Hinzufügen des QuranWall-Kurzbefehls zu Apples Kurzbefehle-App. Das Widget zeigt deine Aya auf dem Home-Bildschirm oder Sperrbildschirm. Für den Hintergrund nimmst du eine Vorlage oder dein eigenes Foto."
+        "answer": "Durchsuche alle 114 Suren und wähle eine Aya, auf Arabisch in Uthmani-Schrift oder in einer Übersetzung (insgesamt 12 Sprachen). Bearbeite den Text, wähle Schrift und Farbe und tippe dann auf „Zu meinem machen“. Die Kurzbefehle-App setzt sie als Hintergrundbild deines Sperrbildschirms und bringt dich zurück zu QuranWall. Beim ersten Mal führt dich die App durch das Hinzufügen des QuranWall-Kurzbefehls zu Apples Kurzbefehle-App. Das Widget zeigt deine Aya auf dem Home-Bildschirm oder Sperrbildschirm. Für den Hintergrund nimmst du eine Vorlage oder dein eigenes Foto."
       },
       {
         "question": "Auf welchen iPhones läuft QuranWall?",
@@ -240,13 +240,7 @@
     "lockDate": "Freitag, 20. Juni",
     "storeCategory": "Lifestyle",
     "get": "Laden",
-    "chooseTitle": "Wähle deine Aya",
-    "tabs": [
-      "Erkunden",
-      "Suchen",
-      "Schreiben"
-    ],
-    "searchPlaceholder": "Aya oder Stelle suchen (z. B. „Barmherzigkeit“, „Al-Baqarah 255“)",
+    "searchPlaceholder": "2:255 oder ein Wort",
     "language": "Sprache",
     "cancel": "Abbrechen",
     "editAyahText": "Aya-Text bearbeiten",
@@ -299,5 +293,23 @@
       "translation": "Dein Herr hat sich weder von dir verabschiedet noch haßt Er (dich)",
       "translationName": "Bubenheim und Elyas"
     }
-  ]
+  ],
+  "demo": {
+    "eyebrow": "Ausprobieren",
+    "title": "Tippe auf die App,",
+    "muted": "gleich hier",
+    "intro": "Wähle, wie es dir geht, tippe auf eine Aya und dann auf „Zu meinem machen“.",
+    "region": "QuranWall ausprobieren: ein gezeichnetes iPhone mit der App, auf das du tippen kannst",
+    "lock": "Der Sperrbildschirm des iPhones",
+    "preview": "Vorschau des Sperrbildschirms",
+    "date": "Montag, 28. Dezember",
+    "look": "Wähle deinen Look",
+    "lookNames": [
+      "Mond über den Dünen",
+      "Rosa Dünen",
+      "Himmel zu Maghrib",
+      "Kaaba bei Nacht"
+    ],
+    "again": "Zurück zur App"
+  }
 }

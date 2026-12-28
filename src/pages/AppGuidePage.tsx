@@ -8,6 +8,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import StickyInstallBar from '../components/StickyInstallBar';
 import AppStoreButton from '../components/AppStoreButton';
 import { CAMPAIGNS, appStoreUrl } from '../lib/app-store';
+import GuideScene from '../components/app/guide/GuideScene';
 import { breadcrumbSchema } from '../lib/breadcrumbs';
 import { faqPageSchemaOf } from '../data/faqs';
 import type { AppGuide, Block } from '../data/appGuides';
@@ -99,19 +100,11 @@ function BlockView({ block }: { block: Block }) {
       );
     case 'shots':
       return (
-        <div className={`mt-8 grid gap-5 ${block.items.length > 2 ? 'grid-cols-2 sm:grid-cols-4' : block.items.length === 2 ? 'mx-auto max-w-md grid-cols-2' : 'mx-auto max-w-[220px] grid-cols-1'}`}>
+        <div className={`mt-8 grid gap-5 ${block.items.length > 2 ? 'grid-cols-2 sm:grid-cols-4 lg:-mx-28 lg:gap-7' : block.items.length === 2 ? 'mx-auto max-w-md grid-cols-2' : 'mx-auto max-w-[240px] grid-cols-1'}`}>
           {block.items.map((s) => (
-            <figure key={s.src}>
-              <img
-                src={s.src}
-                alt={s.alt}
-                width={s.w}
-                height={s.h}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[409/893] h-auto w-full rounded-[1.6rem] border border-white/15 object-cover"
-              />
-              <figcaption className="mt-2 text-center text-sm leading-snug text-white/70">{s.caption}</figcaption>
+            <figure key={s.id}>
+              <div role="img" aria-label={s.alt}><GuideScene id={s.id} /></div>
+              <figcaption className="mt-3 text-center text-sm leading-snug text-white/70">{s.caption}</figcaption>
             </figure>
           ))}
         </div>

@@ -62,10 +62,10 @@
     {
       "type": "steps",
       "items": [
-        "Install QuranWall and choose Wallpaper on the Choose Your Setup screen. The app installs on iOS 15.0 or later; the wallpaper needs iOS 16 or later.",
-        "Pick your ayah: browse a surah, or search by surah, ayah or keyword, then tap Make It Mine.",
+        "Install QuranWall. When the set-up asks \"Your ayah: big or small?\", choose Wallpaper. The app installs on iOS 15.0 or later; the wallpaper needs iOS 16 or later.",
+        "To change the ayah later, tap \"Change your ayah\" on the Home tab, search by surah, ayah or keyword or open \"All surahs\", tap the ayah, then tap Make It Mine.",
         "Open the app's Settings tab and scroll to the Text Style section.",
-        "Turn on Show transliteration. Its caption reads: \"Adds a romanized pronunciation line under each ayah, so you can read it aloud even without Arabic.\"",
+        "Turn on Show transliteration. Its caption reads: \"How each ayah sounds, in Latin letters.\"",
         "Tap Update Wallpaper Now. The Text Style section says it plainly: after changing styles, tap Update Wallpaper Now to apply.",
         "Lock your iPhone and look at the Lock Screen. To turn the line off, switch the toggle off and update the wallpaper again."
       ]

@@ -126,7 +126,7 @@ const DENY = /\b(?:no|not(?!\s+only\b)|never|without|lacks?|has no|(?:don|doesn|
 // (daily / every 8 hours / hourly). So "a new ayah each day", "automatic", "on its own", "nothing to change by hand" about the
 // wallpaper or Lock Screen are wrong; the same words about the widget with the opt-in are true. The rule is a detector object
 // (exec like a RegExp) because it needs per-clause logic: a clause is a sentence part between ';'.
-// 2026-12-28 (app 1.6, docs/journal/22): the wallpaper CAN bring a new ayah once a day. On iOS 27 by itself, after the user
+// 2026-12-28 (app 3.0, docs/journal/22): the wallpaper CAN bring a new ayah once a day. On iOS 27 by itself, after the user
 // switches it on; on iOS 16 to 26 with the first update of the day. DAILY_CONDITION lets such a sentence pass only when it names
 // iOS 27 together with the switch or "once a day", or the app's own switch, or the first update of the day. Hourly, every-unlock,
 // background and "nothing to do" claims about the wallpaper stay FAILs, condition or not.
@@ -195,7 +195,7 @@ function autoClaimInClause(c) {
 }
 const WALLPAPER_AUTOMATIC = {
   exec(s) {
-    if (DAILY_CONDITION.test(s)) return null; // names iOS 27 and the switch, or the first update of the day (app 1.6)
+    if (DAILY_CONDITION.test(s)) return null; // names iOS 27 and the switch, or the first update of the day (app 3.0)
     if (/\?["'’)\]}`,\s]*$/.test(s)) return null; // a question (also one quoted in a TS/JSON string: 'Does it ...?',)
     let from = 0;
     for (const c of s.split(/;\s+/)) {
@@ -278,7 +278,7 @@ const EDITION_COUNT = new RegExp(String.raw`^(?![^]*\b(?:menus?|interface|UI)\b)
 // llms.txt and in facts.json. DUA_LISTS_OK reads the file from opts (lintText passes it as the second argument).
 const DUA_LISTS_RE = /\bDu['’]?as from the Qur['’]?an\b|\bsupplications? in the Qur['’]?an['’]?s own words\b|^(?=[^]*\b(?:Quran ?Wall|widget|Auto-?rotate|Settings)\b)[^]*\bRamadan 2027\b/i;
 const DUA_LISTS = DUA_LISTS_RE;
-// 2026-12-28 (app 1.6, docs/journal/22): the lists work on the wallpaper too, so the daily ayah page, the home page's Ramadan block and the
+// 2026-12-28 (app 3.0, docs/journal/22): the lists work on the wallpaper too, so the daily ayah page, the home page's Ramadan block and the
 // Ramadan guide may name them as well. The bans on vetted, complete or recommended (DUA_LIST_EXTRAS) are unchanged.
 const DUA_LIST_FILES = /^(?:src\/data\/(?:featureNav\.ts|appGuides\.ts|homeRamadan\.json|facts\.json|posts\/ramadan-lock-screen-iphone\.json)|src\/pages\/FeaturesPage\.tsx|public\/llms\.txt|dist\/(?:features\/|daily-ayah-lock-screen\/|blog\/ramadan-lock-screen-iphone\/)?index\.html)$/;
 const DUA_LIST_EXTRAS = /\b(?:vetted|authentic\w*|sahih|scholar\w*|reviewed|recommended|complete|comprehensive|full list|graded|hadith|sunnah|prophetic|rewards?|virtues?|blessed|proven|verified|approved|trusted|certified|endorsed)\b|\b\d+\s+(?:du['’]?as|supplications|days|ayahs?|verses)\b/i;

@@ -4,7 +4,7 @@
     "description": "Read Surah Mulk in English (Saheeh International) with Arabic and transliteration, all 30 ayat, and how each hadith about reading it before sleep is graded.",
     "date": "December 25, 2026",
     "datePublished": "2026-12-25",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-28",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/surah-mulk-cover.jpg",
     "keywords": [
@@ -327,8 +327,8 @@
       "type": "steps",
       "items": [
         "Install QuranWall (iOS 15.0 or later). The wallpaper and the Lock Screen widgets need iOS 16 or later.",
-        "In Choose Your Ayah, open Search and type \"67:1\", or any ayah up to \"67:30\".",
         "In Settings, Qur'an, Show, choose the Arabic, the translation or both.",
+        "On the Home tab, tap \"Change your ayah\", type \"67:1\", or any ayah up to \"67:30\", in the search field and tap the ayah.",
         "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper, and it stays until you choose another ayah."
       ]
     },

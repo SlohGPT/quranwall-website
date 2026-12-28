@@ -1,8 +1,11 @@
-// The app guides that appeared with QuranWall 1.6 (docs/journal/22). One shared page (src/pages/AppGuidePage.tsx) renders them.
+// The app guides for QuranWall 3.0 (docs/journal/22 and 23). One shared page (src/pages/AppGuidePage.tsx) renders them.
 // Facts only from docs/app-knowledge/app-map.md. Every sentence about a daily change names the iOS version or the switch it needs
-// (lint rule wallpaper-automatic). Pictures are the app's own screens in public/app/. No price, no plan, no answer time.
+// (lint rule wallpaper-automatic). Pictures are drawn from the app's code (src/components/app/guide), no screenshots. No price, no plan, no answer time.
 
-export type Shot = { src: string; alt: string; caption: string; w: number; h: number };
+import type { SceneId } from '../components/app/guide/GuideScene';
+
+/** A drawn screen of the app (src/components/app/guide), never a photo of a phone. */
+export type Shot = { id: SceneId; alt: string; caption: string };
 export type Block =
   | { kind: 'p'; text: string }
   | { kind: 'steps'; items: { title: string; text: string }[] }
@@ -30,15 +33,16 @@ export type AppGuide = {
   install: boolean;
 };
 
-const shot = (src: string, alt: string, caption: string, w = 640, h = 1391): Shot => ({ src: `/app/${src}.webp`, alt, caption, w, h });
+const shot = (id: SceneId, alt: string, caption: string): Shot => ({ id, alt, caption });
 
-const LOOK = shot('setup-pick-your-look', 'QuranWall set-up page "Pick your look" with an ayah on a Lock Screen, a row of backgrounds and the button "Looks good"', 'Pick your look');
-const ADD = shot('setup-add-the-shortcut', 'QuranWall set-up page "Add the shortcut" that shows where Apple\'s blue "Add Shortcut" button is', 'Add the shortcut');
-const ALLOW = shot('setup-tap-allow', 'QuranWall set-up page "Tap Allow each time" showing the question iOS asks at the top of the screen', 'Tap "Allow" each time', 410, 895);
-const THERE = shot('setup-there-it-is', 'QuranWall page "There it is" at the end of the set-up', 'There it is');
-const LOCK = shot('lock-screen-ios-27', 'An iPhone Lock Screen on iOS 27 with an ayah from QuranWall under the clock', 'The ayah on the Lock Screen, iOS 27');
-const ALWAYS_ON = shot('help-always-on', 'QuranWall help page that shows the two Always On Display switches: Show Wallpaper on, Blur Wallpaper Photo off', 'Keep it sharp while it rests', 410, 897);
-const ANOTHER = shot('help-another-lock-screen', 'QuranWall help page "Another Lock Screen is in front" that shows how to swipe to the right one', 'Another Lock Screen is in front', 409, 897);
+const LOOK = shot('look', 'QuranWall set-up page "Pick your look" with an ayah on a Lock Screen, a row of backgrounds and the button "Looks good"', 'Pick your look');
+const ADD = shot('add', 'QuranWall set-up page "Add the shortcut" that shows where Apple\'s blue "Add Shortcut" button is', 'Add the shortcut');
+const ALLOW = shot('allow', 'QuranWall set-up page "Tap Allow each time" showing the question iOS asks at the top of the screen', 'Tap "Allow" each time');
+const THERE = shot('there', 'QuranWall page "There it is" at the end of the set-up', 'There it is');
+const LOCK = shot('lock', 'An iPhone Lock Screen on iOS 27 with an ayah from QuranWall under the clock', 'The ayah on the Lock Screen, iOS 27');
+const ALWAYS_ON = shot('always-on', 'QuranWall help page that shows the two Always On Display switches: Show Wallpaper on, Blur Wallpaper Photo off', 'Keep it sharp while it rests');
+const DAILY = shot('daily-switch', 'QuranWall page "A new ayah every day?" that shows the "Enabled" switch at the daily time in the Shortcuts app', 'Switch on "Enabled"');
+const ANOTHER = shot('another', 'QuranWall help page "Another Lock Screen is in front" that shows how to swipe to the right one', 'Another Lock Screen is in front');
 
 export const DAILY_AYAH: AppGuide = {
   path: '/daily-ayah-lock-screen',
@@ -92,9 +96,9 @@ export const DAILY_AYAH: AppGuide = {
         },
         {
           kind: 'p',
-          text: 'This needs the shortcut called "QuranWall Lock Screen". If you set QuranWall up a while ago, the Home tab offers it to you with "Your shortcut got better". Tap "Add it".',
+          text: 'This needs the shortcut called "QuranWall Lock Screen". If you set QuranWall up a while ago, the Home tab on iOS 27 may show "A new ayah every morning, by itself". Tap "Set it up". If you closed that card, tap "Change Setup Mode" in Settings and run the set-up again.',
         },
-        { kind: 'shots', items: [LOCK] },
+        { kind: 'shots', items: [DAILY, LOCK] },
       ],
     },
     {
@@ -128,7 +132,7 @@ export const DAILY_AYAH: AppGuide = {
         },
         {
           kind: 'p',
-          text: 'You choose the list in Settings under "Verse source". Each ayah comes in the edition you picked, in Arabic, in a translation or in both. If you wrote your own words, QuranWall keeps them aside, and "Bring back my own texts" returns them.',
+          text: 'You choose the list in Settings under "Ayah source", which shows once "A new ayah each day" or "Auto-rotate ayahs" is on. Each ayah comes in the edition you picked, in Arabic, in a translation or in both. If you wrote your own words, QuranWall keeps them aside, and "Bring back my own texts" returns them.',
         },
       ],
     },
@@ -154,7 +158,7 @@ export const DAILY_AYAH: AppGuide = {
     },
     {
       question: 'Can I keep one ayah instead?',
-      answer: 'Yes. Leave "A new ayah each day" off and your Lock Screen keeps the ayah you chose until you pick another.',
+      answer: 'Yes. Leave "A new ayah each day" off and your Lock Screen keeps the ayah you chose until you pick another with "Change your ayah" on the Home tab.',
     },
     {
       question: 'How do I stop the daily ayah?',
@@ -216,6 +220,10 @@ export const SET_UP: AppGuide = {
         { kind: 'shots', items: [LOOK, ADD, ALLOW, THERE] },
         {
           kind: 'p',
+          text: 'When the set-up is done, a short look around shows you the Home tab: where to choose a new ayah, how to change the look, and where to get help. You can skip it.',
+        },
+        {
+          kind: 'p',
           text: 'Do you keep more than one Lock Screen? This shortcut leaves the others alone. When another one is in front, the Home tab says "Another Lock Screen is showing", and "Show my ayah" brings yours back.',
         },
       ],
@@ -243,8 +251,8 @@ export const SET_UP: AppGuide = {
         {
           kind: 'steps',
           items: [
-            { title: 'On your Home Screen', text: 'Touch and hold an empty spot, tap "+", search for QuranWall, pick a size, then tap "Add Widget" and "Done".' },
-            { title: 'On your Lock Screen (iOS 16 or later)', text: 'Touch and hold the Lock Screen, tap "Customize", tap the area under the clock and add "QuranWall Ayah".' },
+            { title: 'On your Home Screen', text: 'Touch and hold an empty spot, tap "+" (on newer iOS "Edit", then "Add Widget"), search for QuranWall, pick a size, then tap "Add Widget" and "Done".' },
+            { title: 'On your Lock Screen (iOS 16 or later)', text: 'Touch and hold the Lock Screen, tap "Customize", tap the area under the clock and add "QuranWall Ayah". If two screens appear first, tap "Lock Screen".' },
             { title: 'Back in QuranWall', text: 'Tap "I\'ve Added the Widget".' },
           ],
         },
@@ -271,7 +279,7 @@ export const SET_UP: AppGuide = {
       blocks: [
         {
           kind: 'p',
-          text: 'On iOS 26 and later the Home tab may say "Your shortcut got better". Tap "Add it" to get the new one. You can also close the note. Your older shortcut keeps working, but the [daily ayah on iOS 27](/daily-ayah-lock-screen) needs the new one.',
+          text: 'On iOS 27 the Home tab may show a card, "A new ayah every morning, by itself", which you have to switch on: tap "Set it up" for the new shortcut and the daily switch. You can also close the card. Your older shortcut keeps working, but the [daily ayah on iOS 27](/daily-ayah-lock-screen) needs the new one. After closing the card, or on iOS 26, get the new shortcut by running the set-up again with "Change Setup Mode" in Settings.',
         },
       ],
     },
@@ -326,7 +334,7 @@ export const NOT_SHOWING: AppGuide = {
       id: 'timed-out',
       heading: 'It says "Update Timed Out"',
       blocks: [
-        { kind: 'p', text: 'QuranWall waited for the Shortcuts app and got no answer. Mostly a question from iOS was still open. Tap "Update Wallpaper Now" again and answer each question. From version 1.6, QuranWall waits much longer before it shows this message, so update the app as well.' },
+        { kind: 'p', text: 'QuranWall waited for the Shortcuts app and got no answer. Mostly a question from iOS was still open. Tap "Update Wallpaper Now" again and answer each question. From version 3.0, QuranWall waits much longer before it shows this message, so update the app as well.' },
       ],
     },
     {
@@ -368,7 +376,7 @@ export const NOT_SHOWING: AppGuide = {
       id: 'write',
       heading: 'Still not there?',
       blocks: [
-        { kind: 'p', text: 'Write to us from the end of the help in QuranWall. The technical facts we need, such as your iOS version, are filled in for you. The message does not include the ayah you chose or your photos. You can also email [iosnotewall@gmail.com](mailto:iosnotewall@gmail.com).' },
+        { kind: 'p', text: 'Write to us from the end of the help in QuranWall. The technical facts we need, such as your iOS version, are filled in for you. You can also email [iosnotewall@gmail.com](mailto:iosnotewall@gmail.com).' },
       ],
     },
   ],
@@ -385,7 +393,7 @@ export const NOT_SHOWING: AppGuide = {
   install: false,
 };
 
-/** The 16 photographs that came with 1.6 (public/app/photo-*.webp, 330 x 717). */
+/** The 16 photographs that came with 3.0 (public/app/photo-*.webp, 330 x 717). */
 export const NEW_PHOTOS = [
   'Kaaba at Night', 'The Green Dome', 'The White Dome', 'Moon over the Dunes', 'New Crescent', 'Twin Minarets', 'Medina Blue Hour', 'Quiet Courtyard',
   'Rose Dunes', 'Open Desert', 'Crescent and Palm', 'Winter Mosque', 'Carved Stars', 'Prayer Hall Light', 'Maghrib Sky', 'White Sands',

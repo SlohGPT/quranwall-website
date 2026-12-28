@@ -113,9 +113,9 @@
     {
       "type": "list",
       "items": [
-        "Di layar Pilih Ayat Anda, buka tab Cari dan ketik ayatnya, misalnya \"94:6\" (surah 94, ayat 6).",
         "Pilih teksnya: Arab rasm Utsmani atau terjemahan Kemenag. Di Pengaturan, bagian Al-Qur'an, pilih menampilkan Arab, terjemahan, atau keduanya; jika keduanya, terjemahan tampil di bawah teks Arab. Hanya satu terjemahan yang tampil pada satu waktu.",
         "Atur latar, font, dan warnanya.",
+        "Di tab Beranda, ketuk \"Ubah ayat Anda\", ketik \"94:6\" di kolom pencarian (surah 94, ayat 6), lalu ketuk ayatnya.",
         "Ketuk Jadikan Milikku; aplikasi Pintasan dari Apple yang memasang wallpapernya."
       ]
     },

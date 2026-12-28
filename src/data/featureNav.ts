@@ -33,6 +33,7 @@ export const featureNav: AppFeature[] = [
       'QuranWall puts an ayah of the Quran on your iPhone Lock Screen wallpaper and Home Screen widget, so a word from the Quran is one glance away each time you pick up your phone.',
     points: [
       'An ayah on your Lock Screen wallpaper',
+      'Change it from the Home tab: search the whole Quran, pick by how you feel, browse the surahs or write your own',
       'The same ayah on a Home Screen widget',
       'Uthmani Arabic or a translation',
     ],
@@ -56,7 +57,7 @@ export const featureNav: AppFeature[] = [
     id: 'translations',
     label: 'Arabic or Translation',
     eyebrow: 'Read it in your language',
-    title: 'Arabic or a translation in 12 languages',
+    title: 'Arabic or a translation, 12 languages in all',
     description:
       'Read each ayah in Uthmani Arabic, in a translation or in both, and you can search all 114 surahs to find the ayah you want.',
     points: [
@@ -73,7 +74,7 @@ export const featureNav: AppFeature[] = [
     eyebrow: 'Hear the ayah',
     title: 'Read-along recitation by Mishary Alafasy',
     description:
-      'Tap the speaker icon on your saved ayah, or Listen in Arabic in the ayah review sheet, to hear it recited by Mishary Alafasy. The Arabic words highlight as he recites, and with a translation edition a romanized transcript also shows.',
+      'Tap the speaker icon by the reference on the Home tab to hear your ayah recited by Mishary Alafasy. The Arabic words highlight as he recites, and with a translation edition a romanized transcript also shows.',
     points: [
       'Recited by Mishary Alafasy, one ayah at a time (not a full-surah player)',
       'Arabic words highlight in sync with the recitation',
@@ -106,7 +107,7 @@ export const featureNav: AppFeature[] = [
       'Lock Screen wallpaper with your ayah',
       'Widget for the Home Screen and Lock Screen',
       'The widget (with Auto-rotate ayahs on) and the daily ayah can follow Du\'as from the Qur\'an, supplications in the Qur\'an\'s own words, one a day',
-      'Both can also follow Ramadan 2027, one ayah for each day of Ramadan from 8 February to 9 March 2027; from 25 January you can set it to start by itself on 8 February',
+      'Both can also follow Ramadan 2027, one ayah for each day of Ramadan from 8 February to 9 March 2027; you start it once Ramadan begins',
       'Browse and search all 114 surahs offline',
     ],
   },
@@ -119,6 +120,7 @@ export const featureNav: AppFeature[] = [
       'QuranWall shows every tap on a drawn iPhone before you make it. If the ayah is not on your Lock Screen, the help looks for the reason and shows you what to tap.',
     points: [
       'The steps fit the iOS on your iPhone',
+      'After the set-up, a short look around shows you the Home tab',
       'On iOS 26 and later, the shortcut leaves your other Lock Screens alone',
       'The help looks for one reason at a time, such as a missing shortcut or another Lock Screen in front',
     ],

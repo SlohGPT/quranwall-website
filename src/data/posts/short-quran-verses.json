@@ -4,7 +4,7 @@
     "description": "Short Quran verses sorted by length: the shortest ayahs in the Quran by our count, eleven short ones with their English, and a surah made only of short ayahs.",
     "date": "December 24, 2026",
     "datePublished": "2026-12-24",
-    "dateModified": "2026-12-27",
+    "dateModified": "2026-12-28",
     "readTime": "5 min read",
     "image": "/blog-thumbnails/short-quran-verses-cover.jpg",
     "keywords": [
@@ -199,8 +199,8 @@
       "type": "steps",
       "items": [
         "Install the app on iOS 15.0 or later. The wallpaper and the Lock Screen widgets need iOS 16 or later.",
-        "Open Choose Your Ayah, go to the Search tab and type the numbers, for example \"112:2\".",
         "Under Settings, Qur'an, Show, pick the Arabic, the translation or both.",
+        "Tap \"Change your ayah\" on the Home tab, type the numbers in the search field, for example \"112:2\", and tap the ayah.",
         "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper, and it stays until you choose another ayah."
       ]
     },

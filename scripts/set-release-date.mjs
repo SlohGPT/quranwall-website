@@ -1,5 +1,5 @@
 /**
- * Moves every date of the app 1.6 pages to the day they really go live (docs/journal/22).
+ * Moves every date of the app 3.0 pages to the day they really go live (docs/journal/22 and 23).
  * Run once on the release branch, right before the merge:  node scripts/set-release-date.mjs 2027-01-05
  * It changes dates only: dateModified of the posts whose text changed, their "Last updated" lines, `updated` of the app guides,
  * and the sitemap dates of the pages that changed. Running it again with another date is safe.
@@ -16,9 +16,11 @@ const POSTS = [
   'best-islamic-lock-screen-app-iphone', 'best-muslim-app-for-iphone-2026', 'finish-quran-in-ramadan', 'how-to-set-dhikr-reminders-iphone',
   'islamic-widgets-iphone', 'quran-focus-mode-iphone', 'quran-transliteration-iphone-lock-screen', 'quran-verse-iphone-lock-screen',
   'quran-verses-about-ramadan', 'quran-wallpaper-iphone', 'ramadan-lock-screen-iphone',
+  'arabic-quran-wallpaper', 'ayatul-kursi', 'dua-wallpaper-iphone', 'first-10-ayat-of-surah-kahf', 'last-2-ayat-of-surah-baqarah',
+  'short-quran-verses', 'surah-mulk',
 ];
 const ROUTES = ['/', '/features', '/support', '/daily-ayah-lock-screen', '/support/set-up', '/support/ayah-not-showing'];
-const LOCAL_PAGES = ['home', 'quran-wallpaper'];
+const LOCAL_PAGES = ['home', 'ayatul-kursi', 'quran-wallpaper'];
 
 let changes = 0;
 function edit(file, fn) {

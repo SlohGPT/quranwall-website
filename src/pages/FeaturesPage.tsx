@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Reveal from '../components/ui/Reveal';
 import { Link } from 'react-router-dom';
@@ -11,12 +12,16 @@ import AppStoreButton from '../components/AppStoreButton';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { breadcrumbSchema } from '../lib/breadcrumbs';
 import PhotoGallery from '../components/PhotoGallery';
+import PhoneFrame from '../components/mockup/PhoneFrame';
+import AppScreen from '../components/app/AppScreen';
+import GuideScene from '../components/app/guide/GuideScene';
+import { appData } from '../components/app/data';
 import facts from '../data/facts.json';
 
 const URL = 'https://quranwall.com/features';
 const TITLE = 'Features | QuranWall';
 const DESC =
-  'Everything QuranWall does: the ayah you choose as your iPhone Lock Screen wallpaper, a Home Screen and Lock Screen widget, Arabic, a translation or both in 12 languages, your own background, font and colours, and no ads.';
+  'Everything QuranWall does: the ayah you choose as your iPhone Lock Screen wallpaper, a Home Screen and Lock Screen widget, Arabic, a translation or both, 12 languages in all, your own background, font and colours, and no ads.';
 
 const APP_STORE = appStoreUrl(CAMPAIGNS.features);
 
@@ -31,6 +36,24 @@ const ICONS: Record<string, LucideIcon> = {
   widgets: Smartphone,
   customise: Heart,
   'no-ads': ShieldCheck,
+};
+
+const app = appData('en');
+/** The drawn screen beside a feature, with what it shows. */
+const ART: Record<string, { label: string; art: ReactNode }> = {
+  'daily-verses': {
+    label: 'The QuranWall page "Change your ayah" with two ayahs and four feelings to choose from',
+    art: (
+      <PhoneFrame>
+        <div {...{ inert: '' }} className="absolute inset-0">
+          <AppScreen d={app} date="Monday, December 28" look={18} set={app.ayah('2:152')} onSet={() => {}} justSet={false} previewLabel="" hint={false} />
+        </div>
+      </PhoneFrame>
+    ),
+  },
+  'daily-ayah': { label: 'The QuranWall page that shows the "Enabled" switch at the daily time in the Shortcuts app', art: <GuideScene id="daily-switch" /> },
+  'set-up': { label: 'The QuranWall set-up page "Tap Allow each time"', art: <GuideScene id="allow" /> },
+  customise: { label: 'The QuranWall page "Pick your look" with a row of backgrounds under an ayah on a Lock Screen', art: <GuideScene id="look" /> },
 };
 
 const itemListSchema = {
@@ -125,13 +148,14 @@ export default function FeaturesPage() {
           <div className="max-w-5xl mx-auto divide-y divide-white/5">
             {featureNav.map((feature) => {
               const Icon = ICONS[feature.id] ?? Sparkles;
+              const art = ART[feature.id];
               return (
                 <Reveal
                   as="section"
                   key={feature.id}
                   id={feature.id}
                   y={16}
-                  className="scroll-mt-28 py-12 md:py-16 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[auto_1fr] gap-6 md:gap-10"
+                  className={`scroll-mt-28 py-12 md:py-16 grid grid-cols-[minmax(0,1fr)] gap-6 md:gap-10 ${art ? 'md:grid-cols-[auto_1fr_minmax(200px,260px)]' : 'md:grid-cols-[auto_1fr]'}`}
                 >
                   <div className="flex md:block items-center gap-4">
                     <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0">
@@ -171,6 +195,11 @@ export default function FeaturesPage() {
                     </ul>
                     {feature.gallery && <PhotoGallery />}
                   </div>
+                  {art && (
+                    <div role="img" aria-label={art.label} className="mx-auto w-full max-w-[260px] self-start">
+                      {art.art}
+                    </div>
+                  )}
                 </Reveal>
               );
             })}

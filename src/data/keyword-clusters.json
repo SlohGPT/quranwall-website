@@ -43,7 +43,7 @@
         }
       ],
       "queue_id": "p28",
-      "notes": "Owns the install intent against App Store listings: depth and a clear answer, not a second URL. The English phrasing shares most top results, so languages and editions go here (p28). Since app 1.6 the two daily phrasings sit in daily-ayah-lock-screen.",
+      "notes": "Owns the install intent against App Store listings: depth and a clear answer, not a second URL. The English phrasing shares most top results, so languages and editions go here (p28). Since app 3.0 the two daily phrasings sit in daily-ayah-lock-screen.",
       "volume_band": "10-100"
     },
     {
@@ -1610,7 +1610,7 @@
         }
       ],
       "queue_id": "p80",
-      "notes": "App 1.6 page for the daily ayah, answered per iOS version. The Lock Screen guide owns how to put one verse there. Not /ayah-of-the-day, which is the widget for other people's websites."
+      "notes": "App 3.0 page for the daily ayah, answered per iOS version. The Lock Screen guide owns how to put one verse there. Not /ayah-of-the-day, which is the widget for other people's websites."
     },
     {
       "id": "iphone-wallpaper-change-daily",
