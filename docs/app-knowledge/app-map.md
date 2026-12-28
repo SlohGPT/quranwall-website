@@ -9,7 +9,8 @@ Read on 2026-12-28 from version 1.6. Words in quotation marks are the app's own 
 - **Wallpaper way:** no app can change the wallpaper alone. QuranWall draws the picture and Apple's Shortcuts app sets it on the Lock Screen, with a shortcut the person adds once.
 - **Widget way:** a widget under the clock or on the Home Screen. No shortcut, no permission questions.
 - Switch between them: Settings > "Change Setup Mode".
-- One ayah at a time, never a range.
+- One ayah at a time, never a range. The ten longest ayahs are shown complete on the wallpaper since 1.6 (in small letters).
+- The app says that Karol built it.
 
 ## Set-up, wallpaper
 | iOS | Shortcut | What differs |
@@ -48,6 +49,7 @@ Always On Display: "Show Wallpaper" on, "Blur Wallpaper Photo" off. Blurry Home 
 ## Help
 - Settings > "Help & FAQ" > "Fix my lock screen", or Home > "Not there? Fix it". It looks for one cause at a time: shortcut missing, Shortcuts app missing, permission not given, the run stopped halfway, another Lock Screen in front, Photos permission.
 - "Update Timed Out": run the update again and answer the questions on the screen.
+- After a change of photo, style or ayah the app shows a button "Put it on my Lock Screen".
 - After a change of translation the Lock Screen needs "Update Wallpaper Now".
 - The contact form names no answer time.
 
@@ -55,6 +57,6 @@ Always On Display: "Show Wallpaper" on, "Blur Wallpaper Photo" off. Blurry Home 
 Prayer times, adhan, qibla, Hijri calendar, tasbih counter, hadith, tafsir, word-by-word translation, whole-surah audio, hifz tools, a reading plan, accounts, sync, an iPad, Watch, Mac, Android or web app. It does not change the Home Screen wallpaper. Never "no data collected".
 
 ## Not proven, so not on the site
-- That the daily change also happens while the iPhone is locked.
+- That the daily change also happens while the iPhone is locked (asked on 2026-12-28: not yet seen with QuranWall's own shortcut on a real iPhone).
 - How the set-up looks on iOS 16 and 17, and the way to save a picture by hand on iOS 15.
 - What a new install starts with (Arabic, translation or both). Never state a default.

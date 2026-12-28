@@ -336,7 +336,7 @@ export const NOT_SHOWING: AppGuide = {
         {
           kind: 'list',
           items: [
-            '**You chose another ayah, font or picture:** tap "Update Wallpaper Now" in Settings.',
+            '**You chose another ayah, style or photo:** tap "Put it on my Lock Screen" when QuranWall shows it after the change, or "Update Wallpaper Now" in Settings.',
             '**You changed the translation:** QuranWall says "Your Lock Screen still shows the old words". Tap "Update Wallpaper Now" there too.',
             '**You expected the daily ayah:** see [how the daily ayah works on your iOS](/daily-ayah-lock-screen).',
           ],
