@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-27)
-Gate 42 merged p38 after one gate-fix round: the new post `/blog/arabic-quran-wallpaper`, on what keeps Arabic Quran text legible and how the app's four Arabic fonts compare, is live. The latest refresh (36) found visibility up and held through the December core update; the next one checks the new Ayatul Kursi snippet (p68, gate 38). Next in the queue: p62 (wallpaper pages). No unmerged branches remain.
+## Status (2026-12-28)
+Gate 43 merged nothing: the new post p49 (`/blog/surah-fatiha-in-english`) waits on `claude/local-autopilot-20261228`, because since 2026-12-28 the pace is at most 2 new posts in 7 days. Its automated checks passed; the hand review is still to do. The first day with room is 2027-01-02 if nothing else is published. The last merge is p38 (gate 42). The latest refresh (36) found visibility up and held through the December core update; the next one checks the new Ayatul Kursi snippet (p68, gate 38).
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -52,3 +52,4 @@ Gate 42 merged p38 after one gate-fix round: the new post `/blog/arabic-quran-wa
 - [40 - Merge gate, 2026-12-25](40-merge-gate-2026-12-25.md): p47 new post `/blog/surah-mulk` merged after one gate-fix round (`3388a63`; 31-ayat count and 67:23 wording note corrected), all gates passed, 67:1-30 and six hadith verified, IndexNow `--all` accepted
 - [41 - Merge gate, 2026-12-26](41-merge-gate-2026-12-26.md): p36 new post `/blog/dua-wallpaper-iphone` merged after one gate-fix round (`f602d41`; "Rabbi" count corrected to eight), all gates passed, 14:41, 3:8 and nine inline quotes verified, IndexNow `--all` accepted
 - [42 - Merge gate, 2026-12-27](42-merge-gate-2026-12-27.md): p38 new post `/blog/arabic-quran-wallpaper` merged after one gate-fix round (`d9b32c3`; an unverifiable claim about other galleries removed), all gates passed, 39:28 and 12:2 verified, mark counts and font measurements reproduced, IndexNow `--all` accepted
+- [43 - Merge gate, 2026-12-28](43-merge-gate-2026-12-28.md): p49 new post `/blog/surah-fatiha-in-english` left waiting for the pace (2 posts in 7 days, new today), automated checks passed, hand review not done, nothing merged
