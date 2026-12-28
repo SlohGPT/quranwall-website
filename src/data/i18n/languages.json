@@ -2,9 +2,9 @@
   "_note": "The site's language list: the one place that says which languages the site has. The shared SEO engines (scripts/seo-lang.mjs and the engines that import it) read `defaultLang`, `translations` and, per language, `code`, `path`, `hreflang`, `htmlLang` and `wordSplit`; the site also reads `ogLocale`, `name` (the language's own name, for the language links), `dir` (`rtl` for Arabic: the prerender writes it on <html>) and `status` (`live` or `held`: a held language is not routed, built or linked; under Karol's rule of 2026-12-07 a live language is never set back to held). `code` is lower-case and is the folder name under src/data/i18n/ and the suffix of App Store campaign tokens. `path` is the URL prefix (empty for the default language). `translations`: how many translated posts the index governor allows per day, per language and over all languages. Site facts per language (App Store storefront, Quran edition, number format) live in site.json next to this file.",
   "defaultLang": "en",
   "translations": {
-    "_note": "Pace for translated posts (twins of English posts). The index governor reads these caps; each language also gets its own tier from its own indexing rate.",
+    "_note": "Pace for translated posts (twins of English posts). The index governor reads these caps; each language also gets its own tier from its own indexing rate. `maxPerDayAllLanguages` is the switch: 0 = closed. CLOSED on 2026-12-28 by the hub (who-pays rule of 2026-12-07 and hub journal 32): no new translated pages or posts until the hub opens it again (it was 5). Nothing that is live is removed.",
     "maxPerDayPerLanguage": 1,
-    "maxPerDayAllLanguages": 5
+    "maxPerDayAllLanguages": 0
   },
   "languages": [
     {
