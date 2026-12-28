@@ -368,7 +368,7 @@ export const NOT_SHOWING: AppGuide = {
       id: 'write',
       heading: 'Still not there?',
       blocks: [
-        { kind: 'p', text: 'Write to us from the end of the help in QuranWall. The technical facts we need, such as your iOS version, are filled in for you. The ayah you chose and your photos are never sent. You can also email [iosnotewall@gmail.com](mailto:iosnotewall@gmail.com).' },
+        { kind: 'p', text: 'Write to us from the end of the help in QuranWall. The technical facts we need, such as your iOS version, are filled in for you. The message does not include the ayah you chose or your photos. You can also email [iosnotewall@gmail.com](mailto:iosnotewall@gmail.com).' },
       ],
     },
   ],
