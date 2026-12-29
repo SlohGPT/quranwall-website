@@ -11,7 +11,7 @@ Everything below the first screen for Mac and iPad: a scene per section instead 
 - **The Mushaf** stands level, free, spine on the right as an Arabic book.
 - **No cropped Quran text:** "Kaaba at Night" shows woven ayahs, so from 744 px up "Twin Minarets" takes its place in the arches and under "Pick your look". Its name in six languages comes from the app.
 - **Footer (all pages, from 744 px):** the long topic has a row of its own in columns, the other five stand below side by side. Same links, same order.
-- **No figures:** the small person in "Rose Dunes" and the stacked chairs in the prayer hall (they read as a person) are retouched in the site's copies.
+- **No figures:** the small person in "Rose Dunes" and the stacked chairs in the prayer hall (they read as a person) are retouched in the copies the scenes use (the 44 px button in the app demo keeps the older file).
 
 ## Sharpness at 2x
 - Pictures were cut again from the largest originals; window-wide ones have a second file (`-l`) for 2x screens. Lantern, hero wallpaper and all Lock Screen photographs are larger too.
@@ -22,7 +22,7 @@ Everything below the first screen for Mac and iPad: a scene per section instead 
 - 108 combinations of 18 window sizes and six languages by script: no text on text, phone, lantern or edge, no phone cut at a side, no ayah cut. The 18 screens and six languages of the shared scripts pass.
 - Every ayah and translation shown equals the site's data, by script. Headings, links and their order, structured data and descriptions are the same as on main in six languages.
 - Phones at 360, 390, 600, 743: the same pixels as main; no scene picture is loaded.
-- Main paint at 1512: 288 ms against 272; layout shift .0004 as before. Chrome and WebKit without errors, reduced motion shows everything at once.
+- Main paint at 1512: 288 ms against 272; layout shift .0004 as before; at 1920 it is .0156 against .0035, still far under the .1 limit. Chrome and WebKit without errors, reduced motion shows everything at once.
 - **Weight of a full scroll:** 2.3 MB against 0.8 on a Mac or iPad, phones 0.77 against 0.76. Everything below the first screens is lazy.
 
 ## Open

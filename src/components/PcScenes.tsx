@@ -41,7 +41,7 @@ export const SCENES_CSS = `
   .wide .scene .say,.wide .lead{font-size:clamp(1.125rem,calc(var(--p)*20),1.5rem);line-height:1.5;color:rgba(255,255,255,.82);max-width:none;margin-top:calc(var(--p)*20)}
   .wide .eyebrow{font-size:.875rem;letter-spacing:.16em;color:var(--eyebrow,#efcf8f);margin-bottom:calc(var(--p)*18)}
   .wide .eyebrow > span{display:none}
-  /* Arabic letters are joined: no tracking */
+  /* Arabic letters are joined: no space between them */
   [dir=rtl] .wide :is(.eyebrow,h2,h3,blockquote p,li,.say){letter-spacing:0!important}
   /* the scene itself stands still, what is in it arrives */
   .scene.reveal-pending{opacity:1;transform:none}
