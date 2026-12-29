@@ -1,6 +1,7 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { SHOWCASE_VERSES, type ShowcaseVerse } from '../../data/showcaseVerses';
-import LockScreen, { StatusBarIcons, type Edition } from './LockScreen';
+import LockScreen, { type Edition } from './LockScreen';
+import { HomeBar, POINT, StatusBar } from './ios';
 import { referenceOf, refDir } from './QuranWidget';
 import type { WallpaperVariant } from './Wallpaper';
 import { useLayers, usePrefersReducedMotion } from './utils';
@@ -26,20 +27,15 @@ const sans: CSSProperties = { fontFamily: 'system-ui,-apple-system,sans-serif' }
 /** Offset from the start edge of the screen: the left one on a left-to-right page, the right one on an Arabic page (the app mirrors). */
 const startAt = (rtl: boolean, v: string): CSSProperties => (rtl ? { right: v } : { left: v });
 
+/** What iOS draws over the app, in points. */
+const Chrome = ({ children }: { children: ReactNode }) => <div className="pointer-events-none absolute inset-0" style={{ ['--u' as string]: POINT }}>{children}</div>;
+
 function Screen({ background, children }: { background: string; children: ReactNode }) {
-  const rtl = useRtl();
   return (
     <div className="absolute inset-0 overflow-hidden text-white" style={{ ...root, background, ...sans }}>
-      <div className="absolute inset-x-0 flex items-center justify-between" style={{ top: '4.2cqw', height: '6cqw', padding: '0 8.5cqw 0 9.5cqw' }} aria-hidden="true" dir={rtl ? 'ltr' : undefined}>
-        <span />
-        <StatusBarIcons />
-      </div>
+      <Chrome><StatusBar /></Chrome>
       {children}
-      <span
-        aria-hidden="true"
-        className="absolute left-1/2 -translate-x-1/2"
-        style={{ bottom: '2.6cqw', width: '34cqw', height: '1.3cqw', borderRadius: '1cqw', background: 'rgba(255,255,255,0.85)' }}
-      />
+      <Chrome><HomeBar /></Chrome>
     </div>
   );
 }
@@ -199,7 +195,7 @@ export function ReviewScreen({ verse = SHOWCASE_VERSES[0], edition: editionProp 
       {/* wallpaper preview, partly cut by the button area */}
       <div className="absolute overflow-hidden" style={{ top: '94cqw', bottom: '30cqw', left: 0, right: 0 }} aria-hidden="true">
         <div className="absolute left-1/2 -translate-x-1/2 overflow-hidden" style={{ top: 0, width: '54cqw', height: '116cqw', borderRadius: '6cqw', boxShadow: 'inset 0 0 0 0.3cqw rgba(255,255,255,0.16)' }}>
-          <LockScreen verse={verse} edition={edition} wallpaper={wallpaper} />
+          <LockScreen verse={verse} edition={edition} wallpaper={wallpaper} preview />
         </div>
       </div>
 

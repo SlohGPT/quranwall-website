@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { Island, Points } from './ios';
 
 type Props = {
   children: ReactNode;
@@ -48,12 +49,7 @@ export default function PhoneFrame({ children, className = '', style }: Props) {
           {/* clip-path + isolation: WebKit ignores overflow + radius for children on their own compositing layer (transform, animation, filter) */}
           <div className="absolute overflow-hidden" style={{ inset: '1.7cqw', borderRadius: '12.9cqw', background: '#05040f', clipPath: 'inset(0 round 12.9cqw)', isolation: 'isolate' }}>
             {children}
-            {/* dynamic island */}
-            <span
-              aria-hidden="true"
-              className="absolute left-1/2 z-30 -translate-x-1/2 bg-black"
-              style={{ top: '2.5cqw', width: '29cqw', height: '8.4cqw', borderRadius: '9cqw' }}
-            />
+            <Points className="z-30 pointer-events-none"><Island /></Points>
             {/* glass reflection */}
             <span
               aria-hidden="true"
