@@ -57,7 +57,7 @@ export default function HowItWorksAndPreview() {
                 >
                     {steps.map((step, i) => (
                         <li key={step.title} className="w-[64vw] max-w-[270px] flex-none snap-center md:w-auto md:max-w-none">
-                            <Reveal delay={i * 0.06} y={16} className="text-center">
+                            <Reveal variant="card" delay={i * 0.08} className="text-center">
                                 <div role="img" aria-label={step.label} className="mx-auto w-full max-w-[250px]">
                                     <PhoneFrame>{step.screen}</PhoneFrame>
                                 </div>

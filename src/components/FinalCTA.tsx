@@ -1,5 +1,6 @@
 import AppStoreButton from './AppStoreButton';
 import Reveal from './ui/Reveal';
+import Line from './ui/Lines';
 import StarPattern from './ui/StarPattern';
 import { CAMPAIGNS } from '../lib/app-store';
 import en from '../data/i18n/en/home.json';
@@ -19,14 +20,14 @@ export default function FinalCTA() {
   return (
     <section data-hides-sticky className="bg-surface pb-20 sm:pb-28 lg:pb-36">
       <div className="container-main">
-        <Reveal>
+        <Reveal variant="light">
           <div className="relative overflow-hidden rounded-[28px] border border-brand/25 bg-surface-elevated">
             <StarPattern opacity={0.04} />
             <div className="relative grid items-center gap-10 px-6 pt-12 text-center sm:px-12 sm:pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:px-20 lg:pt-0 lg:text-start">
               <div className="lg:py-24">
                 <h2 className="text-[2rem] font-bold leading-[1.08] tracking-tight text-white min-[400px]:text-4xl sm:text-5xl">
-                  {t.titleLine1}{' '}
-                  <span className="block text-white/40">{t.titleLine2}</span>
+                  <Line n={2}>{t.titleLine1}</Line>{' '}
+                  <Line n={3} className="text-white/40">{t.titleLine2}</Line>
                 </h2>
                 <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-white/65 sm:text-lg lg:mx-0">{t.sub}</p>
                 <div className="mt-7 flex justify-center lg:justify-start">

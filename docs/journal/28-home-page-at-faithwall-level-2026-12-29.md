@@ -1,4 +1,4 @@
-# 27. The home page under the hero, at FaithWall's level (2026-12-29)
+# 28. The home page under the hero, at FaithWall's level (2026-12-29)
 
 Public repo: qualitative only.
 
@@ -47,7 +47,7 @@ Built site in headless Chrome: 390 in six languages, 360, 768 and 1440 (English,
 
 ## Open
 - Not merged, not pushed: Karol sees pictures first.
-- `site/motion` (scroll-in animations) changes some of the same files. On a merge take this branch's Features, HowItWorksAndPreview, ExploreMore and FinalCTA and add that branch's `variant` props; SectionHeading and Reveal keep their interface.
+- The entrances of journal 27 (`site/motion`, 8020433) are merged into this branch: headings line by line, cards rise, the Ramadan and the closing card are uncovered by light, the ayah of the middle phone settles onto its Lock Screen with the scroll, always as one whole (shorter way than before, the phone is smaller). Not tried in Safari or on a real iPhone.
 - Queue p82 (after 9 March 2027): the card now lives in `RamadanCard.tsx` and `homeRamadan.json`; take it off the home page or turn it to the next year.
 - Question 1 carries the App Store names as text. If a store name changes, change it there too.
 - The words on the three small phones are small on a 390 px screen, as on FaithWall.

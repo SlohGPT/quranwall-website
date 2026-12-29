@@ -22,7 +22,7 @@ export default function ExploreMore() {
     <section id="learn-more" className="bg-surface pb-20 sm:pb-28 lg:pb-36">
       <div className="container-main">
         <SectionHeading align="center" eyebrow={t.eyebrow} title={t.title} />
-        <Reveal y={16} className="mt-8 sm:mt-12">
+        <Reveal variant="card" className="mt-8 sm:mt-12">
           <ul className="overflow-hidden rounded-[28px] border border-white/[0.08] bg-white/[0.03] md:grid md:grid-cols-2">
             {links.map((link, i) => (
               <li key={link.to} className={`border-white/[0.08] ${i ? 'border-t' : ''} ${i === 1 ? 'md:border-t-0' : ''} ${i % 2 ? 'md:border-l' : ''}`}>

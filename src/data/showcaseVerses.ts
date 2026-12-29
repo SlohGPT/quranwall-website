@@ -1,5 +1,5 @@
 // Ayat shown in the homepage mockups (hero lock screen, feature bento).
-// Whole ayahs only, and none with a word in square brackets (2026-12-29, docs/journal/27). The first one is the ayah of
+// Whole ayahs only, and none with a word in square brackets (2026-12-29, docs/journal/28). The first one is the ayah of
 // the phone hero (hero.verse in home.json). Arabic = the site's Tanzil copy (public/quran), English = the app's own
 // Saheeh International (src/data/appDemo.json); both copied by script and compared with quran.com (API v4) on
 // 2026-12-29. Add or edit only after re-checking there the same day, then re-run the Amiri Quran subset (src/index.css).

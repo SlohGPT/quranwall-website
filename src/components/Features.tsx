@@ -36,11 +36,11 @@ type TileProps = {
 
 function Tile({ title, art, artClassName, label, fade = true, className = '', index = 0, children }: TileProps) {
   return (
-    <Reveal delay={index * 0.06} y={16} className={className}>
-      <article className="flex h-full flex-col overflow-hidden rounded-[28px] border border-white/[0.08] bg-white/[0.03] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+    <Reveal variant="card" delay={index * 0.08} className={className}>
+      <article className="flex h-full flex-col overflow-clip rounded-[28px] border border-white/[0.08] bg-white/[0.03] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
         <div
           {...(label ? { role: 'img', 'aria-label': label } : {})}
-          className={`relative overflow-hidden ${artClassName}`}
+          className={`relative overflow-clip ${artClassName}`}
           style={fade ? { WebkitMaskImage: FADE, maskImage: FADE } : undefined}
         >
           {art}
@@ -68,7 +68,7 @@ function LockScreensArt() {
   return (
     <div dir="ltr" className="absolute inset-0 flex items-start justify-center px-[2%] sm:gap-[3%]">
       {keys.map((key, i) => (
-        <div key={key} className={`w-[36%] max-w-[240px] sm:w-[30%] ${i === 1 ? 'relative z-10 -mx-[3%] mt-5 sm:mx-0' : 'mt-11 sm:mt-14'}`}>
+        <div key={key} className={`w-[36%] max-w-[240px] sm:w-[30%] ${i === 1 ? 'm-showpiece relative z-10 -mx-[3%] mt-5 sm:mx-0' : 'mt-11 sm:mt-14'}`}>
           <PhotoPhone photo={TRIO_PHOTOS[i]} ayah={d.ayah(key)} size={31} />
         </div>
       ))}
@@ -197,7 +197,7 @@ export default function Features() {
   const d = appData(useLang().code as AppLang);
   return (
     <section id="features" className="section-space relative bg-surface">
-      <div className="container-main relative">
+      <div className="container-main relative !overflow-clip">
         <SectionHeading align="center" eyebrow={t.eyebrow} title={t.titleLine1} muted={t.titleLine2} className="mb-10 sm:mb-14" />
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2 lg:grid-cols-3">

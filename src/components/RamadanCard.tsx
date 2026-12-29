@@ -6,6 +6,7 @@ import { appData } from './app/data';
 import { lookSrc } from './app/LockWall';
 import PhotoPhone from './home/PhotoPhone';
 import Reveal from './ui/Reveal';
+import Line from './ui/Lines';
 
 const ayah = appData('en').ayah(ramadan.ayah);
 
@@ -17,7 +18,7 @@ export default function RamadanCard() {
   return (
     <section aria-labelledby="ramadan-lock-screen" className="bg-surface pb-20 sm:pb-28 lg:pb-36">
       <div className="container-main">
-        <Reveal y={16}>
+        <Reveal variant="light">
           <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#262a45] lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
             <picture className="absolute inset-0">
               <source media="(min-width: 1024px)" srcSet="/app/looks/ramadan-night-wide.webp" width={1320} height={760} />
@@ -27,8 +28,8 @@ export default function RamadanCard() {
             <div className="relative px-6 pt-9 sm:px-12 sm:pt-14 lg:py-20 lg:pl-20">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-light sm:text-[13px]">{ramadan.eyebrow}</p>
               <h2 id="ramadan-lock-screen" className="mt-4 text-[2rem] font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
-                {ramadan.title}{' '}
-                <span className="block text-white/65">{ramadan.muted}</span>
+                <Line n={2}>{ramadan.title}</Line>{' '}
+                <Line n={3} className="text-white/65">{ramadan.muted}</Line>
               </h2>
               <div className="mt-4 max-w-md text-base leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
                 {ramadan.lines.map((line) => <p key={line} className="[text-wrap:balance]">{line}</p>)}

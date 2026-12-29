@@ -204,12 +204,6 @@ html:not([lang='en']) .font-quran {
   .animate-fade-up-d6 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
   .animate-fade-in-slide { animation: fadeInSlide 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
 
-  /* Below-the-fold entrance (components/ui/Reveal.tsx): visible by default, hidden only after mount while off screen. */
-  .reveal {
-    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
-  }
-  .reveal.reveal-pending { opacity: 0; transform: translateY(var(--reveal-y, 14px)); }
-
   /* Layered top padding for the fixed nav:
        - base 1.25rem (mobile) / 1.5rem (desktop), the design spec
        - env(safe-area-inset-top), covers the hardware notch when viewport-fit=cover
@@ -237,7 +231,6 @@ html:not([lang='en']) .font-quran {
 html.vv-zoomed .chrome-pin { position: absolute; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal.reveal-pending { opacity: 1; transform: none; }
   *,
   *::before,
   *::after {

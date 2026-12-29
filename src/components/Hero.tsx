@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Languages, BookOpen, Smartphone, type Lucide
 import AppStoreButton from './AppStoreButton';
 import StoreRating from './ui/StoreRating';
 import StarPattern from './ui/StarPattern';
+import Line from './ui/Lines';
 import { CAMPAIGNS } from '../lib/app-store';
 import type { ShowcaseVerse } from '../data/showcaseVerses';
 import en from '../data/i18n/en/home.json';
@@ -274,7 +275,7 @@ function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVers
       <div
         role="img"
         aria-label={t.stageLabel}
-        className="hero-stage animate-fade-in-slide"
+        className="hero-stage"
       >
         <div className="hero-comp">
           {/* soft gold glow */}
@@ -367,7 +368,7 @@ export default function Hero() {
       <div className="container-main relative">
         <div className="hero-fold">
           <div className="hero-text">
-            <div className="hero-proof inline-flex items-center gap-2.5 sm:gap-4 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full bg-surface-card border-2 border-brand/30 animate-fade-up-d1">
+            <div className="hero-proof inline-flex items-center gap-2.5 sm:gap-4 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full bg-surface-card border-2 border-brand/30">
               <div className={rtl ? 'flex -space-x-2 space-x-reverse' : 'flex -space-x-2'}>
                 {avatars.map((src, i) => (
                   <img
@@ -382,19 +383,19 @@ export default function Hero() {
               <span className="text-sm sm:text-base whitespace-nowrap text-white/70 font-medium">{fill(t.proof, { downloads })}</span>
             </div>
 
-            <h1 className="hero-h1 font-bold text-white tracking-tight animate-fade-up-d2">
-              {t.titleLine1}
-              <br />
-              <span className="hero-accent text-white/40">{t.titleLine2}</span>
+            <h1 className="hero-h1 font-bold text-white tracking-tight">
+              <Line>{t.titleLine1}</Line>
+              {' '}
+              <Line n={1} className="hero-accent text-white/40">{t.titleLine2}</Line>
             </h1>
 
-            <p className="hero-sub text-white/60 max-w-lg animate-fade-up-d3">
+            <p className="hero-sub text-white/60 max-w-lg">
               {fill(t.sub, { languages: facts.editionLanguages })
                 .split(LOCK_PHRASE)
                 .map((part, i) => (i % 2 ? <span key={i} className="hero-keep">{part}</span> : part))}
             </p>
 
-            <div className="hero-action animate-fade-up-d4">
+            <div className="hero-action">
               <div className="hero-ctas flex flex-row flex-wrap gap-x-4 gap-y-3 items-center">
                 <AppStoreButton href={store(CAMPAIGNS.home)} size="lg" />
                 <a

@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react';
+import { skipMotion, whenNear } from '../../lib/reveal';
+
 // Faint 8-point star (khatam) lattice. Pure decoration: sits behind content, fades out toward the edges.
 // Built from two overlapping squares per 64px tile; the SVG ships as a data URI so there is no extra request.
 const TILE = 64;
@@ -26,10 +29,25 @@ interface StarPatternProps {
 
 export default function StarPattern({ className = '', opacity = 0.05, fade = 'center' }: StarPatternProps) {
   const mask = MASKS[fade];
+  const ref = useRef<HTMLDivElement>(null);
+  // Below the fold the lattice draws outward once, when its section comes near (the section is watched: a clipped
+  // box itself never counts as visible).
+  useEffect(() => {
+    const el = ref.current;
+    const box = el?.parentElement;
+    if (!el || !box || skipMotion() || box.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('star-pending');
+    const cancel = whenNear(box, () => el.classList.remove('star-pending'));
+    return () => {
+      cancel();
+      el.classList.remove('star-pending');
+    };
+  }, []);
   return (
     <div
+      ref={ref}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 ${className}`}
+      className={`m-star pointer-events-none absolute inset-0 ${className}`}
       style={{
         backgroundImage: DATA_URI,
         backgroundSize: `${TILE}px ${TILE}px`,
