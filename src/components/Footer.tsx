@@ -30,7 +30,7 @@ function FooterGroup({ heading, href, long, children }: { heading: string; href:
         </button>
       </p>
       <div className="fold fold-phone" data-open={open || undefined}>
-        <ul className={`pb-3 sm:space-y-3 sm:pb-0 ${long ? 'min-[744px]:columns-3 min-[744px]:gap-x-8 min-[744px]:[&>li]:break-inside-avoid xl:columns-5' : ''}`}>{children}</ul>
+        <ul className={`pb-3 sm:space-y-3 sm:pb-0 ${long ? 'min-[744px]:columns-3 min-[744px]:gap-x-8 min-[744px]:[&>li]:!mt-0 min-[744px]:[&>li]:break-inside-avoid min-[744px]:[&>li]:pb-3 xl:columns-5' : ''}`}>{children}</ul>
       </div>
     </div>
   );

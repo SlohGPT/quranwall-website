@@ -19,7 +19,7 @@ const TILES: [string, string, ReactNode][] = [
   ['maps', down('#C2F2B0', '#8CDB82'), <Navigation style={GLYPH} color="#0A84FF" fill="#0A84FF" strokeWidth={1.6} />],
   ['camera', down('#E5E5EA', '#AEAEB2'), <Camera style={GLYPH} color="#2c2c2e" strokeWidth={1.8} />],
   ['books', down('#FFB340', '#FF9500'), <BookOpen style={GLYPH} color="#fff" strokeWidth={1.9} />],
-  ['quranwall', '#120b2e', <img src="/icon-app-96.webp" alt="" width={96} height={96} loading="lazy" decoding="async" className="h-full w-full" />],
+  ['quranwall', '#120b2e', <picture className="contents"><source className="hidden" media="(min-width:744px)" srcSet="/icon-app-224.webp" /><img src="/icon-app-96.webp" alt="" width={96} height={96} loading="lazy" decoding="async" className="h-full w-full" /></picture>],
   ['health', '#fff', <Heart style={GLYPH} color="#FF2D55" fill="#FF2D55" strokeWidth={1.6} />],
   ['settings', down('#B4B4B9', '#6E6E73'), <Settings style={GLYPH} color="#2c2c2e" strokeWidth={1.9} />],
 ];

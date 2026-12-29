@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { appData, type AppLang } from './app/data';
 import { CLASSIC, ROUNDED } from './app/kit';
-import { LockScreenReal, lookSrc, WIDE_LOOKS, type Show } from './app/LockWall';
+import { LockScreenReal, WIDE_LOOKS, type Show } from './app/LockWall';
 import type { DemoAyah } from './app/data';
 import PhoneFrame from './mockup/PhoneFrame';
 import SearchPhone from './home/SearchPhone';
@@ -41,6 +41,8 @@ export const SCENES_CSS = `
   .wide .scene .say,.wide .lead{font-size:clamp(1.125rem,calc(var(--p)*20),1.5rem);line-height:1.5;color:rgba(255,255,255,.82);max-width:none;margin-top:calc(var(--p)*20)}
   .wide .eyebrow{font-size:.875rem;letter-spacing:.16em;color:var(--eyebrow,#efcf8f);margin-bottom:calc(var(--p)*18)}
   .wide .eyebrow > span{display:none}
+  /* Arabic letters are joined: no tracking */
+  [dir=rtl] .wide :is(.eyebrow,h2,h3,blockquote p,li,.say){letter-spacing:0!important}
   /* the scene itself stands still, what is in it arrives */
   .scene.reveal-pending{opacity:1;transform:none}
   .scene.reveal-pending .move{opacity:0;translate:0 24px}
@@ -65,9 +67,13 @@ export const SCENES_CSS = `
 
   /* 2. the widget in the light of the prayer hall */
   .s-widget{height:calc(var(--p)*880);background:#0a0504}
-  .s-widget .scene-bg img{object-position:50% 40%}
-  .s-widget .scene-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(calc(90deg*var(--dir)),rgba(10,5,4,.82),rgba(10,5,4,.66) 30%,rgba(10,5,4,.1) 45%,rgba(10,5,4,.12) 54%,rgba(10,5,4,.88) 70%,rgba(10,5,4,.92))}
-  [dir=rtl] :is(.s-widget,.s-end,.s-faq,.s-try) > .scene-bg img,[dir=rtl] .s-widget .scene-bg img{scale:-1 1}
+  .s-widget .panel{inset:0 auto;width:calc(var(--p)*800 + 1px);inset-inline-start:calc(var(--edge) + var(--p)*244)}
+  .s-widget .panel:first-child{inset-inline-start:calc(var(--edge) - var(--p)*556)}
+  .s-widget .panel:last-child{inset-inline-start:calc(var(--edge) + var(--p)*1044)}
+  .s-widget .panel:not(:nth-child(2)) img,[dir=rtl] .s-widget .panel:nth-child(2) img{scale:-1 1}
+  [dir=rtl] .s-widget .panel:not(:nth-child(2)) img{scale:none}
+  .s-widget .scene-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(calc(90deg*var(--dir)),rgba(10,5,4,.86),rgba(10,5,4,.7) calc(var(--edge) + var(--p)*300),rgba(10,5,4,.08) calc(var(--edge) + var(--p)*520),rgba(10,5,4,.08) calc(var(--edge) + var(--p)*690),rgba(10,5,4,.88) calc(var(--edge) + var(--p)*850),rgba(10,5,4,.95))}
+  [dir=rtl] :is(.s-end,.s-faq,.s-try) > .scene-bg img{scale:-1 1}
   .s-widget .scene-phone{--w:420;inset-inline-start:var(--edge);top:calc(var(--p)*84)}
   .s-widget .feat-text{inset-inline-end:var(--edge);width:calc(var(--p)*420);top:calc(var(--p)*300)}
 
@@ -141,6 +147,17 @@ export const SCENES_CSS = `
   /* 8. the carved door: three steps */
   .s-how{background:#120805!important}
   .s-how .scene-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(70% 62% at 50% 62%,rgba(18,8,5,0),rgba(18,8,5,.5) 92%),linear-gradient(#120805,rgba(18,8,5,.86) 30%,rgba(18,8,5,.12) 50%,rgba(18,8,5,.1) 84%,#120805)}
+  /* the door's star axes stand behind the phones: a panel is as wide as a column with its gap */
+  .s-how .panel{inset:0 auto auto 50%;width:calc(var(--p)*var(--door,458) + 1px);height:max(100%,calc(var(--p)*var(--door,458)*3.39));translate:calc(-50% + var(--p)*var(--door,458)*var(--i))}
+  .s-how .panel img{object-position:50% 0}
+  .s-how .panel:nth-child(even) img{scale:-1 1}
+  .s-how .panel:nth-child(1){--i:-3}
+  .s-how .panel:nth-child(2){--i:-2}
+  .s-how .panel:nth-child(3){--i:-1}
+  .s-how .panel:nth-child(4){--i:0}
+  .s-how .panel:nth-child(5){--i:1}
+  .s-how .panel:nth-child(6){--i:2}
+  .s-how .panel:nth-child(7){--i:3}
   .s-how > .container-main{padding:calc(var(--p)*104) var(--edge) calc(var(--p)*100)}
   .s-how ol{max-width:none;margin:calc(var(--p)*48) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,calc(var(--p)*324));grid-template-rows:auto auto auto;justify-content:space-between;gap:0;overflow:visible}
   .s-how li{width:auto;max-width:none}
@@ -243,7 +260,7 @@ export const SCENES_CSS = `
   .s-lock .scene-bg img{top:calc(var(--p)*130)}
   .s-lock .scene-phone{top:calc(var(--p)*(var(--t) + 134))}
   .s-widget .feat-text{width:calc(var(--p)*388)}
-  .s-widget .scene-bg::after{background:linear-gradient(calc(90deg*var(--dir)),rgba(10,5,4,.7),rgba(10,5,4,.62) 46%,rgba(10,5,4,.86) 62%,rgba(10,5,4,.92))}
+  .s-widget .scene-bg::after{background:linear-gradient(calc(90deg*var(--dir)),rgba(10,5,4,.7),rgba(10,5,4,.5) 40%,rgba(10,5,4,.84) 56%,rgba(10,5,4,.92))}
   .s-lang{height:calc(var(--p)*1150)}
   .s-lang .feat-text{top:calc(var(--p)*96);width:auto;inset-inline-end:var(--edge)}
   .s-lang ul{grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:calc(var(--p)*42);margin-top:calc(var(--p)*30)!important}
@@ -275,6 +292,7 @@ export const SCENES_CSS = `
   .s-try .demo-looks p{text-align:center;color:#fff}
   .s-page :is(.s-quotes,.s-faq) > :not(.scene-bg):not(.quotes-list):not(.faq-list){text-align:start}
   .s-page .eyebrow{justify-content:flex-start}
+  .s-how{--door:480}
   .s-how ol{grid-template-columns:repeat(3,calc(var(--p)*270))}
   .s-how li h3{gap:calc(var(--p)*12)}
   .s-how .scene-bg::after{background:linear-gradient(#120805,rgba(18,8,5,.88) 48%,rgba(18,8,5,.2) 58%,rgba(18,8,5,.1) 84%,#120805)}
@@ -297,14 +315,26 @@ export const SCENES_CSS = `
 
 const pic = (name: string) => `/app/scenes/${name}.webp`;
 
+/** Pictures as wide as the window have a second file for screens with 2 pixels to a point: [width, width of "-l", share of the window]. */
+const TWO: Record<string, [number, number, string]> = {
+  arcade: [2800, 5200, '186vw'], dawn: [1900, 2900, '(max-width:1023px) 220vw, 98vw'], dusk: [1900, 3000, '(max-width:1023px) 130vw, 98vw'], ramadan: [1900, 3024, '(max-width:1023px) 150vw, 98vw'],
+};
+
 /** A photograph of a scene: lazy, AVIF first. */
-export function Pic({ name, w = 2200, h = 1300, className }: { name: string; w?: number; h?: number; className?: string }) {
+export function Pic({ name, w = 1900, h = 1300, className }: { name: string; w?: number; h?: number; className?: string }) {
+  const two = TWO[name];
+  const set = (type: string) => (two ? `/app/scenes/${name}.${type} ${two[0]}w, /app/scenes/${name}-l.${type} ${two[1]}w` : `/app/scenes/${name}.${type}`);
   return (
     <picture className={className}>
-      <source type="image/avif" srcSet={`/app/scenes/${name}.avif`} />
-      <img src={pic(name)} alt="" width={w} height={h} loading="lazy" decoding="async" />
+      <source type="image/avif" srcSet={set('avif')} sizes={two?.[2]} />
+      <img src={pic(name)} srcSet={two && set('webp')} sizes={two?.[2]} alt="" width={w} height={h} loading="lazy" decoding="async" />
     </picture>
   );
+}
+
+/** One photograph beside itself, mirrored: it fills a wide wall at its own size instead of being blown up. */
+export function Wall({ name, n, w, h }: { name: string; n: number; w: number; h: number }) {
+  return <Ground>{Array.from({ length: n }, (_, i) => <Pic key={i} name={name} w={w} h={h} className="panel" />)}</Ground>;
 }
 
 export function Ground({ name, children }: { name?: string; children?: ReactNode }) {
@@ -346,7 +376,7 @@ export function RamadanPhone({ ayah }: { ayah: DemoAyah }) {
 export function WideWidget() {
   return (
     <div className="on-wide">
-      <Ground name="hall" />
+      <Wall name="hall" n={3} w={1320} h={1452} />
       <div className="scene-phone move"><div dir="ltr"><HomeWidgetPhone verse={useShowcaseVerses()[1]} src={pic('iw_13')} /></div></div>
     </div>
   );
@@ -369,9 +399,9 @@ export function WideSearch() {
   const { word, found } = d.search;
   return (
     <div role="img" aria-label={`${d.l('Change your ayah')}: ${word}. ${found.map((k) => d.ayah(k).ref).join(', ')}`} className="on-wide">
-      <Ground><Pic name="lattice" w={1400} h={824} /><Pic name="lattice" w={1400} h={824} /></Ground>
+      <Ground><Pic name="lattice" w={2550} h={1500} /><Pic name="lattice" w={2550} h={1500} /></Ground>
       <div className="scene-phone move"><SearchPhone d={d} found={found} word={word} /></div>
-      <div className="book"><Pic name="book" w={1000} h={1102} /></div>
+      <div className="book"><Pic name="book" w={1280} h={1410} /></div>
     </div>
   );
 }
@@ -394,7 +424,7 @@ export function WideStyle() {
   const [colour, setColour] = useState(0);
   const photo = (i: number) => (
     <button key={WIDE_LOOKS[i]} type="button" aria-label={fill(c.backgroundOption, { name: i < 3 ? t.demo.lookNames[i] : d.l('Twin Minarets') })} aria-pressed={look === WIDE_LOOKS[i]} onClick={() => setLook(WIDE_LOOKS[i])} className={RING}>
-      <img src={lookSrc(WIDE_LOOKS[i])} alt="" width={720} height={1564} loading="lazy" decoding="async" />
+      <img src={pic(`iw_${WIDE_LOOKS[i]}`)} alt="" width={1200} height={2609} loading="lazy" decoding="async" />
     </button>
   );
   return (
@@ -419,7 +449,7 @@ export function WideStyle() {
       <div className="style-row" role="group" aria-label={c.background}>
         {photo(0)}{photo(1)}
         <div role="img" aria-label={fill(c.artLabel, { reference: ayah.ref, edition })}>
-          <PhoneFrame><LockScreenReal ayah={ayah} src={lookSrc(look)} date={date} size={44} font={FONTS[font].family} color={COLOURS[colour]} refSize={0.5} /></PhoneFrame>
+          <PhoneFrame><LockScreenReal ayah={ayah} src={pic(`iw_${look}`)} date={date} size={44} font={FONTS[font].family} color={COLOURS[colour]} refSize={0.5} /></PhoneFrame>
         </div>
         {photo(2)}{photo(3)}
       </div>
@@ -434,7 +464,7 @@ export function EndLamp() {
       <i />
       <picture>
         <source type="image/avif" srcSet="/app/hero/lantern.avif" />
-        <img src="/app/hero/lantern.webp" alt="" width={520} height={1330} loading="lazy" decoding="async" />
+        <img src="/app/hero/lantern.webp" alt="" width={700} height={1791} loading="lazy" decoding="async" />
       </picture>
     </div>
   );

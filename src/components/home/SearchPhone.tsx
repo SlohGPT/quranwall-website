@@ -5,7 +5,7 @@ import { Card } from '../app/AppScreen';
 import type { appData } from '../app/data';
 
 const none = () => {};
-const MARKS = /[\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed\u08d3-\u08ff]/g;
+const MARKS = /\p{M}|\u0640|[\u06e5\u06e6]/gu;
 
 /** The words searched for in the app's colour, as in CalmVerseBrowse.swift: in Arabic whole words (a part would break the joins). */
 const marker = (word: string, arabic: boolean) => (text: string): ReactNode => {

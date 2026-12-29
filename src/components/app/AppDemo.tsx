@@ -60,7 +60,7 @@ export default function AppDemo({ copy }: { copy: DemoCopy }) {
         </PhoneFrame>
       </div>
       <div className="demo-lock" role="img" aria-label={`${copy.lock}: ${set.ref}`}>
-        <PhoneFrame><LockScreenReal ayah={set} look={look} date={date} /></PhoneFrame>
+        <PhoneFrame><LockScreenReal ayah={set} src={look === 15 ? lookSrc(15) : `/app/scenes/iw_${look}.webp`} date={date} /></PhoneFrame>
       </div>
       <div className="demo-looks">
         <p id="demo-look" className="text-center text-sm font-semibold text-white/70">{copy.look}</p>
