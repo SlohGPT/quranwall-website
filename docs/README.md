@@ -2,7 +2,9 @@
 
 Public repo: qualitative only, never raw Search Console numbers.
 
-## Status (2026-12-28)
+## Status (2026-12-29)
+**2026-12-29 (journal 24):** app 3.0 is live. The branch `site/app-1.6` is dated, checked and committed, **not yet merged or pushed**: publish after 12:15 (steps in journal 24).
+
 **2026-12-28 (journals 22 and 23, app 3.0):** the site follows app 3.0: a daily ayah on the wallpaper, a set-up shown tap by tap, help that finds the reason, 31 photographs. New pages `/daily-ayah-lock-screen`, `/support/set-up`, `/support/ayah-not-showing`. `docs/app-knowledge/app-map.md` is now the product truth. Queue p80 to p85 added.
 
 **2026-12-28 (journal 21):** every page was compared with the released app 1.5.1 and the wrong lines are repaired: backgrounds (12 colour presets, 15 Islamic images, own photo) on the home page in all six languages, the wallpaper size, the start of the Ramadan list, the reminder switch, the set-up label and the App Store address. `docs/app-knowledge/` has a 1.5.1 update block and no longer describes plans or offers.
@@ -94,3 +96,4 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [20 — Dua wallpaper, `ayat` field check, working rule, 2026-12-26](journal/20-field-check-and-working-rule-2026-12-26.md): p36 on its branch, a link swap undone, the field check fixed in two prompts, "fix it, write it down, archive" in every SEO task.
 - [22 — The site prepared for app 1.6, 2026-12-28](journal/22-app-1-6-pages-2026-12-28.md): every page against the app, three new pages, changed rules, go-live steps.
 - [23 — The site brought to app 3.0, 2026-12-28](journal/23-app-3-0-site-2026-12-28.md): 1.6 is never released; "Change your ayah" replaces the old steps, table of what each page said and what the code says.
+- [24 — Release day of app 3.0, 2026-12-29](journal/24-app-3-0-release-day-2026-12-29.md): widget help as in build 41, dates set, gates; not yet published.
