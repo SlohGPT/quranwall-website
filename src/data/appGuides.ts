@@ -46,7 +46,7 @@ const ANOTHER = shot('another', 'QuranWall help page "Another Lock Screen is in 
 
 export const DAILY_AYAH: AppGuide = {
   path: '/daily-ayah-lock-screen',
-  updated: '2026-12-28',
+  updated: '2026-12-29',
   title: 'Daily Ayah on Your iPhone Lock Screen: iOS 27 and Older',
   description:
     'Can your iPhone Lock Screen show a new ayah each day? On iOS 27 it can, by itself, once you switch it on. What to do there, on older iOS and with a widget.',
@@ -175,7 +175,7 @@ export const DAILY_AYAH: AppGuide = {
 
 export const SET_UP: AppGuide = {
   path: '/support/set-up',
-  updated: '2026-12-28',
+  updated: '2026-12-29',
   title: 'Set Up QuranWall on iOS 27, 26, 18 and Older',
   description:
     'Set up QuranWall tap by tap: add the shortcut, tap Allow, and look at your Lock Screen. Steps for iOS 27 and 26, iOS 16 to 18, and for the widget.',
@@ -300,7 +300,7 @@ export const SET_UP: AppGuide = {
 
 export const NOT_SHOWING: AppGuide = {
   path: '/support/ayah-not-showing',
-  updated: '2026-12-28',
+  updated: '2026-12-29',
   title: 'Ayah Not Showing on Your Lock Screen? Find the Reason',
   description:
     'QuranWall ayah not on your Lock Screen, still the old one, or "Update Timed Out"? The usual reasons, one by one, and the tap that fixes each.',
@@ -309,7 +309,7 @@ export const NOT_SHOWING: AppGuide = {
   intro: 'There is nearly always one small reason. QuranWall can look for it with you, and this page lists the usual ones.',
   answer: {
     heading: 'Start here',
-    text: 'Open Settings in QuranWall, tap "Help & FAQ", then "Fix my lock screen". It looks for one reason at a time and shows you the tap that fixes it. On the Home tab, "Not there? Fix it" opens the same help.',
+    text: 'Open Settings in QuranWall, tap "Help & FAQ", then "Fix my lock screen". It looks for one reason at a time and shows you the tap that fixes it. On the Home tab, "Not there? Fix it" opens the same help. If you use only the widget, the help shows the steps for adding the widget instead.',
   },
   sections: [
     {
@@ -376,7 +376,7 @@ export const NOT_SHOWING: AppGuide = {
       id: 'write',
       heading: 'Still not there?',
       blocks: [
-        { kind: 'p', text: 'Write to us from the end of the help in QuranWall. The technical facts we need, such as your iOS version, are filled in for you. You can also email [iosnotewall@gmail.com](mailto:iosnotewall@gmail.com).' },
+        { kind: 'p', text: 'Write to us from QuranWall: open "Help & FAQ" and tap "Still need help? Email us". The technical facts we need, such as your iOS version, are filled in for you. You can also email [iosnotewall@gmail.com](mailto:iosnotewall@gmail.com).' },
       ],
     },
   ],

@@ -19,7 +19,7 @@ const SUPPORT_EMAIL = 'iosnotewall@gmail.com';
 const quickFixes: { title: string; body: string; link?: { to: string; label: string } }[] = [
   {
     title: 'The ayah is not on my Lock Screen',
-    body: 'Open Settings in QuranWall, tap "Help & FAQ", then "Fix my lock screen". It looks for the reason and shows you what to tap.',
+    body: 'Open Settings in QuranWall, tap "Help & FAQ", then "Fix my lock screen". It looks for the reason and shows you what to tap. If you use only the widget, it shows the widget steps.',
     link: { to: '/support/ayah-not-showing', label: 'All the reasons, one by one' },
   },
   {

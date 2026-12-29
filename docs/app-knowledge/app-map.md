@@ -2,7 +2,7 @@
 
 This page wins over every other file in this folder, over the App Store listing and over old copy. The older files stay as background and history.
 It is the public part of the app map that is kept with the app work and read from the app code for each release. If a page needs a fact that is not here, do not guess: ask Karol's app session, or leave it out.
-Read on 2026-12-28 from version 3.0 (the code of build 40). Words in quotation marks are the app's own English wording.
+Read on 2026-12-28 from version 3.0 (the code of build 40; the help for widget people checked again in build 41, the build that is live since 2026-12-29). Words in quotation marks are the app's own English wording.
 
 ## How it works
 - iPhone only, portrait only. Installs on iOS 15.0; the shortcut, the wallpaper set by it and Lock Screen widgets need iOS 16; the daily change by itself needs iOS 27.
@@ -83,9 +83,9 @@ Always On Display: "Show Wallpaper" on, "Blur Wallpaper Photo" off. Blurry Home 
 ## Help
 - Ways in: "Not there? Fix it" on Home, "Wallpaper not showing?" in Settings, "Fix my lock screen" in Settings > "Help & FAQ".
 - One cause at a time: shortcut missing, Shortcuts app missing, a question of iOS refused, the run stopped halfway, no answer came, another Lock Screen in front, no access to Photos, words blurry while the phone rests. If nothing helped, "Write to Karol" (only an email address is needed).
-- Widget people get an older help page that speaks mostly about the shortcut: tell them to add the widget again and check "Auto-rotate ayahs".
+- Widget people: "Fix my lock screen" shows the widget steps (they have no shortcut to mend). Also tell them to add the widget again and check "Auto-rotate ayahs". "Wallpaper not showing?" in Settings is for the wallpaper way only.
 - "Update Timed Out": run the update again and tap "Allow" each time.
-- "Help & FAQ" has answers and "Email me" ("I answer by email."). Address: iosnotewall@gmail.com. No answer time is promised.
+- "Help & FAQ" has answers and "Still need help? Email us" ("I answer by email."). Address: iosnotewall@gmail.com. No answer time is promised.
 
 ## It does not have
 Prayer times, adhan, qibla, Hijri calendar, tasbih counter, hadith, tafsir, word-by-word translation, a full Qur'an reader, whole-surah audio, a memorisation trainer, suhoor or iftar times, a fasting or khatm plan, accounts, sync, sharing an ayah as a picture, a large or round widget, an iPad, Apple Watch, Mac, Android or web app. It does not change the Home Screen wallpaper.
