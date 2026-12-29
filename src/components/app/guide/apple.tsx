@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { PLAIN, type, u } from '../kit';
+import { PLAIN, StatusBar, type, u } from '../kit';
 import { alpha, at, mid } from './ui';
 import { Clock } from './phone';
 
@@ -262,13 +262,7 @@ export function DailySteps() {
       <span className="grid place-items-center" style={{ ...at(338, 62, 44, 44), ...round }}>
         <Sym size={25} weight={1.5}>{[0, 60, 120].map((d) => <rect key={d} x="6" y="3" width="12" height="18" rx="6" transform={`rotate(${d} 12 12)`} />)}</Sym>
       </span>
-      {/* the clock of the status bar */}
-      <div className="flex items-center" style={{ ...at(0, 5, 402, 54), padding: `0 ${u(44)}`, gap: u(8) }}>
-        <span style={sys(17, 600, 22)}>9:41</span>
-        <span className="flex-1" />
-        <svg viewBox="0 0 17 12" style={{ width: u(17), height: u(12) }}><path d="M8.500 2.400c2.400 0 4.500.9 6.100 2.400l1.200-1.200A10.400 10.400 0 0 0 8.500.7C5.700.7 3.100 1.800 1.200 3.600l1.200 1.200a8.800 8.800 0 0 1 6.100-2.400Zm0 3.900c1.3 0 2.500.5 3.400 1.300l1.200-1.200a6.600 6.600 0 0 0-9.200 0l1.200 1.200c.9-.8 2.100-1.3 3.400-1.300Zm2.100 2.600L8.500 11 6.400 8.900a3 3 0 0 1 4.200 0Z" /></svg>
-        <svg viewBox="0 0 27 13" style={{ width: u(27), height: u(13) }}><rect x=".5" y=".5" width="23" height="12" rx="3.800" fill="none" stroke="#000" strokeOpacity=".4" /><rect x="2" y="2" width="20" height="9" rx="2.500" /><path d="M25 4.500v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fillOpacity=".5" /></svg>
-      </div>
+      <StatusBar dark />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { memo, type ReactNode } from 'react';
-import { ARABIC, C, CLASSIC, Glass, HomeBar, PLAIN, ROUNDED, StatusBar, type, u } from './kit';
+import { HomeBar, LockButtons, LockClock, StatusBar } from '../mockup/ios';
+import { ARABIC, C, CLASSIC, Glass, type, u } from './kit';
 import type { DemoAyah } from './data';
 
 /*
@@ -52,23 +53,11 @@ export const LockScreenReal = memo(function LockScreenReal({ ayah, look = 18, da
     <Glass dir="ltr">
       <Photo look={look} src={src} lazy={!!src} />
       <StatusBar time={false} />
-      <div className="absolute inset-x-0 text-center" style={{ top: u(84), color: 'rgba(255,255,255,.92)' }}>
-        <p style={type(22, 600, 26, PLAIN)}>{date}</p>
-        <p style={{ ...type(112, 600, 116), fontFamily: ROUNDED, letterSpacing: '-.02em', color: 'rgba(255,255,255,.82)', fontVariantNumeric: 'tabular-nums' }}>9:41</p>
-      </div>
+      <LockClock date={date} />
       {ayah && <div key={ayah.key} className="app-page"><Words ayah={ayah} size={size} show={show} font={font} color={color} /></div>}
       {children}
-      <div aria-hidden="true" className="absolute inset-x-0 flex justify-between" style={{ bottom: u(50), padding: `0 ${u(46)}` }}>
-        {[
-          <path key="t" fill="#fff" d="M8 3h8v2.2H8zM8 6.5h8l-1.7 3.3V20a1 1 0 0 1-1 1h-2.6a1 1 0 0 1-1-1V9.8zM11.3 12h1.4v3h-1.4z" />,
-          <path key="c" fill="#fff" fillRule="evenodd" d="M4 8.5A2 2 0 0 1 6 6.5h1.7l1-1.7a1.5 1.5 0 0 1 1.3-.8h4a1.5 1.5 0 0 1 1.3.8l1 1.7H18a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM12 8.8a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8zm0 1.6a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z" />,
-        ].map((p, i) => (
-          <span key={i} className="grid place-items-center" style={{ width: u(50), height: u(50), borderRadius: '50%', background: 'rgba(30,30,40,.42)' }}>
-            <svg viewBox="0 0 24 24" style={{ width: u(25), height: u(25) }}>{p}</svg>
-          </span>
-        ))}
-      </div>
-      <HomeBar />
+      <LockButtons />
+      <HomeBar lock />
     </Glass>
   );
 });
@@ -79,10 +68,7 @@ export function LockPicture({ ayah, look, date, label, size, font, color }: { ay
     <div role="img" aria-label={`${label}: ${ayah.ref}`} className="relative mx-auto h-full overflow-hidden" style={{ aspectRatio: '1290 / 2796', borderRadius: u(28), background: C.surface }}>
       <Glass dir="ltr">
         <Photo look={look} />
-        <div className="absolute inset-x-0 text-center" style={{ top: u(44), textShadow: `0 0 ${u(4)} rgba(0,0,0,.35)` }}>
-          <p style={type(24, 600, 29, PLAIN)}>{date}</p>
-          <p style={type(96, 600, 115)}>9:41</p>
-        </div>
+        <LockClock date={date} top={44} />
         <Words ayah={ayah} size={size} font={font} color={color} />
       </Glass>
     </div>

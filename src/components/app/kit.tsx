@@ -1,10 +1,11 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { Points, ROUNDED, u } from '../mockup/ios';
 
 /*
  * Parts of the drawn QuranWall app. Every size is in points of a 402 x 874 iPhone screen, the numbers of the app's own
- * code; `u` scales them to the drawn phone (--u is set by <Glass>). Colours: the app's indigo look (ThemeManager).
+ * code; `u` scales them to the drawn phone (--u is set by <Glass>). What iOS draws (status bar, clock, home bar) is in mockup/ios.tsx. Colours: the app's indigo look (ThemeManager).
  */
-export const u = (n: number) => `calc(var(--u) * ${n})`;
+export { HomeBar, PLAIN, ROUNDED, StatusBar, u } from '../mockup/ios';
 
 export const C = {
   ground: '#191738',
@@ -17,8 +18,6 @@ export const C = {
   hair: 'rgba(84,84,88,.65)',
   tabOff: '#8E8E93',
 };
-export const ROUNDED = "ui-rounded,'SF Pro Rounded',system-ui,-apple-system,sans-serif";
-export const PLAIN = "-apple-system,system-ui,sans-serif";
 /** The app's own Quran face. */
 export const ARABIC = "'Amiri Quran App','Amiri Quran Tool'";
 /** The app's "Classic" wallpaper face is Apple's serif; elsewhere the site's own serif stands in. */
@@ -30,15 +29,9 @@ export const type = (size: number, weight = 400, line = Math.round(size * 1.28),
 });
 
 /** The inside of the drawn phone: sets the point size. */
-export function Glass({ children, style, dir }: { children: ReactNode; style?: CSSProperties; dir?: 'rtl' | 'ltr' }) {
-  return (
-    <div className="absolute inset-0" style={{ containerType: 'inline-size' }}>
-      <div className="absolute inset-0 overflow-hidden" dir={dir} style={{ ['--u' as string]: 'calc(100cqw / 402)', color: C.text, ...style }}>
-        {children}
-      </div>
-    </div>
-  );
-}
+export const Glass = ({ children, style, dir }: { children: ReactNode; style?: CSSProperties; dir?: 'rtl' | 'ltr' }) => (
+  <Points dir={dir} style={{ color: C.text, ...style }}>{children}</Points>
+);
 
 const PATHS: Record<string, ReactNode> = {
   book: <path fill="currentColor" d="M11.3 5.6C9.6 4.3 7.2 3.6 4.3 3.6c-.9 0-1.7.1-2.4.2-.5.1-.9.5-.9 1v13.4c0 .7.6 1.1 1.2 1 .7-.1 1.4-.2 2.2-.2 2.7 0 5 .6 6.9 1.9V5.6Zm1.4 0v15.3c1.9-1.3 4.2-1.9 6.9-1.9.8 0 1.5.1 2.2.2.6.1 1.2-.300 1.2-1V4.8c0-.5-.4-.9-.9-1-.7-.1-1.5-.2-2.4-.2-2.9 0-5.3.7-7 2Z" />,
@@ -68,24 +61,6 @@ export function Speaker({ size = 20 }: { size?: number }) {
       <path fill="none" stroke={C.ground} strokeWidth="1.3" strokeLinecap="round" d="M13.7 9.9a3.2 3.2 0 0 1 0 4.2M15.7 8.2a5.8 5.8 0 0 1 0 7.6" />
     </svg>
   );
-}
-
-export function StatusBar({ dark = false, time = true }: { dark?: boolean; time?: boolean }) {
-  const c = dark ? '#000' : '#fff';
-  return (
-    <div dir="ltr" aria-hidden="true" className="absolute inset-x-0 top-0 z-30 flex items-center justify-between" style={{ height: u(62), padding: `${u(8)} ${u(32)} 0 ${u(50)}`, color: c }}>
-      <span style={type(17, 600, 22, PLAIN)}>{time ? '9:41' : ''}</span>
-      <span className="flex items-center" style={{ gap: u(6) }}>
-        <svg viewBox="0 0 18 12" style={{ width: u(18), height: u(12) }} fill={c}><rect y="8" width="3" height="4" rx=".8" /><rect x="5" y="5.5" width="3" height="6.5" rx=".8" /><rect x="10" y="3" width="3" height="9" rx=".8" /><rect x="15" width="3" height="12" rx=".8" /></svg>
-        <svg viewBox="0 0 17 12" style={{ width: u(17), height: u(12) }} fill={c}><path d="M8.5 2.4c2.4 0 4.5.9 6.1 2.4l1.2-1.2A10.4 10.4 0 0 0 8.5.7C5.7.7 3.1 1.8 1.2 3.6l1.2 1.2a8.8 8.8 0 0 1 6.1-2.4Zm0 3.9c1.3 0 2.5.5 3.4 1.3l1.2-1.2a6.6 6.6 0 0 0-9.2 0l1.2 1.2c.9-.8 2.1-1.3 3.4-1.3Zm2.1 2.6L8.5 11 6.4 8.9a3 3 0 0 1 4.2 0Z" /></svg>
-        <svg viewBox="0 0 27 13" style={{ width: u(27), height: u(13) }}><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke={c} strokeOpacity=".4" /><rect x="2" y="2" width="20" height="9" rx="2.5" fill={c} /><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill={c} fillOpacity=".5" /></svg>
-      </span>
-    </div>
-  );
-}
-
-export function HomeBar({ color = '#fff' }: { color?: string }) {
-  return <span aria-hidden="true" className="absolute left-1/2 z-30 -translate-x-1/2" style={{ bottom: u(8), width: u(139), height: u(5), borderRadius: u(3), background: color }} />;
 }
 
 /** CalmButton / the gold button: 56 high. */

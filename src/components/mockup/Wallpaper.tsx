@@ -2,8 +2,9 @@ import { useId } from 'react';
 
 export type WallpaperVariant = 'night' | 'emerald' | 'dusk' | 'photo';
 
-// Deterministic star field (same on server and client, so hydration matches).
-function makeStars(seed: number, count: number, maxY: number) {
+// Deterministic star field (same on server and client, so hydration matches). iOS writes date and clock over the upper part
+// and the ayah stands under them: no star there, the sky fills up from `from` down to `to`, faint at first.
+function makeStars(seed: number, count: number, from: number, to: number) {
   let s = seed;
   const rand = () => {
     s = (s + 0x6d2b79f5) | 0;
@@ -11,16 +12,19 @@ function makeStars(seed: number, count: number, maxY: number) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  return Array.from({ length: count }, () => ({
-    x: Math.round(rand() * 3900) / 10,
-    y: Math.round(rand() * maxY * 10) / 10,
-    r: Math.round((0.35 + rand() * 0.9) * 100) / 100,
-    o: Math.round((0.25 + rand() * 0.65) * 100) / 100,
-  }));
+  return Array.from({ length: count }, () => {
+    const down = rand();
+    return {
+      x: Math.round(rand() * 3900) / 10,
+      y: Math.round((from + down * (to - from)) * 10) / 10,
+      r: Math.round((0.3 + rand() ** 3 * 0.8) * 100) / 100,
+      o: Math.round((0.2 + rand() * 0.6) * Math.min(1, 0.25 + down * 3) * 100) / 100,
+    };
+  });
 }
 
-const NIGHT_STARS = makeStars(94, 70, 560);
-const DUSK_STARS = makeStars(61, 26, 300);
+const NIGHT_STARS = makeStars(94, 46, 486, 690);
+const DUSK_STARS = makeStars(61, 14, 486, 600);
 
 const BASE_PROPS = {
   viewBox: '0 0 390 844',
@@ -29,6 +33,25 @@ const BASE_PROPS = {
   'aria-hidden': true,
   focusable: false,
 } as const;
+
+/** A pointed dome on a low drum, with its finial: `x` its middle, `y` its foot, `r` half its width. */
+const dome = (x: number, y: number, r: number) => {
+  const p = (dx: number, dy: number) => `${(x + dx * r).toFixed(1)} ${(y - dy * r).toFixed(1)}`;
+  return `M${p(-1, 0)}C${p(-1.1, 0.42)} ${p(-0.92, 0.78)} ${p(-0.56, 1.02)}C${p(-0.3, 1.18)} ${p(-0.08, 1.26)} ${p(0, 1.46)}C${p(0.08, 1.26)} ${p(0.3, 1.18)} ${p(0.56, 1.02)}C${p(0.92, 0.78)} ${p(1.1, 0.42)} ${p(1, 0)}Z`;
+};
+
+/** A minaret: `x` its middle, `y` the tip of the cap, `w` the width of the shaft. */
+const minaret = (x: number, y: number, w: number) => {
+  const h = w / 2;
+  const cap = w * 2.6;
+  return `M${x} ${y}C${x + h * 0.3} ${y + cap * 0.5} ${x + h} ${y + cap * 0.6} ${x + h} ${y + cap}V${y + cap + w * 2.6}H${x + w}V${y + cap + w * 3.1}H${x + h * 1.15}V846H${x - h * 1.15}V${y + cap + w * 3.1}H${x - w}V${y + cap + w * 2.6}H${x - h}V${y + cap}C${x - h} ${y + cap * 0.6} ${x - h * 0.3} ${y + cap * 0.5} ${x} ${y}Z`;
+};
+
+const FAR = [dome(108, 792, 44), dome(282, 792, 44), dome(8, 800, 34), dome(382, 800, 34), minaret(150, 700, 5), minaret(240, 700, 5), 'M0 790H390V846H0Z'].join('');
+const NEAR = [
+  dome(195, 772, 58), 'M133 771H257V800H133Z', dome(98, 794, 30), dome(292, 794, 30), minaret(38, 676, 9), minaret(352, 676, 9),
+  'M62 793H328V846H62ZM0 812H390V846H0Z',
+].join('');
 
 function Night({ id, moon = true }: { id: string; moon?: boolean }) {
   return (
@@ -40,54 +63,36 @@ function Night({ id, moon = true }: { id: string; moon?: boolean }) {
           <stop offset="0.8" stopColor="#2a1b68" />
           <stop offset="1" stopColor="#3b2a83" />
         </linearGradient>
-        <radialGradient id={`${id}moon`} cx="326" cy="74" r="150" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#f3dfa0" stopOpacity="0.3" />
-          <stop offset="0.45" stopColor="#c9a8ff" stopOpacity="0.1" />
+        <radialGradient id={`${id}moon`} cx="312" cy="588" r="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#f3dfa0" stopOpacity="0.26" />
+          <stop offset="0.45" stopColor="#c9a8ff" stopOpacity="0.08" />
           <stop offset="1" stopColor="#c9a8ff" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={`${id}hor`} cx="195" cy="760" r="330" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#7a56c0" stopOpacity="0.42" />
+        <radialGradient id={`${id}hor`} cx="195" cy="780" r="330" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#8a66d0" stopOpacity="0.5" />
           <stop offset="1" stopColor="#7a56c0" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id={`${id}sil`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0d0b2c" />
-          <stop offset="1" stopColor="#04041a" />
+        <linearGradient id={`${id}far`} x1="0" y1="700" x2="0" y2="844" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#32236f" />
+          <stop offset="1" stopColor="#1d1450" />
         </linearGradient>
-        <mask id={`${id}cres`}>
-          <rect width="390" height="844" fill="#fff" />
-          <circle cx="336" cy="68" r="18" fill="#000" />
-        </mask>
+        <linearGradient id={`${id}near`} x1="0" y1="676" x2="0" y2="844" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#120d38" />
+          <stop offset="1" stopColor="#05041c" />
+        </linearGradient>
       </defs>
       <rect width="390" height="844" fill={`url(#${id}sky)`} />
       <rect width="390" height="844" fill={`url(#${id}hor)`} />
       {NIGHT_STARS.map((st, i) => (
         <circle key={i} cx={st.x} cy={st.y} r={st.r} fill="#fff" opacity={st.o} />
       ))}
-      {moon && <circle cx="326" cy="74" r="150" fill={`url(#${id}moon)`} />}
-      {moon && <circle cx="326" cy="74" r="20" fill="#f3e4b0" opacity="0.85" mask={`url(#${id}cres)`} />}
-      {/* soft dome and minaret skyline */}
-      <g fill={`url(#${id}sil)`} opacity="0.96">
-        <rect x="0" y="796" width="390" height="48" />
-        <rect x="62" y="770" width="266" height="80" />
-        <path d="M133 772 C133 716 160 690 195 690 C230 690 257 716 257 772 Z" />
-        <rect x="193.6" y="670" width="2.8" height="22" />
-        <circle cx="195" cy="668" r="3.2" />
-        <path d="M61 784 C61 752 76 737 95 737 C114 737 129 752 129 784 Z" />
-        <path d="M261 784 C261 752 276 737 295 737 C314 737 329 752 329 784 Z" />
-        <rect x="93.8" y="722" width="2.4" height="16" />
-        <rect x="293.8" y="722" width="2.4" height="16" />
-        {/* minarets */}
-        <rect x="26" y="700" width="9" height="100" />
-        <path d="M24 700 L30.5 676 L37 700 Z" />
-        <rect x="22" y="726" width="17" height="4" rx="1" />
-        <rect x="355" y="700" width="9" height="100" />
-        <path d="M353 700 L359.5 676 L366 700 Z" />
-        <rect x="351" y="726" width="17" height="4" rx="1" />
-        <rect x="64" y="754" width="5" height="40" />
-        <path d="M63 754 L66.5 740 L70 754 Z" />
-        <rect x="321" y="754" width="5" height="40" />
-        <path d="M320 754 L323.5 740 L327 754 Z" />
-      </g>
+      {moon && <circle cx="312" cy="588" r="120" fill={`url(#${id}moon)`} />}
+      {/* the crescent is one shape, not a disc with a bite of sky */}
+      {moon && <path d="M305 570.500A19 19 0 1 0 330.500 594A15.500 15.500 0 0 1 305 570.500Z" fill="#f3e4b0" opacity="0.9" />}
+      {/* the skyline: a far row in the haze, then the mosque, each one shape in one colour run, so no edge shows inside */}
+      <path d={FAR} fill={`url(#${id}far)`} />
+      <path d={NEAR} fill={`url(#${id}near)`} />
+      <path d="M195 688V672" stroke="#120d38" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -191,6 +196,8 @@ export default function Wallpaper({ variant, className = '', moon = true }: { va
       {variant === 'emerald' && <Emerald id={id} />}
       {variant === 'dusk' && <Dusk id={id} />}
       {variant === 'photo' && <Photo id={id} />}
+      {/* a breath of grain: a dark colour run over 2,600 screen pixels has only some 80 steps, which show as bands without it */}
+      <span className="absolute inset-0" style={{ background: 'url(/assets/phone-grain.png) 0 0/64px' }} />
     </div>
   );
 }

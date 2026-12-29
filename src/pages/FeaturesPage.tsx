@@ -46,7 +46,7 @@ const ART: Record<string, { label: string; art: ReactNode }> = {
     art: (
       <PhoneFrame>
         <div {...{ inert: '' }} className="absolute inset-0">
-          <AppScreen d={app} date="Monday, December 28" look={18} set={app.ayah('2:152')} onSet={() => {}} justSet={false} previewLabel="" hint={false} />
+          <AppScreen d={app} date="Mon Dec 28" look={18} set={app.ayah('2:152')} onSet={() => {}} justSet={false} previewLabel="" hint={false} />
         </div>
       </PhoneFrame>
     ),
