@@ -39,7 +39,7 @@ export default function RamadanCard() {
                 <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none" />
               </Link>
             </div>
-            <div role="img" aria-label={fill(ramadan.phoneLabel, { reference: ayah.ref })} className="relative mx-auto mt-6 h-[26rem] w-[17rem] sm:h-[29rem] sm:w-[19rem] lg:mb-0 lg:mt-14 lg:h-[31.5rem] lg:w-[20.5rem]">
+            <div role="img" aria-label={fill(ramadan.phoneLabel, { reference: ayah.ref })} className="relative mx-auto mt-6 h-[29.5rem] w-[19rem] sm:h-[31.5rem] sm:w-[20.5rem] lg:mb-0 lg:mt-14 lg:h-[31.5rem] lg:w-[20.5rem]">
               <PhotoPhone src={lookSrc(29)} ayah={ayah} size={27.5} />
             </div>
           </div>

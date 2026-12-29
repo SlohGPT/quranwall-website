@@ -46,11 +46,11 @@
     "titleLine2": "ekran için yapıldı",
     "lock": {
       "title": "Kur'an kilit ekranınızda",
-      "description": "Seçtiğiniz ayet, iPhone kilit ekranı duvar kağıdınız olur: kendi ayetli duvar kağıdınız."
+      "description": "Bir ayet seçin, QuranWall onu iPhone kilit ekranınıza koysun: kendi ayetli duvar kağıdınız."
     },
     "widget": {
       "title": "Ana ekran widget'ı",
-      "artLabel": "QuranWall widget'ı bir iPhone'un ana ekranında ve kilit ekranında saatin altında; bir ayet ve kaynağıyla"
+      "artLabel": "QuranWall widget'ı bir iPhone'un ana ekranında; bir ayet ve kaynağıyla"
     },
     "languages": {
       "title": "On iki dil",

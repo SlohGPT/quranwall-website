@@ -4,7 +4,7 @@ import { CLASSIC, ROUNDED } from './app/kit';
 import { LockScreenReal, LOOKS, lookSrc, type Look } from './app/LockWall';
 import PhotoPhone, { type PhotoId } from './home/PhotoPhone';
 import SearchPhone from './home/SearchPhone';
-import { HomeWidgetPhone, LockWidgetPhone } from './home/WidgetPhones';
+import HomeWidgetPhone from './home/WidgetPhones';
 import PhoneFrame from './mockup/PhoneFrame';
 import Reveal from './ui/Reveal';
 import SectionHeading from './ui/SectionHeading';
@@ -18,7 +18,7 @@ import { useToday } from '../lib/today';
  * Every card leads with a picture that differs from its neighbours, then one title and one short text (the shape of
  * faithwall.app). Bento: >= 1024 px [1 1 2] / [3 4 5]; 768 to 1023 px [1 1] [2 3] [4 5]; phones one column.
  */
-const FADE = 'linear-gradient(to bottom,#000 72%,transparent 100%)';
+const FADE = 'linear-gradient(to bottom,#000 86%,transparent 100%)';
 
 type TileProps = {
   title: string;
@@ -54,50 +54,48 @@ function Tile({ title, art, artClassName, label, fade = true, className = '', in
   );
 }
 
-const ROW1 = 'h-[272px] sm:h-[340px]';
-const ROW2 = 'h-[284px] sm:h-[300px]';
+const LOCKS = 'h-[410px] sm:h-[360px]';
+const ROW1 = 'h-[330px] sm:h-[360px]';
+const ROW2 = 'h-[330px]';
 
 /* 1. Three Lock Screens on the app's photographs --------------------------------- */
-// Short whole ayahs without a word in square brackets; two editions bracket a word in one of the usual three.
-const TRIO: Record<string, [string, string, string]> = { fr: ['85:14', '94:5', '97:3'], tr: ['94:5', '93:5', '97:3'] };
+// Short whole ayahs without a word in square brackets, short enough to be read on a phone this size: some editions need
+// more words for 93:5 or bracket one. On a phone the middle one is large and the two behind it carry no ayah: it would be cut.
+const TRIO: Record<string, [string, string, string]> = { en: ['85:14', '93:5', '97:3'], ar: ['85:14', '93:5', '97:3'], tr: ['94:5', '93:5', '97:3'] };
 const TRIO_PHOTOS: [PhotoId, PhotoId, PhotoId] = ['18', '15', '16'];
 
 function LockScreensArt() {
   const d = appData(useLang().code as AppLang);
-  const keys = TRIO[d.lang] ?? ['85:14', '93:5', '97:3'];
+  const keys = TRIO[d.lang] ?? ['85:14', '94:5', '97:3'];
   return (
-    <div dir="ltr" className="absolute inset-0 flex items-start justify-center px-[2%] sm:gap-[3%]">
+    <div dir="ltr" className="absolute inset-0 sm:flex sm:items-start sm:justify-center sm:gap-[3%] sm:px-[2%]">
       {keys.map((key, i) => (
-        <div key={key} className={`w-[36%] max-w-[240px] sm:w-[30%] ${i === 1 ? 'm-showpiece relative z-10 -mx-[3%] mt-5 sm:mx-0' : 'mt-11 sm:mt-14'}`}>
-          <PhotoPhone photo={TRIO_PHOTOS[i]} ayah={d.ayah(key)} size={31} />
+        <div key={key} className={i === 1
+          ? 'm-showpiece relative z-10 mx-auto mt-5 w-[66%] sm:mx-0 sm:w-[31%] sm:max-w-[250px]'
+          : `absolute top-14 w-[46%] ${i === 0 ? '-left-[7%]' : '-right-[7%]'} max-sm:[&_[data-words]]:hidden sm:static sm:mt-14 sm:w-[31%] sm:max-w-[250px]`}
+        >
+          <PhotoPhone photo={TRIO_PHOTOS[i]} ayah={d.ayah(key)} size={36} />
         </div>
       ))}
     </div>
   );
 }
 
-/* 2. The widget on the Home Screen and on the Lock Screen ------------------------- */
+/* 2. The widget on the Home Screen: one phone, so large that the widget is as big as on a real iPhone ------------ */
 function WidgetsArt() {
-  const d = appData(useLang().code as AppLang);
-  const verse = useShowcaseVerses()[1];
-  // The surah's name as the app writes it, like on every other drawn phone here.
-  const own = { ...verse, surah: d.ayah(verse.key).ref.replace(/ \d+$/, '') };
   return (
-    <div dir="ltr" className="absolute inset-0 mx-auto flex max-w-[420px] items-start justify-center gap-[3%] px-4 pt-5">
-      <div className="w-1/2"><HomeWidgetPhone verse={own} /></div>
-      <div className="w-1/2"><LockWidgetPhone verse={own} /></div>
-    </div>
+    <div dir="ltr" className="absolute inset-x-0 top-5 mx-auto w-[92%] max-w-[360px]"><HomeWidgetPhone verse={useShowcaseVerses()[1]} /></div>
   );
 }
 
-/* 3. One ayah, three languages --------------------------------------------------- */
+/* 3. One ayah, two languages ----------------------------------------------------- */
 function LanguagesArt() {
-  const side = 'absolute top-[15%] w-[35%] max-w-[150px]';
+  const other = useLang().code === 'fr' ? 'id' : 'fr';
+  const half = 'absolute top-[8%] w-[47%] max-w-[190px]';
   return (
-    <div dir="ltr" className="absolute inset-0 mx-auto max-w-[420px]">
-      <div className={`${side} left-[3%] -rotate-[9deg]`}><PhotoPhone photo="24" ayah={{ ...appData('fr').ayah('94:5'), lang: 'fr' }} show="translation" size={28} /></div>
-      <div className={`${side} right-[3%] rotate-[9deg]`}><PhotoPhone photo="20" ayah={{ ...appData('id').ayah('94:5'), lang: 'id' }} show="translation" size={28} /></div>
-      <div className="absolute left-1/2 top-[7%] z-10 w-[36%] max-w-[156px] -translate-x-1/2"><PhotoPhone photo="02" ayah={appData('ar').ayah('94:5')} show="arabic" size={44} /></div>
+    <div dir="ltr" className="absolute inset-0 mx-auto max-w-[400px]">
+      <div className={`${half} left-[3%] -rotate-[4deg]`}><PhotoPhone photo="02" ayah={appData('ar').ayah('94:5')} show="arabic" size={48} /></div>
+      <div className={`${half} right-[3%] top-[13%] rotate-[4deg]`}><PhotoPhone photo="24" ayah={{ ...appData(other).ayah('94:5'), lang: other }} show="translation" size={34} /></div>
     </div>
   );
 }
@@ -133,16 +131,16 @@ function CustomiserArt() {
   const [colour, setColour] = useState<(typeof COLOURS)[number]['id']>('white');
 
   return (
-    <div className="absolute inset-0 mx-auto flex max-w-[400px] items-start justify-center gap-5 px-5 pt-6">
-      <div role="img" aria-label={fill(c.artLabel, { reference: ayah.ref, edition })} className="w-[112px] flex-none sm:w-[118px]">
+    <div className="absolute inset-0 mx-auto flex max-w-[400px] items-start justify-center gap-4 px-5 pt-6">
+      <div role="img" aria-label={fill(c.artLabel, { reference: ayah.ref, edition })} className="min-w-0 max-w-[176px] flex-1">
         <PhoneFrame>
-          <LockScreenReal ayah={ayah} src={lookSrc(look)} date={date} size={40} font={FONTS.find((f) => f.id === font)!.family} color={COLOURS.find((x) => x.id === colour)!.value} />
+          <LockScreenReal ayah={ayah} src={lookSrc(look)} date={date} size={46} font={FONTS.find((f) => f.id === font)!.family} color={COLOURS.find((x) => x.id === colour)!.value} />
         </PhoneFrame>
       </div>
-      <div className="flex min-w-0 flex-col gap-4">
+      <div className="flex w-[132px] flex-none flex-col gap-4">
         <div role="group" aria-label={c.background}>
           <GroupLabel>{c.background}</GroupLabel>
-          <div className="flex gap-1.5">
+          <div className="grid grid-cols-2 gap-2">
             {LOOKS.map((l, i) => (
               <button
                 key={l}
@@ -150,7 +148,7 @@ function CustomiserArt() {
                 aria-label={fill(c.backgroundOption, { name: t.demo.lookNames[i] })}
                 aria-pressed={look === l}
                 onClick={() => setLook(l)}
-                className={`block h-[52px] w-9 overflow-hidden rounded-[10px] ${RING} ${look === l ? 'ring-2 ring-brand ring-offset-2 ring-offset-[#241a3f]' : 'ring-1 ring-white/20'}`}
+                className={`block h-11 w-full overflow-hidden rounded-[10px] ${RING} ${look === l ? 'ring-2 ring-brand ring-offset-2 ring-offset-[#241a3f]' : 'ring-1 ring-white/20'}`}
               >
                 <img src={lookSrc(l)} alt="" width={720} height={1564} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </button>
@@ -201,7 +199,7 @@ export default function Features() {
         <SectionHeading align="center" eyebrow={t.eyebrow} title={t.titleLine1} muted={t.titleLine2} className="mb-10 sm:mb-14" />
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <Tile title={t.lock.title} art={<LockScreensArt />} artClassName={`${ROW1} lg:h-auto lg:min-h-[340px] lg:flex-1`} label={t.lock.title} className="md:col-span-2">
+          <Tile title={t.lock.title} art={<LockScreensArt />} artClassName={`${LOCKS} lg:h-auto lg:min-h-[340px] lg:flex-1`} label={t.lock.title} className="md:col-span-2">
             <p>{t.lock.description}</p>
           </Tile>
 
@@ -219,7 +217,7 @@ export default function Features() {
 
           <Tile
             title={t.search.title}
-            art={<div className="absolute left-1/2 top-5 w-[66%] max-w-[250px] -translate-x-1/2"><SearchPhone d={d} found="97:3" /></div>}
+            art={<div className="absolute left-1/2 top-5 w-[90%] max-w-[350px] -translate-x-1/2"><SearchPhone d={d} found="97:3" /></div>}
             artClassName={ROW2}
             label={fill(t.search.artLabel, { reference: d.ayah('97:3').ref })}
             index={1}

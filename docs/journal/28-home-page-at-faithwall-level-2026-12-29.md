@@ -17,7 +17,7 @@ The bar is faithwall.app: every section leads with a picture, then a two-tone ti
 
 ## What was built (branch `site/home-polish`)
 - **Order:** hero, features, Ramadan (English only), try it, how it works, reviews and questions, links, closing card. Phone length now about 11,650 px.
-- **Feature cards** (`Features.tsx`, `components/home/`): picture first, no icon box, no glow, each picture another kind: three Lock Screens on the app's photographs; the widget on a Home Screen and on a Lock Screen (both rectangular widgets as the app draws them); one ayah in French, Arabic and Indonesian; the search with a reference typed in; a phone that follows background, font and colour. "No ads. Offline browsing." closes the section as a line of text.
+- **Feature cards** (`Features.tsx`, `components/home/`): picture first, no icon box, no glow, each picture another kind: three Lock Screens on the app's photographs; the widget on a Home Screen and on a Lock Screen (both rectangular widgets as the app draws them; one large Home Screen since the second round); one ayah in French, Arabic and Indonesian; the search with a reference typed in; a phone that follows background, font and colour. "No ads. Offline browsing." closes the section as a line of text.
 - **Ramadan card** (`RamadanCard.tsx`, words in `homeRamadan.json`): 2:183, whole, the first day of the app's own Ramadan 2027 list, over the app's photographs "Maghrib Sky" (phone) and "Crescent and Palm" (card). Title, two lines, the link to the guide.
 - **How it works:** three pictures (pick, look, done), a swipe row on phones, a quiet link to set-up and help.
 - **Reviews:** word for word, smaller cards. **Links:** four rows in one card with a photograph each. **Closing card:** words, button and a phone instead of the glowing icon.
@@ -45,12 +45,19 @@ The same on faithwall.app, quranwall.com and notewall.info: Features, How it wor
 ## Kept
 Title, description, h1, addresses, all structured data types, every internal link of the home page, the numbers and the rating, all six languages.
 
+## Second round, the same day (asked by the session that leads the three sites)
+- **Ayahs large enough to read at 390 px.** First card: one large iPhone (Arabic 20 px, translation 12 px, before about 7 px); the two behind it carry no ayah on a phone, because it would be cut. Widget: one Home Screen, the widget as large as on a real iPhone; the drawn Lock Screen widget is gone, the text still names the Lock Screen. Languages: 94:5 in Arabic and in French (Indonesian on the French page) instead of three small phones. Search, colours, Ramadan and closing phones are larger too. German, French and Indonesian show 94:5 where 93:5 needs too many words.
+- **One spelling per surah:** the hero and the widget now take the name the app writes (Al-Burooj, Ad-Dhuhaa), from `src/data/appSurahs.json`, made by `scripts/app-demo-data.py`. The verse files keep the spelling of `quranSurahs.json`, which the rest of the site uses.
+- **First card's text** follows "puts it on your Lock Screen" in all six languages, put together from each language's own hero sentence.
+- **Tried in WebKit 27.2 (Safari's engine, not a real iPhone):** fold-out menu in six languages, entrances, Ramadan card: work, nothing left hidden, no ayah cut (Safari's own serif wraps some translations into one line more, the cards have room for it).
+- Phone length 12,108 px in WebKit, FaithWall 12,414.
+- Still small: the app screens in "How it works" (they show the app at phone size) and the phone beside the colours between 1024 and 1280 px.
+
 ## Checked
 Built site in headless Chrome: 390 in six languages, 360, 768 and 1440 (English, Arabic, German at 768): no sideways scrolling, no errors, no missing picture, nothing left hidden with motion on, all visible with reduced motion. On the same machine, throttled, five runs each: largest paint no later than with the build before, layout shift the same. HTML a little smaller compressed. Text contrast: body at least 6:1, muted title lines 3.5:1 (large text). Typecheck, build 70 of 70, gates 0 FAIL, engine tests 140 of 140, facts lint in all modes 0 FAIL.
 
 ## Open
 - Not merged, not pushed: Karol sees pictures first.
-- The entrances of journal 27 (`site/motion`, 8020433) are merged into this branch: headings line by line, cards rise, the Ramadan and the closing card are uncovered by light, the ayah of the middle phone settles onto its Lock Screen with the scroll, always as one whole (shorter way than before, the phone is smaller). Not tried in Safari or on a real iPhone.
+- The entrances of journal 27 (`site/motion`, 8020433) are merged into this branch: headings line by line, cards rise, the Ramadan and the closing card are uncovered by light, the ayah of the middle phone settles onto its Lock Screen with the scroll, always as one whole (shorter way than before, the phone is smaller). Tried in WebKit, not on a real iPhone.
 - Queue p82 (after 9 March 2027): the card now lives in `RamadanCard.tsx` and `homeRamadan.json`; take it off the home page or turn it to the next year.
 - Question 1 carries the App Store names as text. If a store name changes, change it there too.
-- The words on the three small phones are small on a 390 px screen, as on FaithWall.

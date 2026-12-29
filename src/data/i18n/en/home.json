@@ -46,11 +46,11 @@
     "titleLine2": "you see most",
     "lock": {
       "title": "The Quran on your Lock Screen",
-      "description": "The ayah you choose, as your iPhone Lock Screen wallpaper."
+      "description": "Choose an ayah and QuranWall puts it on your iPhone Lock Screen."
     },
     "widget": {
       "title": "A Home Screen widget",
-      "artLabel": "The QuranWall widget on an iPhone Home Screen and under the clock of the Lock Screen, with one ayah and its reference"
+      "artLabel": "The QuranWall widget on an iPhone Home Screen, with one ayah and its reference"
     },
     "languages": {
       "title": "Twelve languages",

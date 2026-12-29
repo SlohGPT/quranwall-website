@@ -63,4 +63,13 @@ for lang, db in DB.items():
         'ayahs': {'%d:%d' % r: {'ref': f'{get(*r)[0]} {r[1]}', **({} if lang == 'ar' else {'text': get(*r)[1]})} for r in used},
     }
 OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
+# The app's surah names for the home page's own mockups (src/i18n/verses.ts), so that one surah has one spelling on the page.
+root = OUT.parent
+keys = re.findall(r'key: "(\d+):', (root / 'showcaseVerses.ts').read_text())
+for lang in DB:
+    keys += re.findall(r'"\$v": "(\d+):', (root / f'i18n/{lang}/home.json').read_text())
+names = {lang: {str(s): table(db)(s, 1)[0] for s in sorted({int(k) for k in keys})} for lang, db in DB.items()}
+latin = names['en']
+assert all(names[l] == latin for l in DB if l != 'ar'), 'the surah names differ between the editions: keep one list per language'
+(root / 'appSurahs.json').write_text(json.dumps({'$note': out['$note'], 'latin': latin, 'arabic': names['ar']}, ensure_ascii=False, indent=1) + '\n')
 print('left out:', skipped, '| kept:', len(used), {k: len(v) for k, v in feelings.items()}, loved)

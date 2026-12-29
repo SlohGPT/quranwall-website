@@ -1,18 +1,14 @@
 import type { ReactNode } from 'react';
 import { BookOpen, Calendar, Camera, Heart, Mail, MessageCircle, Music, Navigation, Phone, Settings } from 'lucide-react';
 import type { ShowcaseVerse } from '../../data/showcaseVerses';
-import { useMockupEdition } from '../../i18n/verses';
-import { useToday } from '../../lib/today';
-import { Glass, HomeBar, PLAIN, StatusBar, type, u } from '../app/kit';
-import { LockScreenReal, photoSrc } from '../app/LockWall';
+import { Glass, HomeBar, StatusBar, u } from '../app/kit';
+import { photoSrc } from '../app/LockWall';
 import PhoneFrame from '../mockup/PhoneFrame';
-import QuranWidget, { Crescent, referenceOf, refDir } from '../mockup/QuranWidget';
+import QuranWidget from '../mockup/QuranWidget';
 
 /*
- * The two places of the widget, each on a real framed phone: the Home Screen with the medium widget and the Lock Screen
- * with the two rectangular widgets under the clock ("QuranWall Ayah" shows the words only, "QuranWall Logo" the name and
- * the reference: QuranWallWidget.swift). App tiles are generic glyphs in iOS colours, no brand logos; no labels, as with
- * iOS' large icons. Decorative: the parent carries the label.
+ * The Home Screen with the medium widget on a real framed phone (QuranWallWidget.swift). App tiles are generic glyphs in iOS
+ * colours, no brand logos; no labels, as with iOS' large icons. Decorative: the parent carries the label.
  */
 const GLYPH = { width: u(32), height: u(32) };
 const down = (a: string, b: string) => `linear-gradient(180deg,${a},${b})`;
@@ -42,7 +38,7 @@ function AppTiles({ tiles }: { tiles: typeof TILES }) {
   ));
 }
 
-export function HomeWidgetPhone({ verse }: { verse: ShowcaseVerse }) {
+export default function HomeWidgetPhone({ verse }: { verse: ShowcaseVerse }) {
   return (
     <PhoneFrame>
       <Glass dir="ltr">
@@ -60,30 +56,6 @@ export function HomeWidgetPhone({ verse }: { verse: ShowcaseVerse }) {
         </div>
         <HomeBar />
       </Glass>
-    </PhoneFrame>
-  );
-}
-
-export function LockWidgetPhone({ verse }: { verse: ShowcaseVerse }) {
-  const date = useToday();
-  const arabic = useMockupEdition('translation') === 'arabic';
-  return (
-    <PhoneFrame>
-      <LockScreenReal src={photoSrc('13')} date={date}>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[18%] via-black/55 via-[30%] to-transparent to-[46%]" />
-        <div className="absolute grid grid-cols-2 items-center" style={{ top: u(236), left: u(34), right: u(34), columnGap: u(14), color: '#fff' }}>
-          <p {...(arabic ? { lang: 'ar', dir: 'rtl' } : {})} className={arabic ? 'font-quran' : ''} style={arabic ? { fontSize: u(17), lineHeight: 1.8 } : type(13, 600, 17, PLAIN)}>
-            {arabic ? verse.arabic : verse.translation}
-          </p>
-          <div className="flex flex-col items-center" style={{ gap: u(6) }}>
-            <span className="flex items-center" style={{ ...type(17, 700, 22, PLAIN), gap: u(6) }}>
-              <Crescent width={u(18)} height={u(24)} color="#fff" />
-              QuranWall
-            </span>
-            <span {...refDir(arabic)} style={{ ...type(13, 600, 17, PLAIN), opacity: 0.8 }}>{referenceOf(verse, arabic)}</span>
-          </div>
-        </div>
-      </LockScreenReal>
     </PhoneFrame>
   );
 }

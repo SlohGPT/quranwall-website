@@ -11,7 +11,7 @@ import { fill } from '../i18n/format';
 import facts from '../data/facts.json';
 import { useAppStoreUrl, useCopy } from '../i18n/LangContext';
 import { useToday } from '../lib/today';
-import { useMockupEdition, useShowcaseVerses } from '../i18n/verses';
+import { useMockupEdition, useShowcaseVerses, withAppSurah } from '../i18n/verses';
 import { useDownloads, useRtl } from './copyVars';
 import PhoneFrame from './mockup/PhoneFrame';
 import LockScreen from './mockup/LockScreen';
@@ -323,7 +323,7 @@ const LOCK_PHRASE = /(Lock Screen|kilit ekranınıza|écran verrouillé|Layar Te
  */
 function MobilePhone() {
   const t = useCopy('home', en).hero;
-  const verse = t.verse as ShowcaseVerse;
+  const verse = withAppSurah(t.verse as ShowcaseVerse);
   const today = useToday();
   return (
     <div role="img" aria-label={t.phoneLabel} className="hero-phone">
@@ -342,7 +342,7 @@ export default function Hero() {
   const store = useAppStoreUrl();
   const shown = useShowcaseVerses();
   // The demo loop starts with the ayah of the phone hero, so every width shows the same one first.
-  const first = t.verse as ShowcaseVerse;
+  const first = withAppSurah(t.verse as ShowcaseVerse);
   const verses = [first, ...shown.filter((v) => v.key !== first.key && v.key !== '94:6')];
   const cycle = useDemoLoop(verses.length);
   const rtl = useRtl();

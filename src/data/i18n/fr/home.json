@@ -46,11 +46,11 @@
     "titleLine2": "que vous voyez le plus",
     "lock": {
       "title": "Le Coran sur votre écran verrouillé",
-      "description": "Le verset que vous choisissez devient le fond d'écran de l'écran verrouillé de votre iPhone : votre propre fond d'écran Coran."
+      "description": "Choisissez un verset et QuranWall le place sur l'écran verrouillé de votre iPhone : votre propre fond d'écran Coran."
     },
     "widget": {
       "title": "Un widget pour l'écran d'accueil",
-      "artLabel": "Le widget QuranWall sur l'écran d'accueil d'un iPhone et sous l'heure de l'écran verrouillé, avec un verset et sa référence"
+      "artLabel": "Le widget QuranWall sur l'écran d'accueil d'un iPhone, avec un verset et sa référence"
     },
     "languages": {
       "title": "Douze langues",

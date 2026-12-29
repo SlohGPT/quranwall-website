@@ -37,8 +37,8 @@ export default function FinalCTA() {
                   {joinBefore}<span className="font-semibold text-white">{downloads}</span>{joinAfter}
                 </p>
               </div>
-              <div aria-hidden="true" className="mx-auto h-[19rem] w-[15rem] sm:h-[22rem] sm:w-[17rem] lg:mt-16 lg:h-[28rem]">
-                <PhotoPhone photo="05" ayah={d.ayah(d.lang === 'fr' ? '94:5' : '93:5')} size={29} />
+              <div aria-hidden="true" className="mx-auto h-[23.5rem] w-[15.5rem] sm:h-[25.5rem] sm:w-[17rem] lg:mt-16 lg:h-[28rem]">
+                <PhotoPhone photo="05" ayah={d.ayah(['fr', 'de', 'id'].includes(d.lang) ? '94:5' : '93:5')} size={36} />
               </div>
             </div>
           </div>

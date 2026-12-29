@@ -8,6 +8,7 @@
  * mode there (useMockupEdition).
  */
 import { useMemo } from 'react';
+import appSurahs from '../data/appSurahs.json';
 import en from '../data/i18n/en/home.json';
 import { SHOWCASE_VERSES, type ShowcaseVerse } from '../data/showcaseVerses';
 import { useCopy, useIsLocalized, useLangSite } from './LangContext';
@@ -25,6 +26,13 @@ export function displayAyah(text: string, edition: string): string {
   );
 }
 
+/** The verse with the surah's name as the app writes it (Al-Burooj, not Al-Buruj): one spelling on the whole home page. */
+export function withAppSurah(v: ShowcaseVerse): ShowcaseVerse {
+  const surah = v.key.split(':')[0];
+  const { latin, arabic } = appSurahs as { latin: Record<string, string>; arabic: Record<string, string> };
+  return { ...v, surah: latin[surah] ?? v.surah, surahNameAr: arabic[surah] ?? v.surahNameAr };
+}
+
 /** The five showcase verses of the current page's language. */
 export function useShowcaseVerses(): ShowcaseVerse[] {
   const localized = useIsLocalized();
@@ -33,7 +41,7 @@ export function useShowcaseVerses(): ShowcaseVerse[] {
   const own = copy.verses as unknown as ShowcaseVerse[];
   return useMemo(
     () =>
-      localized ? own.map((v) => ({ ...v, translation: displayAyah(v.translation, edition) })) : SHOWCASE_VERSES,
+      (localized ? own.map((v) => ({ ...v, translation: displayAyah(v.translation, edition) })) : SHOWCASE_VERSES).map(withAppSurah),
     [localized, own, edition],
   );
 }
