@@ -62,7 +62,9 @@ export default function TableOfContents({ entries, variant }: { entries: TocEntr
       setCovered(
         Array.from(root.querySelectorAll('.qa-wide, .qa-beside, .qa-page, .qa-niche, .qa-side')).some((el) => {
           const b = el.getBoundingClientRect();
-          return b.right > r.left && b.left < r.right && b.bottom > r.top - 8 && b.top < r.bottom + 24;
+          // .qa-beside paints its own ground to the right edge, further than its box
+          const over = el.classList.contains('qa-beside') || (b.right > r.left && b.left < r.right);
+          return over && b.bottom > r.top - 8 && b.top < r.bottom + 24;
         }),
       );
     };
