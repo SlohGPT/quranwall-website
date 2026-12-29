@@ -4,7 +4,7 @@ import { useLang } from '../../i18n/LangContext';
 import { useToday } from '../../lib/today';
 import { appData, type AppLang, type DemoAyah } from './data';
 import AppScreen from './AppScreen';
-import { LOOKS, LockScreenReal, lookSrc, type Look } from './LockWall';
+import { LOOKS, LockScreenReal, lookSrc, WIDE_LOOKS, type Look } from './LockWall';
 
 export type DemoCopy = { region: string; lock: string; preview: string; date: string; look: string; lookNames: string[]; again: string };
 
@@ -35,7 +35,7 @@ export default function AppDemo({ copy }: { copy: DemoCopy }) {
   const lang = useLang().code as AppLang;
   const d = useMemo(() => appData(lang), [lang]);
   const [set, setSet] = useState<DemoAyah>(() => d.ayah('2:152'));
-  const [look, setLook] = useState<Look>(18);
+  const [look, setLook] = useState<Look | 20>(18);
   const [down, setDown] = useState(false);
   const [justSet, setJustSet] = useState(false);
   const timer = useRef(0);
@@ -60,15 +60,15 @@ export default function AppDemo({ copy }: { copy: DemoCopy }) {
         </PhoneFrame>
       </div>
       <div className="demo-lock" role="img" aria-label={`${copy.lock}: ${set.ref}`}>
-        <PhoneFrame><LockScreenReal ayah={set} look={look} date={date} /></PhoneFrame>
+        <PhoneFrame><LockScreenReal ayah={set} src={look === 15 ? lookSrc(15) : `/app/scenes/iw_${look}.webp`} date={date} /></PhoneFrame>
       </div>
       <div className="demo-looks">
         <p id="demo-look" className="text-center text-sm font-semibold text-white/70">{copy.look}</p>
         <div role="group" aria-labelledby="demo-look" className="mt-3 flex justify-center gap-2 px-1 pb-2 pt-1">
-          {LOOKS.map((l, i) => (
-            <button key={l} type="button" aria-label={copy.lookNames[i]} aria-pressed={look === l} onClick={() => setLook(l)}
-              className={`app-press h-[62px] w-[44px] overflow-hidden rounded-[11px] ${look === l ? 'ring-2 ring-brand ring-offset-2 ring-offset-surface' : 'opacity-80'}`}>
-              <img src={lookSrc(l)} alt="" width={44} height={62} className="h-full w-full object-cover" />
+          {[...LOOKS, WIDE_LOOKS[3]].map((l, i) => (
+            <button key={l} type="button" aria-label={copy.lookNames[i] ?? d.l('Twin Minarets')} aria-pressed={look === l} onClick={() => setLook(l)}
+              className={`app-press h-[62px] w-[44px] overflow-hidden rounded-[11px] ${l === 15 ? 'on-phone' : l === 20 ? 'on-wide' : ''} ${look === l ? 'ring-2 ring-brand ring-offset-2 ring-offset-surface' : 'opacity-80'}`}>
+              <img src={lookSrc(l)} alt="" width={44} height={62} loading={l === 20 ? 'lazy' : undefined} className="h-full w-full object-cover" />
             </button>
           ))}
         </div>

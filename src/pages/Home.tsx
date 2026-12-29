@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
+import { SCENES_CSS } from '../components/PcScenes';
 import TryApp from '../components/TryApp';
 import Features from '../components/Features';
 import RamadanCard from '../components/RamadanCard';
@@ -105,6 +106,7 @@ export default function Home() {
                 <script type="application/ld+json">{JSON.stringify(faqPageSchemaOf(t.faq.items))}</script>
                 <script type="application/ld+json">{JSON.stringify(appSchema)}</script>
             </Helmet>
+            <style dangerouslySetInnerHTML={{ __html: SCENES_CSS }} />
             <Navigation />
             <Hero />
             <Features />

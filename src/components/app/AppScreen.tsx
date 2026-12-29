@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ARABIC, C, Glass, GoldButton, HomeBar, Icon, PLAIN, Speaker, StatusBar, type, u } from './kit';
 import { FEELINGS, type appData, type DemoAyah, type Feeling } from './data';
 import { LockPicture, type Look } from './LockWall';
@@ -35,12 +35,12 @@ function Row({ emoji, title, value, last }: { emoji: string; title: string; valu
   );
 }
 
-export function Card({ ayah, onPick }: { ayah: DemoAyah; onPick: () => void }) {
+export function Card({ ayah, onPick, mark = (text) => text }: { ayah: DemoAyah; onPick: () => void; /** colours the words searched for */ mark?: (text: string) => ReactNode }) {
   return (
     <button type="button" onClick={onPick} className="app-press block w-full text-start" style={{ padding: u(14), borderRadius: u(16), background: C.surface }}>
       <span className="block" style={{ ...type(15, 700, 20), color: C.gold }}>{ayah.ref}</span>
-      <span lang="ar" dir="rtl" className="block text-start" style={{ marginTop: u(6), fontFamily: ARABIC, fontSize: u(22), lineHeight: 2.449 }}>{ayah.arabic}</span>
-      {ayah.text && <span className="app-lines" style={{ ...type(15, 400, 20, PLAIN), marginTop: u(6), color: C.soft }}>{ayah.text}</span>}
+      <span lang="ar" dir="rtl" className="block text-start" style={{ marginTop: u(6), fontFamily: ARABIC, fontSize: u(22), lineHeight: 2.449 }}>{mark(ayah.arabic)}</span>
+      {ayah.text && <span className="app-lines" style={{ ...type(15, 400, 20, PLAIN), marginTop: u(6), color: C.soft }}>{mark(ayah.text)}</span>}
     </button>
   );
 }
@@ -61,7 +61,7 @@ function Header({ children }: { children: string }) {
 }
 
 /** Home, and over it the sheet "Change your ayah". */
-export default function AppScreen({ d, date, look, set, onSet, justSet, previewLabel, start = { at: 'choices' }, hint = true, size }: { d: Data; date: string; look: Look; set: DemoAyah; onSet: (a: DemoAyah) => void; justSet: boolean; previewLabel: string; start?: Page | null; hint?: boolean; /** The app's text size for the Lock Screen picture (points of a 402 wide screen). */ size?: number }) {
+export default function AppScreen({ d, date, look, set, onSet, justSet, previewLabel, start = { at: 'choices' }, hint = true, size }: { d: Data; date: string; look: Look | 20; set: DemoAyah; onSet: (a: DemoAyah) => void; justSet: boolean; previewLabel: string; start?: Page | null; hint?: boolean; /** The app's text size for the Lock Screen picture (points of a 402 wide screen). */ size?: number }) {
   const [page, setPage] = useState<Page | null>(start);
   const close = () => setPage(null);
 
