@@ -55,8 +55,8 @@ export const PC_CSS = `
  * The chain runs .71 of the phone's width beside the middle and the headline is never wider than 1.28 of it: they cannot meet.
  */
 @media (min-width:744px) and (max-width:1023.98px),(min-width:744px) and (max-aspect-ratio:1/1){
-  .hero{--fs:min(7.8vw,5rem,calc(min(100vw - 17rem,var(--pw)*1.28)/(var(--chars)*.485)));--pt:calc(var(--beam) + 18.75rem + var(--fs)*2.05);--pw:min(56vw,40rem);--lw:calc(var(--pw)*.4);--end:calc((100vw - 5rem - var(--pw))/2 + var(--lw)*.27)}
-  .hero-fold{height:max(min(calc(var(--svh)*100),82rem),calc(var(--pt) + var(--pw)*1.2));min-height:0;padding:calc(var(--beam) + 1.25rem) 0 0}
+  .hero{--fs:min(7.8vw,5rem,calc(min(100vw - 17rem,var(--pw)*1.28)/(var(--chars)*.485)));--pt:calc(var(--beam) + 17.5rem + var(--fs)*2.05);--pw:min(56vw,40rem);--lw:calc(var(--pw)*.4);--end:calc((100vw - 5rem - var(--pw))/2 + var(--lw)*.27)}
+  .hero-fold{height:max(min(calc(var(--svh)*100),82rem),calc(var(--pt) + var(--pw)*1.25));min-height:0;padding:calc(var(--beam) + 1.25rem) 0 0}
   .hero-h1{margin-top:.25rem;white-space:nowrap}
   .hero-sub{margin-top:1rem;font-size:1.125rem;max-width:33rem}
   .hero-action{margin-top:1.75rem}
@@ -132,7 +132,7 @@ export default function PcHero({ label }: { label: string }) {
           <span className="pc-shadow" />
           <PhoneFrame>
             {/* Turkish: its 85:14 carries words of 85:15 too, so another ayah, as in Features.tsx */}
-            <LockScreenReal src="/app/hero/lock-sunset.webp" from={744} ayah={appData(code as AppLang).ayah(code === 'tr' ? '94:5' : '85:14')} date={date} size={44} refSize={0.48} />
+            <LockScreenReal src="/app/hero/lock-sunset.webp" from={744} ayah={appData(code as AppLang).ayah(code === 'tr' ? '94:5' : '85:14')} date={date} size={code === 'tr' ? 40 : 44} refSize={0.48} />
           </PhoneFrame>
           <span className="pc-glass" />
           <span className="pc-rim" />
