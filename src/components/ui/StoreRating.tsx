@@ -9,21 +9,20 @@ import { useCopy, useNumberFormat } from '../../i18n/LangContext';
 function AppStoreMark() {
   const id = useId();
   return (
-    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px] shrink-0" aria-hidden="true">
+    <svg className="h-6 w-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2BC8FF" />
-          <stop offset="1" stopColor="#1763E6" />
-        </linearGradient>
-        <linearGradient id={`${id}h`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity=".6" />
-          <stop offset="1" stopColor="#fff" stopOpacity=".04" />
-        </linearGradient>
+        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3fd0ff" /><stop offset=".5" stopColor="#1f93fb" /><stop offset="1" stopColor="#0f55dd" /></linearGradient>
+        <radialGradient id={`${id}l`} cx=".28" cy="0" r=".8"><stop offset="0" stopColor="#fff" stopOpacity=".62" /><stop offset=".55" stopColor="#fff" stopOpacity=".12" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+        <radialGradient id={`${id}u`} cx=".7" cy="1.05" r=".6"><stop offset="0" stopColor="#6fe6ff" stopOpacity=".75" /><stop offset="1" stopColor="#6fe6ff" stopOpacity="0" /></radialGradient>
+        <linearGradient id={`${id}r`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset=".38" stopColor="#fff" stopOpacity=".18" /><stop offset=".68" stopColor="#fff" stopOpacity=".12" /><stop offset="1" stopColor="#fff" stopOpacity=".8" /></linearGradient>
+        <linearGradient id={`${id}a`} x1="0" y1="5" x2="0" y2="18" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#d9efff" /></linearGradient>
       </defs>
-      <rect x=".5" y=".5" width="23" height="23" rx="6.2" fill={`url(#${id}b)`} />
-      <path d="M2 8.4C2 3.6 4 1.6 8.6 1.6h6.8c4.6 0 6.6 2 6.6 6.8-2.8 1.5-6.2 2.2-10 2.2S4.8 9.9 2 8.4z" fill={`url(#${id}h)`} opacity=".75" />
-      <rect x=".9" y=".9" width="22.2" height="22.2" rx="5.8" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth=".8" />
-      <path d="M10.8 6.3 16.9 17.2M13.2 6.3 9 13.8M7.9 15.8l-.7 1.3M5.3 14.4h7.4M15.6 14.4h3.1" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+      <rect width="24" height="24" rx="6.6" fill={`url(#${id}g)`} />
+      <rect width="24" height="24" rx="6.6" fill={`url(#${id}u)`} />
+      <rect width="24" height="24" rx="6.6" fill={`url(#${id}l)`} />
+      <path transform="translate(0 .75)" d="M10.8 6.3 16.9 17.2M13.2 6.3 9 13.8M7.9 15.8l-.7 1.3M5.3 14.4h7.4M15.6 14.4h3.1" stroke="#0a3fae" strokeOpacity=".38" strokeWidth="2" strokeLinecap="round" fill="none" />
+      <path d="M10.8 6.3 16.9 17.2M13.2 6.3 9 13.8M7.9 15.8l-.7 1.3M5.3 14.4h7.4M15.6 14.4h3.1" stroke={`url(#${id}a)`} strokeWidth="1.9" strokeLinecap="round" fill="none" />
+      <rect x=".45" y=".45" width="23.1" height="23.1" rx="6.15" fill="none" stroke={`url(#${id}r)`} strokeWidth=".9" />
     </svg>
   );
 }
