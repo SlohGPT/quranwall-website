@@ -14,3 +14,6 @@ Build, lint in all modes, language and verse checks, gates, engine tests; the pi
 
 ## Open
 Tried with a moved number (4,540 shows 4,539): lint agrees. When the floor reaches 4,600, ten or more older self-test cases with a typed "4,500+" fail, as they already would before this change; those cases need the floor from the script instead. The page and the build are not affected.
+
+## Later the same day: the tests follow the floor (branch `fix/lint-floor`)
+The self-test cases take the floor from `scripts/user-count.mjs` (`FLOOR_N`, `FLOOR_NUM`), and the invented count is always the floor plus 500 (`OTHER_N`), so the open point above is closed. Checked in a separate copy with a simulated floor of 4,600, 5,000 and 10,000: self-test, all lint modes; full build and gates at 4,600 and 5,000.
