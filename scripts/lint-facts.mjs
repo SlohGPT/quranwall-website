@@ -43,7 +43,7 @@ import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { lintI18n } from './lint-i18n.mjs';
-import { userFloorText } from './user-count.mjs';
+import { believers, userFloorText } from './user-count.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const facts = JSON.parse(readFileSync(join(ROOT, 'src/data/facts.json'), 'utf8'));
@@ -91,6 +91,8 @@ const escRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 if (!facts.downloadsFloor || !facts.downloadsAsOf) throw new Error('lint-facts: facts.json needs downloadsFloor and downloadsAsOf');
 // The number the build shows: facts.downloadsFloor, or a newer one the build read (scripts/user-count.mjs).
 const FLOOR_TEXT = userFloorText();
+// The exact, always odd number the home page shows with the word believers ("4,529", same script).
+const BELIEVERS_TEXT = believers().toLocaleString('en-US');
 
 const BRAND = String.raw`Quran ?Wall`;
 // A clause about the app, without crossing a sentence, comma, semicolon, colon, dash, bar (title separator) or bracket (keeps a
@@ -502,13 +504,17 @@ const normCount = (v) => String(v).replace(/[,\s]/g, '').toLowerCase();
  * 1,000+ believers" and "Join 1,000 believers" stay FAIL):
  *   "Trusted by <floor> believers", "Join <floor> believers", the stat "<floor> Believers using QuranWall",
  *   and the stat "92% Early users feel closer to Allah" (real waitlist responses, Karol confirmed 2026-11-17).
+ * 2026-12-29 (journal 30): the home page shows the exact number, "<exact> believers" and "Join <exact> believers", without "+",
+ * qualifier or rounding. Any other number with the word fails, also in the translated pages (translatedBelieverHits).
  * 2026-12-29: Karol had the home page's three number cards removed ("completely useless"), so no page shows the two stats now.
  * Their allowed wording stays as it was: nothing here requires them, and any other value or label still fails.
  */
 function allowedProofStripped(s) {
   const floor = normCount(FLOOR_TEXT);
+  const exact = normCount(BELIEVERS_TEXT);
   const blank = (m) => ' '.repeat(m.length);
   return s
+    .replace(/(?<![\w.,+])(?<!\b(?:over|more than|nearly|almost|about|around|by)\s+)(?:join\s+)?(\d[\d,]*\+?)\s+believers\b/gi, (m, n) => (normCount(n) === exact ? blank(m) : m))
     .replace(/\b(?:trusted by|join)\s+(\d[\d,]*\+?)\s+believers\b/gi, (m, n) => (normCount(n) === floor ? blank(m) : m))
     // A stat card in built HTML (<dt> label, then <dd> value) reads label first: "Early users feel closer to Allah 92%".
     .replace(/\bBelievers using QuranWall\s+(\d[\d,]*\+?)(?![\w%,.+])/gi, (m, n) => (normCount(n) === floor ? blank(m) : m))
@@ -518,6 +524,12 @@ function allowedProofStripped(s) {
 }
 /** The two kept stats with a drifted value after the label (built-HTML order): "Believers using QuranWall 2,000+", "Early users feel closer to Allah 93%". */
 const STAT_LABEL_FIRST_DRIFT = /\b(?:Believers using QuranWall|Early users feel closer to Allah)\s+\d[\d,.]*\s?(?:\+|%)?/i;
+
+/** "<number> believers" in the languages of the translated pages: only the exact number, without a "+". */
+const BELIEVERS_TRANSLATED = /(?<![\d.,])((?:\d{1,3}(?:[.,\s]\d{3})+|\d{3,})\+?)\s*(?:gläubige|croyant|mümin|mukmin|orang beriman|(?:من\s+ال)?مؤمن)/gi;
+function translatedBelieverHits(s) {
+  return [...s.matchAll(BELIEVERS_TRANSLATED)].filter((m) => m[1].replace(/[.,\s]/g, '') !== normCount(BELIEVERS_TEXT));
+}
 
 const DL_NUM = String.raw`\d[\d,.]*(?:[km]\b)?\+?`;
 // Installs are counted like downloads, but never allowed (even the floor: the floor is a download count).
@@ -564,6 +576,7 @@ function clauseStart(s, idx) {
 function lintText(text, out, opts = {}) {
   const aboutOtherApp = OTHER_APP_ITEM.test(text) && !/Quran ?Wall/i.test(text);
   for (const s of text.split(/(?<=[.!?])["']?\s+/)) {
+    for (const m of translatedBelieverHits(s)) out.push({ id: 'social-proof', s: m[0] });
     for (const [id, re, , allow] of rules) {
       if (aboutOtherApp && BARE_RULES.has(id)) continue;
       if (PRICING_RULES.has(id) && PRICING_EXEMPT.test(opts.relPath || '')) continue;
@@ -1552,6 +1565,28 @@ const SELF_TEST = [
   ['FAIL', 'site', 'Early users feel closer to Allah 93% Believers using QuranWall 4,500+ Surahs, all searchable 114', 'social-proof'],
   ['FAIL', 'site', 'Believers using QuranWall 4,500 Surahs, all searchable 114', 'social-proof'],
   ['FAIL', 'site', 'Believers using QuranWall 10,000+', 'social-proof'],
+  // 2026-12-29 (journal 30): the home page's exact odd number, only as it is.
+  ['PASS', 'site', BELIEVERS_TEXT + ' believers'],
+  ['PASS', 'site', 'Join ' + BELIEVERS_TEXT + ' believers'],
+  ['PASS', 'tsx', '<p>Join <span className="text-white">' + BELIEVERS_TEXT + '</span> believers</p>'],
+  ['PASS', 'site', BELIEVERS_TEXT.replace(',', '.') + ' Gläubige'],
+  ['PASS', 'site', 'Rejoignez ' + BELIEVERS_TEXT.replace(',', '\u202f') + ' croyants'],
+  ['PASS', 'site', 'انضم إلى ' + BELIEVERS_TEXT + ' من المؤمنين'],
+  ['FAIL', 'site', (believers() + 2).toLocaleString('en-US') + ' believers', 'social-proof'],
+  ['FAIL', 'site', 'Join ' + (believers() + 1).toLocaleString('en-US') + ' believers', 'social-proof'],
+  ['FAIL', 'site', 'Join ' + (believers() - 2).toLocaleString('en-US') + ' believers', 'social-proof'],
+  ['FAIL', 'site', '50,001 believers', 'social-proof'],
+  ['FAIL', 'site', FLOOR_TEXT + ' believers', 'social-proof'],
+  ['FAIL', 'site', BELIEVERS_TEXT + '+ believers', 'social-proof'],
+  ['FAIL', 'site', 'Join over ' + BELIEVERS_TEXT + ' believers', 'social-proof'],
+  ['FAIL', 'site', 'Used by ' + BELIEVERS_TEXT + ' believers', 'social-proof'],
+  ['FAIL', 'site', BELIEVERS_TEXT + ' Muslims', 'social-proof'],
+  ['FAIL', 'site', BELIEVERS_TEXT + ' downloads', 'social-proof-downloads'],
+  ['FAIL', 'site', '50.001 Gläubige', 'social-proof'],
+  ['FAIL', 'site', 'Rejoignez 50 001 croyants', 'social-proof'],
+  ['FAIL', 'site', BELIEVERS_TEXT.replace(',', '.') + '+ mümin', 'social-proof'],
+  ['FAIL', 'site', 'Bergabunglah dengan 50.001 orang beriman', 'social-proof'],
+  ['FAIL', 'site', '50,001 من المؤمنين', 'social-proof'],
   ['FAIL', 'site', 'Trusted by 2,000+ believers', 'social-proof'],
   ['FAIL', 'site', 'Join 4,500 believers', 'social-proof'],
   ['FAIL', 'site', 'Join 10,000+ believers', 'social-proof'],
