@@ -22,6 +22,15 @@
     "cta": "Dapatkan QuranWall",
     "rating": "{rating} di App Store",
     "phoneLabel": "Layar Terkunci iPhone dengan satu ayat utuh dalam bahasa Arab dan terjemahan, beserta rujukannya",
+    "verse": {
+      "$v": "85:14",
+      "key": "85:14",
+      "surah": "Al-Buruj",
+      "surahNameAr": "البروج",
+      "arabic": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ",
+      "translation": "Dan Dialah Yang Maha Pengampun, Maha Pengasih",
+      "translationName": "Kemenag"
+    },
     "chips": [
       "Layar Terkunci + widget",
       "12 bahasa",

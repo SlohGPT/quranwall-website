@@ -8,7 +8,7 @@ import type { ShowcaseVerse } from '../data/showcaseVerses';
 import en from '../data/i18n/en/home.json';
 import { fill } from '../i18n/format';
 import facts from '../data/facts.json';
-import { useAppStoreUrl, useCopy } from '../i18n/LangContext';
+import { useAppStoreUrl, useCopy, useLang } from '../i18n/LangContext';
 import { useMockupEdition, useShowcaseVerses } from '../i18n/verses';
 import { useDownloads, useRtl } from './copyVars';
 import PhoneFrame from './mockup/PhoneFrame';
@@ -100,6 +100,9 @@ const HERO_CSS = `
   .hero-ctas{flex-wrap:nowrap;column-gap:.75rem}
   .hero-ctas > a:last-child{padding-inline:.875rem;font-size:1rem}
   .hero-ctas > a:last-child svg{display:none}
+  /* Turkish has the widest badge and label: less padding, so both keep 16 px from the edges */
+  :lang(tr) .hero-ctas{column-gap:.5rem}
+  :lang(tr) .hero-ctas > a:last-child{padding-inline:.625rem;font-size:.9375rem}
   .hero-stage,.hero-pill,.hero-chips-row{display:none}
   .hero-phone{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:1 1 0;min-height:calc(min(62vw,17.5rem) * .94);margin-top:32px;overflow:hidden}
   .hero-phone-frame{flex:none;width:min(62vw,17.5rem)}
@@ -311,14 +314,26 @@ function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVers
 /** "Lock Screen" in each language (German is one word): on phones it never breaks over two lines. */
 const LOCK_PHRASE = /(Lock Screen|kilit ekranınıza|écran verrouillé|Layar Terkunci|شاشة القفل)/;
 
-/** The phone of the phone layout: a still Lock Screen, in the prerendered HTML, with no entrance animation. */
-function MobilePhone({ verse }: { verse: ShowcaseVerse }) {
+/**
+ * The phone of the phone layout: a still Lock Screen, in the prerendered HTML, with no entrance animation. Its ayah is
+ * hero.verse of the language file (written and checked like every verse there, scripts/i18n-verses.mjs).
+ */
+function MobilePhone() {
   const t = useCopy('home', en).hero;
+  const verse = t.verse as ShowcaseVerse;
+  const { htmlLang } = useLang();
+  // Today's date on the drawn Lock Screen, filled in after mount: the server and the first client render hold the
+  // line with a space, so there is no hydration mismatch and nothing moves.
+  const [today, setToday] = useState('\u00a0');
+  useEffect(() => {
+    const locale = htmlLang === 'en' ? 'en-US' : htmlLang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : htmlLang;
+    setToday(new Date().toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' }));
+  }, [htmlLang]);
   return (
     <div role="img" aria-label={t.phoneLabel} className="hero-phone">
       <div className="hero-phone-frame">
         <PhoneFrame>
-          <LockScreen verse={verse} edition="both" wallpaper="night" compact />
+          <LockScreen verse={verse} edition="both" wallpaper="night" compact date={today} />
         </PhoneFrame>
       </div>
       <div aria-hidden="true" className="hero-fade bg-gradient-to-t from-surface to-transparent" />
@@ -402,7 +417,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <MobilePhone verse={verses[0]} />
+          <MobilePhone />
           <PhoneStage cycle={cycle} verses={verses} rtl={rtl} />
         </div>
 

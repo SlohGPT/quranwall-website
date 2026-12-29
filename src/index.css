@@ -53,7 +53,8 @@
 }
 
 /* The app's own type, so mockups match it: Amiri Quran (Uthmani Arabic, OFL, see
-   /fonts/AmiriQuran-OFL.txt) subset to the ayat in src/data/showcaseVerses.ts, and
+   /fonts/AmiriQuran-OFL.txt) subset to the ayat in src/data/showcaseVerses.ts and the
+   home hero's (hero.verse in each language's home.json), and
    QW Verse Serif for translations and verse blocks: Lora (OFL) subset, renamed because Lora is a reserved font
    name (see /fonts/QWVerseSerif-OFL.txt). Re-run the Amiri subset when an ayah is added (journal 02). */
 @font-face {

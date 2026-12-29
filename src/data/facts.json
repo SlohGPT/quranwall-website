@@ -29,7 +29,9 @@
   "storeRating": {
     "value": "4.5",
     "storefront": "all",
-    "asOf": "2026-12-29"
+    "asOf": "2026-12-29",
+    "source": "itunes.apple.com/lookup, every storefront, averaged by rating count",
+    "refresh": "none: nothing updates this value by itself, redo the lookup and change value and asOf by hand"
   },
   "contactEmail": "iosnotewall@gmail.com"
 }

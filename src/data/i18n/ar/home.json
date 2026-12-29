@@ -22,6 +22,15 @@
     "cta": "احصل على QuranWall",
     "rating": "{rating} على App Store",
     "phoneLabel": "شاشة قفل iPhone تعرض آية كاملة بالعربية مع اسم السورة ورقم الآية",
+    "verse": {
+      "$v": "85:14",
+      "key": "85:14",
+      "surah": "Al-Buruj",
+      "surahNameAr": "البروج",
+      "arabic": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ",
+      "translation": "",
+      "translationName": "الرسم العثماني"
+    },
     "chips": [
       "شاشة القفل + أداة",
       "12 لغة",

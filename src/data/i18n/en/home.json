@@ -22,6 +22,15 @@
     "cta": "Get QuranWall",
     "rating": "{rating} on the App Store",
     "phoneLabel": "An iPhone Lock Screen with a whole ayah in Arabic and in translation, with its reference",
+    "verse": {
+      "$v": "85:14",
+      "key": "85:14",
+      "surah": "Al-Buruj",
+      "surahNameAr": "البروج",
+      "arabic": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ",
+      "translation": "And He is the Forgiving, the Affectionate",
+      "translationName": "Saheeh International"
+    },
     "chips": [
       "Lock Screen + widget",
       "12 languages",

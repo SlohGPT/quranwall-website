@@ -22,6 +22,15 @@
     "cta": "QuranWall laden",
     "rating": "{rating} im App Store",
     "phoneLabel": "Ein iPhone-Sperrbildschirm mit einer ganzen Aya auf Arabisch und in Übersetzung, mit Stellenangabe",
+    "verse": {
+      "$v": "85:14",
+      "key": "85:14",
+      "surah": "Al-Buruj",
+      "surahNameAr": "البروج",
+      "arabic": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ",
+      "translation": "Und Er ist der Allvergebende und Liebevolle",
+      "translationName": "Bubenheim und Elyas"
+    },
     "chips": [
       "Sperrbildschirm + Widget",
       "12 Sprachen",

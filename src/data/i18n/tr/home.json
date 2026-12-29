@@ -22,6 +22,15 @@
     "cta": "QuranWall'u edinin",
     "rating": "App Store'da {rating}",
     "phoneLabel": "Bir ayetin Arapçasını, mealini ve sure bilgisini gösteren bir iPhone kilit ekranı",
+    "verse": {
+      "$v": "94:6",
+      "key": "94:6",
+      "surah": "Ash-Sharh",
+      "surahNameAr": "الشرح",
+      "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation": "Gerçekten, güçlükle beraber bir kolaylık vardır",
+      "translationName": "Diyanet"
+    },
     "chips": [
       "Kilit ekranı + widget",
       "12 dil",

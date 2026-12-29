@@ -20,3 +20,12 @@ Headless Chrome at 375x600, 390x669, 430x740, 768 and 1280 in all six languages:
 - Not merged, not pushed: Karol looks first (release steps in journal 24).
 - The rating is a fixed value: nothing refreshes `facts.storeRating` yet.
 - German desktop title runs to three lines, as before.
+
+## Polish after the first look (same day)
+Layout approved. Asked: more air and a larger ayah in the drawn phone, no square brackets, today's date, Turkish buttons off the edges.
+- Phone hero only: no lock glyph, no moon (the date would touch it), date and clock higher; gaps about 24 px under the clock, 10 px to the translation, 8 px to the reference. Today's date in the page's language, filled in after mount on a held line (no shift).
+- Ayah: `hero.verse` in each `home.json`, 85:14 in en, fr, de, id, ar. Turkish keeps 94:6: the app's Diyanet text for 85:14 is one sentence for 85:14 and 85:15, so it would name what the Arabic above it does not say.
+- Sources: Arabic = Tanzil (`public/quran`), for 85:14 also equal to quran.com's Uthmani text and English on 2026-12-29; translations = the app's own editions through `ayah-data.mjs add` and `i18n-verses.mjs fill` (`ayah-data check --app` passed against the release 3.0 code). The English object was copied by script from the same store; `i18n-verses` checks only its Arabic.
+- Mockup font subset rebuilt from the app's Amiri Quran (same version) with the new letters; both ayat render pixel for pixel as with the full font.
+- `facts.storeRating` now says its date, source and that nothing refreshes it.
+- Desktop and tablet phones are unchanged and still show 94:6 with "[will be]".

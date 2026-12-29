@@ -22,6 +22,15 @@
     "cta": "Obtenir QuranWall",
     "rating": "{rating} sur l'App Store",
     "phoneLabel": "Un écran verrouillé d'iPhone avec un verset entier en arabe et en traduction, avec sa référence",
+    "verse": {
+      "$v": "85:14",
+      "key": "85:14",
+      "surah": "Al-Buruj",
+      "surahNameAr": "البروج",
+      "arabic": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ",
+      "translation": "Et c'est Lui le Pardonneur, le Tout-Affectueux",
+      "translationName": "Hamidullah"
+    },
     "chips": [
       "Écran verrouillé + widget",
       "12 langues",
