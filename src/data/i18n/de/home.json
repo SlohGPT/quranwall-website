@@ -33,23 +33,6 @@
     "stepsReduced": "Aya wählen, „Zu meinem machen“ tippen",
     "stageLabel": "QuranWall-Beispiel: der Bildschirm „Zu meinem machen“ der App und ein iPhone-Sperrbildschirm, der die gewählte Aya auf Arabisch oder in einer Übersetzung zeigt"
   },
-  "socialProof": {
-    "label": "QuranWall in Zahlen",
-    "stats": [
-      {
-        "label": "Erste Nutzer fühlen sich Allah näher",
-        "suffix": " %"
-      },
-      {
-        "label": "Gläubige nutzen QuranWall",
-        "suffix": "+"
-      },
-      {
-        "label": "Suren, alle durchsuchbar",
-        "suffix": ""
-      }
-    ]
-  },
   "features": {
     "eyebrow": "Funktionen",
     "titleLine1": "Gemacht für den Bildschirm,",

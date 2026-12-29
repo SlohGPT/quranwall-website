@@ -33,23 +33,6 @@
     "stepsReduced": "Pick an ayah, tap Make It Mine",
     "stageLabel": "QuranWall example: the Make It Mine screen of the app and an iPhone Lock Screen that shows the chosen ayah in Arabic or a translation"
   },
-  "socialProof": {
-    "label": "QuranWall in numbers",
-    "stats": [
-      {
-        "label": "Early users feel closer to Allah",
-        "suffix": "%"
-      },
-      {
-        "label": "Believers using QuranWall",
-        "suffix": "+"
-      },
-      {
-        "label": "Surahs, all searchable",
-        "suffix": ""
-      }
-    ]
-  },
   "features": {
     "eyebrow": "Features",
     "titleLine1": "Made for the screen",

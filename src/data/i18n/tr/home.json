@@ -33,23 +33,6 @@
     "stepsReduced": "Bir ayet seçin, Benim Yap'a dokunun",
     "stageLabel": "QuranWall örneği: uygulamanın Benim Yap ekranı ve seçilen ayeti Arapça ya da meal olarak gösteren bir iPhone kilit ekranı"
   },
-  "socialProof": {
-    "label": "Rakamlarla QuranWall",
-    "stats": [
-      {
-        "label": "İlk kullanıcılar Allah'a daha yakın hissediyor",
-        "suffix": "%"
-      },
-      {
-        "label": "QuranWall kullanan mümin",
-        "suffix": "+"
-      },
-      {
-        "label": "Sure, hepsi aranabilir",
-        "suffix": ""
-      }
-    ]
-  },
   "features": {
     "eyebrow": "Özellikler",
     "titleLine1": "En çok baktığınız",

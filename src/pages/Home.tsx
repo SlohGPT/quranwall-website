@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
 import TryApp from '../components/TryApp';
-import SocialProof from '../components/SocialProof';
 import Features from '../components/Features';
 import HowItWorksAndPreview from '../components/HowItWorksAndPreview';
 import TestimonialsAndFAQ from '../components/TestimonialsAndFAQ';
@@ -144,7 +143,6 @@ export default function Home() {
                 </section>
             )}
             <TryApp />
-            <SocialProof />
             <Features />
             <HowItWorksAndPreview />
             <TestimonialsAndFAQ />

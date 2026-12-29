@@ -499,13 +499,15 @@ const normCount = (v) => String(v).replace(/[,\s]/g, '').toLowerCase();
  * 1,000+ believers" and "Join 1,000 believers" stay FAIL):
  *   "Trusted by <floor> believers", "Join <floor> believers", the stat "<floor> Believers using QuranWall",
  *   and the stat "92% Early users feel closer to Allah" (real waitlist responses, Karol confirmed 2026-11-17).
+ * 2026-12-29: Karol had the home page's three number cards removed ("completely useless"), so no page shows the two stats now.
+ * Their allowed wording stays as it was: nothing here requires them, and any other value or label still fails.
  */
 function allowedProofStripped(s) {
   const floor = normCount(facts.downloadsFloor);
   const blank = (m) => ' '.repeat(m.length);
   return s
     .replace(/\b(?:trusted by|join)\s+(\d[\d,]*\+?)\s+believers\b/gi, (m, n) => (normCount(n) === floor ? blank(m) : m))
-    // Built HTML (SocialProof.tsx renders <dt> label, then <dd> value) reads label first: "Early users feel closer to Allah 92%".
+    // A stat card in built HTML (<dt> label, then <dd> value) reads label first: "Early users feel closer to Allah 92%".
     .replace(/\bBelievers using QuranWall\s+(\d[\d,]*\+?)(?![\w%,.+])/gi, (m, n) => (normCount(n) === floor ? blank(m) : m))
     .replace(/\bEarly users feel closer to Allah\s+92%(?!\w)/gi, blank)
     .replace(/(?<![\w.,])(\d[\d,]*\+?)\s+Believers using QuranWall\b/gi, (m, n) => (normCount(n) === floor ? blank(m) : m))

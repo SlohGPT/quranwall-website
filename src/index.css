@@ -280,11 +280,6 @@ html.vv-zoomed .chrome-pin { position: absolute; }
   .qa-travel { opacity: 0; }
 }
 
-/* Stat counters (SocialProof): the final text reserves the width, so the count-up never shifts the line. */
-.qa-count { display: inline-grid; font-variant-numeric: tabular-nums; }
-.qa-count::before { content: attr(data-final); grid-area: 1 / 1; visibility: hidden; height: 0; overflow: hidden; }
-.qa-count > span { grid-area: 1 / 1; text-align: center; }
-
 /* === Blog design pass 2026-11-18: section markers ===
    Every H2 in a post body opens a section: a hairline above it and its number (01, 02 ...) as a small gold label. The number
    is a CSS counter, so it is not part of the heading text, the contents list or the anchors. List rows with a bold label are

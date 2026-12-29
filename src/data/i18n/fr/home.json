@@ -33,23 +33,6 @@
     "stepsReduced": "Choisissez un verset, touchez L'adopter",
     "stageLabel": "Exemple QuranWall : l'écran L'adopter de l'app et un écran verrouillé d'iPhone qui affiche le verset choisi en arabe ou en traduction"
   },
-  "socialProof": {
-    "label": "QuranWall en chiffres",
-    "stats": [
-      {
-        "label": "Des premiers utilisateurs se sentent plus proches d'Allah",
-        "suffix": " %"
-      },
-      {
-        "label": "Croyants qui utilisent QuranWall",
-        "suffix": "+"
-      },
-      {
-        "label": "Sourates, toutes consultables",
-        "suffix": ""
-      }
-    ]
-  },
   "features": {
     "eyebrow": "Fonctionnalités",
     "titleLine1": "Conçue pour l'écran",

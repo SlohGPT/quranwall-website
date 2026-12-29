@@ -3,6 +3,8 @@
 Public repo: qualitative only, never raw Search Console numbers.
 
 ## Status (2026-12-29)
+**2026-12-29 (journal 25):** the three number cards are removed from the home page in all six languages, on `site/app-1.6`, not yet merged or pushed.
+
 **2026-12-29 (journal 24):** app 3.0 is live. The branch `site/app-1.6` is dated, checked and committed, **not yet merged or pushed**: publish after 12:15 (steps in journal 24).
 
 **2026-12-28 (journals 22 and 23, app 3.0):** the site follows app 3.0: a daily ayah on the wallpaper, a set-up shown tap by tap, help that finds the reason, 31 photographs. New pages `/daily-ayah-lock-screen`, `/support/set-up`, `/support/ayah-not-showing`. `docs/app-knowledge/app-map.md` is now the product truth. Queue p80 to p85 added.

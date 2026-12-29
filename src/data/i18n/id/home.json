@@ -33,23 +33,6 @@
     "stepsReduced": "Pilih ayat, ketuk Jadikan Milikku",
     "stageLabel": "Contoh QuranWall: layar Jadikan Milikku di aplikasi dan Layar Terkunci iPhone yang menampilkan ayat pilihan dalam bahasa Arab atau terjemahan"
   },
-  "socialProof": {
-    "label": "QuranWall dalam angka",
-    "stats": [
-      {
-        "label": "Pengguna awal merasa lebih dekat dengan Allah",
-        "suffix": "%"
-      },
-      {
-        "label": "Orang beriman memakai QuranWall",
-        "suffix": "+"
-      },
-      {
-        "label": "Surah, semuanya bisa dicari",
-        "suffix": ""
-      }
-    ]
-  },
   "features": {
     "eyebrow": "Fitur",
     "titleLine1": "Dibuat untuk layar",
