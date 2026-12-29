@@ -6,6 +6,7 @@ import { CalendarDays, ListChecks, Sparkles, BookOpen, Smartphone, Heart, Shield
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
+import { SCENES_CSS } from '../components/PcScenes';
 import { featureNav } from '../data/featureNav';
 import { appStoreUrl, CAMPAIGNS } from '../lib/app-store';
 import AppStoreButton from '../components/AppStoreButton';
@@ -92,6 +93,8 @@ export default function FeaturesPage() {
         <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbs)}</script>
       </Helmet>
+      {/* the closing scene (FinalCTA) needs it, as on the home page */}
+      <style dangerouslySetInnerHTML={{ __html: SCENES_CSS }} />
       <Navigation />
 
       <main>
