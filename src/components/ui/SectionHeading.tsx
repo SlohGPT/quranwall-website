@@ -32,7 +32,7 @@ export default function SectionHeading({
   return (
     <Reveal className={`${center ? 'text-center mx-auto' : start ? `text-center ${rtl ? 'lg:text-right' : 'lg:text-left'}` : rtl ? 'text-right' : 'text-left'} ${className}`}>
       <p
-        className={`mb-5 flex items-center gap-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-brand ${
+        className={`eyebrow mb-5 flex items-center gap-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-brand ${
           center ? 'justify-center' : start ? 'justify-center lg:justify-start' : ''
         }`}
       >

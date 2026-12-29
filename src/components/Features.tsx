@@ -13,6 +13,7 @@ import { fill } from '../i18n/format';
 import { useCopy, useLang, useLangSite } from '../i18n/LangContext';
 import { useShowcaseVerses } from '../i18n/verses';
 import { useToday } from '../lib/today';
+import { WideLanguages, WideLocks, WideSearch, WideStyle, WideWidget } from './PcScenes';
 
 /*
  * Every card leads with a picture that differs from its neighbours, then one title and one short text (the shape of
@@ -27,27 +28,33 @@ type TileProps = {
   artClassName: string;
   /** What the picture shows, for people who do not see it. */
   label?: string;
+  /** The wide picture shows something else and carries its own label. */
+  ownLabel?: boolean;
   fade?: boolean;
   className?: string;
+  /** The scene it becomes from 744 px up (PcScenes.tsx), and its picture there. */
+  scene: string;
+  wide: ReactNode;
   /** Position in its row: staggers the entrance. */
   index?: number;
   children: ReactNode;
 };
 
-function Tile({ title, art, artClassName, label, fade = true, className = '', index = 0, children }: TileProps) {
+function Tile({ title, art, artClassName, label, ownLabel, fade = true, className = '', scene, wide, index = 0, children }: TileProps) {
   return (
-    <Reveal delay={index * 0.06} className={className}>
+    <Reveal delay={index * 0.06} className={`scene ${scene} ${className}`}>
       <article className="flex h-full flex-col overflow-clip rounded-[28px] border border-white/[0.08] bg-white/[0.03] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
         <div
-          {...(label ? { role: 'img', 'aria-label': label } : {})}
-          className={`relative overflow-clip ${artClassName}`}
+          {...(label && !ownLabel ? { role: 'img', 'aria-label': label } : {})}
+          className={`feat-art relative overflow-clip ${artClassName}`}
           style={fade ? { WebkitMaskImage: FADE, maskImage: FADE } : undefined}
         >
-          {art}
+          {ownLabel ? <div role="img" aria-label={label} className="on-phone absolute inset-0">{art}</div> : <div className="on-phone contents">{art}</div>}
+          {wide}
         </div>
-        <div className="px-6 pb-7 pt-2 sm:px-7">
+        <div className="feat-text move px-6 pb-7 pt-2 sm:px-7">
           <h3 className="text-xl font-bold tracking-tight text-white sm:text-[1.375rem]">{title}</h3>
-          <div className="mt-2 max-w-xl text-[15px] leading-relaxed text-white/60">{children}</div>
+          <div className="say mt-2 max-w-xl text-[15px] leading-relaxed text-white/60">{children}</div>
         </div>
       </article>
     </Reveal>
@@ -62,11 +69,12 @@ const ROW2 = 'h-[330px]';
 // Short whole ayahs without a word in square brackets, short enough to be read on a phone this size: some editions need
 // more words for 93:5 or bracket one. On a phone the middle one is large and the two behind it carry no ayah: it would be cut.
 const TRIO: Record<string, [string, string, string]> = { en: ['85:14', '93:5', '97:3'], ar: ['85:14', '93:5', '97:3'], tr: ['94:5', '93:5', '97:3'] };
+const TRIO_REST: [string, string, string] = ['85:14', '94:5', '97:3'];
 const TRIO_PHOTOS: [PhotoId, PhotoId, PhotoId] = ['18', '15', '16'];
 
 function LockScreensArt() {
   const d = appData(useLang().code as AppLang);
-  const keys = TRIO[d.lang] ?? ['85:14', '94:5', '97:3'];
+  const keys = TRIO[d.lang] ?? TRIO_REST;
   return (
     <div dir="ltr" className="absolute inset-0 sm:flex sm:items-start sm:justify-center sm:gap-[3%] sm:px-[2%]">
       {keys.map((key, i) => (
@@ -194,21 +202,21 @@ export default function Features() {
   const t = home.features;
   const d = appData(useLang().code as AppLang);
   return (
-    <section id="features" className="section-space relative bg-surface">
+    <section id="features" className="wide section-space relative bg-surface">
       <div className="container-main relative !overflow-clip">
-        <SectionHeading align="center" eyebrow={t.eyebrow} title={t.titleLine1} muted={t.titleLine2} className="mb-10 sm:mb-14" />
+        <SectionHeading align="center" eyebrow={t.eyebrow} title={t.titleLine1} muted={t.titleLine2} className="feat-head mb-10 sm:mb-14" />
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <Tile title={t.lock.title} art={<LockScreensArt />} artClassName={`${LOCKS} lg:h-auto lg:min-h-[340px] lg:flex-1`} label={t.lock.title} className="md:col-span-2">
+        <div className="feat-grid grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <Tile title={t.lock.title} art={<LockScreensArt />} artClassName={`${LOCKS} lg:h-auto lg:min-h-[340px] lg:flex-1`} label={t.lock.title} scene="s-lock" wide={<WideLocks keys={TRIO[d.lang] ?? TRIO_REST} />} className="md:col-span-2">
             <p>{t.lock.description}</p>
           </Tile>
 
-          <Tile title={t.widget.title} art={<WidgetsArt />} artClassName={ROW1} label={t.widget.artLabel} index={1}>
+          <Tile title={t.widget.title} art={<WidgetsArt />} artClassName={ROW1} label={t.widget.artLabel} scene="s-widget" wide={<WideWidget />} index={1}>
             {/* The sentence the widget had in "How it works" */}
             <p>{home.how.widget.text}</p>
           </Tile>
 
-          <Tile title={t.languages.title} art={<LanguagesArt />} artClassName={ROW2} label={t.languages.description}>
+          <Tile title={t.languages.title} art={<LanguagesArt />} artClassName={ROW2} label={t.languages.description} scene="s-lang" wide={<WideLanguages />}>
             <p>{t.languages.description}</p>
             <ul aria-label={t.languages.listLabel} className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-white/60">
               {t.languages.names.map((name) => <li key={name}>{name}</li>)}
@@ -217,22 +225,25 @@ export default function Features() {
 
           <Tile
             title={t.search.title}
-            art={<div className="absolute left-1/2 top-5 w-[90%] max-w-[350px] -translate-x-1/2"><SearchPhone d={d} found="97:3" /></div>}
+            art={<div className="absolute left-1/2 top-5 w-[90%] max-w-[350px] -translate-x-1/2"><SearchPhone d={d} found={['97:3']} /></div>}
             artClassName={ROW2}
             label={fill(t.search.artLabel, { reference: d.ayah('97:3').ref })}
+            ownLabel
+            scene="s-search"
+            wide={<WideSearch />}
             index={1}
           >
             <p>{t.search.description}</p>
           </Tile>
 
-          <Tile title={t.customise.title} art={<CustomiserArt />} artClassName={ROW2} fade={false} index={2}>
+          <Tile title={t.customise.title} art={<CustomiserArt />} artClassName={ROW2} fade={false} scene="s-style" wide={<WideStyle />} index={2}>
             <p>{t.customise.description}</p>
           </Tile>
         </div>
 
-        <Reveal className="mx-auto mt-12 max-w-xl text-center">
+        <Reveal className="s-calm scene-line mx-auto mt-12 max-w-xl text-center">
           <h3 className="text-xl font-bold tracking-tight text-white sm:text-[1.375rem]">{t.offline.title}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-white/60 [text-wrap:balance]">{t.offline.description}</p>
+          <p className="say mt-2 text-[15px] leading-relaxed text-white/60 [text-wrap:balance]">{t.offline.description}</p>
         </Reveal>
       </div>
     </section>

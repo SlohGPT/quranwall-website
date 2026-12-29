@@ -5,6 +5,8 @@ Public repo: qualitative only, never raw Search Console numbers.
 ## Status (2026-12-29)
 **2026-12-29 (journal 35):** articles and guides get their own look: the surah as a book page, brass numbers, notes in a double gold frame, photographs, real phones. All 21 posts, the guides, the overview and the covers on `site/blog-look`; not merged or pushed.
 
+**2026-12-29 (journal 34):** the home page below the hero is a row of scenes from 744 px up, with its own arrangement for an upright iPad and a mirrored Arabic one; every picture checked at 2x; the footer in even columns on all pages. On `site/pc-sections`, not merged or pushed.
+
 **2026-12-29 (journal 33):** new first screen from tablets up: one phone, one lantern, sized by width and height for every screen; the menu bar shares its edges on every page. On `site/pc-hero`, not merged or pushed.
 
 **2026-12-29 (journal 32):** all drawn iPhones come from one component with the measured values of a real iPhone 17 Pro; calmer night sky. On `site/native-phone`.
@@ -126,4 +128,5 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [31 — The believers line, without the pill, 2026-12-29](journal/31-believers-line-2026-12-29.md): design, the plus in every language and on Arabic pages, lint.
 - [32 — The drawn iPhones look like real ones, 2026-12-29](journal/32-native-iphones-2026-12-29.md): one component for all phones, measured values, dates per language, night sky.
 - [33 — The lantern hero, and every screen, 2026-12-29](journal/33-hero-lantern-every-screen-2026-12-29.md): what was asked and chosen, the size formula, light, checks on 18 screens and in six languages.
+- [34 — Scenes below the hero, 2026-12-29](journal/34-scenes-below-the-hero-2026-12-29.md): the unit of the drawing, iPad and Arabic, real search results, pictures at 2x, checks.
 - [35 — Articles and guides, a look of their own, 2026-12-29](journal/35-article-look-2026-12-29.md): the building blocks, what must never change, how it was compared, the roll-out to all posts, guides, covers and the overview.
