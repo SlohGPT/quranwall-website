@@ -11,7 +11,6 @@ import en from '../data/i18n/en/home.json';
 import { fill } from '../i18n/format';
 import { useCopy, useIsLocalized, useLang } from '../i18n/LangContext';
 import { useToday } from '../lib/today';
-import { Wall } from './PcScenes';
 
 /**
  * Three pictures: pick, look, done. The set-up is the help page's subject; the first step of the HowTo schema (get the
@@ -53,7 +52,6 @@ export default function HowItWorksAndPreview() {
         <section id="how-it-works" className="s-how wide section-space relative overflow-hidden bg-surface-elevated/60">
             <div aria-hidden="true" className="on-phone pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-surface to-transparent" />
             <div aria-hidden="true" className="on-phone pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface to-transparent" />
-            <Wall name="carved" n={7} w={844} h={2868} />
             <StarPattern opacity={0.025} className="on-phone" />
 
             <div className="container-main relative z-10">

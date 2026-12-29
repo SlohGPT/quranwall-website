@@ -68,15 +68,10 @@ export const SCENES_CSS = `
   .wide .s-lock .say{margin-top:calc(var(--p)*5)}
   .s-lock .scene-phone{top:calc(var(--p)*var(--t));left:calc(50% + var(--p)*var(--x)*var(--dir));translate:-50%}
 
-  /* 2. the widget in the light of the prayer hall */
-  .s-widget{height:calc(var(--p)*880);background:#0a0504}
-  .s-widget .panel{inset:0 auto;width:calc(var(--p)*800 + 1px);inset-inline-start:calc(var(--edge) + var(--p)*244)}
-  .s-widget .panel:first-child{inset-inline-start:calc(var(--edge) - var(--p)*556)}
-  .s-widget .panel:last-child{inset-inline-start:calc(var(--edge) + var(--p)*1044)}
-  .s-widget .panel:not(:nth-child(2)) img,[dir=rtl] .s-widget .panel:nth-child(2) img{scale:-1 1}
-  [dir=rtl] .s-widget .panel:not(:nth-child(2)) img{scale:none}
-  .s-widget .scene-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(calc(90deg*var(--dir)),rgba(10,5,4,.86),rgba(10,5,4,.7) calc(var(--edge) + var(--p)*300),rgba(10,5,4,.08) calc(var(--edge) + var(--p)*520),rgba(10,5,4,.08) calc(var(--edge) + var(--p)*690),rgba(10,5,4,.88) calc(var(--edge) + var(--p)*850),rgba(10,5,4,.95))}
-  [dir=rtl] :is(.s-end,.s-faq,.s-try) > .scene-bg img{scale:-1 1}
+  /* 2. the widget: the phone in a soft violet light */
+  .s-widget{height:calc(var(--p)*880);background:linear-gradient(#1E1338,#22174f)}
+  .s-widget::before{content:'';position:absolute;inset-inline-start:calc(var(--edge) - var(--p)*230);top:calc(var(--p)*40);width:calc(var(--p)*880);height:calc(var(--p)*880);background:radial-gradient(closest-side,rgba(126,92,236,.46),rgba(92,62,196,.16) 58%,rgba(92,62,196,0))}
+  [dir=rtl] :is(.s-end,.s-faq) > .scene-bg img{scale:-1 1}
   .s-widget .scene-phone{--w:420;inset-inline-start:var(--edge);top:calc(var(--p)*84)}
   .s-widget .feat-text{inset-inline-end:var(--edge);width:calc(var(--p)*420);top:calc(var(--p)*300)}
 
@@ -100,17 +95,11 @@ ${FLAGS.map((f, i) => `  .s-lang li:nth-child(${i + 1}) .flag{background-image:u
   .s-lang .one{--w:392;inset-inline-end:max(calc(var(--p)*398),calc(var(--edge) + var(--p)*306));top:calc(var(--p)*72)}
   .s-lang .two{--w:352;inset-inline-end:max(calc(var(--p)*30),calc(var(--edge) - var(--p)*62));top:calc(var(--p)*196)}
 
-  /* 4. the whole Quran: the book on its stand, light through a carved screen */
-  .s-search{height:calc(var(--p)*924);background:linear-gradient(#e2c0a8 0,#dcb79d 74%,#c39a7f 74.2%,#d8b095 100%)}
-  .s-search .scene-bg picture{bottom:26%;height:auto;mix-blend-mode:soft-light}
-  .s-search .scene-bg picture + picture{mix-blend-mode:normal;opacity:.5}
-  .s-search .book{position:absolute;inset-inline-start:max(calc(var(--p)*6),calc(var(--edge) - var(--p)*58));bottom:calc(var(--p)*70);width:calc(var(--p)*462)}
-  .s-search .book img{width:100%;height:auto;filter:drop-shadow(calc(var(--p)*26) calc(var(--p)*20) calc(var(--p)*22) rgba(72,34,20,.45))}
-  .s-search .book::before{content:'';position:absolute;left:8%;right:-6%;bottom:-2%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,28,18,.55),rgba(60,28,18,0))}
-  .s-search .scene-phone{--w:388;inset-inline-start:calc(var(--edge) + var(--p)*456);top:calc(var(--p)*58)}
-  .s-search .feat-text{inset-inline-end:var(--edge);width:calc(var(--p)*336);top:calc(var(--p)*300)}
-  .wide .s-search h3{color:var(--ink)}
-  .wide .s-search .say{color:var(--ink2)}
+  /* 4. the whole Quran: the app's own search, large, in a violet glow; gold only in the app's references */
+  .s-search{height:calc(var(--p)*924);background:linear-gradient(170deg,#1a1142,#24185c 62%,#1d1349)}
+  .s-search::before{content:'';position:absolute;inset-inline-end:calc(var(--edge) - var(--p)*210);top:calc(var(--p)*30);width:calc(var(--p)*900);height:calc(var(--p)*900);background:radial-gradient(closest-side,rgba(132,98,240,.5),rgba(96,64,200,.18) 58%,rgba(96,64,200,0))}
+  .s-search .scene-phone{--w:470;inset-inline-end:calc(var(--edge) + var(--p)*30);top:calc(var(--p)*78)}
+  .s-search .feat-text{inset-inline-start:var(--edge);width:calc(var(--p)*520);top:calc(var(--p)*320)}
 
   /* 5. full violet: the photographs are the buttons */
   .s-style{min-height:calc(var(--p)*940);background:radial-gradient(calc(var(--p)*900) calc(var(--p)*640) at 50% 62%,#7d5bea 0,#5f3fcb 52%,#4a2fac 100%)}
@@ -139,46 +128,28 @@ ${FLAGS.map((f, i) => `  .s-lang li:nth-child(${i + 1}) .flag{background-image:u
   .s-ram .ram-text a{font-size:clamp(1.125rem,calc(var(--p)*20),1.5rem);margin-top:calc(var(--p)*26)}
   .s-ram .ram-phone{position:absolute;margin:0!important;height:auto!important;width:calc(var(--p)*430)!important;right:calc(var(--edge) + var(--p)*36);top:calc(var(--p)*70)}
 
-  /* 7. dawn: the app to try */
-  .s-try{background:#fbe5d4;--second:#5a3bc2;--eyebrow:#8a5a1c}
-  .s-try .scene-bg img{object-position:50% 100%}
-  .s-try .scene-bg::after{content:'';position:absolute;inset:0 0 auto;height:30%;background:linear-gradient(#fbe5d4,rgba(251,229,212,0))}
-  .s-try > .container-main{display:grid;grid-template-columns:calc(var(--p)*400) calc(var(--p)*340) 1fr;grid-template-rows:auto 1fr;column-gap:calc(var(--p)*34);padding:calc(var(--p)*84) var(--edge) calc(var(--p)*84);align-items:start}
-  .s-try .try-head{grid-area:1/3;margin:calc(var(--p)*150) 0 0!important;margin-inline-start:calc(var(--p)*30)!important;text-align:start}
-  .s-try .try-head .eyebrow{justify-content:flex-start}
-  .s-try h2{color:var(--ink)}
-  .s-try .try-head h2 + p{font-size:clamp(1.125rem,calc(var(--p)*20),1.5rem);color:var(--ink2);margin-inline:0;max-width:19em}
-  .s-try .try-demo,.s-try .demo{display:contents}
-  .s-try .demo-cover{display:none}
-  .s-try .demo-app{grid-area:1/1/3/2;width:100%}
-  .s-try .demo-lock{display:block;grid-area:1/2/3/3;width:100%;align-self:end;margin-bottom:0}
-  .s-try .demo-looks{grid-area:2/3;margin:calc(var(--p)*34) 0 0;margin-inline-start:calc(var(--p)*30);justify-self:start}
-  .s-try .demo-looks p{color:var(--ink);text-align:start;font-size:1.0625rem}
-  .s-try .demo-looks > div{padding:4px 0 8px;gap:calc(var(--p)*12)}
-  .s-try .demo-looks button{width:calc(var(--p)*66);height:calc(var(--p)*94);border-radius:calc(var(--p)*16);opacity:1;--tw-ring-offset-color:#fbe5d4;--tw-ring-color:#5a3bc2}
+  /* 7. the app to try: the earlier calm look, larger */
+  .s-try{background:radial-gradient(calc(var(--p)*1000) calc(var(--p)*760) at 50% 66%,rgba(118,84,232,.34),rgba(84,56,184,.1) 56%,rgba(84,56,184,0)),#1E1338}
+  .s-try > .container-main{padding:calc(var(--p)*120) var(--edge) calc(var(--p)*130)}
+  .s-try .try-head h2 + p{font-size:clamp(1.125rem,calc(var(--p)*20),1.5rem);color:rgba(255,255,255,.72);max-width:30em}
+  .s-try .try-demo{margin-top:calc(var(--p)*64)!important}
+  .s-try .demo{--W:calc(var(--p)*400);column-gap:calc(var(--p)*44)}
+  .s-try .demo-looks{margin-top:calc(var(--p)*30)}
+  .s-try .demo-looks p{font-size:1.0625rem}
+  .s-try .demo-looks > div{gap:calc(var(--p)*12)}
+  .s-try .demo-looks button{width:calc(var(--p)*58);height:calc(var(--p)*82);border-radius:calc(var(--p)*14)}
 
-  /* 8. the carved door: three steps */
-  .s-how{background:#120805!important}
-  .s-how .scene-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(70% 62% at 50% 62%,rgba(18,8,5,0),rgba(18,8,5,.5) 92%),linear-gradient(#120805,rgba(18,8,5,.86) 30%,rgba(18,8,5,.12) 50%,rgba(18,8,5,.1) 84%,#120805)}
-  /* the door's star axes stand behind the phones: a panel is as wide as a column with its gap */
-  .s-how .panel{inset:0 auto auto 50%;width:calc(var(--p)*var(--door,458) + 1px);height:max(100%,calc(var(--p)*var(--door,458)*3.39));translate:calc(-50% + var(--p)*var(--door,458)*var(--i))}
-  .s-how .panel img{object-position:50% 0}
-  .s-how .panel:nth-child(even) img{scale:-1 1}
-  .s-how .panel:nth-child(1){--i:-3}
-  .s-how .panel:nth-child(2){--i:-2}
-  .s-how .panel:nth-child(3){--i:-1}
-  .s-how .panel:nth-child(4){--i:0}
-  .s-how .panel:nth-child(5){--i:1}
-  .s-how .panel:nth-child(6){--i:2}
-  .s-how .panel:nth-child(7){--i:3}
-  .s-how > .container-main{padding:calc(var(--p)*104) var(--edge) calc(var(--p)*100)}
-  .s-how ol{max-width:none;margin:calc(var(--p)*48) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,calc(var(--p)*324));grid-template-rows:auto auto auto;justify-content:space-between;gap:0;overflow:visible}
+  /* 8. three steps: the earlier calm look, larger; phones, titles and lines stand level (subgrid) */
+  .s-how{background:linear-gradient(#1E1338,#241953 50%,#1E1338)!important}
+  .s-how > .container-main{padding:calc(var(--p)*120) var(--edge) calc(var(--p)*110)}
+  .s-how ol{max-width:none;margin:calc(var(--p)*64) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,calc(var(--p)*350));grid-template-rows:auto auto auto;justify-content:space-between;gap:0;overflow:visible}
   .s-how li{width:auto;max-width:none}
-  .s-how li,.s-how li > div{display:grid;grid-row:1/4;grid-template-rows:subgrid;text-align:start}
-  .s-how li h3{grid-row:1;align-self:center;text-align:start;margin:0;display:flex;align-items:center;gap:calc(var(--p)*16);font-size:clamp(1.375rem,calc(var(--p)*28),2.25rem);line-height:1.1}
-  .s-how li h3 > span:first-child{font-size:clamp(3rem,calc(var(--p)*76),6rem);line-height:.9;letter-spacing:-.05em;color:#efcf8f}
-  .s-how li p{grid-row:2;margin:calc(var(--p)*12) 0 calc(var(--p)*28);max-width:none;font-size:clamp(1.0625rem,calc(var(--p)*18),1.375rem);line-height:1.5;color:rgba(255,255,255,.84)}
-  .s-how li [role=img]{grid-row:3;max-width:none}
+  .s-how li,.s-how li > div{display:grid;grid-row:1/4;grid-template-rows:subgrid;text-align:center}
+  .s-how li [role=img]{grid-row:1;max-width:none;width:calc(var(--p)*320);margin-inline:auto}
+  .s-how li h3{grid-row:2;margin:calc(var(--p)*34) 0 0;font-size:clamp(1.375rem,calc(var(--p)*28),2.25rem);line-height:1.15;text-wrap:balance}
+  .s-how li h3 > span:first-child{color:#efcf8f;margin-inline-end:.3em}
+  .s-how li p{grid-row:3;margin:calc(var(--p)*12) auto 0;max-width:19em;font-size:clamp(1.0625rem,calc(var(--p)*19),1.375rem);line-height:1.5;color:rgba(255,255,255,.72)}
+  .s-how .how-link{margin-top:calc(var(--p)*56)!important}
   .s-how .how-link a{font-size:1.125rem}
 
   /* 9. a manuscript page, and the questions under the white dome */
@@ -252,14 +223,12 @@ ${FLAGS.map((f, i) => `  .s-lang li:nth-child(${i + 1}) .flag{background-image:u
 @media (min-width:1024px) and (max-width:1279px){
   .s-lang .one{--w:350;inset-inline-end:calc(var(--p)*362)}
   .s-lang .two{--w:316}
-  .s-search .book{inset-inline-start:calc(var(--edge) - var(--p)*36);width:calc(var(--p)*424)}
-  .s-search .scene-phone{--w:374;inset-inline-start:calc(var(--edge) + var(--p)*420)}
-  .s-search .feat-text{width:calc(var(--p)*324)}
+  .s-search .scene-phone{--w:440}
+  .s-search .feat-text{width:calc(var(--p)*440)}
   .style-row{top:calc(var(--p)*424)}
   .s-style{min-height:calc(var(--p)*960)}
   .s-lang .feat-text{width:calc(var(--p)*440)}
   .wide .s-lang ul{font-size:min(calc(var(--p)*42),calc((100vw - var(--edge) - var(--p)*752 - 16px)/var(--lem)))}
-  .s-try > .container-main{grid-template-columns:calc(var(--p)*390) calc(var(--p)*332) 1fr;column-gap:calc(var(--p)*26)}
   .s-faq{padding-inline-start:calc(var(--p)*520)}
   .s-faq > .scene-bg{width:calc(var(--p)*450)}
   .s-read ul{grid-template-columns:calc(var(--p)*560) 1fr;column-gap:calc(var(--p)*44)}
@@ -273,17 +242,15 @@ ${FLAGS.map((f, i) => `  .s-lang li:nth-child(${i + 1}) .flag{background-image:u
   .s-lock .feat-text{top:calc(var(--p)*34)}
   .s-lock .scene-phone{top:calc(var(--p)*(var(--t) + 134))}
   .s-widget .feat-text{width:calc(var(--p)*388)}
-  .s-widget .scene-bg::after{background:linear-gradient(calc(90deg*var(--dir)),rgba(10,5,4,.7),rgba(10,5,4,.5) 40%,rgba(10,5,4,.84) 56%,rgba(10,5,4,.92))}
   .s-lang{height:calc(var(--p)*1150)}
   .s-lang .feat-text{top:calc(var(--p)*96);width:auto;inset-inline-end:var(--edge)}
   .wide .s-lang ul{grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:min(calc(var(--p)*42),calc((100vw - 2*var(--edge) - var(--p)*80)/(var(--lem)*1.5)));margin-top:calc(var(--p)*30)!important}
   .s-lang .one{--w:410;inset-inline-end:auto;inset-inline-start:var(--edge);top:calc(var(--p)*520)}
   .s-lang .two{--w:390;inset-inline-end:var(--edge);top:calc(var(--p)*580)}
-  .s-search{height:calc(var(--p)*1190);background:linear-gradient(#e2c0a8 0,#dcb79d 80%,#c39a7f 80.2%,#d8b095 100%)}
-  .s-search .scene-bg picture{bottom:20%}
+  .s-search{height:calc(var(--p)*1190)}
   .s-search .feat-text{top:calc(var(--p)*88);inset-inline:var(--edge);width:auto}
-  .s-search .scene-phone{--w:410;inset-inline:auto var(--edge);top:calc(var(--p)*282)}
-  .s-search .book{inset-inline-start:calc(var(--edge) - var(--p)*16);width:calc(var(--p)*444);bottom:calc(var(--p)*84)}
+  .s-search .scene-phone{--w:500;inset-inline:calc(50% - var(--p)*250) auto;top:calc(var(--p)*282)}
+  .s-search::before{inset-inline-end:calc(50% - var(--p)*450);top:calc(var(--p)*260)}
   .s-style{min-height:calc(var(--p)*1050)}
   .style-tools{top:calc(var(--p)*326)}
   .style-row{top:calc(var(--p)*430);gap:calc(var(--p)*12)}
@@ -297,19 +264,10 @@ ${FLAGS.map((f, i) => `  .s-lang li:nth-child(${i + 1}) .flag{background-image:u
   /* the room beside the phone sets the size: an iPad of 744 points has little */
   .wide .s-end .end-text h2{font-size:min(calc(var(--p)*58),calc((100vw - 2*var(--edge) - var(--p)*420 - 24px)/8.2))}
   .s-ram .ram-phone{width:calc(var(--p)*420)!important;inset-inline-end:calc(var(--edge) - var(--p)*4)}
-  .s-try > .container-main{grid-template-columns:calc(var(--p)*448) calc(var(--p)*386);grid-template-rows:auto auto auto;justify-content:space-between;column-gap:0}
-  .s-try .try-head{grid-area:1/1/2/3;margin:0 0 calc(var(--p)*52)!important}
-  .s-try .try-head h2 + p{max-width:none}
-  .s-try .demo-app{grid-area:2/1}
-  .s-try .demo-lock{grid-area:2/2}
-  .s-try .demo-looks{grid-area:3/1/4/3;margin:calc(var(--p)*44) 0 0;justify-self:center}
-  .s-try .demo-looks p{text-align:center;color:#fff}
   .s-page :is(.s-quotes,.s-faq) > :not(.scene-bg):not(.quotes-list):not(.faq-list){text-align:start}
   .s-page .eyebrow{justify-content:flex-start}
-  .s-how{--door:480}
-  .s-how ol{grid-template-columns:repeat(3,calc(var(--p)*270))}
-  .s-how li h3{gap:calc(var(--p)*12)}
-  .s-how .scene-bg::after{background:linear-gradient(#120805,rgba(18,8,5,.88) 48%,rgba(18,8,5,.2) 58%,rgba(18,8,5,.1) 84%,#120805)}
+  .s-how ol{grid-template-columns:repeat(3,calc(var(--p)*282))}
+  .s-how li [role=img]{width:calc(var(--p)*266)}
   .s-quotes{padding:calc(var(--p)*120) calc(var(--edge) + var(--p)*50)}
   .quotes-list{grid-template-columns:1fr 1fr;column-gap:calc(var(--p)*56)}
   .quotes-list > :first-child{grid-row:auto;grid-column:1/3}
@@ -331,7 +289,7 @@ const pic = (name: string) => `/app/scenes/${name}.webp`;
 
 /** Pictures as wide as the window have a second file for screens with 2 pixels to a point: [width, width of "-l", share of the window]. */
 const TWO: Record<string, [number, number, string]> = {
-  dawn: [1900, 2900, '(max-width:1023px) 220vw, 98vw'], dusk: [1900, 3000, '(max-width:1023px) 130vw, 98vw'], ramadan: [1900, 3024, '(max-width:1023px) 150vw, 98vw'],
+  dusk: [1900, 3000, '(max-width:1023px) 130vw, 98vw'], ramadan: [1900, 3024, '(max-width:1023px) 150vw, 98vw'],
 };
 
 /** A photograph of a scene: lazy, AVIF first. */
@@ -389,7 +347,6 @@ export function RamadanPhone({ ayah }: { ayah: DemoAyah }) {
 export function WideWidget() {
   return (
     <div className="on-wide">
-      <Wall name="hall" n={3} w={1320} h={1452} />
       <div className="scene-phone move"><div dir="ltr"><HomeWidgetPhone verse={useShowcaseVerses()[1]} src={pic('iw_13')} /></div></div>
     </div>
   );
@@ -412,9 +369,7 @@ export function WideSearch() {
   const { word, found } = d.search;
   return (
     <div role="img" aria-label={`${d.l('Change your ayah')}: ${word}. ${found.map((k) => d.ayah(k).ref).join(', ')}`} className="on-wide">
-      <Ground><Pic name="lattice" w={2550} h={1500} /><Pic name="lattice" w={2550} h={1500} /></Ground>
       <div className="scene-phone move"><SearchPhone d={d} found={found} word={word} /></div>
-      <div className="book"><Pic name="book" w={1280} h={1410} /></div>
     </div>
   );
 }
