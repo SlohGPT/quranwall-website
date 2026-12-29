@@ -59,16 +59,18 @@ export const SHOWCASE_VERSES: ShowcaseVerse[] = [
   },
 ];
 
-// Quran 94:6 in the app's translations that quran.com carries (checked 2026-11-16).
+// Quran 94:5 in the app's own editions, copied from the app's data on 2026-12-28 (it was 94:6 before; docs/journal/23).
 // lang = BCP 47 code for the lang attribute; dir = text direction.
-export const VERSE_94_6_TRANSLATIONS = [
-  { language: 'English', lang: 'en', dir: 'ltr', name: 'Saheeh International', text: 'Indeed, with hardship [will be] ease.' },
-  { language: 'Français', lang: 'fr', dir: 'ltr', name: 'Hamidullah', text: 'A côté de la difficulté, est certes, une facilité !' },
-  { language: 'Deutsch', lang: 'de', dir: 'ltr', name: 'Bubenheim & Elyas', text: 'gewiß, mit der Erschwernis ist Erleichterung.' },
-  { language: 'Türkçe', lang: 'tr', dir: 'ltr', name: 'Diyanet', text: 'Gerçekten, güçlükle beraber bir kolaylık vardır.' },
-  { language: 'Bahasa Indonesia', lang: 'id', dir: 'ltr', name: 'Kemenag', text: 'sesungguhnya bersama kesulitan ada kemudahan.' },
-  { language: 'Bahasa Melayu', lang: 'ms', dir: 'ltr', name: 'Basmeih', text: '(Sekali lagi ditegaskan): bahawa sesungguhnya tiap-tiap kesukaran disertai kemudahan.' },
-  { language: 'اردو', lang: 'ur', dir: 'rtl', name: 'Jalandhry', text: '(اور) بے شک مشکل کے ساتھ آسانی ہے' },
+/** The ayah of the languages tile: Arabic as in public/quran. */
+export const VERSE_94_5: ShowcaseVerse = { key: '94:5', surah: 'Ash-Sharh', surahNameAr: 'الشَّرۡحِ', arabic: 'فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا', translation: 'For indeed, with hardship [will be] ease', translationName: SAHEEH };
+export const VERSE_94_5_TRANSLATIONS = [
+  { language: 'English', lang: 'en', dir: 'ltr', name: 'Saheeh International', text: 'For indeed, with hardship [will be] ease' },
+  { language: 'Français', lang: 'fr', dir: 'ltr', name: 'Hamidullah', text: 'A côté de la difficulté est, certes, une facilité' },
+  { language: 'Deutsch', lang: 'de', dir: 'ltr', name: 'Bubenheim & Elyas', text: 'Also gewiß, mit der Erschwernis ist Erleichterung' },
+  { language: 'Türkçe', lang: 'tr', dir: 'ltr', name: 'Diyanet', text: 'Elbette güçlükle beraber şüphesiz bir kolaylık vardır' },
+  { language: 'Bahasa Indonesia', lang: 'id', dir: 'ltr', name: 'Kemenag', text: 'Maka sesungguhnya bersama kesulitan ada kemudahan' },
+  { language: 'Bahasa Melayu', lang: 'ms', dir: 'ltr', name: 'Basmeih', text: 'Oleh itu, maka (tetapkanlah kepercayaanmu) bahawa sesungguhnya tiap-tiap kesukaran disertai kemudahan' },
+  { language: 'اردو', lang: 'ur', dir: 'rtl', name: 'Jalandhry', text: 'ہاں ہاں مشکل کے ساتھ آسانی بھی ہے' },
 ] as const;
 
 // The twelve languages of the app's 13 editions (iOS source: BibleModels.swift, QuranLanguage; Russian and Uzbek shipped with app 1.3).

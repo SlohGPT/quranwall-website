@@ -4,7 +4,7 @@
     "description": "A Quran transliteration app iPhone setup that skips the reading app: turn on QuranWall's romanized line and keep one ayah readable aloud on your Lock Screen.",
     "date": "November 30, 2026",
     "datePublished": "2026-11-30",
-    "dateModified": "2026-12-28",
+    "dateModified": "2026-12-29",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/quran-transliteration-iphone-lock-screen-cover.jpg",
     "keywords": [
@@ -62,10 +62,10 @@
     {
       "type": "steps",
       "items": [
-        "Install QuranWall and choose Wallpaper on the Choose Your Setup screen. The app installs on iOS 15.0 or later; the wallpaper needs iOS 16 or later.",
-        "Pick your ayah: browse a surah, or search by surah, ayah or keyword, then tap Make It Mine.",
+        "Install QuranWall. When the set-up asks \"Your ayah: big or small?\", choose Wallpaper. The app installs on iOS 15.0 or later; the wallpaper needs iOS 16 or later.",
+        "To change the ayah later, tap \"Change your ayah\" on the Home tab, search by surah, ayah or keyword or open \"All surahs\", tap the ayah, then tap Make It Mine.",
         "Open the app's Settings tab and scroll to the Text Style section.",
-        "Turn on Show transliteration. Its caption reads: \"Adds a romanized pronunciation line under each ayah, so you can read it aloud even without Arabic.\"",
+        "Turn on Show transliteration. Its caption reads: \"How each ayah sounds, in Latin letters.\"",
         "Tap Update Wallpaper Now. The Text Style section says it plainly: after changing styles, tap Update Wallpaper Now to apply.",
         "Lock your iPhone and look at the Lock Screen. To turn the line off, switch the toggle off and update the wallpaper again."
       ]
@@ -120,7 +120,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Keep the same ayah for a week or two. Say the romanized line aloud each time you unlock your iPhone, then check yourself against the recitation. When it feels familiar, pick the next ayah in the app and tap Make It Mine again. Your wallpaper never changes on its own; it stays on the ayah you chose until you pick another."
+      "text": "Keep the same ayah for a week or two. Say the romanized line aloud each time you unlock your iPhone, then check yourself against the recitation. When it feels familiar, pick the next ayah in the app and tap Make It Mine again. Leave \"A new ayah each day\" off, and your wallpaper stays on the ayah you chose until you pick another."
     },
     {
       "type": "heading",

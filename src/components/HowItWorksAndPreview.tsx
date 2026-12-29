@@ -3,31 +3,45 @@ import Reveal from './ui/Reveal';
 import SectionHeading from './ui/SectionHeading';
 import StarPattern from './ui/StarPattern';
 import { glassCardClass } from './ui/GlassCard';
-import { LockScreen, PhoneFrame, QuranWidget, Wallpaper } from './mockup';
-import { AppStoreScreen, ChooseAyahScreen, ReviewScreen } from './mockup/AppScreens';
+import { PhoneFrame, QuranWidget, Wallpaper } from './mockup';
+import { AppStoreScreen } from './mockup/AppScreens';
+import AppScreen, { type Page } from './app/AppScreen';
+import { LockPicture, LockScreenReal, type Look } from './app/LockWall';
+import { appData, type AppLang } from './app/data';
 import StepDiagram from './visuals/StepDiagram';
 import en from '../data/i18n/en/home.json';
 import { fill } from '../i18n/format';
-import { useCopy, useLangSite } from '../i18n/LangContext';
+import { useCopy, useLang, useLangSite } from '../i18n/LangContext';
 import { useShowcaseVerses } from '../i18n/verses';
-import { referenceOf } from './mockup/QuranWidget';
 import { useRtl } from './copyVars';
 
 export default function HowItWorksAndPreview() {
-    const t = useCopy('home', en).how;
+    const home = useCopy('home', en);
+    const t = home.how;
+    const app = appData(useLang().code as AppLang);
+    const ayah = app.ayah('2:152');
+    // The drawn app as a still picture: nothing in it takes a tap or the focus.
+    const still = (start: Page) => (
+        <div {...{ inert: '' }} className="absolute inset-0">
+            <AppScreen d={app} date={home.demo.date} look={18} set={ayah} onSet={() => {}} justSet={false} previewLabel={home.demo.preview} start={start} hint={false} />
+        </div>
+    );
     const verses = useShowcaseVerses();
     const site = useLangSite();
-    const arabicSite = site.edition.id === 'ar';
     const rtl = useRtl();
 
     // The four beats of the real app flow. Each one is shown as a coded mini screen of the app.
     const screens: ReactNode[] = [
-        <AppStoreScreen verse={verses[0]} />,
-        <ChooseAyahScreen verses={verses} />,
-        <ReviewScreen verse={verses[0]} />,
-        <LockScreen verse={verses[0]} wallpaper="night" edition="translation" />,
+        <AppStoreScreen
+            pictures={[['13:28', 18], ['2:152', 29]].map(([key, look]) => (
+                <div key={key} className="h-full"><LockPicture ayah={app.ayah(key as string)} look={look as Look} date={home.demo.date} label={home.demo.preview} /></div>
+            ))}
+        />,
+        still({ at: 'choices' }),
+        still({ at: 'picked', ayah, from: { at: 'choices' } }),
+        <LockScreenReal ayah={ayah} look={18} date={home.demo.date} />,
     ];
-    const labelVars = { storeName: site.store.name, reference: referenceOf(verses[0], arabicSite), key: verses[0].key, language: t.editionLanguage };
+    const labelVars = { storeName: site.store.name, reference: ayah.ref, key: ayah.key, language: t.editionLanguage };
     const steps = t.steps.map((step, i) => ({
         number: `0${i + 1}`,
         title: step.title,

@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { ChevronLeft, ChevronRight, Languages, BookOpen, Smartphone, type LucideIcon } from 'lucide-react';
 import AppStoreButton from './AppStoreButton';
+import StoreRating from './ui/StoreRating';
+import StarPattern from './ui/StarPattern';
 import { CAMPAIGNS } from '../lib/app-store';
 import type { ShowcaseVerse } from '../data/showcaseVerses';
 import en from '../data/i18n/en/home.json';
 import { fill } from '../i18n/format';
-import { useAppStoreUrl, useCopy } from '../i18n/LangContext';
+import facts from '../data/facts.json';
+import { useAppStoreUrl, useCopy, useLang } from '../i18n/LangContext';
 import { useMockupEdition, useShowcaseVerses } from '../i18n/verses';
 import { useDownloads, useRtl } from './copyVars';
 import PhoneFrame from './mockup/PhoneFrame';
@@ -55,8 +58,9 @@ const HERO_CSS = `
 .hero-text{text-align:center}
 .hero-text > * + *{margin-top:var(--gap)}
 .hero-h1{font-size:clamp(1.95rem,8.6vw,2.75rem);line-height:1.1}
-.hero-sub{font-size:1rem;line-height:1.55;margin-inline:auto}
-.hero-ctas{justify-content:center}
+.hero-sub{font-size:1rem;line-height:1.55;margin-inline:auto;text-wrap:balance}
+.hero-ctas,.hero-rating{justify-content:center}
+.hero-phone{display:none}
 
 .hero-stage{--H:calc(clamp(14rem,66vw,18rem)*2.326);--cw:.43;position:relative;flex:1 1 0;min-height:9rem;margin-top:var(--gap);overflow:hidden;container-type:size}
 .hero-comp{position:absolute;top:0;left:50%;width:calc(var(--H)*var(--cw));height:var(--H);transform:translateX(-50%)}
@@ -78,14 +82,51 @@ const HERO_CSS = `
   .hero-back{display:block}
 }
 
-@media (max-width:767px){.hero-pill{display:none}}
+/*
+ * Phones (the order and spacing of faithwall.app's hero): downloads pill, two-line title, narrow text, two buttons side
+ * by side, rating, then one drawn iPhone at 62 % of the width that shows a whole ayah on the first screen. Spaces of 8
+ * inside a group, 16 and 32 between groups. The demo stage, step pill and fact chips are for wider screens.
+ */
+@media (max-width:767px){
+  .hero-fold{padding-top:calc(var(--nav) + 4px)}
+  .hero-proof{gap:8px;border-width:1px;padding:3px 12px 3px 4px}
+  .hero-proof img{width:24px;height:24px}
+  .hero-proof > span{font-size:12px}
+  .hero-h1{margin-top:16px;font-size:min(2.375rem,calc((100vw - 2rem) / (var(--chars) * .5)));line-height:1.08;letter-spacing:-.03em;white-space:nowrap}
+  .hero-accent{color:rgba(255,255,255,.55)}
+  .hero-sub{margin-top:8px;font-size:15px;line-height:1.5;max-width:21rem}
+  .hero-keep{white-space:nowrap}
+  .hero-action{margin-top:32px}
+  .hero-ctas{flex-wrap:nowrap;column-gap:.75rem}
+  .hero-ctas > a:last-child{padding-inline:.875rem;font-size:1rem}
+  .hero-ctas > a:last-child svg{display:none}
+  /* Turkish has the widest badge and label: less padding, so both keep 16 px from the edges */
+  :lang(tr) .hero-ctas{column-gap:.5rem}
+  :lang(tr) .hero-ctas > a:last-child{padding-inline:.625rem;font-size:.9375rem}
+  .hero-stage,.hero-pill,.hero-chips-row{display:none}
+  .hero-phone{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:1 1 0;min-height:calc(min(62vw,17.5rem) * .94);margin-top:32px;overflow:hidden}
+  .hero-phone-frame{flex:none;width:min(62vw,17.5rem)}
+  .hero-fade{height:.75rem}
+}
+/* narrow phones: both buttons 44 px high, so the wider badges (Turkish, Indonesian) still sit beside the button */
+@media (max-width:389px){
+  .hero-ctas{column-gap:.5rem}
+  .hero-ctas img{height:2.75rem}
+  .hero-ctas > a:last-child{height:2.75rem;padding-inline:.625rem;font-size:.9375rem}
+}
+@media (max-width:767px) and (min-height:720px){.hero-phone{margin-top:48px}}
+@media (max-width:767px) and (max-height:620px){
+  .hero-fold{padding-top:var(--nav)}
+  .hero-h1{margin-top:8px}
+  .hero-action,.hero-phone{margin-top:16px}
+}
 
 @media (min-width:1024px) and (min-aspect-ratio:11/10){
   .hero-fold{flex-direction:row;align-items:center;gap:clamp(2rem,3.5vw,4rem);padding-top:calc(var(--nav) + 1rem);padding-bottom:1.5rem}
   .hero-text{flex:1 1 0;min-width:0;padding-inline:0;text-align:left;container-type:inline-size}
   .hero-h1{font-size:max(2.25rem,min(8.4cqw,calc(var(--svh)*6.4),3.5rem))}
   .hero-sub{font-size:clamp(1rem,calc(.55rem + .55vw + var(--svh)*.4),1.3rem)}
-  .hero-ctas{justify-content:flex-start}
+  .hero-ctas,.hero-rating{justify-content:flex-start}
   .hero-sub{margin-inline:0}
   .hero-stage{--H:clamp(30rem,min(calc(var(--svh)*100 - var(--nav) - 2.5rem),calc(min(100vw,1600px)*.52)),46rem);flex:none;width:calc(var(--H)*.72);height:var(--H);min-height:0;margin-top:0;overflow:visible;container-type:normal}
   .hero-comp{inset:0;left:0;width:100%;height:100%;transform:none}
@@ -270,6 +311,36 @@ function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVers
   );
 }
 
+/** "Lock Screen" in each language (German is one word): on phones it never breaks over two lines. */
+const LOCK_PHRASE = /(Lock Screen|kilit ekranınıza|écran verrouillé|Layar Terkunci|شاشة القفل)/;
+
+/**
+ * The phone of the phone layout: a still Lock Screen, in the prerendered HTML, with no entrance animation. Its ayah is
+ * hero.verse of the language file (written and checked like every verse there, scripts/i18n-verses.mjs).
+ */
+function MobilePhone() {
+  const t = useCopy('home', en).hero;
+  const verse = t.verse as ShowcaseVerse;
+  const { htmlLang } = useLang();
+  // Today's date on the drawn Lock Screen, filled in after mount: the server and the first client render hold the
+  // line with a space, so there is no hydration mismatch and nothing moves.
+  const [today, setToday] = useState('\u00a0');
+  useEffect(() => {
+    const locale = htmlLang === 'en' ? 'en-US' : htmlLang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : htmlLang;
+    setToday(new Date().toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' }));
+  }, [htmlLang]);
+  return (
+    <div role="img" aria-label={t.phoneLabel} className="hero-phone">
+      <div className="hero-phone-frame">
+        <PhoneFrame>
+          <LockScreen verse={verse} edition="both" wallpaper="night" compact date={today} />
+        </PhoneFrame>
+      </div>
+      <div aria-hidden="true" className="hero-fade bg-gradient-to-t from-surface to-transparent" />
+    </div>
+  );
+}
+
 export default function Hero() {
   const t = useCopy('home', en).hero;
   const store = useAppStoreUrl();
@@ -277,9 +348,11 @@ export default function Hero() {
   const cycle = useDemoLoop(verses.length);
   const rtl = useRtl();
   const downloads = useDownloads();
+  // the longer of the title's two lines sets its size on phones, so neither line wraps
+  const chars = Math.max(t.titleLine1.length, t.titleLine2.length);
 
   return (
-    <section className="hero relative bg-surface overflow-hidden">
+    <section className="hero relative bg-surface overflow-hidden" style={{ '--chars': chars } as CSSProperties}>
       <style dangerouslySetInnerHTML={{ __html: rtl ? HERO_CSS + HERO_RTL_CSS : HERO_CSS }} />
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Static ambient glow - no GPU-heavy animations */}
@@ -287,13 +360,16 @@ export default function Hero() {
           <div className="absolute top-1/4 left-1/4 w-[900px] h-[900px] rounded-full bg-[radial-gradient(closest-side,rgba(217,185,104,0.07),transparent)] animate-[pulse_20s_ease-in-out_infinite]" />
           <div className="absolute bottom-1/3 right-1/3 w-[800px] h-[800px] rounded-full bg-[radial-gradient(closest-side,rgba(217,185,104,0.05),transparent)] animate-[pulse_15s_ease-in-out_infinite_2s]" />
         </div>
+        <div className="md:hidden">
+          <StarPattern opacity={0.035} />
+        </div>
         <div className="md:hidden absolute top-1/4 left-1/2 -translate-x-1/2 w-full h-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(217,185,104,0.07),transparent)]" />
       </div>
 
       <div className="container-main relative">
         <div className="hero-fold">
           <div className="hero-text">
-            <div className="inline-flex items-center gap-2.5 sm:gap-4 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full bg-surface-card border-2 border-brand/30 animate-fade-up-d1">
+            <div className="hero-proof inline-flex items-center gap-2.5 sm:gap-4 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full bg-surface-card border-2 border-brand/30 animate-fade-up-d1">
               <div className={rtl ? 'flex -space-x-2 space-x-reverse' : 'flex -space-x-2'}>
                 {avatars.map((src, i) => (
                   <img
@@ -305,37 +381,43 @@ export default function Hero() {
                   />
                 ))}
               </div>
-              <span className="text-sm sm:text-base whitespace-nowrap text-white/70 font-medium">{fill(t.trusted, { downloads })}</span>
+              <span className="text-sm sm:text-base whitespace-nowrap text-white/70 font-medium">{fill(t.proof, { downloads })}</span>
             </div>
 
             <h1 className="hero-h1 font-bold text-white tracking-tight animate-fade-up-d2">
               {t.titleLine1}
               <br />
-              <span className="text-white/40">{t.titleLine2}</span>
+              <span className="hero-accent text-white/40">{t.titleLine2}</span>
             </h1>
 
             <p className="hero-sub text-white/60 max-w-lg animate-fade-up-d3">
-              {t.sub}
+              {fill(t.sub, { languages: facts.editionLanguages })
+                .split(LOCK_PHRASE)
+                .map((part, i) => (i % 2 ? <span key={i} className="hero-keep">{part}</span> : part))}
             </p>
 
-            <div className="hero-ctas flex flex-row flex-wrap gap-x-4 gap-y-3 items-center animate-fade-up-d4">
-              <AppStoreButton href={store(CAMPAIGNS.home)} size="lg" />
-              <a
-                href={store(CAMPAIGNS.home)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex shrink-0 items-center justify-center gap-2 px-6 sm:px-7 lg:px-8 h-12 lg:h-14 text-base lg:text-lg font-bold whitespace-nowrap text-brand-ink bg-brand rounded-xl shadow-[0_10px_30px_-6px_rgba(217,185,104,0.5)] transition-all duration-200 hover:bg-brand-light hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-6px_rgba(217,185,104,0.6)]"
-              >
-                {t.cta}
-                {rtl ? (
-                  <ChevronLeft size={18} className="transition-transform duration-200 group-hover:-translate-x-1" />
-                ) : (
-                  <ChevronRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
-                )}
-              </a>
+            <div className="hero-action animate-fade-up-d4">
+              <div className="hero-ctas flex flex-row flex-wrap gap-x-4 gap-y-3 items-center">
+                <AppStoreButton href={store(CAMPAIGNS.home)} size="lg" />
+                <a
+                  href={store(CAMPAIGNS.home)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex shrink-0 items-center justify-center gap-2 px-6 sm:px-7 lg:px-8 h-12 lg:h-14 text-base lg:text-lg font-bold whitespace-nowrap text-brand-ink bg-brand rounded-xl shadow-[0_10px_30px_-6px_rgba(217,185,104,0.5)] transition-all duration-200 hover:bg-brand-light hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-6px_rgba(217,185,104,0.6)]"
+                >
+                  {t.cta}
+                  {rtl ? (
+                    <ChevronLeft size={18} className="transition-transform duration-200 group-hover:-translate-x-1" />
+                  ) : (
+                    <ChevronRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+                  )}
+                </a>
+              </div>
+              <StoreRating className="hero-rating mt-2 md:mt-3" />
             </div>
           </div>
 
+          <MobilePhone />
           <PhoneStage cycle={cycle} verses={verses} rtl={rtl} />
         </div>
 

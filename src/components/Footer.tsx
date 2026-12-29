@@ -58,6 +58,8 @@ export default function Footer() {
           // English branch only (the translated pages are frozen): the wallpaper library and the embeddable daily ayah.
           { name: 'Quran wallpapers', href: '/wallpapers' },
           { name: 'Ayah of the day', href: '/ayah-of-the-day' },
+          { name: 'Daily ayah on your Lock Screen', href: '/daily-ayah-lock-screen' },
+          { name: 'Set up QuranWall', href: '/support/set-up' },
           { name: t.howItWorks, href: '/#how-it-works' },
           { name: t.faq, href: '/support#faq' },
         ],

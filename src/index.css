@@ -53,7 +53,8 @@
 }
 
 /* The app's own type, so mockups match it: Amiri Quran (Uthmani Arabic, OFL, see
-   /fonts/AmiriQuran-OFL.txt) subset to the ayat in src/data/showcaseVerses.ts, and
+   /fonts/AmiriQuran-OFL.txt) subset to the ayat in src/data/showcaseVerses.ts and the
+   home hero's (hero.verse in each language's home.json), and
    QW Verse Serif for translations and verse blocks: Lora (OFL) subset, renamed because Lora is a reserved font
    name (see /fonts/QWVerseSerif-OFL.txt). Re-run the Amiri subset when an ayah is added (journal 02). */
 @font-face {
@@ -76,6 +77,15 @@
 /* Translated pages show ayahs the small English subset does not hold: their mockups use the full font. */
 html:not([lang='en']) .font-quran {
   font-family: 'Amiri Quran Tool', 'Amiri Quran', serif;
+}
+/* The drawn app (src/components/app): Amiri Quran (OFL) from the app itself, subset to the ayahs in src/data/appDemo.json. Rebuild with
+   pyftsubset --layout-features='*' after scripts/app-demo-data.py. */
+@font-face {
+  font-family: 'Amiri Quran App';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/amiri-quran-app.woff2') format('woff2');
 }
 @font-face {
   font-family: 'QW Verse Serif';
@@ -271,11 +281,6 @@ html.vv-zoomed .chrome-pin { position: absolute; }
   .qa-travel { opacity: 0; }
 }
 
-/* Stat counters (SocialProof): the final text reserves the width, so the count-up never shifts the line. */
-.qa-count { display: inline-grid; font-variant-numeric: tabular-nums; }
-.qa-count::before { content: attr(data-final); grid-area: 1 / 1; visibility: hidden; height: 0; overflow: hidden; }
-.qa-count > span { grid-area: 1 / 1; text-align: center; }
-
 /* === Blog design pass 2026-11-18: section markers ===
    Every H2 in a post body opens a section: a hairline above it and its number (01, 02 ...) as a small gold label. The number
    is a CSS counter, so it is not part of the heading text, the contents list or the anchors. List rows with a bold label are
@@ -293,3 +298,4 @@ html.vv-zoomed .chrome-pin { position: absolute; }
   color: #D9B968;
   font-variant-numeric: tabular-nums;
 }
+

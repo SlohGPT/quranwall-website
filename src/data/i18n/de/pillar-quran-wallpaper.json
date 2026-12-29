@@ -97,7 +97,7 @@
       "items": [
         "**Jede Aya, für dich gezeichnet.** QuranWall zeichnet das Hintergrundbild selbst, als 1290 Pixel breites Bild im Format deines iPhone-Displays, aus jeder Aya der 114 Suren. Suchen kannst du nach Sure, Vers oder Stichwort.",
         "**Dein Aussehen.** Dein Hintergrund (eine Vorlage oder dein eigenes Foto), deine Schrift und deine Farben.",
-        "**Ein Widget, das die Aya wechseln kann.** Das Hintergrundbild ist ein festes Bild: Es behält deine Aya, bis du eine andere wählst und auf „Zu meinem machen“ tippst. Nur das Widget kann die Aya wechseln, und nur, wenn der automatische Wechsel eingeschaltet ist: täglich, alle 8 Stunden oder stündlich.",
+        "**Ein Widget, das die Aya wechseln kann.** Das Hintergrundbild ist ein festes Bild: Es behält deine Aya, bis du eine andere wählst und auf „Zu meinem machen“ tippst. Das Widget wechselt die Aya, wenn der automatische Wechsel eingeschaltet ist: täglich, alle 8 Stunden oder stündlich. Unter iOS 27 kann auch das Hintergrundbild einmal am Tag eine neue Aya bringen, nachdem du es eingeschaltet hast.",
         "**Keine Werbung, kein Konto.** Keine Werbung und keine Anmeldung, und der Korantext funktioniert offline."
       ]
     },
@@ -113,9 +113,9 @@
     {
       "type": "list",
       "items": [
-        "Geh im Bildschirm „Wähle deine Aya“ zum Tab „Suchen“ und gib die Aya ein, zum Beispiel „94:6“ (Sure 94, Vers 6).",
         "Wähle den Text: Arabisch in Uthmani-Schrift oder die Übersetzung von Bubenheim und Elyas. In den Einstellungen, im Bereich Koran, wählst du Arabisch, Übersetzung oder beides; bei beidem steht die Übersetzung unter dem Arabischen. Es wird immer nur eine Übersetzung gezeigt.",
         "Stell Hintergrund, Schrift und Farben ein.",
+        "Tippe im Tab „Start“ auf „Deine Aya ändern“, gib im Suchfeld „94:6“ ein (Sure 94, Vers 6) und tippe auf die Aya.",
         "Tippe auf „Zu meinem machen“; Apples Kurzbefehle-App setzt das Hintergrundbild."
       ]
     },

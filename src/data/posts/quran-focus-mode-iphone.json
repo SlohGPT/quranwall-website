@@ -4,7 +4,7 @@
     "description": "Set up a Quran or prayer Focus on iPhone: silence notifications, link a Lock Screen with an ayah and schedule it by time. Plus the honest answer on Focus mode versus Quran app blockers (iOS 16 or later).",
     "date": "June 19, 2026",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-29",
     "readTime": "10 min read",
     "image": "/blog-thumbnails/quran-focus-mode-iphone-cover.jpg",
     "keywords": [
@@ -134,7 +134,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The ayah on the wallpaper stays the same until you choose another one in QuranWall and tap Make It Mine again; it never changes by itself. If you want a fresh ayah on its own, the QuranWall widget can rotate daily, every 8 hours or hourly with **Auto-rotate ayahs** on (you can switch it off in Settings)."
+      "text": "The ayah on the wallpaper stays the same until you choose another one in QuranWall and tap Make It Mine again. If you want a new one without picking, the [daily ayah](/daily-ayah-lock-screen) can do it once a day on iOS 27 after you switch it on, and the QuranWall widget can rotate daily, every 8 hours or hourly with **Auto-rotate ayahs** on (you can switch it off in Settings)."
     },
     {
       "type": "tip",
@@ -187,7 +187,7 @@
         "**The Focus does not turn on by itself**: check that the schedule is switched on, not only added.",
         "**Notifications still come through**: check the People and Apps lists inside the Focus.",
         "**No Focus button when you customize the Lock Screen**: linking a Lock Screen to a Focus needs **iOS 16 or later**; update in Settings > General > Software Update.",
-        "**The ayah on the wallpaper did not change**: the wallpaper changes only when you pick an ayah in QuranWall and tap Make It Mine; only the widget can rotate on its own."
+        "**The ayah on the wallpaper did not change**: tap Update Wallpaper Now in QuranWall. If a different Lock Screen is linked to the Focus, switch to the one with the ayah. More reasons are in [ayah not showing](/support/ayah-not-showing)."
       ]
     },
     {

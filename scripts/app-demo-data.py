@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Data of the drawn app (src/components/app): ayahs, surah names and labels, read from the app's own files, never typed by hand.
+
+    python3 scripts/app-demo-data.py <path to the app's QuranWall folder>
+
+Writes src/data/appDemo.json. The Arabic is the app's own text, code point for code point. An ayah is left out when its
+Arabic has a gap inside a word (docs/app-knowledge/app-map.md), and 94:6 is always left out. Afterwards rebuild the font:
+see the @font-face "Amiri Quran App" in src/index.css.
+"""
+import json, re, sqlite3, sys
+from pathlib import Path
+
+APP = Path(sys.argv[1])
+OUT = Path(__file__).resolve().parent.parent / 'src/data/appDemo.json'
+# Site language -> the app's edition for it. The Arabic app shows the Arabic edition alone.
+DB = {'en': 'QuranSaheeh', 'de': 'QuranGerman', 'fr': 'QuranFrench', 'id': 'QuranIndonesian', 'tr': 'QuranTurkish', 'ar': 'QuranUthmani'}
+LABELS = ["Change your ayah", "Tap an ayah, or search the whole Qur’an.", "Well-loved", "How are you today?", "%@, or a word",
+          "All surahs", "Write my own", "When I'm anxious", "A hard season", "God is near", "Strength", "Make It Mine", "Text Style",
+          "Edit Ayah Text", "It is set. Swipe down from the top and look.", "Home", "Settings", "Back", "Close", "Pick your look"]
+GAP = re.compile('[\u08f0\u08f1\u08f2] +[\u0627\u0649]')
+
+def refs(text):
+    return [(int(a), int(b)) for a, b in re.findall(r'\((\d+), (\d+)\)', text)]
+
+data = (APP / 'CalmVerseData.swift').read_text()
+feelings = {}
+body = data[data.index('var refs:'):]
+for key in ['anxious', 'hard', 'near', 'strength']:
+    line = re.search(r'case \.%s: return \[(.*)\]' % key, body).group(1)
+    feelings[key] = refs(line)
+quick = (APP / 'VerseSelectionComponents.swift').read_text()
+loved = refs(quick[quick.index('enum QuickPickAyat'):].split('static func resolve')[0])
+
+def table(name):
+    db = sqlite3.connect(APP / f'{name}.db')
+    return lambda s, a: db.execute(f'select b.name, v.text from {name}_verses v join {name}_books b on b.id=v.book_id where v.book_id=? and v.verse=?', (s, a)).fetchone()
+
+arabic = table('QuranUthmani')
+def usable(r):
+    return r != (94, 6) and not GAP.search(arabic(*r)[1])
+skipped = [f'{s}:{a}' for r in [loved, *feelings.values()] for s, a in r if not usable((s, a))]
+loved = [r for r in loved if usable(r)][:2]
+feelings = {k: [r for r in v if usable(r)] for k, v in feelings.items()}
+used = sorted({r for v in [loved, *feelings.values()] for r in v})
+
+def label(lang, key):
+    strings = (APP / f'{lang}.lproj/Localizable.strings').read_text()
+    m = re.search('^"%s" = "(.*)";' % re.escape(key), strings, re.M)
+    if not m: raise SystemExit(f'{lang}: no "{key}" in the app')
+    return m.group(1)
+
+out = {'$note': 'Made by scripts/app-demo-data.py from the app. Do not edit by hand.',
+       'loved': ['%d:%d' % r for r in loved], 'feelings': {k: ['%d:%d' % r for r in v] for k, v in feelings.items()},
+       'arabic': {'%d:%d' % r: arabic(*r)[1] for r in used}, 'langs': {}}
+for lang, db in DB.items():
+    get = table(db)
+    out['langs'][lang] = {
+        'labels': {k: label(lang, k) for k in LABELS},
+        'ayahs': {'%d:%d' % r: {'ref': f'{get(*r)[0]} {r[1]}', **({} if lang == 'ar' else {'text': get(*r)[1]})} for r in used},
+    }
+OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
+print('left out:', skipped, '| kept:', len(used), {k: len(v) for k, v in feelings.items()}, loved)

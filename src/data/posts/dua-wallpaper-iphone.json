@@ -4,7 +4,7 @@
     "description": "Choosing a dua wallpaper for iPhone? See which Quran duas are a whole ayah, which sit inside a longer one, and how to set yours in Arabic, English or both.",
     "date": "December 26, 2026",
     "datePublished": "2026-12-26",
-    "dateModified": "2026-12-26",
+    "dateModified": "2026-12-29",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/dua-wallpaper-iphone-cover.jpg",
     "keywords": [
@@ -100,7 +100,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Here the dua is only part of the ayah. QuranWall's Search and Explore tabs pick whole ayahs, so the opening words show too:"
+      "text": "Here the dua is only part of the ayah. QuranWall picks whole ayahs, from its search as from \"All surahs\", so the opening words show too:"
     },
     {
       "type": "list",
@@ -138,9 +138,9 @@
     {
       "type": "steps",
       "items": [
-        "Open Choose Your Ayah, go to the Search tab and type the numbers, for example \"14:41\".",
         "In Settings, under Qur'an, Show, choose the Arabic, the translation or both.",
         "Pick a background (a preset or your own photo), a font and colours.",
+        "On the Home tab, tap \"Change your ayah\", type the numbers in the search field, for example \"14:41\", and tap the ayah.",
         "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper, and it stays until you choose another ayah."
       ]
     },

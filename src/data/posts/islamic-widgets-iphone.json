@@ -4,7 +4,7 @@
     "description": "An islamic widgets iphone guide: the four jobs these widgets do, which iOS size suits each one, Apple's steps to add them, and what QuranWall's ayah widget shows.",
     "date": "December 08, 2026",
     "datePublished": "2026-12-08",
-    "dateModified": "2026-12-28",
+    "dateModified": "2026-12-29",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/islamic-widgets-iphone-cover.jpg",
     "keywords": [
@@ -32,7 +32,7 @@
     },
     {
       "type": "paragraph",
-      "text": "**Last updated 28 December 2026.** The QuranWall facts on this page follow QuranWall 1.5.1; the steps follow Apple's support article \"How to add and edit widgets on your iPhone\", read on 7 December 2026."
+      "text": "**Last updated 29 December 2026.** The QuranWall facts on this page follow QuranWall 3.0; the steps follow Apple's support article \"How to add and edit widgets on your iPhone\", read on 7 December 2026."
     },
     {
       "type": "heading",
@@ -185,9 +185,9 @@
       "items": [
         "Download **QuranWall** from the App Store and open it once.",
         "Choose Uthmani Arabic or a translation in the Qur'an section of the Settings tab.",
-        "Find your ayah by surah, ayah or keyword and save it.",
+        "Tap **Change your ayah** on the Home tab, find your ayah by surah, ayah or keyword, and tap **Make It Mine**.",
         "Add the **QuranWall Ayah** widget with the steps above.",
-        "Optional: check **Auto-rotate ayahs** in Settings, or tap **Make It Mine** to set the ayah as your wallpaper too."
+        "Optional: check **Auto-rotate ayahs** in Settings. For the ayah as your wallpaper too, tap **Change Setup Mode** in Settings and choose Wallpaper."
       ]
     },
     {

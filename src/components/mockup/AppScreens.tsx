@@ -2,7 +2,7 @@ import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { SHOWCASE_VERSES, type ShowcaseVerse } from '../../data/showcaseVerses';
 import LockScreen, { StatusBarIcons, type Edition } from './LockScreen';
 import { referenceOf, refDir } from './QuranWidget';
-import Wallpaper, { type WallpaperVariant } from './Wallpaper';
+import type { WallpaperVariant } from './Wallpaper';
 import { useLayers, usePrefersReducedMotion } from './utils';
 import FadeLayer from './FadeLayer';
 import en from '../../data/i18n/en/home.json';
@@ -45,10 +45,9 @@ function Screen({ background, children }: { background: string; children: ReactN
 }
 
 /* 1. The App Store page */
-export function AppStoreScreen({ verse = SHOWCASE_VERSES[0] }: { verse?: ShowcaseVerse }) {
+export function AppStoreScreen({ pictures }: { pictures: ReactNode }) {
   const t = useCopy('home', en).app;
   const storeName = useLangSite().store.name;
-  const rtl = useRtl();
   return (
     <Screen background="#0b0b13">
       <div className="absolute flex items-center" style={{ top: '17cqw', left: '5.5cqw', right: '5.5cqw', gap: '4cqw' }}>
@@ -78,18 +77,9 @@ export function AppStoreScreen({ verse = SHOWCASE_VERSES[0] }: { verse?: Showcas
         </svg>
       </div>
 
-      {/* screenshot strip: two Lock Screens, the second cut by the edge like on the real page */}
-      <div className="absolute flex" style={{ top: '95cqw', ...startAt(rtl, '5.5cqw'), gap: '3.5cqw' }} aria-hidden="true">
-        {(['night', 'emerald'] as const).map((variant) => (
-          <div key={variant} className="relative shrink-0 overflow-hidden" style={{ width: '50cqw', height: '104cqw', borderRadius: '5cqw', boxShadow: 'inset 0 0 0 0.3cqw rgba(255,255,255,0.14)' }}>
-            <Wallpaper variant={variant} />
-            <p className="absolute inset-x-0 text-center font-semibold" style={{ top: '16cqw', fontSize: '11cqw', lineHeight: 1, letterSpacing: '-0.04em', color: 'rgba(255,255,255,0.9)' }}>9:41</p>
-            <p lang="ar" dir="rtl" className="absolute inset-x-0 text-center font-quran" style={{ top: '40cqw', padding: '0 4cqw', fontSize: '5.8cqw', lineHeight: 1.8, color: GOLD }}>
-              {verse.arabic}
-            </p>
-            <p {...refDir(true)} className="absolute inset-x-0 text-center font-quran" style={{ top: '62cqw', fontSize: '4.5cqw', lineHeight: 1.6, color: GOLD, opacity: 0.78 }}>{appRef(verse, true)}</p>
-          </div>
-        ))}
+      {/* two Lock Screens as the app sets them, each whole */}
+      <div className="absolute flex justify-between" style={{ top: '92cqw', left: '5.5cqw', right: '5.5cqw', height: '92cqw', ['--u' as string]: 'calc(100cqw / 402)' }} aria-hidden="true">
+        {pictures}
       </div>
     </Screen>
   );
@@ -98,79 +88,6 @@ export function AppStoreScreen({ verse = SHOWCASE_VERSES[0] }: { verse?: Showcas
 /** The app writes the reference as the surah name and the ayah number, e.g. "Ash-Sharh 6". */
 function appRef(v: ShowcaseVerse, arabic = false) {
   return referenceOf(v, arabic);
-}
-
-/* 2. Choose an ayah: the picker (Explore / Search / Write), search field, language button, results */
-export function ChooseAyahScreen({ verses = SHOWCASE_VERSES }: { verses?: ShowcaseVerse[] }) {
-  const t = useCopy('home', en).app;
-  const rtl = useRtl();
-  // The Arabic site has no translation: the picked ayah and the others show the Arabic text.
-  const arabicSite = useMockupEdition('translation') === 'arabic';
-  const tabs = t.tabs;
-  const picked = verses[0]; // 94:6, one edition: the translation
-  const others = [verses[1], verses[2]];
-  const textOf = (v: ShowcaseVerse) => (arabicSite ? v.arabic : v.translation);
-  const textProps = arabicSite ? ({ lang: 'ar', dir: 'rtl' } as const) : {};
-  return (
-    <Screen background={APP_BG}>
-      <p className="absolute font-bold" style={{ top: '15cqw', ...startAt(rtl, '5.5cqw'), fontSize: '7cqw', lineHeight: 1.1 }}>
-        {t.chooseTitle}
-      </p>
-
-      {/* Explore / Search / Write capsule, gold pill on the selected segment */}
-      <div className="absolute flex" style={{ top: '28cqw', left: '5.5cqw', right: '5.5cqw', padding: '1cqw', gap: '1cqw', borderRadius: '9cqw', background: ELEV }}>
-        {tabs.map((tab, ti) => {
-          const on = ti === 1;
-          return (
-            <span key={tab} className="flex-1 text-center font-semibold" style={{ fontSize: '4.1cqw', lineHeight: '10.4cqw', borderRadius: '9cqw', background: on ? GOLD_DEEP : 'transparent', color: on ? INK : '#fff' }}>
-              {tab}
-            </span>
-          );
-        })}
-      </div>
-
-      {/* search field + Language button */}
-      <div className="absolute flex items-center" style={{ top: '45cqw', left: '5.5cqw', right: '5.5cqw', gap: '3cqw' }}>
-        <div className="flex min-w-0 flex-1 items-center" style={{ height: '11.5cqw', padding: '0 2.8cqw', gap: '2cqw', borderRadius: '2.6cqw', background: ELEV }}>
-          <svg viewBox="0 0 24 24" style={{ width: '4.4cqw', height: '4.4cqw', flexShrink: 0 }} fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="m15.5 15.5 5 5" />
-          </svg>
-          <span className="min-w-0 flex-1 truncate" style={{ fontSize: '3.7cqw', color: 'rgba(255,255,255,0.5)' }}>{t.searchPlaceholder}</span>
-        </div>
-        <span className="flex shrink-0 items-center font-semibold" style={{ height: '8cqw', padding: '0 2.6cqw', gap: '1.1cqw', borderRadius: '9cqw', background: ELEV, color: GOLD_DEEP, fontSize: '3.4cqw' }}>
-          <svg viewBox="0 0 24 24" style={{ width: '3.4cqw', height: '3.4cqw' }} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
-          </svg>
-          {t.language}
-          <svg viewBox="0 0 24 24" style={{ width: '2.6cqw', height: '2.6cqw' }} fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </span>
-      </div>
-
-      {/* results: the picked ayah (one edition + reference), then more */}
-      <div className="absolute" style={{ top: '64cqw', left: '5.5cqw', right: '5.5cqw' }}>
-        <div className="relative" style={{ padding: '4.5cqw 4.5cqw 4cqw', borderRadius: '4.4cqw', background: 'rgba(255,255,255,0.06)', boxShadow: `inset 0 0 0 0.45cqw ${GOLD_DEEP}` }}>
-          <span className="absolute grid place-items-center" style={{ top: '3cqw', ...(rtl ? { left: '3cqw' } : { right: '3cqw' }), width: '6cqw', height: '6cqw', borderRadius: '50%', background: GOLD_DEEP }} aria-hidden="true">
-            <svg viewBox="0 0 24 24" style={{ width: '3.8cqw', height: '3.8cqw' }} fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m5 12.5 4.5 4.5L19 7.5" />
-            </svg>
-          </span>
-          <p {...refDir(arabicSite)} className={arabicSite ? 'font-semibold font-quran' : 'font-semibold'} style={{ fontSize: '3.9cqw', color: GOLD_DEEP }}>{appRef(picked, arabicSite)}</p>
-          <p {...textProps} className={arabicSite ? 'font-medium font-quran' : 'font-medium'} style={{ marginTop: '1.6cqw', ...(rtl ? { paddingLeft: '7cqw' } : { paddingRight: '7cqw' }), fontSize: arabicSite ? '5.6cqw' : '4.5cqw', lineHeight: arabicSite ? 1.75 : 1.4, color: 'rgba(255,255,255,0.92)' }}>{textOf(picked)}</p>
-        </div>
-        {others.map((v) => (
-          <div key={v.key} style={{ marginTop: '3cqw', padding: '4.5cqw 4.5cqw 4cqw', borderRadius: '4.4cqw', background: 'rgba(255,255,255,0.05)' }}>
-            <p {...refDir(arabicSite)} className={arabicSite ? 'font-semibold font-quran' : 'font-semibold'} style={{ fontSize: '3.9cqw', color: GOLD_DEEP }}>{appRef(v, arabicSite)}</p>
-            <p {...textProps} className={arabicSite ? 'font-medium font-quran' : 'font-medium'} style={{ marginTop: '1.6cqw', fontSize: arabicSite ? '5.6cqw' : '4.5cqw', lineHeight: arabicSite ? 1.75 : 1.4, color: 'rgba(255,255,255,0.8)' }}>{textOf(v)}</p>
-          </div>
-        ))}
-      </div>
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0" style={{ height: '40cqw', background: `linear-gradient(to bottom,rgba(25,23,56,0),${APP_BG} 85%)` }} />
-    </Screen>
-  );
 }
 
 /* 3. The review sheet: reference, edition, editable text, styling toolbar, wallpaper preview, "Make It Mine" */

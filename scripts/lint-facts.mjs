@@ -43,6 +43,7 @@ import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { lintI18n } from './lint-i18n.mjs';
+import { userFloorText } from './user-count.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const facts = JSON.parse(readFileSync(join(ROOT, 'src/data/facts.json'), 'utf8'));
@@ -88,6 +89,8 @@ function tokenProblem(ct, lang) {
 
 const escRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 if (!facts.downloadsFloor || !facts.downloadsAsOf) throw new Error('lint-facts: facts.json needs downloadsFloor and downloadsAsOf');
+// The number the build shows: facts.downloadsFloor, or a newer one the build read (scripts/user-count.mjs).
+const FLOOR_TEXT = userFloorText();
 
 const BRAND = String.raw`Quran ?Wall`;
 // A clause about the app, without crossing a sentence, comma, semicolon, colon, dash, bar (title separator) or bracket (keeps a
@@ -126,6 +129,15 @@ const DENY = /\b(?:no|not(?!\s+only\b)|never|without|lacks?|has no|(?:don|doesn|
 // (daily / every 8 hours / hourly). So "a new ayah each day", "automatic", "on its own", "nothing to change by hand" about the
 // wallpaper or Lock Screen are wrong; the same words about the widget with the opt-in are true. The rule is a detector object
 // (exec like a RegExp) because it needs per-clause logic: a clause is a sentence part between ';'.
+// 2026-12-28 (app 3.0, docs/journal/22): the wallpaper CAN bring a new ayah once a day. On iOS 27 by itself, after the user
+// switches it on; on iOS 16 to 26 with the first update of the day. DAILY_CONDITION lets such a sentence pass only when it names
+// iOS 27 together with the switch or "once a day", or the app's own switch, or the first update of the day. Hourly, every-unlock,
+// background and "nothing to do" claims about the wallpaper stay FAILs, condition or not.
+const DAILY_CONDITION = { test: (s) =>
+  !/\b(?:hourly|every\s+(?:hour|few|\d+)|each\s+hour|unlock\w*|in the background|behind the scenes|hands[- ](?:free|off)|nothing to (?:do|tap|open|change))\b/i.test(s) &&
+  ((/\biOS 27\b/.test(s) && /\b(?:switch\w*|turn\w*\s+(?:it\s+)?on|once a day|daily time)\b/i.test(s)) ||
+   /\bA new ayah each day\b["'\u201d\u2019\\]*/.test(s) && /["'\u201c\u2018]A new ayah each day/.test(s) ||
+   /\bfirst update\b[^.;]{0,20}\bday\b/i.test(s)) };
 const TIME_S = String.raw`(?:every|each)\s+(?:day|morning|night|evening|hour|few\s+(?:hours|minutes)|\d+\s*(?:minutes?|mins?|hours?|hrs?))\b|\bdaily\b|\bonce\s+(?:a|per)\s+day\b|\bat\s+night\b|\bovernight\b|\bnightly\b|\bhourly\b|\bwhile\s+you(?:['’]re|\s+are)?\s+(?:sleep\w*|asleep)\b`;
 const AUTO_TIME = new RegExp(String.raw`\b(?:${TIME_S})`, 'i');
 // "a new ayah", "fresh verse", "the next ayah", "a different wallpaper".
@@ -186,6 +198,7 @@ function autoClaimInClause(c) {
 }
 const WALLPAPER_AUTOMATIC = {
   exec(s) {
+    if (DAILY_CONDITION.test(s)) return null; // names iOS 27 and the switch, or the first update of the day (app 3.0)
     if (/\?["'’)\]}`,\s]*$/.test(s)) return null; // a question (also one quoted in a TS/JSON string: 'Does it ...?',)
     let from = 0;
     for (const c of s.split(/;\s+/)) {
@@ -268,7 +281,9 @@ const EDITION_COUNT = new RegExp(String.raw`^(?![^]*\b(?:menus?|interface|UI)\b)
 // llms.txt and in facts.json. DUA_LISTS_OK reads the file from opts (lintText passes it as the second argument).
 const DUA_LISTS_RE = /\bDu['’]?as from the Qur['’]?an\b|\bsupplications? in the Qur['’]?an['’]?s own words\b|^(?=[^]*\b(?:Quran ?Wall|widget|Auto-?rotate|Settings)\b)[^]*\bRamadan 2027\b/i;
 const DUA_LISTS = DUA_LISTS_RE;
-const DUA_LIST_FILES = /^(?:src\/data\/featureNav\.ts|src\/pages\/FeaturesPage\.tsx|src\/data\/facts\.json|public\/llms\.txt|dist\/features\/index\.html)$/;
+// 2026-12-28 (app 3.0, docs/journal/22): the lists work on the wallpaper too, so the daily ayah page, the home page's Ramadan block and the
+// Ramadan guide may name them as well. The bans on vetted, complete or recommended (DUA_LIST_EXTRAS) are unchanged.
+const DUA_LIST_FILES = /^(?:src\/data\/(?:featureNav\.ts|appGuides\.ts|homeRamadan\.json|facts\.json|posts\/ramadan-lock-screen-iphone\.json)|src\/pages\/FeaturesPage\.tsx|public\/llms\.txt|dist\/(?:features\/|daily-ayah-lock-screen\/|blog\/ramadan-lock-screen-iphone\/)?index\.html)$/;
 const DUA_LIST_EXTRAS = /\b(?:vetted|authentic\w*|sahih|scholar\w*|reviewed|recommended|complete|comprehensive|full list|graded|hadith|sunnah|prophetic|rewards?|virtues?|blessed|proven|verified|approved|trusted|certified|endorsed)\b|\b\d+\s+(?:du['’]?as|supplications|days|ayahs?|verses)\b/i;
 const DUA_LISTS_OK = { test: (s, o = {}) => DUA_LIST_FILES.test(o.relPath || '') && !DUA_LIST_EXTRAS.test(s) };
 // dua-lists-claims: wherever the lists are named, never say or suggest they are vetted, authentic-graded, complete or recommended practice.
@@ -487,13 +502,15 @@ const normCount = (v) => String(v).replace(/[,\s]/g, '').toLowerCase();
  * 1,000+ believers" and "Join 1,000 believers" stay FAIL):
  *   "Trusted by <floor> believers", "Join <floor> believers", the stat "<floor> Believers using QuranWall",
  *   and the stat "92% Early users feel closer to Allah" (real waitlist responses, Karol confirmed 2026-11-17).
+ * 2026-12-29: Karol had the home page's three number cards removed ("completely useless"), so no page shows the two stats now.
+ * Their allowed wording stays as it was: nothing here requires them, and any other value or label still fails.
  */
 function allowedProofStripped(s) {
-  const floor = normCount(facts.downloadsFloor);
+  const floor = normCount(FLOOR_TEXT);
   const blank = (m) => ' '.repeat(m.length);
   return s
     .replace(/\b(?:trusted by|join)\s+(\d[\d,]*\+?)\s+believers\b/gi, (m, n) => (normCount(n) === floor ? blank(m) : m))
-    // Built HTML (SocialProof.tsx renders <dt> label, then <dd> value) reads label first: "Early users feel closer to Allah 92%".
+    // A stat card in built HTML (<dt> label, then <dd> value) reads label first: "Early users feel closer to Allah 92%".
     .replace(/\bBelievers using QuranWall\s+(\d[\d,]*\+?)(?![\w%,.+])/gi, (m, n) => (normCount(n) === floor ? blank(m) : m))
     .replace(/\bEarly users feel closer to Allah\s+92%(?!\w)/gi, blank)
     .replace(/(?<![\w.,])(\d[\d,]*\+?)\s+Believers using QuranWall\b/gi, (m, n) => (normCount(n) === floor ? blank(m) : m))
@@ -515,7 +532,7 @@ const DL_RE_COUNT = new RegExp(String.raw`(?<![\w.,])${NOT_ORDINAL}(${QUAL})(${D
  * qualifier). A count in words ("a thousand") never matches the floor. Returns match-like arrays with .index.
  */
 function downloadHits(s) {
-  const floor = normCount(facts.downloadsFloor);
+  const floor = normCount(FLOOR_TEXT);
   const out = [];
   for (const re of [DL_RE_TIMES, DL_RE_COUNT]) {
     for (const m of s.matchAll(re)) {
@@ -583,14 +600,14 @@ function lintStat(label, joined, out) {
   // Karol's 2026-11-17 decision: these two stats stay. "Believers using QuranWall" only with the downloads floor as its value;
   // "Early users feel closer to Allah" only as 92% (real waitlist responses). Any other value or label is social proof.
   const shownValue = joined.slice(0, Math.max(0, joined.length - label.length)).trim();
-  const keptStat = (/^Believers using QuranWall$/i.test(label) && normCount(shownValue) === normCount(facts.downloadsFloor))
+  const keptStat = (/^Believers using QuranWall$/i.test(label) && normCount(shownValue) === normCount(FLOOR_TEXT))
     || (/^Early users feel closer to Allah$/i.test(label) && normCount(shownValue) === '92%');
   if (STAT_PEOPLE_LABEL.test(label) && !keptStat) out.push({ id: 'social-proof', s });
   if (STAT_SETUP_LABEL.test(label)) out.push({ id: 'setup-time', s });
   if (STAT_INSTALLS_LABEL.test(label)) out.push({ id: 'social-proof-downloads', s });
   if (STAT_DOWNLOADS_LABEL.test(label)) {
     const shown = joined.slice(0, Math.max(0, joined.length - label.length)).trim(); // "<value><suffix>"
-    if (normCount(shown) !== normCount(facts.downloadsFloor)) out.push({ id: 'social-proof-downloads', s });
+    if (normCount(shown) !== normCount(FLOOR_TEXT)) out.push({ id: 'social-proof-downloads', s });
   }
 }
 
@@ -965,7 +982,7 @@ function checkMachineFiles() {
     if (!txt.includes(facts.minIOSText)) fail('dist-machine-file', r, `does not say "${facts.minIOSText}"`);
     if (facts.wallpaperMinIOSText && !txt.includes(facts.wallpaperMinIOSText)) fail('dist-machine-file', r, `does not say "${facts.wallpaperMinIOSText}" (the wallpaper and Lock Screen widgets need it)`);
     for (const m of txt.matchAll(/\biOS\s?(\d+(?:\.\d+)?)/g)) {
-      if (parseFloat(m[1]) !== minNum && parseFloat(m[1]) !== parseFloat(facts.wallpaperMinIOS)) fail('dist-machine-file', r, `names iOS ${m[1]}, facts.json minIOS is ${facts.minIOS} and wallpaperMinIOS is ${facts.wallpaperMinIOS}`);
+      if (parseFloat(m[1]) !== minNum && parseFloat(m[1]) !== parseFloat(facts.wallpaperMinIOS) && !(facts.setupIOS || []).includes(m[1])) fail('dist-machine-file', r, `names iOS ${m[1]}, facts.json minIOS is ${facts.minIOS} and wallpaperMinIOS is ${facts.wallpaperMinIOS}`);
     }
     txt.split('\n').forEach((ln, i) => {
       if (/[$€£]\s?\d|\b\d+(?:[.,]\d+)?\s?(?:USD|EUR|GBP)\b|\b\d+[- ]days?\s+(?:free\s+)?trial\b|\bfree trial\b|\bper (?:week|month|year)\b|\/(?:wk|week|mo|month|yr|year)\b/i.test(ln)) {
@@ -1191,10 +1208,10 @@ const SELF_TEST = [
   ['FAIL', 'site', 'A million users worldwide.', 'social-proof'],
   ['FAIL', 'site', 'Hundreds of people already use it.', 'social-proof'],
   ['FAIL', 'site', '5,000+ downloads', 'social-proof-downloads'],
-  ['FAIL', 'site', '1,000 downloads', 'social-proof-downloads'],
+  ['FAIL', 'site', '4,500 downloads', 'social-proof-downloads'],
   ['FAIL', 'site', 'Downloaded 5,000+ times', 'social-proof-downloads'],
-  ['FAIL', 'site', 'Downloaded 1,000 times', 'social-proof-downloads'],
-  ['FAIL', 'site', 'Downloaded over 1,000+ times', 'social-proof-downloads'],
+  ['FAIL', 'site', 'Downloaded 4,500 times', 'social-proof-downloads'],
+  ['FAIL', 'site', 'Downloaded over 4,500+ times', 'social-proof-downloads'],
   ['FAIL', 'site', 'Get QuranWall+ Premium', 'premium-plan-word'],
   ['FAIL', 'site', 'Premium Plan', 'premium-plan-word'],
   ['FAIL', 'site', 'Premium Subscription', 'premium-plan-word'],
@@ -1203,8 +1220,8 @@ const SELF_TEST = [
   ['FAIL', 'stat', { value: 2, label: 'Minutes to be ready' }, 'setup-time'],
   ['FAIL', 'stat', { value: 5, label: 'Minutes up and running' }, 'setup-time'],
   ['FAIL', 'stat', { value: 5000, suffix: '+', label: 'Downloads' }, 'social-proof-downloads'],
-  ['FAIL', 'stat', { value: 1000, label: 'Downloads' }, 'social-proof-downloads'],
-  ['FAIL', 'stat', { value: 1000, suffix: '+', label: 'Downloaded by Muslims' }, 'social-proof'],
+  ['FAIL', 'stat', { value: 4500, label: 'Downloads' }, 'social-proof-downloads'],
+  ['FAIL', 'stat', { value: 4500, suffix: '+', label: 'Downloaded by Muslims' }, 'social-proof'],
   ['FAIL', 'stat', { value: 12, label: 'App downloaded' }, 'social-proof-downloads'],
   ['FAIL', 'tsx', "{ value: 5, label: 'Minutes to get started' }", 'setup-time'],
   ['FAIL', 'tsx', "{ value: 2000, suffix: '+', label: 'Downloads' }", 'social-proof-downloads'],
@@ -1235,13 +1252,13 @@ const SELF_TEST = [
   ['FAIL', 'site', '2M users', 'social-proof'],
   ['FAIL', 'stat', { value: '1K+', label: 'Installs' }, 'social-proof-downloads'],
   ['FAIL', 'stat', { value: 5000, suffix: '+', label: 'Installs' }, 'social-proof-downloads'],
-  ['FAIL', 'stat', { value: 1000, suffix: '+', label: 'Installs' }, 'social-proof-downloads'],
+  ['FAIL', 'stat', { value: 4500, suffix: '+', label: 'Installs' }, 'social-proof-downloads'],
   ['FAIL', 'tsx', "{ value: 5000, suffix: '+', label: 'Installs' }", 'social-proof-downloads'],
   ['FAIL', 'site', '5,000 installs', 'social-proof-downloads'],
   ['FAIL', 'site', 'Over 5,000 installs', 'social-proof-downloads'],
   ['FAIL', 'site', 'Installed 5,000 times', 'social-proof-downloads'],
-  ['FAIL', 'site', 'Installed 1,000+ times', 'social-proof-downloads'],
-  ['FAIL', 'site', '1,000+ installs', 'social-proof-downloads'],
+  ['FAIL', 'site', 'Installed 4,500+ times', 'social-proof-downloads'],
+  ['FAIL', 'site', '4,500+ installs', 'social-proof-downloads'],
   ['FAIL', 'site', 'Thousands of installs', 'social-proof-downloads'],
   ['FAIL', 'site', 'Join twenty thousand believers', 'social-proof'],
   ['FAIL', 'site', 'Over two hundred thousand downloads', 'social-proof-downloads'],
@@ -1296,12 +1313,12 @@ const SELF_TEST = [
   ['PASS', 'site', 'Your subscription renews automatically unless you cancel it at least 24 hours before the period ends. Free trial terms are shown in the App Store.', null, 'src/pages/TermsOfUse.tsx'],
   ['PASS', 'site', 'The price, billing period and any free trial are shown in the App Store.', null, 'src/pages/EULA.tsx'],
   ['PASS', 'prompt', ['Never mention the subscription, the paywall, a trial or a price on the site.']],
-  ['PASS', 'site', 'Downloaded 1,000+ times'],
-  ['PASS', 'site', 'Downloaded 1000+ times'],
-  ['PASS', 'site', '1,000+ downloads'],
-  ['PASS', 'stat', { value: 1000, suffix: '+', label: 'Downloads' }],
-  ['PASS', 'stat', { value: '1,000+', label: 'Downloads' }],
-  ['PASS', 'tsx', "{ value: 1000, suffix: '+', label: 'Downloads' }"],
+  ['PASS', 'site', 'Downloaded 4,500+ times'],
+  ['PASS', 'site', 'Downloaded 4500+ times'],
+  ['PASS', 'site', '4,500+ downloads'],
+  ['PASS', 'stat', { value: 4500, suffix: '+', label: 'Downloads' }],
+  ['PASS', 'stat', { value: '4,500+', label: 'Downloads' }],
+  ['PASS', 'tsx', "{ value: 4500, suffix: '+', label: 'Downloads' }"],
   ['PASS', 'site', 'QuranWall has per-ayah audio recitation by Mishary Alafasy, not a full-surah player.'],
   ['PASS', 'site', 'QuranWall has audio recitation per ayah.'],
   ['PASS', 'site', 'Never miss a verse.'],
@@ -1409,7 +1426,13 @@ const SELF_TEST = [
   ['FAIL', 'site', 'QuranWall keeps your wallpaper fresh with a new verse every hour.', 'wallpaper-automatic'],
   ['FAIL', 'tsx', '<p>Fresh and automatic. A new verse each day</p>', 'wallpaper-automatic'],
   ['FAIL', 'site', 'Set it and forget it: QuranWall refreshes your Lock Screen ayah.', 'wallpaper-automatic'],
+  ['FAIL', 'site', 'On iOS 27 QuranWall changes your wallpaper every hour with the switch on.', 'wallpaper-automatic'],
+  ['FAIL', 'site', 'On iOS 27 your wallpaper changes every day.', 'wallpaper-automatic'],
+  ['FAIL', 'site', 'QuranWall puts a new ayah on your Lock Screen once a day.', 'wallpaper-automatic'],
   // wallpaper-automatic: PASS
+  ['PASS', 'site', 'On iOS 27, QuranWall can put a new ayah on your Lock Screen wallpaper once a day by itself, after you switch it on.', 'wallpaper-automatic'],
+  ['PASS', 'site', 'On iOS 16 to iOS 26 the first update you make each day brings the next ayah to your Lock Screen.', 'wallpaper-automatic'],
+  ['PASS', 'site', 'Switch on "A new ayah each day" and your wallpaper follows the daily list.', 'wallpaper-automatic'],
   ['PASS', 'site', 'The widget can change on its own: turn on auto-rotate and it shows a new ayah every day, every 8 hours or every hour.'],
   ['PASS', 'site', 'Turn on auto-rotate and the widget shows a new ayah every day.'],
   ['PASS', 'site', 'The widget shows a new ayah every day if you turn on auto-rotate.'],
@@ -1505,47 +1528,47 @@ const SELF_TEST = [
   ['FAIL', 'site', 'Trusted by millions', 'social-proof'],
   ['FAIL', 'site', 'Used by hundreds of thousands!', 'social-proof'],
   ['FAIL', 'site', 'Chosen by millions.', 'social-proof'],
-  ['PASS', 'site', 'Downloaded ' + facts.downloadsFloor + ' times'],
-  ['PASS', 'site', facts.downloadsFloor + ' downloads'],
+  ['PASS', 'site', 'Downloaded ' + FLOOR_TEXT + ' times'],
+  ['PASS', 'site', FLOOR_TEXT + ' downloads'],
   // Karol's 2026-11-17 decision: "Trusted by / Join <floor> believers" and the stat "<floor> Believers using QuranWall" stay,
   // only with exactly the floor (commas ignored, "+" must match). The 92% waitlist stat stays too.
-  ['PASS', 'site', 'Trusted by 1,000+ believers'],
-  ['PASS', 'site', 'Join 1,000+ believers'],
-  ['PASS', 'site', 'Trusted by ' + facts.downloadsFloor + ' believers'],
-  ['PASS', 'site', 'Join ' + facts.downloadsFloor + ' believers.'],
-  ['PASS', 'site', 'Join ' + String(facts.downloadsFloor).replace(',', '') + ' believers and set your first ayah.'],
-  ['PASS', 'tsx', '<p>Trusted by <span className="font-semibold">1,000+</span> believers</p>'],
-  ['PASS', 'tsx', '<p>Join <span className="text-gold">1,000+</span> believers</p>'],
-  ['PASS', 'tsx', "{ value: 1000, label: 'Believers using QuranWall', suffix: '+' },"],
+  ['PASS', 'site', 'Trusted by 4,500+ believers'],
+  ['PASS', 'site', 'Join 4,500+ believers'],
+  ['PASS', 'site', 'Trusted by ' + FLOOR_TEXT + ' believers'],
+  ['PASS', 'site', 'Join ' + FLOOR_TEXT + ' believers.'],
+  ['PASS', 'site', 'Join ' + FLOOR_TEXT.replace(',', '') + ' believers and set your first ayah.'],
+  ['PASS', 'tsx', '<p>Trusted by <span className="font-semibold">4,500+</span> believers</p>'],
+  ['PASS', 'tsx', '<p>Join <span className="text-gold">4,500+</span> believers</p>'],
+  ['PASS', 'tsx', "{ value: 4500, label: 'Believers using QuranWall', suffix: '+' },"],
   ['PASS', 'tsx', "{ value: 92, label: 'Early users feel closer to Allah', suffix: '%' },"],
-  ['PASS', 'stat', { value: 1000, suffix: '+', label: 'Believers using QuranWall' }],
-  ['PASS', 'stat', { value: facts.downloadsFloor, label: 'Believers using QuranWall' }],
+  ['PASS', 'stat', { value: 4500, suffix: '+', label: 'Believers using QuranWall' }],
+  ['PASS', 'stat', { value: FLOOR_TEXT, label: 'Believers using QuranWall' }],
   ['PASS', 'stat', { value: 92, suffix: '%', label: 'Early users feel closer to Allah' }],
   // Built HTML reads label first (<dt> label, <dd> value), and the stats run together.
-  ['PASS', 'site', 'Early users feel closer to Allah 92% Believers using QuranWall 1,000+ Surahs, all searchable 114'],
-  ['PASS', 'site', 'Believers using QuranWall 1,000+ Surahs, all searchable 114'],
-  ['PASS', 'site', 'Believers using QuranWall ' + facts.downloadsFloor],
+  ['PASS', 'site', 'Early users feel closer to Allah 92% Believers using QuranWall 4,500+ Surahs, all searchable 114'],
+  ['PASS', 'site', 'Believers using QuranWall 4,500+ Surahs, all searchable 114'],
+  ['PASS', 'site', 'Believers using QuranWall ' + FLOOR_TEXT],
   ['FAIL', 'site', 'Early users feel closer to Allah 92% Believers using QuranWall 2,000+ Surahs, all searchable 114', 'social-proof'],
-  ['FAIL', 'site', 'Early users feel closer to Allah 93% Believers using QuranWall 1,000+ Surahs, all searchable 114', 'social-proof'],
-  ['FAIL', 'site', 'Believers using QuranWall 1,000 Surahs, all searchable 114', 'social-proof'],
+  ['FAIL', 'site', 'Early users feel closer to Allah 93% Believers using QuranWall 4,500+ Surahs, all searchable 114', 'social-proof'],
+  ['FAIL', 'site', 'Believers using QuranWall 4,500 Surahs, all searchable 114', 'social-proof'],
   ['FAIL', 'site', 'Believers using QuranWall 10,000+', 'social-proof'],
   ['FAIL', 'site', 'Trusted by 2,000+ believers', 'social-proof'],
-  ['FAIL', 'site', 'Join 1,000 believers', 'social-proof'],
+  ['FAIL', 'site', 'Join 4,500 believers', 'social-proof'],
   ['FAIL', 'site', 'Join 10,000+ believers', 'social-proof'],
-  ['FAIL', 'site', 'Trusted by over 1,000+ believers', 'social-proof'],
-  ['FAIL', 'site', 'Join over 1,000+ believers', 'social-proof'],
-  ['FAIL', 'site', 'Trusted by 1,000+ Muslims', 'social-proof'],
-  ['FAIL', 'site', 'Join 1,000+ users', 'social-proof'],
-  ['FAIL', 'site', 'Trusted by 1,000+ believers and loved by 5,000+ users', 'social-proof'],
-  ['FAIL', 'site', 'Trusted by ' + facts.downloadsFloor.replace('+', '0+') + ' believers', 'social-proof'],
-  ['FAIL', 'site', 'Join ' + facts.downloadsFloor.replace('+', '') + ' believers', 'social-proof'],
+  ['FAIL', 'site', 'Trusted by over 4,500+ believers', 'social-proof'],
+  ['FAIL', 'site', 'Join over 4,500+ believers', 'social-proof'],
+  ['FAIL', 'site', 'Trusted by 4,500+ Muslims', 'social-proof'],
+  ['FAIL', 'site', 'Join 4,500+ users', 'social-proof'],
+  ['FAIL', 'site', 'Trusted by 4,500+ believers and loved by 5,000+ users', 'social-proof'],
+  ['FAIL', 'site', 'Trusted by ' + FLOOR_TEXT.replace('+', '0+') + ' believers', 'social-proof'],
+  ['FAIL', 'site', 'Join ' + FLOOR_TEXT.replace('+', '') + ' believers', 'social-proof'],
   ['FAIL', 'tsx', '<p>Trusted by <span className="font-semibold">2,000+</span> believers</p>', 'social-proof'],
-  ['FAIL', 'tsx', '<p>Join <span className="text-gold">1,000</span> believers</p>', 'social-proof'],
+  ['FAIL', 'tsx', '<p>Join <span className="text-gold">4,500</span> believers</p>', 'social-proof'],
   ['FAIL', 'tsx', "{ value: 2000, label: 'Believers using QuranWall', suffix: '+' },", 'social-proof'],
-  ['FAIL', 'tsx', "{ value: 1000, label: 'Believers using QuranWall' },", 'social-proof'],
-  ['FAIL', 'tsx', "{ value: 1000, label: 'Muslims using QuranWall', suffix: '+' },", 'social-proof'],
+  ['FAIL', 'tsx', "{ value: 4500, label: 'Believers using QuranWall' },", 'social-proof'],
+  ['FAIL', 'tsx', "{ value: 4500, label: 'Muslims using QuranWall', suffix: '+' },", 'social-proof'],
   ['FAIL', 'stat', { value: 5000, suffix: '+', label: 'Believers using QuranWall' }, 'social-proof'],
-  ['FAIL', 'stat', { value: 1000, label: 'Believers using QuranWall' }, 'social-proof'],
+  ['FAIL', 'stat', { value: 4500, label: 'Believers using QuranWall' }, 'social-proof'],
   ['FAIL', 'stat', { value: 93, suffix: '%', label: 'Early users feel closer to Allah' }, 'social-proof'],
   ['FAIL', 'stat', { value: 92, suffix: '%', label: 'Users feel closer to Allah' }, 'social-proof'],
   // setup-time: "<time> with QuranWall" needs a setup verb

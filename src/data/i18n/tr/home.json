@@ -15,11 +15,22 @@
     "text": "{brand} (App Store'daki adı: {storeName}), bir Kur'an ayetini kilit ekranı duvar kağıdınıza ve ana ekran widget'ınıza koyan bir iPhone uygulamasıdır. 114 surenin tamamında sure, ayet ya da kelimeyle arama yapın; ayeti Osmani hatla Arapça ya da meal olarak okuyun, toplam 12 dil var. Reklam göstermez ve Kur'an metni çevrimdışı çalışır."
   },
   "hero": {
-    "trusted": "{downloads} mümin güveniyor",
+    "proof": "{downloads} indirme",
     "titleLine1": "Kur'an",
     "titleLine2": "Kilit Ekranınızda",
-    "sub": "QuranWall ile dilediğiniz ayeti seçin, Benim Yap'a dokunun; ayet iPhone kilit ekranı duvar kağıdınız olur. İstediğiniz zaman değiştirin.",
-    "cta": "Başlayın",
+    "sub": "{languages} dilde dilediğiniz ayeti seçin, QuranWall onu kilit ekranınıza koysun. İstediğiniz zaman değiştirin.",
+    "cta": "QuranWall'u edinin",
+    "rating": "App Store'da {rating}",
+    "phoneLabel": "Bir ayetin Arapçasını, mealini ve sure bilgisini gösteren bir iPhone kilit ekranı",
+    "verse": {
+      "$v": "94:6",
+      "key": "94:6",
+      "surah": "Ash-Sharh",
+      "surahNameAr": "الشرح",
+      "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation": "Gerçekten, güçlükle beraber bir kolaylık vardır",
+      "translationName": "Diyanet"
+    },
     "chips": [
       "Kilit ekranı + widget",
       "12 dil",
@@ -32,23 +43,6 @@
     ],
     "stepsReduced": "Bir ayet seçin, Benim Yap'a dokunun",
     "stageLabel": "QuranWall örneği: uygulamanın Benim Yap ekranı ve seçilen ayeti Arapça ya da meal olarak gösteren bir iPhone kilit ekranı"
-  },
-  "socialProof": {
-    "label": "Rakamlarla QuranWall",
-    "stats": [
-      {
-        "label": "İlk kullanıcılar Allah'a daha yakın hissediyor",
-        "suffix": "%"
-      },
-      {
-        "label": "QuranWall kullanan mümin",
-        "suffix": "+"
-      },
-      {
-        "label": "Sure, hepsi aranabilir",
-        "suffix": ""
-      }
-    ]
   },
   "features": {
     "eyebrow": "Özellikler",
@@ -66,7 +60,7 @@
     },
     "languages": {
       "title": "On iki dil",
-      "description": "Arapça ya da meal olarak okuyun: 12 dil.",
+      "description": "Arapça ya da meal olarak okuyun: toplam 12 dil.",
       "listLabel": "Uygulamadaki on iki dil: Arapça ve on bir meal dili",
       "uthmani": "Osmani hat",
       "names": [
@@ -87,11 +81,11 @@
     "search": {
       "title": "114 surenin tamamında arama",
       "description": "114 surenin tamamında sure, ayet ya da kelimeyle arayın.",
-      "artLabel": "QuranWall Ayetinizi Seçin ekranının arama alanı; sonuçlarda her ayetin kaynağı ve tek bir metni var: {reference1} ve {reference2}"
+      "artLabel": "QuranWall Ayetinizi değiştirin ekranının arama alanı; sonuçlarda her ayetin kaynağı ve tek bir metni var: {reference1} ve {reference2}"
     },
     "customise": {
       "title": "Arka plan, yazı tipi ve renkler sizin",
-      "description": "12 renk ön ayarından birini, 15 İslami görselden biri veya kendi fotoğrafınızı seçin; sonra yazı tipini, renkleri, boyutu ve hizalamayı belirleyin.",
+      "description": "12 renk ön ayarından birini, 31 İslami fotoğraftan birini veya kendi fotoğrafınızı seçin; sonra yazı tipini, renkleri, boyutu ve hizalamayı belirleyin.",
       "artLabel": "Örnek bir arka plan, yazı tipi ve renkle, {edition} mealiyle {reference} gösteren bir kilit ekranı önizlemesi",
       "background": "Arka plan",
       "font": "Yazı tipi",
@@ -136,13 +130,13 @@
       },
       {
         "title": "Ayetinizi seçin",
-        "description": "114 surenin tamamında sure, ayet ya da kelimeyle arayın; sonra ayeti Arapça ya da meal olarak okuyun.",
-        "label": "QuranWall \"Ayetinizi Seçin\" ekranı: Ara sekmesi açık ve {reference} seçili"
+        "description": "Nasıl hissettiğinize göre seçin, surelere göz atın ya da Kur'an'ın tamamında arayın.",
+        "label": "QuranWall'un \"Ayetinizi değiştirin\" sayfası: iki ayet ve seçilebilecek dört duygu"
       },
       {
         "title": "Kendinize göre düzenleyin",
-        "description": "Metni düzenleyin, bir yazı tipi ve renk seçin, önizlemeye bakın, sonra Benim Yap'a dokunun.",
-        "label": "QuranWall önizleme ekranı: ayet metni, stil seçenekleri ve Benim Yap düğmesi"
+        "description": "Önce kilit ekranınızda görün. İsterseniz yazı tipini ya da rengi değiştirin, sonra Benim Yap'a dokunun.",
+        "label": "QuranWall'un kilit ekranı önizlemesinde ayet ve Benim Yap düğmesi"
       },
       {
         "title": "Artık kilit ekranınızda",
@@ -191,7 +185,7 @@
       },
       {
         "question": "QuranWall nasıl çalışır?",
-        "answer": "114 surenin tamamında arama yapın ve bir ayet seçin: Osmani hatla Arapça ya da meal olarak (12 dil). Metni düzenleyin, yazı tipi ve renk seçin, sonra Benim Yap'a dokunun. Kestirmeler uygulaması ayeti kilit ekranı duvar kağıdınız yapar ve sizi QuranWall'a geri getirir. İlk seferde uygulama, QuranWall kısayolunu Apple'ın Kestirmeler uygulamasına eklemeniz için size yol gösterir. Widget, ayetinizi ana ekranda ya da kilit ekranında gösterir. Arka plan için hazır bir seçenek ya da kendi fotoğrafınızı kullanın."
+        "answer": "114 surenin tamamında arama yapın ve bir ayet seçin: Osmani hatla Arapça ya da meal olarak (toplam 12 dil). Metni düzenleyin, yazı tipi ve renk seçin, sonra Benim Yap'a dokunun. Kestirmeler uygulaması ayeti kilit ekranı duvar kağıdınız yapar ve sizi QuranWall'a geri getirir. İlk seferde uygulama, QuranWall kısayolunu Apple'ın Kestirmeler uygulamasına eklemeniz için size yol gösterir. Widget, ayetinizi ana ekranda ya da kilit ekranında gösterir. Arka plan için hazır bir seçenek ya da kendi fotoğrafınızı kullanın."
       },
       {
         "question": "QuranWall hangi iPhone'larda çalışır?",
@@ -203,7 +197,7 @@
       },
       {
         "question": "Duvar kağıdı kendiliğinden değişir mi?",
-        "answer": "Hayır. Kilit ekranınız, QuranWall'da başka bir ayet seçene kadar seçtiğiniz ayeti gösterir; değiştirmek birkaç dokunuş sürer. Widget ise kendiliğinden değişebilir: otomatik değiştirmeyi açın, her gün, 8 saatte bir ya da saatte bir yeni bir ayet göstersin."
+        "answer": "iOS 27'de evet: \"Her gün yeni bir ayet\" seçeneğini ve Kestirmeler uygulamasındaki günlük saati açtıktan sonra günde bir kez değişir. iOS 16 ile iOS 26 arasında sıradaki ayet, günün ilk güncellemesiyle gelir. Seçenek kapalıysa kilit ekranınız seçtiğiniz ayeti gösterir. Widget ise kendiliğinden değişebilir: otomatik değiştirmeyi açın, her gün, 8 saatte bir ya da saatte bir yeni bir ayet göstersin."
       }
     ]
   },
@@ -240,13 +234,7 @@
     "lockDate": "20 Haziran Cuma",
     "storeCategory": "Yaşam Tarzı",
     "get": "Al",
-    "chooseTitle": "Ayetinizi Seçin",
-    "tabs": [
-      "Keşfet",
-      "Ara",
-      "Yaz"
-    ],
-    "searchPlaceholder": "Ayet veya kaynak arayın (örn. 'rahmet', 'Bakara 255')",
+    "searchPlaceholder": "2:255 veya bir kelime",
     "language": "Dil",
     "cancel": "İptal",
     "editAyahText": "Ayet Metnini Düzenle",
@@ -299,5 +287,23 @@
       "translation": "Rabbin seni ne bıraktı ve ne de sana darıldı",
       "translationName": "Diyanet"
     }
-  ]
+  ],
+  "demo": {
+    "eyebrow": "Deneyin",
+    "title": "Uygulamaya dokunun,",
+    "muted": "hemen burada",
+    "intro": "Nasıl hissettiğinizi seçin, bir ayete dokunun, sonra Benim Yap'a dokunun.",
+    "region": "QuranWall'u deneyin: dokunabileceğiniz, uygulamayı gösteren bir iPhone çizimi",
+    "lock": "iPhone kilit ekranı",
+    "preview": "Kilit ekranı önizlemesi",
+    "date": "28 Aralık Pazartesi",
+    "look": "Görünümünüzü seçin",
+    "lookNames": [
+      "Kumulların Üzerinde Ay",
+      "Gül Rengi Kumullar",
+      "Akşam Namazı Göğü",
+      "Gece Kâbe"
+    ],
+    "again": "Uygulamaya dön"
+  }
 }

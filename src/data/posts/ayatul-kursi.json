@@ -4,7 +4,7 @@
     "description": "Ayatul Kursi is ayah 255 of Surah Al-Baqarah. Read Quran 2:255 in full in English, Arabic and Roman English (transliteration), with what it means.",
     "date": "December 07, 2026",
     "datePublished": "2026-12-07",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-29",
     "readTime": "7 min read",
     "image": "/blog-thumbnails/ayatul-kursi-cover.jpg",
     "keywords": [
@@ -183,8 +183,8 @@
       "type": "steps",
       "items": [
         "Install QuranWall. It installs on iOS 15.0 or later; the wallpaper and the Lock Screen widgets need iOS 16 or later.",
-        "Open Choose Your Ayah, go to the Search tab and type \"2:255\" (surah 2, ayah 255).",
         "Pick your edition: Uthmani Arabic, or a translation such as Saheeh International. Under Settings, Qur'an, Show you can choose the Arabic, the translation or both; with Both the translation sits under the Arabic on the wallpaper and the medium widget, and only one translation shows at a time.",
+        "On the Home tab, tap \"Change your ayah\", type \"2:255\" (surah 2, ayah 255) in the search field and tap the ayah.",
         "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper.",
         "For a romanized line under the ayah, open the Settings tab, turn on Show transliteration in the Text Style section, then tap Update Wallpaper Now."
       ]

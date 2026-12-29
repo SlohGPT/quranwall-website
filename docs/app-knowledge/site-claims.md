@@ -24,7 +24,7 @@ Evidence paths are in the app repo. Pricing, trial and subscription wording stay
 - "No audio recitation" (website CLAUDE.md line 21 is wrong). Recitation.swift exists.
 - "No tracking", "no analytics", "no data collected", "nothing leaves your phone". Mixpanel and RevenueCat are in the app. (AppDelegate.swift:16-83)
 - "Works on iOS 15" for the wallpaper, or "iOS 16 required" for installing. Both are wrong. Say it as in the safe list.
-- "Your wallpaper changes automatically" or "refreshes daily". Only the widget can rotate. (Info.plist:71-74; Models.swift)
+- "Your wallpaper changes automatically" or "refreshes daily" with no condition. Since app 3.0 name iOS 27 and the switch, or the first update of the day (app-map.md). (Info.plist:71-74; Models.swift)
 - "Arabic and translation side by side on your wallpaper". One edition per ayah. (WallpaperRenderer.swift:673-720)
 - "Pin" or "favourites" or "history". None exist.
 - "Themed packs", "anxiety, patience, gratitude, mercy collections", "personal duas", "dhikr" or "tasbih" widget or counter. None exist.

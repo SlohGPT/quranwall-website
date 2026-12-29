@@ -97,7 +97,7 @@
       "items": [
         "**Ayat mana pun, digambar untuk Anda.** QuranWall menggambar sendiri wallpapernya, berupa gambar selebar 1290 piksel dengan proporsi layar iPhone Anda, dari ayat mana pun di 114 surah. Ayat dapat dicari menurut surah, nomor ayat, atau kata kunci.",
         "**Tampilan Anda.** Latar (pilihan bawaan atau foto Anda sendiri), font, dan warna Anda tentukan sendiri.",
-        "**Widget yang bisa berganti ayat.** Wallpaper adalah gambar diam: ayat Anda tetap di sana sampai Anda memilih ayat lain dan mengetuk Jadikan Milikku. Hanya widget yang bisa berganti ayat, dan hanya saat putar otomatis menyala: setiap hari, setiap 8 jam, atau setiap jam.",
+        "**Widget yang bisa berganti ayat.** Wallpaper adalah gambar diam: ayat Anda tetap di sana sampai Anda memilih ayat lain dan mengetuk Jadikan Milikku. Widget berganti ayat saat putar otomatis menyala: setiap hari, setiap 8 jam, atau setiap jam. Di iOS 27, wallpaper juga bisa membawa ayat baru sekali sehari, setelah Anda menyalakannya.",
         "**Tanpa iklan, tanpa akun.** Tidak ada iklan dan tidak perlu masuk akun; teks Al-Quran dapat dibaca secara offline."
       ]
     },
@@ -113,9 +113,9 @@
     {
       "type": "list",
       "items": [
-        "Di layar Pilih Ayat Anda, buka tab Cari dan ketik ayatnya, misalnya \"94:6\" (surah 94, ayat 6).",
         "Pilih teksnya: Arab rasm Utsmani atau terjemahan Kemenag. Di Pengaturan, bagian Al-Qur'an, pilih menampilkan Arab, terjemahan, atau keduanya; jika keduanya, terjemahan tampil di bawah teks Arab. Hanya satu terjemahan yang tampil pada satu waktu.",
         "Atur latar, font, dan warnanya.",
+        "Di tab Beranda, ketuk \"Ubah ayat Anda\", ketik \"94:6\" di kolom pencarian (surah 94, ayat 6), lalu ketuk ayatnya.",
         "Ketuk Jadikan Milikku; aplikasi Pintasan dari Apple yang memasang wallpapernya."
       ]
     },

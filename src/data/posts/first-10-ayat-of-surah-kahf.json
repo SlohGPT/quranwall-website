@@ -4,7 +4,7 @@
     "description": "The first 10 ayat of Surah Kahf (18:1-10) and the last 10 (18:101-110) in Arabic, English and transliteration, and what the Dajjal hadith says about each.",
     "date": "December 22, 2026",
     "datePublished": "2026-12-22",
-    "dateModified": "2026-12-27",
+    "dateModified": "2026-12-29",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/first-10-ayat-of-surah-kahf-cover.jpg",
     "keywords": [
@@ -266,8 +266,8 @@
       "type": "steps",
       "items": [
         "Install QuranWall (iOS 15.0 or later). The wallpaper and the Lock Screen widgets need iOS 16 or later.",
-        "In Choose Your Ayah, open Search and type \"18:1\", the surah number and then the ayah number.",
         "In Settings, Qur'an, Show, choose the Arabic, the translation or both. For the romanized line, switch on Show transliteration under Text Style.",
+        "On the Home tab, tap \"Change your ayah\", type \"18:1\" (the surah number, then the ayah number) in the search field and tap the ayah.",
         "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper.",
         "When you can say 18:1 without looking, search \"18:2\" and set that one yourself."
       ]

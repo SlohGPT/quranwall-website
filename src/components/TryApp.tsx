@@ -1,0 +1,17 @@
+import AppDemo from './app/AppDemo';
+import SectionHeading from './ui/SectionHeading';
+import en from '../data/i18n/en/home.json';
+import { useCopy } from '../i18n/LangContext';
+
+/** QuranWall to try on the page (src/components/app): one heading, one line, the phone. */
+export default function TryApp() {
+  const t = useCopy('home', en).demo;
+  return (
+    <section id="try" className="relative overflow-hidden bg-surface py-20 sm:py-28">
+      <div className="container-main relative">
+        <SectionHeading align="center" eyebrow={t.eyebrow} title={t.title} muted={t.muted}>{t.intro}</SectionHeading>
+        <div className="mt-10 sm:mt-14"><AppDemo copy={t} /></div>
+      </div>
+    </section>
+  );
+}

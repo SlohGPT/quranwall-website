@@ -4,7 +4,7 @@
     "description": "A ramadan lock screen wallpaper iphone guide for Ramadan 2027: which ayah to choose, how to set it on your Lock Screen, and what a still wallpaper cannot show.",
     "date": "December 15, 2026",
     "datePublished": "2026-12-15",
-    "dateModified": "2026-12-28",
+    "dateModified": "2026-12-29",
     "readTime": "6 min read",
     "image": "/blog-thumbnails/ramadan-lock-screen-iphone-cover.jpg",
     "keywords": [
@@ -32,7 +32,7 @@
     },
     {
       "type": "paragraph",
-      "text": "**Last updated 28 December 2026.** The app facts on this page follow QuranWall 1.5.1."
+      "text": "**Last updated 29 December 2026.** The app facts on this page follow QuranWall 3.0."
     },
     {
       "type": "heading",
@@ -117,7 +117,7 @@
     },
     {
       "type": "paragraph",
-      "text": "With QuranWall, you skip the image hunt. Open the Search tab, type Al-Baqarah 183 or Al-Baqarah 185, and pick one of 13 editions in 12 languages. Under Settings, Qur'an, Show, choose Arabic, Translation or Both. Pick a background: one of 12 colour presets (one is called Ramadan Night), one of 15 Islamic images or your own photo. Then tap Make It Mine, and Apple's Shortcuts app sets the image as your Lock Screen wallpaper. QuranWall installs on iOS 15.0 or later; the wallpaper and Lock Screen widgets need iOS 16."
+      "text": "With QuranWall, you skip the image hunt. In Settings, pick one of 13 editions in 12 languages, under Qur'an, Show choose Arabic, Translation or Both, and pick a background: one of 12 colour presets (one is called Ramadan Night), one of 31 Islamic images (one is called New Crescent) or your own photo. Then tap \"Change your ayah\" on the Home tab, type Al-Baqarah 183 or Al-Baqarah 185 in the search field, tap the ayah and tap Make It Mine, and Apple's Shortcuts app sets the image as your Lock Screen wallpaper. QuranWall installs on iOS 15.0 or later; the wallpaper and Lock Screen widgets need iOS 16."
     },
     {
       "type": "tip",
@@ -147,11 +147,11 @@
     },
     {
       "type": "paragraph",
-      "text": "The wallpaper does not. It stays on the ayah you set until you pick another in QuranWall and tap Make It Mine again. If you want a different ayah through the day or the week, use the widget: with Auto-rotate ayahs on, QuranWall's widget changes its ayah daily, every 8 hours or every hour, following a fixed list. You can switch Auto-rotate off in Settings to keep one ayah. The [map of Islamic widgets for iPhone](/blog/islamic-widgets-iphone) shows which widget sizes fit the Home Screen and the Lock Screen."
+      "text": "It can. QuranWall has a list called Ramadan 2027, with one ayah for each day from 8 February to 9 March 2027. On iOS 27 the wallpaper can bring each day's ayah by itself, once you switch on \"A new ayah each day\" and the daily time. On iOS 16 to iOS 26 the first update of the day brings it. The widget follows the same list with Auto-rotate ayahs on. The dates are fixed in the app, so they do not move with the moon sighting where you live. If you want one ayah for the whole month, leave the switch off and your wallpaper stays as it is. The [daily ayah guide](/daily-ayah-lock-screen) has every tap. The [map of Islamic widgets for iPhone](/blog/islamic-widgets-iphone) shows which widget sizes fit the Home Screen and the Lock Screen."
     },
     {
       "type": "paragraph",
-      "text": "One plan for the month: keep 2:183 as the wallpaper from the first day, let a medium Home Screen widget carry the changing ayah, and change the wallpaper by hand for the last ten nights if you like."
+      "text": "One plan for the month: once Ramadan begins, tap the card on the Home tab that says \"Tap to start the Ramadan ayahs\", or choose Ramadan 2027 under \"Ayah source\" in Settings when it shows there. The daily list comes back after 9 March. Another plan: keep 2:183 as the wallpaper from the first day and let a medium Home Screen widget carry the changing ayah."
     },
     {
       "type": "heading",

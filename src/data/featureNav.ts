@@ -19,6 +19,8 @@ export interface AppFeature {
   points: string[];
   /** Optional in-body link to a guide, shown under the description (features page only) */
   link?: { to: string; label: string };
+  /** Shows the new photographs under the points (features page only) */
+  gallery?: boolean;
 }
 
 export const featureNav: AppFeature[] = [
@@ -31,15 +33,31 @@ export const featureNav: AppFeature[] = [
       'QuranWall puts an ayah of the Quran on your iPhone Lock Screen wallpaper and Home Screen widget, so a word from the Quran is one glance away each time you pick up your phone.',
     points: [
       'An ayah on your Lock Screen wallpaper',
+      'Change it from the Home tab: search the whole Quran, pick by how you feel, browse the surahs or write your own',
       'The same ayah on a Home Screen widget',
       'Uthmani Arabic or a translation',
     ],
   },
   {
+    id: 'daily-ayah',
+    label: 'Daily Ayah',
+    eyebrow: 'A new one each day',
+    title: 'On iOS 27, a new ayah comes once a day',
+    description:
+      'On iOS 27, QuranWall can bring a new ayah to your Lock Screen once a day by itself, after you switch it on. On iOS 16 to iOS 26 the first update of the day brings the next one.',
+    points: [
+      'Off until you want it: Settings, then "A new ayah each day"',
+      'On iOS 27, one more switch in Apple\'s Shortcuts app sets the daily time',
+      'You choose what it follows: the daily list, Du\'as from the Qur\'an or, in the season, Ramadan 2027',
+      'Your own words are kept aside and come back when you want them',
+    ],
+    link: { to: '/daily-ayah-lock-screen', label: 'How the daily ayah works on each iOS' },
+  },
+  {
     id: 'translations',
     label: 'Arabic or Translation',
     eyebrow: 'Read it in your language',
-    title: 'Arabic or a translation in 12 languages',
+    title: 'Arabic or a translation, 12 languages in all',
     description:
       'Read each ayah in Uthmani Arabic, in a translation or in both, and you can search all 114 surahs to find the ayah you want.',
     points: [
@@ -56,7 +74,7 @@ export const featureNav: AppFeature[] = [
     eyebrow: 'Hear the ayah',
     title: 'Read-along recitation by Mishary Alafasy',
     description:
-      'Tap the speaker icon on your saved ayah, or Listen in Arabic in the ayah review sheet, to hear it recited by Mishary Alafasy. The Arabic words highlight as he recites, and with a translation edition a romanized transcript also shows.',
+      'Tap the speaker icon by the reference on the Home tab to hear your ayah recited by Mishary Alafasy. The Arabic words highlight as he recites, and with a translation edition a romanized transcript also shows.',
     points: [
       'Recited by Mishary Alafasy, one ayah at a time (not a full-surah player)',
       'Arabic words highlight in sync with the recitation',
@@ -88,10 +106,25 @@ export const featureNav: AppFeature[] = [
     points: [
       'Lock Screen wallpaper with your ayah',
       'Widget for the Home Screen and Lock Screen',
-      'With Auto-rotate ayahs on, the widget can follow Du\'as from the Qur\'an, supplications in the Qur\'an\'s own words, one a day',
-      'With Auto-rotate ayahs on, the widget can also follow Ramadan 2027, one ayah for each day of Ramadan from 8 February to 9 March 2027; from 25 January you can set it to start by itself on 8 February',
+      'The widget (with Auto-rotate ayahs on) and the daily ayah can follow Du\'as from the Qur\'an, supplications in the Qur\'an\'s own words, one a day',
+      'Both can also follow Ramadan 2027, one ayah for each day of Ramadan from 8 February to 9 March 2027; you start it once Ramadan begins',
       'Browse and search all 114 surahs offline',
     ],
+  },
+  {
+    id: 'set-up',
+    label: 'Set-up and Help',
+    eyebrow: 'Shown tap by tap',
+    title: 'A set-up that shows you each tap',
+    description:
+      'QuranWall shows every tap on a drawn iPhone before you make it. If the ayah is not on your Lock Screen, the help looks for the reason and shows you what to tap.',
+    points: [
+      'The steps fit the iOS on your iPhone',
+      'After the set-up, a short look around shows you the Home tab',
+      'On iOS 26 and later, the shortcut leaves your other Lock Screens alone',
+      'The help looks for one reason at a time, such as a missing shortcut or another Lock Screen in front',
+    ],
+    link: { to: '/support/set-up', label: 'Read the set-up for your iOS version' },
   },
   {
     id: 'customise',
@@ -101,10 +134,11 @@ export const featureNav: AppFeature[] = [
     description:
       'Pick a preset background or use your own photo, then choose the font and colours that suit you, so the ayah looks the way you want it to.',
     points: [
-      '12 colour presets, 15 Islamic images or your own photo',
+      '12 colour presets, 31 Islamic photographs or your own photo',
       'Choose your font',
       'Choose your colours',
     ],
+    gallery: true,
   },
   {
     id: 'no-ads',

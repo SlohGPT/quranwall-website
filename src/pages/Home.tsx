@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
-import SocialProof from '../components/SocialProof';
+import TryApp from '../components/TryApp';
 import Features from '../components/Features';
 import HowItWorksAndPreview from '../components/HowItWorksAndPreview';
 import TestimonialsAndFAQ from '../components/TestimonialsAndFAQ';
@@ -75,7 +75,7 @@ export default function Home() {
             price: '0',
             priceCurrency: 'USD',
         },
-        screenshot: [1, 2, 3, 4, 5].map((n) => `https://quranwall.com/assets/slideshow/slide${n}.webp`),
+        screenshot: [1, 2, 3, 4, 5].map((n) => `https://quranwall.com/app/screens/${n}.webp`),
         author: {
             '@type': 'Person',
             name: 'Karol Billik',
@@ -142,7 +142,7 @@ export default function Home() {
                     </div>
                 </section>
             )}
-            <SocialProof />
+            <TryApp />
             <Features />
             <HowItWorksAndPreview />
             <TestimonialsAndFAQ />

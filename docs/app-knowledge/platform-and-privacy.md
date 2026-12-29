@@ -15,7 +15,7 @@
 - Crash reporting is a stub; only Apple's own crash data. CrashReporter.swift:1-60.
 
 ## What is sent
-- Mixpanel: about 60 named events (app open, onboarding steps and quiz answers, paywall and purchase events, wallpaper and shortcut events, notification taps). Includes quiz answers (age bracket, motivation, how they found the app) and, on first wallpaper save, the verse reference and a text snippet. The typed first name is not sent to Mixpanel. ContentView.swift:785-800; OnboardingEnhanced.swift:201-240.
+- Mixpanel: about 60 named events (app open, onboarding steps and quiz answers, paywall and purchase events, wallpaper and shortcut events, notification taps). Includes quiz answers (age bracket, motivation, how they found the app). Versions up to 1.5.1 also have code that may send, on first wallpaper save, the verse reference and a text snippet (none found in Mixpanel on 2026-12-28; removed in 3.0). The typed first name is not sent to Mixpanel. ContentView.swift:785-800; OnboardingEnhanced.swift:201-240.
 - Support and feedback: the typed message plus RevenueCat id, app version, device model, iOS version, language, onboarding answers (including the first name) and first saved verse go to the developer's own endpoint. FeedbackService.swift:242-312,355. Optional extra relays exist in code; whether they are on is unknown.
 - Promo redeem: code, RevenueCat id and a per-install device id go to a developer-run worker. PromoCode.swift:85-100.
 - Quran.com: surah and ayah key when the user plays recitation. Recitation.swift:51-65.

@@ -4,7 +4,7 @@
     "description": "We compared QuranWall with six Quran widget apps from the US App Store, plus the best apps for reading and prayer, to find the best Islamic lock screen app for iPhone.",
     "date": "June 19, 2026",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-12-18",
+    "dateModified": "2026-12-29",
     "readTime": "11 min read",
     "image": "/blog-thumbnails/best-islamic-lock-screen-app-iphone-cover.jpg",
     "keywords": [
@@ -103,7 +103,7 @@
     },
     {
       "type": "paragraph",
-      "text": "To change the wallpaper, pick a new ayah and tap **Make It Mine**; Apple's Shortcuts app applies it. The widget is the part that can change by itself: with Auto-rotate ayahs on, it shows a new ayah daily, every 8 hours or hourly. For which iOS widget size suits which job, see our guide to [Islamic widgets for iPhone](/blog/islamic-widgets-iphone)."
+      "text": "To change the wallpaper, pick a new ayah and tap **Make It Mine**; Apple's Shortcuts app applies it. On iOS 27 it can also bring a new ayah once a day by itself, after you switch it on; the [daily ayah guide](/daily-ayah-lock-screen) shows how. The widget can change on every iOS it runs on: with Auto-rotate ayahs on, it shows a new ayah daily, every 8 hours or hourly. For which iOS widget size suits which job, see our guide to [Islamic widgets for iPhone](/blog/islamic-widgets-iphone)."
     },
     {
       "type": "paragraph",
@@ -283,7 +283,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Quran Quotes Widget's listing says it can refresh the wallpaper daily, on iOS 26. QuranWall's wallpaper changes when you pick an ayah and tap Make It Mine. For a verse that changes on a schedule, use the QuranWall widget with Auto-rotate ayahs on: daily, every 8 hours or hourly."
+      "text": "Quran Quotes Widget's listing says it can refresh the wallpaper daily, on iOS 26. QuranWall's wallpaper can bring a new ayah once a day by itself on iOS 27, after you switch it on ([the taps](/daily-ayah-lock-screen)); on iOS 16 to iOS 26 the first update of the day brings it. For a verse that changes more often, use the QuranWall widget with Auto-rotate ayahs on: daily, every 8 hours or hourly."
     },
     {
       "type": "heading",
@@ -319,7 +319,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The same one that suits the rest of the year: the app whose job matches yours. Ramadan 2027 is expected around 8 February 2027, with the moon sighting setting the exact day. If you want one ayah you chose to stay on your wallpaper for the whole month, QuranWall does that; it changes only when you pick another ayah and tap Make It Mine. Our [guide to a Ramadan Lock Screen on iPhone](/blog/ramadan-lock-screen-iphone) covers which ayah to choose. QuranWall is our app, so weigh that."
+      "text": "The same one that suits the rest of the year: the app whose job matches yours. Ramadan 2027 is expected around 8 February 2027, with the moon sighting setting the exact day. If you want one ayah you chose to stay on your wallpaper for the whole month, QuranWall does that; it stays until you pick another ayah and tap Make It Mine. Our [guide to a Ramadan Lock Screen on iPhone](/blog/ramadan-lock-screen-iphone) covers which ayah to choose. QuranWall is our app, so weigh that."
     },
     {
       "type": "callout",

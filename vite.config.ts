@@ -1,9 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { userFloor } from './scripts/user-count.mjs';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
+  define: { __DOWNLOADS_FLOOR__: JSON.stringify(userFloor()) },
   build: {
     target: 'es2020',
     cssMinify: true,

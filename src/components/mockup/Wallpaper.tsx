@@ -30,7 +30,7 @@ const BASE_PROPS = {
   focusable: false,
 } as const;
 
-function Night({ id }: { id: string }) {
+function Night({ id, moon = true }: { id: string; moon?: boolean }) {
   return (
     <svg {...BASE_PROPS}>
       <defs>
@@ -63,8 +63,8 @@ function Night({ id }: { id: string }) {
       {NIGHT_STARS.map((st, i) => (
         <circle key={i} cx={st.x} cy={st.y} r={st.r} fill="#fff" opacity={st.o} />
       ))}
-      <circle cx="326" cy="74" r="150" fill={`url(#${id}moon)`} />
-      <circle cx="326" cy="74" r="20" fill="#f3e4b0" opacity="0.85" mask={`url(#${id}cres)`} />
+      {moon && <circle cx="326" cy="74" r="150" fill={`url(#${id}moon)`} />}
+      {moon && <circle cx="326" cy="74" r="20" fill="#f3e4b0" opacity="0.85" mask={`url(#${id}cres)`} />}
       {/* soft dome and minaret skyline */}
       <g fill={`url(#${id}sil)`} opacity="0.96">
         <rect x="0" y="796" width="390" height="48" />
@@ -183,11 +183,11 @@ function Photo({ id }: { id: string }) {
  * Original CSS/SVG phone wallpapers (no photos). Fills its positioned parent and is
  * dark enough for white text in the middle of the frame.
  */
-export default function Wallpaper({ variant, className = '' }: { variant: WallpaperVariant; className?: string }) {
+export default function Wallpaper({ variant, className = '', moon = true }: { variant: WallpaperVariant; className?: string; moon?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '') + variant;
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      {variant === 'night' && <Night id={id} />}
+      {variant === 'night' && <Night id={id} moon={moon} />}
       {variant === 'emerald' && <Emerald id={id} />}
       {variant === 'dusk' && <Dusk id={id} />}
       {variant === 'photo' && <Photo id={id} />}

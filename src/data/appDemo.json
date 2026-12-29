@@ -1,0 +1,727 @@
+{
+ "$note": "Made by scripts/app-demo-data.py from the app. Do not edit by hand.",
+ "loved": [
+  "13:28",
+  "2:152"
+ ],
+ "feelings": {
+  "anxious": [
+   "13:28",
+   "94:5",
+   "9:51",
+   "64:11"
+  ],
+  "hard": [
+   "2:155",
+   "2:156",
+   "93:3",
+   "93:5",
+   "12:86",
+   "39:53"
+  ],
+  "near": [
+   "2:186",
+   "50:16",
+   "2:152",
+   "2:115",
+   "11:90",
+   "85:14"
+  ],
+  "strength": [
+   "2:153",
+   "3:139",
+   "2:45",
+   "11:115",
+   "31:17",
+   "16:128"
+  ]
+ },
+ "arabic": {
+  "2:45": "وَٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلۡخَٰشِعِينَ",
+  "2:115": "وَلِلَّهِ ٱلۡمَشۡرِقُ وَٱلۡمَغۡرِبُۚ فَأَيۡنَمَا تُوَلُّواْ فَثَمَّ وَجۡهُ ٱللَّهِۚ إِنَّ ٱللَّهَ وَٰسِعٌ عَلِيمࣱ‏",
+  "2:152": "فَٱذۡكُرُونِيٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِي وَلَا تَكۡفُرُونِ",
+  "2:153": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+  "2:155": "وَلَنَبۡلُوَنَّكُم بِشَيۡءࣲ مِّنَ ٱلۡخَوۡفِ وَٱلۡجُوعِ وَنَقۡصࣲ مِّنَ ٱلۡأَمۡوَٰلِ وَٱلۡأَنفُسِ وَٱلثَّمَرَٰتِۗ وَبَشِّرِ ٱلصَّٰبِرِينَ",
+  "2:156": "ٱلَّذِينَ إِذَآ أَصَٰبَتۡهُم مُّصِيبَةࣱ قَالُوٓاْ إِنَّا لِلَّهِ وَإِنَّآ إِلَيۡهِ رَٰجِعُونَ",
+  "2:186": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌۖ أُجِيبُ دَعۡوَةَ ٱلدَّاعِ إِذَا دَعَانِۖ فَلۡيَسۡتَجِيبُواْ لِي وَلۡيُؤۡمِنُواْ بِي لَعَلَّهُمۡ يَرۡشُدُونَ",
+  "3:139": "وَلَا تَهِنُواْ وَلَا تَحۡزَنُواْ وَأَنتُمُ ٱلۡأَعۡلَوۡنَ إِن كُنتُم مُّؤۡمِنِينَ",
+  "9:51": "قُل لَّن يُصِيبَنَآ إِلَّا مَا كَتَبَ ٱللَّهُ لَنَا هُوَ مَوۡلَىٰنَاۚ وَعَلَى ٱللَّهِ فَلۡيَتَوَكَّلِ ٱلۡمُؤۡمِنُونَ",
+  "11:90": "وَٱسۡتَغۡفِرُواْ رَبَّكُمۡ ثُمَّ تُوبُوٓاْ إِلَيۡهِۚ إِنَّ رَبِّي رَحِيمࣱ وَدُودࣱ‏",
+  "11:115": "وَٱصۡبِرۡ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجۡرَ ٱلۡمُحۡسِنِينَ",
+  "12:86": "قَالَ إِنَّمَآ أَشۡكُواْ بَثِّي وَحُزۡنِيٓ إِلَى ٱللَّهِ وَأَعۡلَمُ مِنَ ٱللَّهِ مَا لَا تَعۡلَمُونَ",
+  "13:28": "ٱلَّذِينَ ءَامَنُواْ وَتَطۡمَئِنُّ قُلُوبُهُم بِذِكۡرِ ٱللَّهِۗ أَلَا بِذِكۡرِ ٱللَّهِ تَطۡمَئِنُّ ٱلۡقُلُوبُ",
+  "16:128": "إِنَّ ٱللَّهَ مَعَ ٱلَّذِينَ ٱتَّقَواْ وَّٱلَّذِينَ هُم مُّحۡسِنُونَ",
+  "31:17": "يَٰبُنَيَّ أَقِمِ ٱلصَّلَوٰةَ وَأۡمُرۡ بِٱلۡمَعۡرُوفِ وَٱنۡهَ عَنِ ٱلۡمُنكَرِ وَٱصۡبِرۡ عَلَىٰ مَآ أَصَابَكَۖ إِنَّ ذَٰلِكَ مِنۡ عَزۡمِ ٱلۡأُمُورِ",
+  "39:53": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
+  "50:16": "وَلَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ وَنَعۡلَمُ مَا تُوَسۡوِسُ بِهِۦ نَفۡسُهُۥۖ وَنَحۡنُ أَقۡرَبُ إِلَيۡهِ مِنۡ حَبۡلِ ٱلۡوَرِيدِ",
+  "64:11": "مَآ أَصَابَ مِن مُّصِيبَةٍ إِلَّا بِإِذۡنِ ٱللَّهِۗ وَمَن يُؤۡمِنۢ بِٱللَّهِ يَهۡدِ قَلۡبَهُۥۚ وَٱللَّهُ بِكُلِّ شَيۡءٍ عَلِيمࣱ‏",
+  "85:14": "وَهُوَ ٱلۡغَفُورُ ٱلۡوَدُودُ",
+  "93:3": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+  "93:5": "وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ فَتَرۡضَىٰٓ",
+  "94:5": "فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا"
+ },
+ "langs": {
+  "en": {
+   "labels": {
+    "Change your ayah": "Change your ayah",
+    "Tap an ayah, or search the whole Qur’an.": "Tap an ayah, or search the whole Qur’an.",
+    "Well-loved": "Well-loved",
+    "How are you today?": "How are you today?",
+    "%@, or a word": "%@, or a word",
+    "All surahs": "All surahs",
+    "Write my own": "Write my own",
+    "When I'm anxious": "When I'm anxious",
+    "A hard season": "A hard season",
+    "God is near": "Allah is near",
+    "Strength": "Strength",
+    "Make It Mine": "Make It Mine",
+    "Text Style": "Text Style",
+    "Edit Ayah Text": "Edit Ayah Text",
+    "It is set. Swipe down from the top and look.": "It is set. Swipe down from the top and look.",
+    "Home": "Home",
+    "Settings": "Settings",
+    "Back": "Back",
+    "Close": "Close",
+    "Pick your look": "Pick your look"
+   },
+   "ayahs": {
+    "2:45": {
+     "ref": "Al-Baqara 45",
+     "text": "And seek help through patience and prayer, and indeed, it is difficult except for the humbly submissive [to Allah]"
+    },
+    "2:115": {
+     "ref": "Al-Baqara 115",
+     "text": "And to Allah belongs the east and the west. So wherever you [might] turn, there is the Face of Allah. Indeed, Allah is all-Encompassing and Knowing"
+    },
+    "2:152": {
+     "ref": "Al-Baqara 152",
+     "text": "So remember Me; I will remember you. And be grateful to Me and do not deny Me"
+    },
+    "2:153": {
+     "ref": "Al-Baqara 153",
+     "text": "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient"
+    },
+    "2:155": {
+     "ref": "Al-Baqara 155",
+     "text": "And We will surely test you with something of fear and hunger and a loss of wealth and lives and fruits, but give good tidings to the patient"
+    },
+    "2:156": {
+     "ref": "Al-Baqara 156",
+     "text": "Who, when disaster strikes them, say, \"Indeed we belong to Allah, and indeed to Him we will return"
+    },
+    "2:186": {
+     "ref": "Al-Baqara 186",
+     "text": "And when My servants ask you, [O Muhammad], concerning Me - indeed I am near. I respond to the invocation of the supplicant when he calls upon Me. So let them respond to Me [by obedience] and believe in Me that they may be [rightly] guided"
+    },
+    "3:139": {
+     "ref": "Aal-i-Imraan 139",
+     "text": "So do not weaken and do not grieve, and you will be superior if you are [true] believers"
+    },
+    "9:51": {
+     "ref": "At-Tawba 51",
+     "text": "Say, \"Never will we be struck except by what Allah has decreed for us; He is our protector.\" And upon Allah let the believers rely"
+    },
+    "11:90": {
+     "ref": "Hud 90",
+     "text": "And ask forgiveness of your Lord and then repent to Him. Indeed, my Lord is Merciful and Affectionate"
+    },
+    "11:115": {
+     "ref": "Hud 115",
+     "text": "And be patient, for indeed, Allah does not allow to be lost the reward of those who do good"
+    },
+    "12:86": {
+     "ref": "Yusuf 86",
+     "text": "He said, \"I only complain of my suffering and my grief to Allah, and I know from Allah that which you do not know"
+    },
+    "13:28": {
+     "ref": "Ar-Ra'd 28",
+     "text": "Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured"
+    },
+    "16:128": {
+     "ref": "An-Nahl 128",
+     "text": "Indeed, Allah is with those who fear Him and those who are doers of good"
+    },
+    "31:17": {
+     "ref": "Luqman 17",
+     "text": "O my son, establish prayer, enjoin what is right, forbid what is wrong, and be patient over what befalls you. Indeed, [all] that is of the matters [requiring] determination"
+    },
+    "39:53": {
+     "ref": "Az-Zumar 53",
+     "text": "Say, \"O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful"
+    },
+    "50:16": {
+     "ref": "Qaaf 16",
+     "text": "And We have already created man and know what his soul whispers to him, and We are closer to him than [his] jugular vein"
+    },
+    "64:11": {
+     "ref": "At-Taghaabun 11",
+     "text": "No disaster strikes except by permission of Allah. And whoever believes in Allah - He will guide his heart. And Allah is Knowing of all things"
+    },
+    "85:14": {
+     "ref": "Al-Burooj 14",
+     "text": "And He is the Forgiving, the Affectionate"
+    },
+    "93:3": {
+     "ref": "Ad-Dhuhaa 3",
+     "text": "Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you]"
+    },
+    "93:5": {
+     "ref": "Ad-Dhuhaa 5",
+     "text": "And your Lord is going to give you, and you will be satisfied"
+    },
+    "94:5": {
+     "ref": "Ash-Sharh 5",
+     "text": "For indeed, with hardship [will be] ease"
+    }
+   }
+  },
+  "de": {
+   "labels": {
+    "Change your ayah": "Deine Aya ändern",
+    "Tap an ayah, or search the whole Qur’an.": "Tippe auf eine Aya oder durchsuche den ganzen Koran.",
+    "Well-loved": "Beliebt",
+    "How are you today?": "Wie geht es dir heute?",
+    "%@, or a word": "%@ oder ein Wort",
+    "All surahs": "Alle Suren",
+    "Write my own": "Selbst schreiben",
+    "When I'm anxious": "Wenn ich Angst habe",
+    "A hard season": "Eine schwere Zeit",
+    "God is near": "Allah ist nah",
+    "Strength": "Kraft",
+    "Make It Mine": "Zu meinem machen",
+    "Text Style": "Textstil",
+    "Edit Ayah Text": "Aya-Text bearbeiten",
+    "It is set. Swipe down from the top and look.": "Fertig. Wisch von oben nach unten und schau.",
+    "Home": "Start",
+    "Settings": "Einstellungen",
+    "Back": "Zurück",
+    "Close": "Schließen",
+    "Pick your look": "Wähle deinen Look"
+   },
+   "ayahs": {
+    "2:45": {
+     "ref": "Al-Baqara 45",
+     "text": "Und sucht Hilfe in der Standhaftigkeit und im Gebet! Es ist freilich schwer, nur nicht für die Demütigen"
+    },
+    "2:115": {
+     "ref": "Al-Baqara 115",
+     "text": "Allah gehört der Osten und der Westen; wohin ihr euch auch immer wendet, dort ist Allahs Angesicht. Allah ist Allumfassend und Allwissend"
+    },
+    "2:152": {
+     "ref": "Al-Baqara 152",
+     "text": "Gedenkt Meiner, so gedenke Ich eurer. Seid Mir dankbar und seid nicht undankbar gegen Mich"
+    },
+    "2:153": {
+     "ref": "Al-Baqara 153",
+     "text": "O die ihr glaubt, sucht Hilfe in der Standhaftigkeit und im Gebet! Allah ist mit den Standhaften"
+    },
+    "2:155": {
+     "ref": "Al-Baqara 155",
+     "text": "Und Wir werden euch ganz gewiß mit ein wenig Furcht und Hunger und Mangel an Besitz, Seelen und Früchten prüfen. Doch verkünde frohe Botschaft den Standhaften"
+    },
+    "2:156": {
+     "ref": "Al-Baqara 156",
+     "text": "die, wenn sie ein Unglück trifft, sagen: \"Wir gehören Allah, und zu Ihm kehren wir zurück"
+    },
+    "2:186": {
+     "ref": "Al-Baqara 186",
+     "text": "Und wenn dich Meine Diener nach Mir fragen, so bin Ich nahe; Ich erhöre den Ruf des Bittenden, wenn er Mich anruft. So sollen sie nun auf Mich hören und an Mich glauben, auf daß sie besonnen handeln mögen"
+    },
+    "3:139": {
+     "ref": "Aal-i-Imraan 139",
+     "text": "Und werdet nicht schwach noch seid traurig, wo ihr doch die Oberhand haben werdet, wenn ihr gläubig seid"
+    },
+    "9:51": {
+     "ref": "At-Tawba 51",
+     "text": "Sag: Uns wird nur das treffen, was Allah für uns bestimmt hat. Er ist unser Schutzherr. Auf Allah sollen sich die Gläubigen verlassen"
+    },
+    "11:90": {
+     "ref": "Hud 90",
+     "text": "Und bittet euren Herrn um Vergebung und hierauf bereut vor Ihm! Gewiß, mein Herr ist Barmherzig und Liebevoll"
+    },
+    "11:115": {
+     "ref": "Hud 115",
+     "text": "Und sei standhaft; denn Allah läßt den Lohn der Gutes Tuenden nicht verlorengehen"
+    },
+    "12:86": {
+     "ref": "Yusuf 86",
+     "text": "Er sagte: \"Ich klage meinen unerträglichen Kummer und meine Trauer nur Allah (allein), und ich weiß von Allah her, was ihr nicht wißt"
+    },
+    "13:28": {
+     "ref": "Ar-Ra'd 28",
+     "text": "(Es sind) diejenigen, die glauben und deren Herzen im Gedenken Allahs Ruhe finden. Sicherlich, im Gedenken Allahs finden die Herzen Ruhe"
+    },
+    "16:128": {
+     "ref": "An-Nahl 128",
+     "text": "Gewiß, Allah ist mit denjenigen, die gottesfürchtig sind und Gutes tun"
+    },
+    "31:17": {
+     "ref": "Luqman 17",
+     "text": "O mein lieber Sohn, verrichte das Gebet, gebiete das Rechte und verbiete das Verwerfliche und ertrage standhaft, was dich trifft. Gewiß, dies gehört zur Ent schlossenheit (in der Handhabung) der Angelegenheiten"
+    },
+    "39:53": {
+     "ref": "Az-Zumar 53",
+     "text": "Sag: O Meine Diener, die ihr gegen euch selbst maßlos gewesen seid, verliert nicht die Hoffnung auf Allahs Barmherzigkeit. Gewiß, Allah vergibt die Sünden alle. Er ist ja der Allvergebende und Barmherzige"
+    },
+    "50:16": {
+     "ref": "Qaaf 16",
+     "text": "Wir haben ja den Menschen erschaffen und wissen, was (alles ihm) seine Seele einflüstert, und Wir sind ihm doch näher als seine Halsschlagader"
+    },
+    "64:11": {
+     "ref": "At-Taghaabun 11",
+     "text": "Kein Unglück trifft (jemanden), außer mit Allahs Erlaubnis. Und wer an Allah glaubt, dessen Herz leitet Er recht. Und Allah weiß über alles Bescheid"
+    },
+    "85:14": {
+     "ref": "Al-Burooj 14",
+     "text": "Und Er ist der Allvergebende und Liebevolle"
+    },
+    "93:3": {
+     "ref": "Ad-Dhuhaa 3",
+     "text": "Dein Herr hat sich weder von dir verabschiedet noch haßt Er (dich)"
+    },
+    "93:5": {
+     "ref": "Ad-Dhuhaa 5",
+     "text": "Und dein Herr wird dir wahrlich geben, und dann wirst du zufrieden sein"
+    },
+    "94:5": {
+     "ref": "Ash-Sharh 5",
+     "text": "Also gewiß, mit der Erschwernis ist Erleichterung"
+    }
+   }
+  },
+  "fr": {
+   "labels": {
+    "Change your ayah": "Changez votre verset",
+    "Tap an ayah, or search the whole Qur’an.": "Touchez un verset, ou cherchez dans tout le Coran.",
+    "Well-loved": "Appréciées de tous",
+    "How are you today?": "Comment allez-vous aujourd’hui ?",
+    "%@, or a word": "%@, ou un mot",
+    "All surahs": "Toutes les sourates",
+    "Write my own": "Écrire mon texte",
+    "When I'm anxious": "Quand je m’inquiète",
+    "A hard season": "Une période difficile",
+    "God is near": "Allah est proche",
+    "Strength": "La force",
+    "Make It Mine": "L'adopter",
+    "Text Style": "Style de texte",
+    "Edit Ayah Text": "Modifier le texte du verset",
+    "It is set. Swipe down from the top and look.": "C'est fait. Balayez depuis le haut et regardez.",
+    "Home": "Accueil",
+    "Settings": "Réglages",
+    "Back": "Retour",
+    "Close": "Fermer",
+    "Pick your look": "Choisissez votre style"
+   },
+   "ayahs": {
+    "2:45": {
+     "ref": "Al-Baqara 45",
+     "text": "Et cherchez secours dans l'endurance et la salât: certes, la Salât est une lourde obligation, sauf pour les humbles"
+    },
+    "2:115": {
+     "ref": "Al-Baqara 115",
+     "text": "A Allah seul appartiennent l'Est et l'Ouest. Où que vous vous tourniez, la Face (direction) d'Allah est donc là, car Allah a la grâce immense; Il est Omniscient"
+    },
+    "2:152": {
+     "ref": "Al-Baqara 152",
+     "text": "Souvenez-vous de Moi donc. Je vous récompenserai. Remerciez-Moi et ne soyez pas ingrats envers Moi"
+    },
+    "2:153": {
+     "ref": "Al-Baqara 153",
+     "text": "O les croyants! Cherchez secours dans l'endurance et la Salât. Car Allah est avec ceux qui sont endurants"
+    },
+    "2:155": {
+     "ref": "Al-Baqara 155",
+     "text": "Très certainement, Nous vous éprouverons par un peu de peur, de faim et de diminution de biens, de personnes et de fruits. Et fais la bonne annonce aux endurants"
+    },
+    "2:156": {
+     "ref": "Al-Baqara 156",
+     "text": "qui disent, quand un malheur les atteint: «Certes nous sommes à Allah, et c'est à Lui que nous retournerons"
+    },
+    "2:186": {
+     "ref": "Al-Baqara 186",
+     "text": "Et quand Mes serviteurs t'interrogent sur Moi.. alors Je suis tout proche: Je réponds à l'appel de celui qui Me prie quand il Me prie. Qu'ils répondent à Mon appel, et qu'ils croient en Moi, afin qu'ils soient bien guidés"
+    },
+    "3:139": {
+     "ref": "Aal-i-Imraan 139",
+     "text": "Ne vous laissez pas battre, ne vous affligez pas alors que vous êtes les supérieurs, si vous êtes de vrais croyants"
+    },
+    "9:51": {
+     "ref": "At-Tawba 51",
+     "text": "Dis: «Rien ne nous atteindra, en dehors de ce qu'Allah a prescrit pour nous. Il est notre Protecteur. C'est en Allah que les croyants doivent mettre leur confiance»"
+    },
+    "11:90": {
+     "ref": "Hud 90",
+     "text": "Et implorez le pardon de votre Seigneur et repentez-vous à Lui. Mon Seigneur est vraiment Miséricordieux et plein d'amour»"
+    },
+    "11:115": {
+     "ref": "Hud 115",
+     "text": "Et sois patient. Car Allah ne laisse pas perdre la récompense des gens bienfaisants"
+    },
+    "12:86": {
+     "ref": "Yusuf 86",
+     "text": "Il dit: «Je ne me plains qu'à Allah de mon déchirement et de mon chagrin. Et, je sais de la part d'Allah, ce que vous ne savez pas"
+    },
+    "13:28": {
+     "ref": "Ar-Ra'd 28",
+     "text": "ceux qui ont cru, et dont les cœurs se tranquillisent à l'évocation d'Allah». Certes, c'est par l'évocation d'Allah que les cœurs se tranquillisent"
+    },
+    "16:128": {
+     "ref": "An-Nahl 128",
+     "text": "Certes, Allah est avec ceux qui [L'] ont craint avec piété et ceux qui sont bienfaisants"
+    },
+    "31:17": {
+     "ref": "Luqman 17",
+     "text": "O mon enfant accomplis la Salât, commande le convenable, interdis le blâmable et endure ce qui t'arrive avec patience. Telle est la résolution à prendre dans toute entreprise"
+    },
+    "39:53": {
+     "ref": "Az-Zumar 53",
+     "text": "Dis: «O Mes serviteurs qui avez commis des excès à votre propre détriment, ne désespérez pas de la miséricorde d'Allah. Car Allah pardonne tous les péchés. Oui, c'est Lui le Pardonneur, le Très Miséricordieux"
+    },
+    "50:16": {
+     "ref": "Qaaf 16",
+     "text": "Nous avons effectivement créé l'homme et Nous savons ce que son âme lui suggère et Nous sommes plus près de lui que sa veine jugulaire"
+    },
+    "64:11": {
+     "ref": "At-Taghaabun 11",
+     "text": "Nul malheur n'atteint [l'homme] que par la permission d'Allah. Et quiconque croit en Allah, [Allah] guide son cœur. Allah est Omniscient"
+    },
+    "85:14": {
+     "ref": "Al-Burooj 14",
+     "text": "Et c'est Lui le Pardonneur, le Tout-Affectueux"
+    },
+    "93:3": {
+     "ref": "Ad-Dhuhaa 3",
+     "text": "Ton Seigneur ne t'a ni abandonné, ni détesté"
+    },
+    "93:5": {
+     "ref": "Ad-Dhuhaa 5",
+     "text": "Ton Seigneur t'accordera certes [Ses faveurs], et alors tu seras satisfait"
+    },
+    "94:5": {
+     "ref": "Ash-Sharh 5",
+     "text": "A côté de la difficulté est, certes, une facilité"
+    }
+   }
+  },
+  "id": {
+   "labels": {
+    "Change your ayah": "Ubah ayat Anda",
+    "Tap an ayah, or search the whole Qur’an.": "Ketuk sebuah ayat, atau cari di seluruh Al-Qur’an.",
+    "Well-loved": "Ayat pilihan",
+    "How are you today?": "Bagaimana kabar Anda hari ini?",
+    "%@, or a word": "%@, atau sebuah kata",
+    "All surahs": "Semua surah",
+    "Write my own": "Tulis sendiri",
+    "When I'm anxious": "Saat saya cemas",
+    "A hard season": "Masa yang sulit",
+    "God is near": "Allah itu dekat",
+    "Strength": "Kekuatan",
+    "Make It Mine": "Jadikan Milikku",
+    "Text Style": "Gaya Teks",
+    "Edit Ayah Text": "Edit Teks Ayat",
+    "It is set. Swipe down from the top and look.": "Sudah terpasang. Usap dari atas ke bawah, lalu lihat.",
+    "Home": "Beranda",
+    "Settings": "Pengaturan",
+    "Back": "Kembali",
+    "Close": "Tutup",
+    "Pick your look": "Pilih tampilan Anda"
+   },
+   "ayahs": {
+    "2:45": {
+     "ref": "Al-Baqara 45",
+     "text": "Dan mohonlah pertolongan (kepada Allah) dengan sabar dan salat. Dan (salat) itu sungguh berat, kecuali bagi orang-orang yang khusyuk"
+    },
+    "2:115": {
+     "ref": "Al-Baqara 115",
+     "text": "Dan milik Allah timur dan barat. Ke manapun kamu menghadap di sanalah wajah Allah. Sungguh, Allah Mahaluas, Maha Mengetahui"
+    },
+    "2:152": {
+     "ref": "Al-Baqara 152",
+     "text": "(Maka ingatlah kepada-Ku, Aku pun akan ingat kepadamu.50) Bersyukurlah kepada-Ku, dan janganlah kamu ingkar kepada-Ku"
+    },
+    "2:153": {
+     "ref": "Al-Baqara 153",
+     "text": "Wahai orang-orang yang beriman! Mohonlah pertolongan (kepada Allah) dengan sabar dan salat. Sungguh, Allah beserta orang-orang yang sabar"
+    },
+    "2:155": {
+     "ref": "Al-Baqara 155",
+     "text": "Dan Kami pasti akan menguji kamu dengan sedikit ketakutan, kelaparan, kekurangan harta, jiwa, dan buah-buahan. Dan sampaikanlah kabar gembira kepada orang-orang yang sabar"
+    },
+    "2:156": {
+     "ref": "Al-Baqara 156",
+     "text": "(yaitu) orang-orang yang apabila ditimpa musibah, mereka berkata \"Innā lillāhi wa innā ilaihi rāji'ūn\" 52) (sesungguhnya kami milik Allah dan kepada-Nyalah kami kembali)"
+    },
+    "2:186": {
+     "ref": "Al-Baqara 186",
+     "text": "Dan apabila hamba-hamba-Ku bertanya kepadamu (Muhammad) tentang Aku, maka sesungguhnya Aku dekat. Aku kabulkan permohonan orang yang berdoa apabila dia berdoa kepada-Ku. Hendaklah mereka itu memenuhi (perintah)-Ku dan beriman kepada-Ku, agar mereka memperoleh kebenaran"
+    },
+    "3:139": {
+     "ref": "Aal-i-Imraan 139",
+     "text": "Dan janganlah kamu (merasa) lemah, dan jangan (pula) bersedih hati, sebab kamu paling tinggi (derajatnya), jika kamu orang beriman"
+    },
+    "9:51": {
+     "ref": "At-Tawba 51",
+     "text": "Katakanlah (Muhammad), \"Tidak akan menimpa kami melainkan apa yang telah ditetapkan Allah bagi kami. Dialah Pelindung kami, dan hanya kepada Allah bertawakallah orang-orang yang beriman"
+    },
+    "11:90": {
+     "ref": "Hud 90",
+     "text": "Dan mohonlah ampunan kepada Tuhanmu, kemudian bertobatlah kepada-Nya. Sungguh, Tuhanku Maha Penyayang, Maha Pengasih"
+    },
+    "11:115": {
+     "ref": "Hud 115",
+     "text": "Dan bersabarlah, karena sesungguhnya Allah tidak menyia-nyiakan pahala orang yang berbuat kebaikan"
+    },
+    "12:86": {
+     "ref": "Yusuf 86",
+     "text": "Dia (Yakub) menjawab, \"Hanya kepada Allah aku mengadukan kesusahan dan kesedihanku. Dan aku mengetahui dari Allah apa yang tidak kamu ketahui"
+    },
+    "13:28": {
+     "ref": "Ar-Ra'd 28",
+     "text": "(yaitu) orang-orang yang beriman dan hati mereka menjadi tenteram dengan mengingat Allah. Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram"
+    },
+    "16:128": {
+     "ref": "An-Nahl 128",
+     "text": "Sungguh, Allah beserta orang-orang yang bertakwa dan orang-orang yang berbuat kebaikan"
+    },
+    "31:17": {
+     "ref": "Luqman 17",
+     "text": "Wahai anakku! Laksanakanlah salat dan suruhlah (manusia) berbuat yang makruf dan cegahlah (mereka) dari yang mungkar dan bersabarlah terhadap apa yang menimpamu, sesungguhnya yang demikian itu termasuk perkara yang penting"
+    },
+    "39:53": {
+     "ref": "Az-Zumar 53",
+     "text": "(Katakanlah, \"Wahai hamba-hamba-Ku yang melampaui batas terhadap diri mereka sendiri! Janganlah kamu berputus asa dari rahmat Allah. Sesungguhnya Allah mengampuni dosa-dosa765) semuanya. Sungguh, Dialah Yang Maha Pengampun, Maha Penyayang"
+    },
+    "50:16": {
+     "ref": "Qaaf 16",
+     "text": "Dan sungguh, Kami telah menciptakan manusia dan mengetahui apa yang dibisikkan oleh hatinya, dan Kami lebih dekat kepadanya daripada urat lehernya"
+    },
+    "64:11": {
+     "ref": "At-Taghaabun 11",
+     "text": "Tidak ada suatu musibah yang menimpa (seseorang), kecuali dengan izin Allah; dan barangsiapa beriman kepada Allah, niscaya Allah akan memberi petunjuk kepada hatinya. Dan Allah Maha Mengetahui segala sesuatu"
+    },
+    "85:14": {
+     "ref": "Al-Burooj 14",
+     "text": "Dan Dialah Yang Maha Pengampun, Maha Pengasih"
+    },
+    "93:3": {
+     "ref": "Ad-Dhuhaa 3",
+     "text": "Tuhanmu tidak meninggalkan engkau (Muhammad) dan tidak (pula) membencimu"
+    },
+    "93:5": {
+     "ref": "Ad-Dhuhaa 5",
+     "text": "Dan sungguh, kelak Tuhanmu pasti memberikan karunia-Nya kepadamu, sehingga engkau menjadi puas"
+    },
+    "94:5": {
+     "ref": "Ash-Sharh 5",
+     "text": "Maka sesungguhnya bersama kesulitan ada kemudahan"
+    }
+   }
+  },
+  "tr": {
+   "labels": {
+    "Change your ayah": "Ayetinizi değiştirin",
+    "Tap an ayah, or search the whole Qur’an.": "Bir ayete dokunun veya Kur’an’ın tamamında arayın.",
+    "Well-loved": "Çok sevilen",
+    "How are you today?": "Bugün nasılsınız?",
+    "%@, or a word": "%@ veya bir kelime",
+    "All surahs": "Tüm sureler",
+    "Write my own": "Kendim yazayım",
+    "When I'm anxious": "Kaygılıyken",
+    "A hard season": "Zor bir dönem",
+    "God is near": "Allah yakındır",
+    "Strength": "Güç",
+    "Make It Mine": "Benim Yap",
+    "Text Style": "Metin Stili",
+    "Edit Ayah Text": "Ayet Metnini Düzenle",
+    "It is set. Swipe down from the top and look.": "Tamam. Yukarıdan aşağı kaydırıp bakın.",
+    "Home": "Ana Sayfa",
+    "Settings": "Ayarlar",
+    "Back": "Geri",
+    "Close": "Kapat",
+    "Pick your look": "Görünümünüzü seçin"
+   },
+   "ayahs": {
+    "2:45": {
+     "ref": "Al-Baqara 45",
+     "text": "Sabır ve namazla Allah'a sığınıp yardım isteyin; Rablerine kavuşacaklarını ve Ona döneceklerini umanlar ve huşu duyanlardan başkasına namaz elbette ağır gelir"
+    },
+    "2:115": {
+     "ref": "Al-Baqara 115",
+     "text": "Doğu da batı da Allah'ındır, nereye dönerseniz Allah'ın yönü orasıdır. Doğrusu Allah her yeri kaplar ve her şeyi bilir"
+    },
+    "2:152": {
+     "ref": "Al-Baqara 152",
+     "text": "Artık Beni anın, Ben de sizi anayım; Bana şükredin, nankörlük etmeyin"
+    },
+    "2:153": {
+     "ref": "Al-Baqara 153",
+     "text": "Ey İnananlar! Sabır ve namazla yardım dileyin. Allah, muhakkak ki sabredenlerle beraberdir"
+    },
+    "2:155": {
+     "ref": "Al-Baqara 155",
+     "text": "Muhakkak sizi biraz korku, biraz açlık ve mallardan, canlardan, ürünlerden biraz eksiltmekle deneriz, sabredenleri müjdele"
+    },
+    "2:156": {
+     "ref": "Al-Baqara 156",
+     "text": "Onlara bir musibet geldiğinde: \"Biz Allah'ınız ve elbette O'na döneceğiz\" derler"
+    },
+    "2:186": {
+     "ref": "Al-Baqara 186",
+     "text": "Kullarım sana Beni sorarlarsa, bilsinler ki Ben, şüphesiz onlara yakınım. Benden isteyenin, dua ettiğinde duasını kabul ederim. Artık onlar da davetimi kabul edip Bana inansınlar ki doğru yolda yürüyenlerden olsunlar"
+    },
+    "3:139": {
+     "ref": "Aal-i-Imraan 139",
+     "text": "Gevşemeyin, üzülmeyin, inanmışsanız, mutlaka siz en üstünsünüzdür"
+    },
+    "9:51": {
+     "ref": "At-Tawba 51",
+     "text": "De ki: \"Allah'ın bize yazdığından başkası başımıza gelmez. O bizim Mevlamızdır, inananlar Allah'a güvensin"
+    },
+    "11:90": {
+     "ref": "Hud 90",
+     "text": "Rabbinizden mağfiret dileyin; O'na tevbe edin; doğrusu Rabbim merhamet eder ve çok sever"
+    },
+    "11:115": {
+     "ref": "Hud 115",
+     "text": "Sabret, Allah iyi davrananların ecrini elbette zayi etmez"
+    },
+    "12:86": {
+     "ref": "Yusuf 86",
+     "text": "Yakup: \"Ben üzüntü ve tasamı yalnız Allah'a açarım. Allah katından, sizin bilmediklerinizi bilirim\" dedi"
+    },
+    "13:28": {
+     "ref": "Ar-Ra'd 28",
+     "text": "Onlar inanmışlar, kalbleri Allah'ı anmakla huzura kavuşmuştur. Dikkat edin, kalbler ancak Allah'ı anmakla huzura kavuşur"
+    },
+    "16:128": {
+     "ref": "An-Nahl 128",
+     "text": "Allah şüphesiz sakınanlarla ve iyilik yapanlarla beraberdir"
+    },
+    "31:17": {
+     "ref": "Luqman 17",
+     "text": "Ey oğulcuğum! Namazı kıl, uygun olanı buyurup fenalığı önle, başına gelene sabret; doğrusu bunlar, azmedilmeğe değer işlerdir"
+    },
+    "39:53": {
+     "ref": "Az-Zumar 53",
+     "text": "De ki: \"Ey kendilerine kötülük edip aşırı giden kullarım! Allah'ın rahmetinden umudunuzu kesmeyin. Doğrusu Allah günahların hepsini bağışlar. Çünkü O, bağışlayandır, merhametlidir"
+    },
+    "50:16": {
+     "ref": "Qaaf 16",
+     "text": "And olsun ki insanı Biz yarattık; nefsinin kendisine fısıldadıklarını biliriz; Biz ona şah damarından daha yakınız"
+    },
+    "64:11": {
+     "ref": "At-Taghaabun 11",
+     "text": "Başa gelen hiçbir musibet Allah'ın izni olmaksızın olamaz; Allah'a kim inanırsa onun gönlünü doğruya yöneltir. Allah herşeyi bilendir"
+    },
+    "85:14": {
+     "ref": "Al-Burooj 14",
+     "text": "Yüce arşın sahibi, çok seven, bağışlayan O'dur"
+    },
+    "93:3": {
+     "ref": "Ad-Dhuhaa 3",
+     "text": "Rabbin seni ne bıraktı ve ne de sana darıldı"
+    },
+    "93:5": {
+     "ref": "Ad-Dhuhaa 5",
+     "text": "Rabbin şüphesiz sana verecek ve sen de hoşnut olacaksın"
+    },
+    "94:5": {
+     "ref": "Ash-Sharh 5",
+     "text": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır"
+    }
+   }
+  },
+  "ar": {
+   "labels": {
+    "Change your ayah": "غيّر آيتك",
+    "Tap an ayah, or search the whole Qur’an.": "المس آية، أو ابحث في القرآن كله.",
+    "Well-loved": "محبّبة إلى القلوب",
+    "How are you today?": "كيف حالك اليوم؟",
+    "%@, or a word": "%@ أو كلمة",
+    "All surahs": "كل السور",
+    "Write my own": "أكتب نصي",
+    "When I'm anxious": "عند القلق",
+    "A hard season": "وقت صعب",
+    "God is near": "الله قريب",
+    "Strength": "القوة",
+    "Make It Mine": "اجعلها خاصتي",
+    "Text Style": "نمط النص",
+    "Edit Ayah Text": "تحرير نص الآية",
+    "It is set. Swipe down from the top and look.": "تم الأمر. اسحب من الأعلى إلى الأسفل وانظر.",
+    "Home": "الرئيسية",
+    "Settings": "الإعدادات",
+    "Back": "رجوع",
+    "Close": "إغلاق",
+    "Pick your look": "اختر المظهر"
+   },
+   "ayahs": {
+    "2:45": {
+     "ref": "البَقَرَةِ 45"
+    },
+    "2:115": {
+     "ref": "البَقَرَةِ 115"
+    },
+    "2:152": {
+     "ref": "البَقَرَةِ 152"
+    },
+    "2:153": {
+     "ref": "البَقَرَةِ 153"
+    },
+    "2:155": {
+     "ref": "البَقَرَةِ 155"
+    },
+    "2:156": {
+     "ref": "البَقَرَةِ 156"
+    },
+    "2:186": {
+     "ref": "البَقَرَةِ 186"
+    },
+    "3:139": {
+     "ref": "آلِ عِمۡرَانَ 139"
+    },
+    "9:51": {
+     "ref": "التَّوۡبَةِ 51"
+    },
+    "11:90": {
+     "ref": "هُودٍ 90"
+    },
+    "11:115": {
+     "ref": "هُودٍ 115"
+    },
+    "12:86": {
+     "ref": "يُوسُفَ 86"
+    },
+    "13:28": {
+     "ref": "الرَّعۡدِ 28"
+    },
+    "16:128": {
+     "ref": "النَّحۡلِ 128"
+    },
+    "31:17": {
+     "ref": "لُقۡمَانَ 17"
+    },
+    "39:53": {
+     "ref": "الزُّمَرِ 53"
+    },
+    "50:16": {
+     "ref": "قٓ 16"
+    },
+    "64:11": {
+     "ref": "التَّغَابُنِ 11"
+    },
+    "85:14": {
+     "ref": "البُرُوجِ 14"
+    },
+    "93:3": {
+     "ref": "الضُّحَىٰ 3"
+    },
+    "93:5": {
+     "ref": "الضُّحَىٰ 5"
+    },
+    "94:5": {
+     "ref": "الشَّرۡحِ 5"
+    }
+   }
+  }
+ }
+}

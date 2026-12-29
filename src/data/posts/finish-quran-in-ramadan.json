@@ -4,7 +4,7 @@
     "description": "A finish Quran in Ramadan schedule: where each of the 30 juz starts, its page and ayah count, a 29-day pace, and how to keep today's juz on your iPhone.",
     "date": "December 21, 2026",
     "datePublished": "2026-12-21",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-29",
     "readTime": "7 min read",
     "image": "/blog-thumbnails/finish-quran-in-ramadan-cover.jpg",
     "keywords": [
@@ -159,14 +159,14 @@
       "type": "steps",
       "items": [
         "Install QuranWall. It installs on iOS 15.0 or later; the Lock Screen wallpaper needs iOS 16 or later.",
-        "Each morning, open Choose Your Ayah, go to the Search tab and type the day's first ayah as numbers, for example \"2:142\" on day 2.",
         "Under Settings, Qur'an, Show, choose the Arabic, the translation or both.",
+        "Each morning, tap \"Change your ayah\" on the Home tab, type the day's first ayah as numbers in the search field, for example \"2:142\" on day 2, and tap it.",
         "Tap Make It Mine. Apple's Shortcuts app sets the wallpaper, and it keeps that ayah until you pick the next day's."
       ]
     },
     {
       "type": "paragraph",
-      "text": "The wallpaper never moves to the next juz by itself; that step is yours. A QuranWall widget can change its ayah daily, every 8 hours or hourly with Auto-rotate ayahs on (you can switch it off in Settings), but it follows the app's own list, not your plan. For streaks and a tracker, see our [guide to Quran reading plan apps for iPhone](/blog/quran-reading-plan-app-iphone)."
+      "text": "The wallpaper does not follow your juz plan; that step is yours. The daily ayah on the wallpaper and the widget's Auto-rotate ayahs both follow the app's own lists, so leave them off if you want the first ayah of today's juz to stay. For streaks and a tracker, see our [guide to Quran reading plan apps for iPhone](/blog/quran-reading-plan-app-iphone)."
     },
     {
       "type": "heading",
