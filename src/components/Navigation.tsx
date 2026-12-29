@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
-import { Menu, X, ChevronDown } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useCallback, useState, useEffect, useRef } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import MobileMenu, { MenuIcon, type MenuEntry } from './MobileMenu';
 import { guideNav, toolNav, type NavLink } from '../data/guideNav';
 import { CAMPAIGNS } from '../lib/app-store';
 import useStaticChrome from '../lib/useStaticChrome';
@@ -9,7 +10,6 @@ import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/La
 import { useRtl } from './copyVars';
 
 const DESK_LINK = 'whitespace-nowrap font-semibold text-white hover:text-white/70 transition-colors duration-300 px-3 xl:px-4 py-3';
-const MOBILE_LINK = 'flex min-h-[52px] w-full items-center rounded-lg px-4 text-xl font-semibold text-white/85 transition-colors hover:bg-white/5 hover:text-white';
 
 /** Desktop list: opens on hover and focus, CSS only. The panel is always rendered, so its links are in the prerendered HTML. */
 function DeskGroup({ label, links, className }: { label: string; links: NavLink[]; className: string }) {
@@ -34,27 +34,6 @@ function DeskGroup({ label, links, className }: { label: string; links: NavLink[
   );
 }
 
-/** Phone menu list: one row that folds open. Closed it is only hidden with CSS, the links stay in the HTML. */
-function MobileGroup({ id, label, links, open, onToggle, onNavigate }: { id: string; label: string; links: NavLink[]; open: boolean; onToggle: () => void; onNavigate: () => void }) {
-  return (
-    <div>
-      <button type="button" onClick={onToggle} className={`${MOBILE_LINK} justify-between`} aria-expanded={open} aria-controls={id}>
-        {label}
-        <ChevronDown className={`h-5 w-5 text-white/60 transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
-      </button>
-      <ul id={id} className={`mb-2 ms-4 border-s border-white/10 ps-2 ${open ? '' : 'hidden'}`}>
-        {links.map((l) => (
-          <li key={l.to}>
-            <Link to={l.to} onClick={onNavigate} className="flex min-h-[44px] items-center rounded-lg px-3 text-[17px] font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-white">
-              {l.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export default function Navigation() {
   const { nav: t, footer } = useCopy('ui', ui);
   const store = useAppStoreUrl();
@@ -70,7 +49,7 @@ export default function Navigation() {
     return to ? [{ label, to }] : [];
   };
   const guides = localized ? [...own('quran-wallpaper', footer.quranWallpaper), ...own('ayatul-kursi', t.ayatulKursi)] : guideNav;
-  const menu: (NavLink | { id: 'guides' | 'tools'; label: string; links: NavLink[] })[] = [
+  const menu: MenuEntry[] = [
     { label: t.features, to: localized ? `${home}#features` : '/features' },
     { label: t.howItWorks, to: `${home}#how-it-works` },
     ...(guides.length ? [{ id: 'guides' as const, label: t.guides, links: guides }] : []),
@@ -83,7 +62,8 @@ export default function Navigation() {
   const deskLink = `${DESK_LINK} ${localized ? 'text-base !px-3' : 'text-lg'}`;
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [openGroup, setOpenGroup] = useState<'guides' | 'tools' | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const locationKey = useLocation().key;
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
   const [isMobileView, setIsMobileView] = useState(false);
   // Pinch-zoomed or a short viewport: the nav stays at the document top (relative, see .chrome-pin) and never shows the floating pill.
@@ -175,10 +155,9 @@ export default function Navigation() {
     rect.style.strokeDashoffset = String(perimeter * (1 - progress));
   }, [perimeter]);
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-    setOpenGroup(null);
-  };
+  const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
+  // Going back or forward in the browser with the menu open.
+  useEffect(() => setIsMobileMenuOpen(false), [locationKey]);
 
   return (
     <>
@@ -309,12 +288,15 @@ export default function Navigation() {
                   </a>
 
                   <button
-                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    className={`${row.phone} p-2 text-white hover:text-white/70 transition-colors duration-300`}
+                    ref={menuButtonRef}
+                    type="button"
+                    onClick={() => setIsMobileMenuOpen((o) => !o)}
+                    className={`${row.phone} -me-1 grid h-11 w-11 flex-none place-items-center text-white transition-colors duration-300 hover:text-white/70`}
                     aria-label={t.toggleMenu}
                     aria-expanded={isMobileMenuOpen}
+                    aria-controls="mobile-menu"
                   >
-                    {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                    <MenuIcon open={isMobileMenuOpen} />
                   </button>
                 </div>
               </div>
@@ -323,38 +305,14 @@ export default function Navigation() {
         </nav>
       </div>
 
-      <div
-        className={`${row.phone} fixed inset-0 z-40 transition-opacity duration-200 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
-          }`}
-      >
-        <div
-          className="absolute inset-0 bg-black/75"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-        <div
-          className={`absolute left-4 right-4 bg-surface-elevated rounded-2xl shadow-2xl transition-[transform,opacity] duration-200 ease-out ${isMobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0'
-            }`}
-          style={{ top: 'calc(5rem + env(safe-area-inset-top, 0px))' }}
-        >
-          <div className="flex max-h-[calc(100dvh-6.5rem)] flex-col gap-1 overflow-y-auto overscroll-contain p-3">
-            {menu.map((l) => 'links' in l
-              ? <MobileGroup key={l.id} id={`mobile-${l.id}`} label={l.label} links={l.links} open={openGroup === l.id} onToggle={() => setOpenGroup((g) => (g === l.id ? null : l.id))} onNavigate={closeMobileMenu} />
-              : <Link key={l.to} to={l.to} className={MOBILE_LINK} onClick={closeMobileMenu}>{l.label}</Link>)}
-
-            <div className="pt-2 mt-2 border-t border-surface-border">
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-full px-8 py-3 bg-white text-surface text-lg font-semibold rounded-full transition-colors"
-                onClick={closeMobileMenu}
-              >
-                {t.download}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <MobileMenu
+        open={isMobileMenuOpen}
+        onClose={closeMobileMenu}
+        entries={menu}
+        download={{ label: t.download, href: APP_STORE_URL }}
+        toggle={menuButtonRef}
+        className={row.phone}
+      />
     </>
   );
 }
