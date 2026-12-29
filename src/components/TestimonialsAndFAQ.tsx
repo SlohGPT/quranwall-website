@@ -6,6 +6,7 @@ import { glassCardClass } from './ui/GlassCard';
 import en from '../data/i18n/en/home.json';
 import { useCopy } from '../i18n/LangContext';
 import { useRtl } from './copyVars';
+import { Ground } from './PcScenes';
 
 // The quotes, names and roles are in the language files (testimonials.items), in this order.
 const avatars = ['/assets/avatars/avatar-4.jpg', '/assets/avatars/avatar-5.jpg', '/assets/avatars/avatar-6.jpg'];
@@ -18,18 +19,18 @@ export default function TestimonialsAndFAQ() {
     const testimonials = t.testimonials.items.map((item, i) => ({ ...item, image: avatars[i] }));
 
     return (
-        <section id="testimonials-faq" className="section-space relative overflow-hidden bg-surface">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(217,185,104,0.07),transparent)]" />
-            <StarPattern opacity={0.022} fade="left" />
+        <section id="testimonials-faq" className="s-page wide section-space relative overflow-hidden bg-surface">
+            <div aria-hidden="true" className="on-phone pointer-events-none absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(217,185,104,0.07),transparent)]" />
+            <StarPattern opacity={0.022} fade="left" className="on-phone" />
 
             <div className="container-main relative">
                 <div className="grid items-start gap-16 sm:gap-20 lg:grid-cols-2 lg:gap-24">
 
                     {/* LEFT COLUMN: Testimonials */}
-                    <div>
+                    <div className="s-quotes">
                         <SectionHeading eyebrow={t.testimonials.eyebrow} title={t.testimonials.title} muted={t.testimonials.muted} align="start" className="mb-8 sm:mb-12" />
 
-                        <div className="space-y-4">
+                        <div className="quotes-list space-y-4">
                             {testimonials.map((testimonial, i) => (
                                 <Reveal key={testimonial.author} delay={i * 0.06} className={(i % 2 === 1) !== rtl ? 'lg:ml-8' : 'lg:mr-8'}>
                                     <figure className={`${glassCardClass} overflow-hidden p-6 transition duration-300 hover:border-brand/30 sm:p-7`}>
@@ -61,16 +62,17 @@ export default function TestimonialsAndFAQ() {
                     </div>
 
                     {/* RIGHT COLUMN: FAQ (answers stay in the DOM when collapsed, for SSR and crawlers) */}
-                    <div id="faq">
+                    <div id="faq" className="s-faq">
+                        <Ground name="dome" />
                         <SectionHeading align="start" eyebrow={t.faq.eyebrow} title={t.faq.title} className="mb-8 sm:mb-12" />
 
-                        <div className="space-y-3">
+                        <div className="faq-list space-y-3">
                             {faqs.map((faq, index) => {
                                 const open = openIndex === index;
                                 return (
                                     <Reveal key={index} delay={index * 0.06}>
                                         <div
-                                            className={`${glassCardClass} !rounded-[22px] overflow-hidden transition-colors duration-300 ${
+                                            className={`faq-item ${glassCardClass} !rounded-[22px] overflow-hidden transition-colors duration-300 ${
                                                 open ? '!border-brand/40 !bg-white/[0.05]' : 'hover:border-white/20'
                                             }`}
                                         >

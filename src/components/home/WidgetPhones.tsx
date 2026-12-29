@@ -38,11 +38,11 @@ function AppTiles({ tiles }: { tiles: typeof TILES }) {
   ));
 }
 
-export default function HomeWidgetPhone({ verse }: { verse: ShowcaseVerse }) {
+export default function HomeWidgetPhone({ verse, src = photoSrc('13') }: { verse: ShowcaseVerse; src?: string }) {
   return (
     <PhoneFrame>
       <Glass dir="ltr">
-        <img src={photoSrc('13')} alt="" width={720} height={1564} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={src} alt="" width={720} height={1564} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-black/10" />
         <StatusBar />
         <div className="absolute" style={{ top: u(78), left: u(24), right: u(24) }}>

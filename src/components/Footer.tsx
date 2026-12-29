@@ -99,7 +99,7 @@ export default function Footer() {
 
   return (
     <footer data-site-footer className="bg-surface border-t border-surface-border relative">
-      <div className="container-main py-14 sm:py-16">
+      <div className="container-main py-14 sm:py-16 lg:w-[calc(100%-5rem)] lg:max-w-[var(--page)] lg:!px-0">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-12 sm:mb-16">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">

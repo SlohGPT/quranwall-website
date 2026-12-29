@@ -1,0 +1,351 @@
+import { useState, type ReactNode } from 'react';
+import { appData, type AppLang } from './app/data';
+import { CLASSIC, ROUNDED } from './app/kit';
+import { LockScreenReal, LOOKS, lookSrc, type Look, type Show } from './app/LockWall';
+import type { DemoAyah } from './app/data';
+import PhoneFrame from './mockup/PhoneFrame';
+import SearchPhone from './home/SearchPhone';
+import HomeWidgetPhone from './home/WidgetPhones';
+import en from '../data/i18n/en/home.json';
+import { fill } from '../i18n/format';
+import { useCopy, useLang, useLangSite } from '../i18n/LangContext';
+import { useShowcaseVerses } from '../i18n/verses';
+import { useToday } from '../lib/today';
+
+/*
+ * The home page below the first screen, from 744 px up: every section is one scene (docs/journal/34). Phones keep the cards of
+ * the section files; the words stand in the page once, only the pictures exist in both forms. A picture inside `.on-wide` is
+ * lazy and not displayed below 744 px, so a phone never loads it.
+ * --p is one pixel of the 1512 px wide drawing; it grows with the window up to 1920.
+ */
+export const SCENES_CSS = `
+.on-wide{display:none}
+@media (min-width:744px){
+  :root{--p:calc(min(100vw,120rem)/1512);--edge:max(2.5rem,calc((100vw - var(--page))/2));--ink:#2a1a5e;--ink2:rgba(42,26,94,.78);--sand:#fcdfce}
+  .on-wide{display:block}
+  .on-phone{display:none!important}
+
+  /* what all scenes share */
+  .wide,.wide > .container-main{max-width:none;padding:0;overflow:visible!important}
+  .wide{position:relative;overflow:hidden!important}
+  .scene{position:relative;overflow:hidden}
+  .scene-bg{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+  .scene-bg img,.scene-bg picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .scene-phone{position:absolute;width:calc(var(--p)*var(--w,400))}
+  .wide h2{font-size:clamp(2.75rem,calc(var(--p)*62),5rem);line-height:1.05;letter-spacing:-.032em}
+  .wide h2 > span + span{color:var(--second,#efcf8f)}
+  .wide .scene h3,.wide .big{font-size:clamp(2.25rem,calc(var(--p)*52),4.25rem);line-height:1.06;letter-spacing:-.03em;font-weight:700;color:#fff;text-wrap:balance}
+  .wide .scene .say,.wide .lead{font-size:clamp(1.125rem,calc(var(--p)*20),1.5rem);line-height:1.5;color:rgba(255,255,255,.82);max-width:none;margin-top:calc(var(--p)*20)}
+  .wide .eyebrow{font-size:.875rem;letter-spacing:.16em;color:var(--eyebrow,#efcf8f);margin-bottom:calc(var(--p)*18)}
+  .wide .eyebrow > span{display:none}
+  /* the scene itself stands still, what is in it arrives */
+  .scene.reveal-pending{opacity:1;transform:none}
+  .scene.reveal-pending .move{opacity:0;translate:0 24px}
+  .scene.reveal-run .move{transition:opacity 700ms var(--soft),translate 700ms var(--soft)}
+
+  /* the feature cards lose their card */
+  .feat-grid{display:block!important}
+  .feat-grid article{position:static;display:block;height:100%;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+  .feat-art{position:absolute!important;inset:0;height:auto!important;min-height:0!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible}
+  .feat-text{position:absolute;z-index:3;padding:0!important}
+
+  /* 1. three Lock Screens in the arcade */
+  .feat-head{background:var(--sand);margin:0!important;padding-top:calc(var(--p)*76);--second:#5a3bc2;--eyebrow:#8a5a1c}
+  .feat-head h2{color:var(--ink)}
+  .s-lock{height:calc(var(--p)*800);background:var(--sand)}
+  .s-lock .feat-text{inset:calc(var(--p)*22) 0 auto;text-align:center}
+  .wide .s-lock h3{font-size:clamp(1.25rem,calc(var(--p)*26),2rem);letter-spacing:-.015em;color:var(--ink)}
+  .wide .s-lock .say{color:var(--ink2);margin-top:calc(var(--p)*5)}
+  .s-lock .scene-bg picture{-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
+  .s-lock .scene-bg img{inset:auto;left:50%;top:calc(var(--p)*-4);width:calc(var(--p)*2600);height:calc(var(--p)*867);max-width:none;translate:-50%;object-fit:fill}
+  .s-lock .scene-phone{top:calc(var(--p)*var(--t));left:calc(50% + var(--p)*var(--x));translate:-50%}
+
+  /* 2. the widget in the light of the prayer hall */
+  .s-widget{height:calc(var(--p)*880);background:#0a0504}
+  .s-widget .scene-bg img{object-position:50% 40%}
+  .s-widget .scene-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,5,4,.25),rgba(10,5,4,0) 34%,rgba(10,5,4,.05) 50%,rgba(10,5,4,.86) 70%,rgba(10,5,4,.9))}
+  .s-widget .scene-phone{--w:420;left:var(--edge);top:calc(var(--p)*84)}
+  .s-widget .feat-text{right:var(--edge);width:calc(var(--p)*420);top:calc(var(--p)*300)}
+
+  /* 3. twelve languages, said large */
+  .s-lang{height:calc(var(--p)*860);background:linear-gradient(115deg,#170e38 0%,#241760 58%,#3a2693 100%)}
+  .s-lang .scene-bg{background:radial-gradient(calc(var(--p)*620) calc(var(--p)*560) at 78% 62%,rgba(255,190,110,.34),rgba(214,96,86,.15) 48%,rgba(120,60,160,0))}
+  .s-lang .feat-text{left:var(--edge);top:calc(var(--p)*126);width:calc(var(--p)*580)}
+  .s-lang ul{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 calc(var(--p)*64)!important;margin-top:calc(var(--p)*44)!important;font-size:clamp(1.75rem,calc(var(--p)*50),4rem);line-height:1.34;font-weight:600;letter-spacing:-.025em;color:rgba(255,255,255,.93)}
+  .s-lang li:first-child{color:#efcf8f}
+  .s-lang .scene-phone{--w:330}
+  .s-lang .one{right:calc(var(--edge) + var(--p)*292);top:calc(var(--p)*84)}
+  .s-lang .two{right:calc(var(--edge) - var(--p)*62);top:calc(var(--p)*204)}
+
+  /* 4. the whole Quran: the book on its stand, light through a carved screen */
+  .s-search{height:calc(var(--p)*900);background:linear-gradient(#e2c0a8 0,#dcb79d 74%,#c39a7f 74.2%,#d8b095 100%)}
+  .s-search .scene-bg picture{bottom:26%;height:auto;mix-blend-mode:soft-light}
+  .s-search .scene-bg picture + picture{mix-blend-mode:normal;opacity:.5}
+  .s-search .book{position:absolute;left:calc(var(--edge) - var(--p)*10);bottom:calc(var(--p)*76);width:calc(var(--p)*500)}
+  .s-search .book img{width:100%;height:auto;filter:drop-shadow(calc(var(--p)*26) calc(var(--p)*20) calc(var(--p)*22) rgba(72,34,20,.45))}
+  .s-search .book::before{content:'';position:absolute;left:8%;right:-6%;bottom:-2%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,28,18,.55),rgba(60,28,18,0))}
+  .s-search .scene-phone{--w:410;left:calc(var(--edge) + var(--p)*436);top:calc(var(--p)*92)}
+  .s-search .feat-text{right:var(--edge);width:calc(var(--p)*336);top:calc(var(--p)*250)}
+  .wide .s-search h3{color:var(--ink)}
+  .wide .s-search .say{color:var(--ink2)}
+
+  /* 5. full violet: the photographs are the buttons */
+  .s-style{min-height:calc(var(--p)*940);background:radial-gradient(calc(var(--p)*900) calc(var(--p)*640) at 50% 62%,#7d5bea 0,#5f3fcb 52%,#4a2fac 100%)}
+  .s-style .feat-text{inset:calc(var(--p)*84) 0 auto;text-align:center}
+  .s-style .say{max-width:calc(var(--p)*760)!important;margin-inline:auto}
+  .style-tools{position:absolute;z-index:3;inset:calc(var(--p)*262) 0 auto;display:flex;justify-content:center;gap:calc(var(--p)*56)}
+  .style-tools > div{display:flex;align-items:center;gap:calc(var(--p)*14)}
+  .style-tools p{font-size:1.0625rem;font-weight:600;color:rgba(255,255,255,.86)}
+  .style-row{position:absolute;inset:calc(var(--p)*352) 0 0;display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--p)*22)}
+  .style-row > div{position:relative;width:calc(var(--p)*384);align-self:flex-start;flex:none;margin:0 calc(var(--p)*18)}
+  .style-row button{flex:none;width:calc(var(--p)*218);height:calc(var(--p)*468);overflow:hidden;border-radius:calc(var(--p)*109) calc(var(--p)*109) 0 0;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 calc(var(--p)*20) calc(var(--p)*50) rgba(20,8,70,.45);transition:height .4s var(--soft,ease),box-shadow .2s}
+  .style-row button[aria-pressed=true]{height:calc(var(--p)*502);box-shadow:0 0 0 calc(var(--p)*4) #efcf8f,0 calc(var(--p)*20) calc(var(--p)*50) rgba(20,8,70,.45)}
+  .style-row img{width:100%;height:100%;object-fit:cover}
+
+  /* the quiet line before the night */
+  .s-calm{max-width:none!important;margin:0!important;padding:calc(var(--p)*120) var(--edge) calc(var(--p)*30);background:#1b1f54;text-align:start!important;display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--p)*60)}
+  .wide .s-calm .say{font-size:clamp(1.125rem,calc(var(--p)*20),1.5rem);color:rgba(255,255,255,.82)}
+  .wide .s-calm h3{font-size:clamp(1.75rem,calc(var(--p)*40),3.25rem);line-height:1.1;letter-spacing:-.028em;flex:none}
+  .s-calm .say{margin:0!important}
+
+  /* 6. Ramadan: the crescent night */
+  .s-ram{border:0!important;border-radius:0!important;height:calc(var(--p)*860);background:#1b1f54!important;display:block!important}
+  .s-ram .scene-bg img{object-position:50% 30%}
+  .s-ram .scene-bg::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:22%;background:linear-gradient(#1b1f54,rgba(27,31,84,0))}
+  .s-ram .ram-text{position:absolute;padding:0!important;left:var(--edge);top:calc(var(--p)*250);width:calc(var(--p)*600)}
+  .s-ram .ram-text a{font-size:clamp(1.125rem,calc(var(--p)*20),1.5rem);margin-top:calc(var(--p)*26)}
+  .s-ram .ram-phone{position:absolute;margin:0!important;height:auto!important;width:calc(var(--p)*430)!important;right:calc(var(--edge) + var(--p)*36);top:calc(var(--p)*70)}
+
+  /* 7. dawn: the app to try */
+  .s-try{background:#fbe5d4;--second:#5a3bc2;--eyebrow:#8a5a1c}
+  .s-try .scene-bg img{object-position:50% 100%}
+  .s-try .scene-bg::after{content:'';position:absolute;inset:0 0 auto;height:30%;background:linear-gradient(#fbe5d4,rgba(251,229,212,0))}
+  .s-try > .container-main{display:grid;grid-template-columns:calc(var(--p)*400) calc(var(--p)*340) 1fr;grid-template-rows:auto 1fr;column-gap:calc(var(--p)*34);padding:calc(var(--p)*84) var(--edge) calc(var(--p)*84);align-items:start}
+  .s-try .try-head{grid-area:1/3;margin:calc(var(--p)*150) 0 0 calc(var(--p)*30)!important;text-align:start}
+  .s-try .try-head .eyebrow{justify-content:flex-start}
+  .s-try h2{color:var(--ink)}
+  .s-try .try-head h2 + p{font-size:clamp(1.125rem,calc(var(--p)*20),1.5rem);color:var(--ink2);margin-inline:0;max-width:19em}
+  .s-try .try-demo,.s-try .demo{display:contents}
+  .s-try .demo-app{grid-area:1/1/3/2;width:100%}
+  .s-try .demo-lock{grid-area:1/2/3/3;width:100%;align-self:end;margin-bottom:0}
+  .s-try .demo-looks{grid-area:2/3;margin:calc(var(--p)*34) 0 0 calc(var(--p)*30);justify-self:start}
+  .s-try .demo-looks p{color:var(--ink);text-align:start;font-size:1.0625rem}
+  .s-try .demo-looks > div{padding:4px 0 8px;gap:calc(var(--p)*12)}
+  .s-try .demo-looks button{width:calc(var(--p)*66);height:calc(var(--p)*94);border-radius:calc(var(--p)*16);opacity:1;--tw-ring-offset-color:#fbe5d4;--tw-ring-color:#5a3bc2}
+
+  /* 8. the carved door: three steps */
+  .s-how{background:#120805!important}
+  .s-how .scene-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(70% 62% at 50% 62%,rgba(18,8,5,0),rgba(18,8,5,.5) 92%),linear-gradient(#120805,rgba(18,8,5,.86) 30%,rgba(18,8,5,.12) 50%,rgba(18,8,5,.1) 84%,#120805)}
+  .s-how > .container-main{padding:calc(var(--p)*104) var(--edge) calc(var(--p)*100)}
+  .s-how ol{max-width:none;margin:calc(var(--p)*48) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,calc(var(--p)*324));justify-content:space-between;gap:0;overflow:visible}
+  .s-how li{width:auto;max-width:none}
+  .s-how li > div{display:flex;flex-direction:column;text-align:start}
+  .s-how li h3{order:0;text-align:start;margin:0;display:flex;align-items:center;gap:calc(var(--p)*16);font-size:clamp(1.375rem,calc(var(--p)*28),2.25rem);line-height:1.1}
+  .s-how li h3 > span:first-child{font-size:clamp(3rem,calc(var(--p)*76),6rem);line-height:.9;letter-spacing:-.05em;color:#efcf8f}
+  .s-how li p{order:1;margin:calc(var(--p)*12) 0 calc(var(--p)*28);max-width:none;min-height:4.6em;font-size:clamp(1.0625rem,calc(var(--p)*18),1.375rem);line-height:1.5;color:rgba(255,255,255,.84)}
+  .s-how li [role=img]{order:2;max-width:none}
+  .s-how .how-link a{font-size:1.125rem}
+
+  /* 9. a manuscript page, and the questions under the white dome */
+  .s-page > .container-main > div{display:block}
+  .s-quotes{position:relative;background:#f3e4cb;--second:#8b5e1d;--eyebrow:#8b5e1d;padding:calc(var(--p)*140) var(--edge) calc(var(--p)*130)}
+  .s-quotes::before{content:'';position:absolute;inset:0;opacity:.5;background:url(/assets/phone-grain.png) 0 0/64px,radial-gradient(60% 80% at 22% 10%,rgba(255,250,236,.9),rgba(255,250,236,0)),radial-gradient(50% 70% at 95% 100%,rgba(190,140,84,.35),rgba(190,140,84,0))}
+  .s-quotes::after{content:'';position:absolute;pointer-events:none;inset:calc(var(--p)*44);border:calc(var(--p)*5) solid #c1933f;outline:calc(var(--p)*2) solid #3f2b94;outline-offset:calc(var(--p)*5);box-shadow:inset 0 0 0 calc(var(--p)*3) #f3e4cb,inset 0 0 0 calc(var(--p)*4.5) #c1933f}
+  .s-quotes > *{position:relative;z-index:1}
+  .s-quotes h2{color:var(--ink)}
+  .quotes-list{display:grid;grid-template-columns:1.25fr 1fr;column-gap:calc(var(--p)*92);row-gap:calc(var(--p)*44);margin-top:calc(var(--p)*56)}
+  .quotes-list > *{margin:0!important}
+  .quotes-list > :first-child{grid-row:1/3}
+  .quotes-list figure{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  .quotes-list blockquote p{font-family:'QW Verse Serif',Georgia,serif;font-weight:500;color:#33215f;font-size:clamp(1.25rem,calc(var(--p)*25),2rem);line-height:1.42}
+  .quotes-list > :first-child blockquote p{font-size:clamp(1.875rem,calc(var(--p)*50),3.75rem);line-height:1.24;letter-spacing:-.012em}
+  .quotes-list figcaption p{color:var(--ink)}
+  .quotes-list figcaption p + p{color:var(--ink2)}
+  .s-faq{position:relative;background:#0f0b1e;min-height:calc(var(--p)*900);padding:calc(var(--p)*120) var(--edge) calc(var(--p)*120) calc(var(--p)*690)}
+  .s-faq > .scene-bg{right:auto;width:calc(var(--p)*600)}
+  .s-faq > .scene-bg img{object-position:50% 78%}
+  .s-faq .faq-list > * + *{margin-top:0}
+  .s-faq .faq-item{border:0!important;border-top:1px solid rgba(255,255,255,.16)!important;border-radius:0!important;background:none!important;box-shadow:none}
+  .s-faq .faq-item button{padding:calc(var(--p)*21) 0;border-radius:0;font-size:clamp(1.125rem,calc(var(--p)*21),1.5rem)}
+  .s-faq .faq-item button > span:last-child{background:none;color:#efcf8f}
+  .s-faq .faq-item p{padding:0 calc(var(--p)*60) calc(var(--p)*26) 0;font-size:clamp(1.0625rem,calc(var(--p)*18),1.375rem);line-height:1.6;color:rgba(255,255,255,.76)}
+
+  /* 10. what to read first */
+  .s-read{background:#1e1338;padding:calc(var(--p)*130) var(--edge) calc(var(--p)*140)!important}
+  .s-read .read-head{text-align:start}
+  .s-read .read-head .eyebrow{justify-content:flex-start}
+  .s-read ul{display:grid!important;grid-template-columns:calc(var(--p)*690) 1fr;column-gap:calc(var(--p)*60);border:0;border-radius:0;background:none;overflow:visible}
+  .s-read li{border:0!important}
+  .s-read li:first-child{grid-row:1/4;height:calc(var(--p)*560)}
+  .s-read li a{padding:0;gap:calc(var(--p)*28);background:none!important}
+  .s-read li:first-child a{position:relative;overflow:hidden;border-radius:calc(var(--p)*26);align-items:flex-end;padding:calc(var(--p)*40)}
+  .s-read li:first-child a::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(12,7,24,0) 40%,rgba(12,7,24,.86))}
+  .s-read li:first-child a > span:not(.read-lead){position:relative;z-index:1}
+  .s-read .read-lead{position:absolute;inset:0;margin:0}
+  .s-read li:first-child svg{position:relative;z-index:1}
+  .s-read .read-lead img{width:100%;height:100%;object-fit:cover}
+  .s-read li:not(:first-child) img{width:calc(var(--p)*138);height:calc(var(--p)*160);border-radius:calc(var(--p)*69) calc(var(--p)*69) calc(var(--p)*10) calc(var(--p)*10)}
+  .s-read li a > span > span:first-child{font-size:clamp(1.25rem,calc(var(--p)*23),1.75rem);line-height:1.25}
+  .s-read li:first-child a > span > span:first-child{font-size:clamp(1.75rem,calc(var(--p)*38),3rem);line-height:1.1;letter-spacing:-.025em}
+  .s-read li a > span > span + span{font-size:clamp(1rem,calc(var(--p)*18),1.375rem);line-height:1.5;margin-top:calc(var(--p)*8);color:rgba(255,255,255,.76)}
+
+  /* 11. dusk, and the lantern once more */
+  .s-end{border:0!important;border-radius:0!important;height:calc(var(--p)*900);background:#3a2673!important;display:block;--second:#ffe9b8}
+  .s-end .scene-bg::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:34%;background:linear-gradient(#1e1338,rgba(30,19,56,0))}
+  .s-end .scene-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(calc(var(--p)*620) calc(var(--p)*420) at 62% 46%,rgba(62,22,92,.62),rgba(62,22,92,.34) 50%,rgba(62,22,92,0))}
+  .s-end .scene-bg img{object-position:50% 100%}
+  .s-end .end-in{position:absolute;inset:0;display:block;padding:0;text-align:start}
+  .s-end .end-text{position:absolute;padding:0;left:calc(50% - var(--p)*40);top:calc(var(--p)*236);width:calc(var(--p)*560);z-index:2}
+  .s-end .end-text > *{justify-content:flex-start;margin-inline:0}
+  .s-end .end-text .lead{color:#fff;max-width:23em;text-shadow:0 1px calc(var(--p)*14) rgba(60,20,70,.5)}
+  .s-end .end-text p:last-child{font-size:1.125rem;color:#fff}
+  .s-end .end-phone{position:absolute;margin:0;height:auto;width:calc(var(--p)*430);left:calc(var(--edge) + var(--p)*70);top:calc(var(--p)*88)}
+  .s-end .end-lamp{position:absolute;z-index:2;right:calc(var(--edge) - var(--p)*4);top:0;width:calc(var(--p)*150);height:calc(var(--p)*560)}
+  .s-end .end-lamp i{position:absolute;left:43.5%;top:0;width:13%;bottom:calc(var(--p)*374);background:url(/app/hero/chain.webp) 50% 100%/100% auto repeat-y}
+  .s-end .end-lamp picture,.s-end .end-lamp img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+  .s-end .end-lamp::after{content:'';position:absolute;left:50%;bottom:calc(var(--p)*150);width:calc(var(--p)*620);height:calc(var(--p)*620);translate:-50% 50%;background:radial-gradient(closest-side,rgba(255,214,130,.5),rgba(255,176,84,.24) 34%,rgba(255,150,80,.08) 66%,rgba(255,150,80,0));mix-blend-mode:screen}
+}
+`;
+
+const pic = (name: string) => `/app/scenes/${name}.webp`;
+
+/** A photograph of a scene: lazy, AVIF first. */
+export function Pic({ name, w = 2200, h = 1300, className }: { name: string; w?: number; h?: number; className?: string }) {
+  return (
+    <picture className={className}>
+      <source type="image/avif" srcSet={`/app/scenes/${name}.avif`} />
+      <img src={pic(name)} alt="" width={w} height={h} loading="lazy" decoding="async" />
+    </picture>
+  );
+}
+
+export function Ground({ name, children }: { name?: string; children?: ReactNode }) {
+  return <div aria-hidden="true" className="scene-bg on-wide">{name && <Pic name={name} />}{children}</div>;
+}
+
+function Lock({ photo, ayah, size = 40, show, className = '', at }: { photo: string; ayah: DemoAyah; size?: number; show?: Show; className?: string; at?: Record<string, number> }) {
+  const date = useToday();
+  return (
+    <div className={`scene-phone move ${className}`} style={at && (Object.fromEntries(Object.entries(at).map(([k, v]) => [`--${k}`, v])) as object)}>
+      <PhoneFrame><LockScreenReal src={pic(`iw_${photo}`)} ayah={ayah} date={date} size={size} show={show} refSize={0.5} /></PhoneFrame>
+    </div>
+  );
+}
+
+export function WideLocks({ keys }: { keys: string[] }) {
+  const d = appData(useLang().code as AppLang);
+  return (
+    <div dir="ltr" className="on-wide">
+      <Ground name="arcade" />
+      <Lock photo="18" ayah={d.ayah(keys[1])} at={{ w: 326, x: -520, t: 226 }} />
+      <Lock photo="16" ayah={d.ayah(keys[2])} at={{ w: 326, x: 520, t: 226 }} />
+      <Lock photo="26" size={44} ayah={d.ayah(keys[0])} at={{ w: 388, x: 0, t: 170 }} />
+    </div>
+  );
+}
+
+/** The last scene's phone. */
+export function EndPhone() {
+  const d = appData(useLang().code as AppLang);
+  return <div dir="ltr" className="on-wide"><PhoneFrame><LockScreenReal src={pic('iw_16')} ayah={d.ayah(['fr', 'de', 'id'].includes(d.lang) ? '94:5' : '93:5')} date={useToday()} size={40} refSize={0.5} /></PhoneFrame></div>;
+}
+
+/** Ramadan's phone: an evening sky, calm enough for a long ayah. */
+export function RamadanPhone({ ayah }: { ayah: DemoAyah }) {
+  return <div dir="ltr" className="on-wide"><PhoneFrame><LockScreenReal src={pic('iw_29')} ayah={ayah} date={useToday()} size={28} refSize={0.6} /></PhoneFrame></div>;
+}
+
+export function WideWidget() {
+  return (
+    <div dir="ltr" className="on-wide">
+      <Ground name="hall" />
+      <div className="scene-phone move"><HomeWidgetPhone verse={useShowcaseVerses()[1]} src={pic('iw_13')} /></div>
+    </div>
+  );
+}
+
+export function WideLanguages() {
+  const other = useLang().code === 'fr' ? 'id' : 'fr';
+  return (
+    <div dir="ltr" className="on-wide">
+      <Ground />
+      <Lock photo="20" ayah={appData('ar').ayah('94:5')} show="arabic" size={50} className="one" />
+      <Lock photo="29" ayah={{ ...appData(other).ayah('94:5'), lang: other }} show="translation" size={36} className="two" />
+    </div>
+  );
+}
+
+export function WideSearch({ found }: { found: string }) {
+  const d = appData(useLang().code as AppLang);
+  return (
+    <div dir="ltr" className="on-wide">
+      <Ground><Pic name="lattice" w={1400} h={824} /><Pic name="lattice" w={1400} h={824} /></Ground>
+      <div className="scene-phone move"><SearchPhone d={d} found={found} /></div>
+      <div className="book"><Pic name="book" w={1000} h={949} /></div>
+    </div>
+  );
+}
+
+const FONTS = [{ id: 'Classic', family: CLASSIC }, { id: 'Rounded', family: ROUNDED }] as const;
+const COLOURS = ['#E3C46B', '#FFFFFF', '#B7E6CF'];
+const RING = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
+
+/** The app's Text Style page as a scene: the photographs left and right are the choice, the phone between them follows. */
+export function WideStyle() {
+  const t = useCopy('home', en);
+  const c = t.features.customise;
+  const d = appData(useLang().code as AppLang);
+  const site = useLangSite();
+  const date = useToday();
+  const ayah = d.ayah(d.lang === 'tr' ? '94:5' : '85:14');
+  const edition = site.edition.id === 'ar' ? t.app.editionArabic : site.edition.name;
+  const [look, setLook] = useState<Look>(18);
+  const [font, setFont] = useState(0);
+  const [colour, setColour] = useState(0);
+  const photo = (i: number) => (
+    <button key={LOOKS[i]} type="button" aria-label={fill(c.backgroundOption, { name: t.demo.lookNames[i] })} aria-pressed={look === LOOKS[i]} onClick={() => setLook(LOOKS[i])} className={RING}>
+      <img src={lookSrc(LOOKS[i])} alt="" width={720} height={1564} loading="lazy" decoding="async" />
+    </button>
+  );
+  return (
+    <div className="on-wide">
+      <div className="style-tools">
+        <div role="group" aria-label={c.font}>
+          <p>{c.font}</p>
+          {FONTS.map((f, i) => (
+            <button key={f.id} type="button" aria-label={fill(c.fontOption, { name: f.id })} aria-pressed={font === i} onClick={() => setFont(i)} style={{ fontFamily: f.family }}
+              className={`h-12 w-16 rounded-2xl text-xl font-semibold ${RING} ${font === i ? 'bg-white text-[#3a2392]' : 'bg-white/15 text-white'}`}>{c.sample}</button>
+          ))}
+        </div>
+        <div role="group" aria-label={c.colour}>
+          <p>{c.colour}</p>
+          {COLOURS.map((v, i) => (
+            <button key={v} type="button" aria-label={fill(c.colourOption, { number: i + 1 })} aria-pressed={colour === i} onClick={() => setColour(i)} className={`grid h-12 w-12 place-items-center rounded-full ${RING}`}>
+              <span className={`block h-9 w-9 rounded-full ${colour === i ? 'ring-[3px] ring-white ring-offset-4 ring-offset-[#5f3fcb]' : ''}`} style={{ background: v }} />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="style-row" role="group" aria-label={c.background}>
+        {photo(0)}{photo(1)}
+        <div role="img" aria-label={fill(c.artLabel, { reference: ayah.ref, edition })}>
+          <PhoneFrame><LockScreenReal ayah={ayah} src={lookSrc(look)} date={date} size={44} font={FONTS[font].family} color={COLOURS[colour]} refSize={0.5} /></PhoneFrame>
+        </div>
+        {photo(2)}{photo(3)}
+      </div>
+    </div>
+  );
+}
+
+/** The lantern of the first screen, once more at the end. */
+export function EndLamp() {
+  return (
+    <div aria-hidden="true" className="end-lamp on-wide">
+      <i />
+      <picture>
+        <source type="image/avif" srcSet="/app/hero/lantern.avif" />
+        <img src="/app/hero/lantern.webp" alt="" width={520} height={1330} loading="lazy" decoding="async" />
+      </picture>
+    </div>
+  );
+}
