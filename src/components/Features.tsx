@@ -36,7 +36,7 @@ type TileProps = {
 
 function Tile({ title, art, artClassName, label, fade = true, className = '', index = 0, children }: TileProps) {
   return (
-    <Reveal variant="card" delay={index * 0.08} className={className}>
+    <Reveal delay={index * 0.06} className={className}>
       <article className="flex h-full flex-col overflow-clip rounded-[28px] border border-white/[0.08] bg-white/[0.03] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
         <div
           {...(label ? { role: 'img', 'aria-label': label } : {})}
@@ -71,7 +71,7 @@ function LockScreensArt() {
     <div dir="ltr" className="absolute inset-0 sm:flex sm:items-start sm:justify-center sm:gap-[3%] sm:px-[2%]">
       {keys.map((key, i) => (
         <div key={key} className={i === 1
-          ? 'm-showpiece relative z-10 mx-auto mt-5 w-[66%] sm:mx-0 sm:w-[31%] sm:max-w-[250px]'
+          ? 'relative z-10 mx-auto mt-5 w-[66%] sm:mx-0 sm:w-[31%] sm:max-w-[250px]'
           : `absolute top-14 w-[46%] ${i === 0 ? '-left-[7%]' : '-right-[7%]'} max-sm:[&_[data-words]]:hidden sm:static sm:mt-14 sm:w-[31%] sm:max-w-[250px]`}
         >
           <PhotoPhone photo={TRIO_PHOTOS[i]} ayah={d.ayah(key)} size={36} />

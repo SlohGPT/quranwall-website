@@ -61,6 +61,8 @@
   }
   </script>
 
+  <!-- Coming back in the browser: the page is shown as it was left, without its entrance (MotionCss.tsx) -->
+  <script>try{performance.getEntriesByType('navigation')[0].type==='back_forward'&&document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 
 <body>

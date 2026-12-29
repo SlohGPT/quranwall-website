@@ -36,7 +36,11 @@ export default function ScrollManager() {
     first.current = false;
     entry.current = key;
     path.current = pathname;
-    if (!initial) window.history.scrollRestoration = 'manual';
+    if (!initial) {
+      window.history.scrollRestoration = 'manual';
+      // Coming back: no entrance again (MotionCss.tsx, lib/reveal.ts).
+      document.documentElement.classList.toggle('seen', type === 'POP');
+    }
     const smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
     // A plain link to a part of the same page (a table of contents) also arrives as POP, with an entry the router did not make.

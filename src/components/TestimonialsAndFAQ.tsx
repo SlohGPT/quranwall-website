@@ -31,7 +31,7 @@ export default function TestimonialsAndFAQ() {
 
                         <div className="space-y-4">
                             {testimonials.map((testimonial, i) => (
-                                <Reveal key={testimonial.author} variant="card" delay={i * 0.08} className={(i % 2 === 1) !== rtl ? 'lg:ml-8' : 'lg:mr-8'}>
+                                <Reveal key={testimonial.author} delay={i * 0.06} className={(i % 2 === 1) !== rtl ? 'lg:ml-8' : 'lg:mr-8'}>
                                     <figure className={`${glassCardClass} overflow-hidden p-6 transition duration-300 hover:border-brand/30 sm:p-7`}>
                                         <blockquote>
                                             <p className="text-[17px] font-medium leading-relaxed text-white/90 sm:text-lg">
@@ -68,7 +68,7 @@ export default function TestimonialsAndFAQ() {
                             {faqs.map((faq, index) => {
                                 const open = openIndex === index;
                                 return (
-                                    <Reveal key={index} delay={index * 0.06} y={14}>
+                                    <Reveal key={index} delay={index * 0.06}>
                                         <div
                                             className={`${glassCardClass} !rounded-[22px] overflow-hidden transition-colors duration-300 ${
                                                 open ? '!border-brand/40 !bg-white/[0.05]' : 'hover:border-white/20'

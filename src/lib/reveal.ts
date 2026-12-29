@@ -1,23 +1,28 @@
 /**
- * The one shared observer behind every below-the-fold entrance (Reveal, counters). Elements are watched with an early
- * bottom margin (15 %), so they start fading before they enter the screen. Fallbacks, so nothing is ever left blank:
- * when scrolling stops (`scrollend`, or 150 ms after the last scroll event) every pending element whose top is above
- * the viewport bottom is shown at once; a back/forward restore (`pageshow` persisted) and a #hash change show all.
+ * The one shared observer behind every entrance below the fold (Reveal). An element is shown when 12 % of it is visible. Fallbacks,
+ * so nothing is ever left blank: when scrolling stops (`scrollend`, or 150 ms after the last scroll event) everything whose top is
+ * above the viewport bottom is shown; a back/forward restore (`pageshow` persisted) and a #hash change show all.
  */
-type Callback = () => void;
+/** `atOnce`: without an entrance, because a quick scroll has already carried it past or to the middle of the screen. */
+type Callback = (atOnce: boolean) => void;
 
-const EARLY_MARGIN = '0px 0px 15% 0px';
+const VISIBLE = 0.12;
+/** Pixels per millisecond: faster than this nobody watches an entrance, it would only make the page look empty. */
+const QUICK = 1.8;
 const pending = new Map<Element, Callback>();
 let io: IntersectionObserver | null = null;
 let wired = false;
 let timer = 0;
+let speed = 0;
+let lastY = 0;
+let lastTime = 0;
 
 function fire(el: Element) {
   const cb = pending.get(el);
   if (!cb) return;
   pending.delete(el);
   io?.unobserve(el);
-  cb();
+  cb(speed > QUICK || el.getBoundingClientRect().top < window.innerHeight / 2);
 }
 
 function flush(onlyVisible: boolean) {
@@ -34,6 +39,10 @@ function wire() {
   window.addEventListener(
     'scroll',
     () => {
+      const now = performance.now();
+      speed = now - lastTime < 100 ? Math.abs(window.scrollY - lastY) / Math.max(now - lastTime, 1) : 0;
+      lastY = window.scrollY;
+      lastTime = now;
       window.clearTimeout(timer);
       timer = window.setTimeout(settle, 150);
     },
@@ -45,18 +54,18 @@ function wire() {
   window.addEventListener('hashchange', () => flush(false));
 }
 
-/** Watches `el`; calls `cb` once, when it comes within 15 % of the viewport bottom (or the fallbacks fire). Returns a cancel function. */
-export function whenNear(el: Element, cb: Callback): () => void {
+/** Watches `el`; calls `cb` once, when it is 12 % visible (or the fallbacks fire). Returns a cancel function. */
+export function whenSeen(el: Element, cb: Callback): () => void {
   if (typeof IntersectionObserver === 'undefined') {
-    cb();
+    cb(true);
     return () => {};
   }
   if (!io) {
     io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) fire(e.target);
+        for (const e of entries) if (e.isIntersecting && e.intersectionRatio >= VISIBLE - 0.01) fire(e.target);
       },
-      { rootMargin: EARLY_MARGIN, threshold: 0 },
+      { threshold: VISIBLE },
     );
   }
   wire();
@@ -72,7 +81,7 @@ export function whenNear(el: Element, cb: Callback): () => void {
 export function skipMotion(): boolean {
   if (typeof window === 'undefined') return true;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
-  if (window.location.hash) return true;
+  if (window.location.hash || document.documentElement.classList.contains('seen')) return true;
   const nav = performance.getEntriesByType?.('navigation')?.[0] as PerformanceNavigationTiming | undefined;
   return nav?.type === 'back_forward';
 }
