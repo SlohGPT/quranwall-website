@@ -242,6 +242,27 @@ html:not([lang='en']) .font-quran {
 }
 html.vv-zoomed .chrome-pin { position: relative; }
 
+/* The menu's pill: deep violet, nearly solid, so white words stay readable over light scenes. It is the normal state, in the
+   prerendered page too; the small script in index.html takes it away (.at-top) while the page stands at its top. */
+.bar-pill {
+  background: rgba(36, 24, 70, 0.96);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+@media (min-width: 768px) {
+  .bar-pill {
+    background: linear-gradient(180deg, rgba(43, 28, 92, 0.96), rgba(25, 15, 56, 0.97));
+    box-shadow: 0 10px 34px rgba(18, 8, 48, 0.34), 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+  }
+}
+/* it fades only over the first screen; after a jump, a reload or fast scrolling it is there in the same frame */
+html.near-top .bar-pill { transition: opacity 0.2s ease-out; }
+html.at-top .bar-pill { opacity: 0; }
+/* a menu that does not float has no pill */
+@media (max-height: 480px) {
+  .bar-pill { opacity: 0; }
+}
+html.vv-zoomed .bar-pill { opacity: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -41,11 +41,9 @@ export const PC_CSS = `
   .pc-glass{inset:1.77% 3.7%;border-radius:calc(var(--pw)*.1463);mix-blend-mode:screen;background:radial-gradient(calc(var(--pw)*.44) calc(var(--pw)*.66) at var(--side) var(--fy),rgba(255,184,92,.6),rgba(255,160,70,.2) 50%,rgba(255,160,70,0))}
   .pc-rim{inset:0;border-radius:calc(var(--pw)*.1833);padding:calc(var(--pw)*.0165);background:radial-gradient(calc(var(--pw)*.62) calc(var(--pw)*.98) at var(--side) var(--fy),#fff0cc 0,#ffd084 22%,rgba(255,168,72,.85) 48%,rgba(236,130,60,.4) 72%,rgba(236,130,60,0) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 
-  /* The menu stands on a beam and the lantern hangs under it, so the chain never comes near a word, at any width, in any language. */
-  .pc-beam{position:absolute;inset:0 0 auto;height:var(--beam);background:rgba(20,11,52,.3);box-shadow:inset 0 -1px 0 rgba(239,207,143,.26)}
-  .pc-lantern{position:absolute;width:var(--lw);inset-inline-start:calc(var(--lw)*-.7);top:calc(var(--beam) - var(--pt));transform-origin:50% 0;--ly2:calc(var(--ly) + var(--pt) - var(--beam))}
-  .pc-hook{position:absolute;left:50%;top:-1px;width:1.75rem;height:.5rem;margin-left:-.875rem;border-radius:0 0 .5rem .5rem;background:linear-gradient(90deg,#6d5426,#e9cb87 42%,#b18e4a 62%,#5e471f)}
-  .pc-chain{position:absolute;left:43.5%;width:13%;top:.25rem;height:calc(var(--ly2) - .25rem + var(--lw)*.03);background:url(/app/hero/chain.webp) 50% 100%/100% auto repeat-y}
+  /* The chain comes down from the top edge of the page, behind the menu; there it is faint, so every word of the menu reads. */
+  .pc-lantern{position:absolute;width:var(--lw);inset-inline-start:calc(var(--lw)*-.7);top:calc(var(--pt)*-1);transform-origin:50% 0;--ly2:calc(var(--ly) + var(--pt))}
+  .pc-chain{position:absolute;left:43.5%;width:13%;top:0;height:calc(var(--ly2) + var(--lw)*.03);background:url(/app/hero/chain.webp) 50% 100%/100% auto repeat-y;-webkit-mask:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.15) calc(var(--beam)*.33) calc(var(--beam)*.67),#000 calc(var(--beam)*1.02));mask:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.15) calc(var(--beam)*.33) calc(var(--beam)*.67),#000 calc(var(--beam)*1.02))}
   .pc-brass{position:absolute;left:0;top:var(--ly2);width:100%;height:auto;aspect-ratio:700/1790;filter:drop-shadow(calc(var(--away)*var(--lw)*.07) calc(var(--lw)*.1) calc(var(--lw)*.09) rgba(11,6,38,.5))}
   .pc-flame{position:absolute;left:50%;top:calc(var(--ly2) + var(--lw)*1.55);width:calc(var(--lw)*2.2);height:calc(var(--lw)*2.6);translate:-50% -50%;mix-blend-mode:screen;background:radial-gradient(calc(var(--lw)*.52) calc(var(--lw)*.76) at 50% 50%,rgba(255,230,170,.9) 0,rgba(255,190,98,.5) 42%,rgba(255,170,76,.16) 74%,rgba(255,170,76,0) 100%)}
 }
@@ -86,7 +84,7 @@ export const PC_CSS = `
   .hero .hero-rating > span:first-of-type :is(span:not(.absolute),svg){width:1.07em;height:1.07em}
 }
 @media (min-width:744px) and (prefers-reduced-motion:no-preference){
-  @keyframes swing{0%{transform:rotate(1.2deg)}22%{transform:rotate(-.8deg)}44%{transform:rotate(.48deg)}64%{transform:rotate(-.24deg)}82%{transform:rotate(.09deg)}100%{transform:none}}
+  @keyframes swing{0%{transform:rotate(.9deg)}22%{transform:rotate(-.6deg)}44%{transform:rotate(.36deg)}64%{transform:rotate(-.18deg)}82%{transform:rotate(.07deg)}100%{transform:none}}
   .pc-lantern{animation:swing 7s cubic-bezier(.45,.05,.55,.95) both}
   .seen .pc-lantern{animation:none}
 }
@@ -98,7 +96,6 @@ const NONE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAIC
 function Lantern() {
   return (
     <div className="pc-lantern">
-      <span className="pc-hook" />
       <span className="pc-chain" />
       <picture>
         <source media="(min-width:744px)" type="image/avif" srcSet="/app/hero/lantern.avif" />
@@ -126,7 +123,6 @@ export default function PcHero({ label }: { label: string }) {
       <div className="pc-in"><span className="pc-ground" /></div>
       <span className="pc-floor" />
       <span className="pc-grain" />
-      <span className="pc-beam" />
       <div className="pc-in">
         <div className="pc-phone">
           <span className="pc-shadow" />

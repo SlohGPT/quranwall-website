@@ -60,14 +60,14 @@ export default function Navigation() {
   // The words of the language pages are longer (French): their row starts at 1280 px, a step smaller; below that the button opens the list.
   const row = localized ? { flex: 'hidden xl:flex', button: 'hidden xl:inline-flex', phone: 'xl:hidden' } : { flex: 'hidden lg:flex', button: 'hidden lg:inline-flex', phone: 'lg:hidden' };
   const deskLink = `${DESK_LINK} ${localized ? 'text-base !px-3' : 'text-lg'}`;
-  const [hasScrolled, setHasScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const locationKey = useLocation().key;
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
   const [isMobileView, setIsMobileView] = useState(false);
-  // Pinch-zoomed or a short viewport: the nav stays at the document top (relative, see .chrome-pin) and never shows the floating pill.
-  const isStatic = useStaticChrome();
+  // Pinch-zoomed or a short viewport: the nav stays at the document top (relative, see .chrome-pin) and never shows the floating
+  // pill. Whether the pill shows is decided without React: .bar-pill in index.css and the small script in index.html.
+  useStaticChrome();
   const containerRef = useRef<HTMLDivElement>(null);
   // Refs for direct DOM mutation of the SVG progress ring. Updating
   // strokeDashoffset via ref every animation frame is dramatically smoother
@@ -78,7 +78,6 @@ export default function Navigation() {
 
   useEffect(() => {
     let ticking = false;
-    let lastHasScrolled = false;
     const handleScroll = () => {
       if (ticking) return;
       ticking = true;
@@ -91,12 +90,6 @@ export default function Navigation() {
         const perimeter = perimeterRef.current;
         if (rect && perimeter > 0) {
           rect.style.strokeDashoffset = String(perimeter * (1 - progress));
-        }
-        // hasScrolled only flips once (boolean), cheap to keep in state.
-        const next = scrollY > 20;
-        if (next !== lastHasScrolled) {
-          lastHasScrolled = next;
-          setHasScrolled(next);
         }
         ticking = false;
       });
@@ -119,9 +112,6 @@ export default function Navigation() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // The floating pill (background, blur, shadow, progress ring) only exists while the nav is pinned.
-  const pill = hasScrolled && !isStatic;
-  const showIndicator = pill;
   const borderRadius = isMobileView ? 16 : 40;
   const strokeWidth = 2;
   const { width, height } = containerSize;
@@ -169,20 +159,7 @@ export default function Navigation() {
           <div className="relative mx-auto max-w-6xl lg:max-w-[calc(var(--page)+2rem)]">
             <div
               ref={containerRef}
-              className="absolute inset-0 rounded-2xl md:rounded-[40px] overflow-visible"
-              style={{
-                // Mobile Safari composites multiple backdrop-filter layers slowly.
-                // Deep violet glass, nearly solid: white words stay readable over the light scenes of the pages.
-                background: pill
-                  ? (isMobileView ? 'rgba(36, 24, 70, 0.96)' : 'linear-gradient(180deg, rgba(43, 28, 92, 0.96), rgba(25, 15, 56, 0.97))')
-                  : 'transparent',
-                backdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
-                WebkitBackdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
-                boxShadow: pill
-                  ? (isMobileView ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05) inset' : '0 10px 34px rgba(18, 8, 48, 0.34), 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 0 0 1px rgba(255, 255, 255, 0.07) inset')
-                  : 'none',
-                transition: 'background 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
+              className="bar-pill absolute inset-0 rounded-2xl md:rounded-[40px] overflow-visible"
             >
               {width > 0 && height > 0 && (
                 <svg
@@ -193,8 +170,6 @@ export default function Navigation() {
                     width: width,
                     height: height,
                     overflow: 'visible',
-                    opacity: showIndicator ? 1 : 0,
-                    transition: 'opacity 0.4s ease',
                   }}
                   viewBox={`0 0 ${width} ${height}`}
                 >
