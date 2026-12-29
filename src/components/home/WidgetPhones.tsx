@@ -13,9 +13,18 @@ import QuranWidget from '../mockup/QuranWidget';
 const GLYPH = { width: u(32), height: u(32) };
 const down = (a: string, b: string) => `linear-gradient(180deg,${a},${b})`;
 const GREEN = down('#65E06F', '#1DB532');
+/** iOS' Notes: a pad with its yellow head, the row of holes and grey lines. */
+const Notes = () => (
+  <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+    <path d="M0 0h64v17.500H0z" fill="#FFD21F" />
+    <path d="M0 17.500h64" stroke="#E0AC00" strokeWidth=".8" />
+    <path d="M3.500 22.500h58" stroke="#B9B9BE" strokeWidth="1.700" strokeLinecap="round" strokeDasharray="0 3.800" />
+    <path d="M0 33.500h64M0 43.500h64M0 53.500h64" stroke="#C9C9CE" strokeWidth="1.300" />
+  </svg>
+);
 const TILES: [string, string, ReactNode][] = [
   ['calendar', '#fff', <Calendar style={GLYPH} color="#FF3B30" strokeWidth={1.9} />],
-  ['notes', down('#FFD60A 27%', '#fff 27%'), null],
+  ['notes', '#fff', <Notes />],
   ['maps', down('#C2F2B0', '#8CDB82'), <Navigation style={GLYPH} color="#0A84FF" fill="#0A84FF" strokeWidth={1.6} />],
   ['camera', down('#E5E5EA', '#AEAEB2'), <Camera style={GLYPH} color="#2c2c2e" strokeWidth={1.8} />],
   ['books', down('#FFB340', '#FF9500'), <BookOpen style={GLYPH} color="#fff" strokeWidth={1.9} />],

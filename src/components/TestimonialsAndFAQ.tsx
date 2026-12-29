@@ -9,6 +9,7 @@ import { useRtl } from './copyVars';
 import { Ground } from './PcScenes';
 
 // The quotes, names and roles are in the language files (testimonials.items), in this order.
+// Small on purpose: the files are 100 px wide and only 58 and 67 high, there are no larger ones.
 const avatars = ['/assets/avatars/avatar-4.jpg', '/assets/avatars/avatar-5.jpg', '/assets/avatars/avatar-6.jpg'];
 
 export default function TestimonialsAndFAQ() {
@@ -43,9 +44,9 @@ export default function TestimonialsAndFAQ() {
                                             <img
                                                 src={testimonial.image}
                                                 alt={testimonial.author}
-                                                width={44}
-                                                height={44}
-                                                className="h-10 w-10 flex-shrink-0 rounded-full object-cover"
+                                                width={28}
+                                                height={28}
+                                                className="h-7 w-7 flex-shrink-0 rounded-full object-cover"
                                                 loading="lazy"
                                             />
                                             <div>

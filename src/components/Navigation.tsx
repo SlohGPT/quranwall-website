@@ -172,14 +172,14 @@ export default function Navigation() {
               className="absolute inset-0 rounded-2xl md:rounded-[40px] overflow-visible"
               style={{
                 // Mobile Safari composites multiple backdrop-filter layers slowly.
-                // Use a solid translucent background on mobile, keep the glass look on desktop.
+                // Deep violet glass, nearly solid: white words stay readable over the light scenes of the pages.
                 background: pill
-                  ? (isMobileView ? 'rgba(36, 24, 70, 0.96)' : 'rgba(30, 19, 56, 0.55)')
+                  ? (isMobileView ? 'rgba(36, 24, 70, 0.96)' : 'linear-gradient(180deg, rgba(43, 28, 92, 0.96), rgba(25, 15, 56, 0.97))')
                   : 'transparent',
                 backdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
                 WebkitBackdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
                 boxShadow: pill
-                  ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05) inset'
+                  ? (isMobileView ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05) inset' : '0 10px 34px rgba(18, 8, 48, 0.34), 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 0 0 1px rgba(255, 255, 255, 0.07) inset')
                   : 'none',
                 transition: 'background 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
