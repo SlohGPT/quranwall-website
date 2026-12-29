@@ -23,5 +23,5 @@ export function appData(lang: AppLang) {
     const a = (own.ayahs as Record<string, { ref: string; text?: string }>)[key];
     return { key, arabic: (demo.arabic as Record<string, string>)[key], text: a.text, ref: a.ref, fit: FIT[lang]?.[key] };
   };
-  return { lang, l: (k: string) => labels[k], ayah, loved: demo.loved.map(ayah), list: (f: Feeling) => demo.feelings[f].map(ayah) };
+  return { lang, l: (k: string) => labels[k], ayah, search: own.search, loved: demo.loved.map(ayah), list: (f: Feeling) => demo.feelings[f].map(ayah) };
 }

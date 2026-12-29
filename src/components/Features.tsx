@@ -28,6 +28,8 @@ type TileProps = {
   artClassName: string;
   /** What the picture shows, for people who do not see it. */
   label?: string;
+  /** The wide picture shows something else and carries its own label. */
+  ownLabel?: boolean;
   fade?: boolean;
   className?: string;
   /** The scene it becomes from 744 px up (PcScenes.tsx), and its picture there. */
@@ -38,16 +40,16 @@ type TileProps = {
   children: ReactNode;
 };
 
-function Tile({ title, art, artClassName, label, fade = true, className = '', scene, wide, index = 0, children }: TileProps) {
+function Tile({ title, art, artClassName, label, ownLabel, fade = true, className = '', scene, wide, index = 0, children }: TileProps) {
   return (
     <Reveal delay={index * 0.06} className={`scene ${scene} ${className}`}>
       <article className="flex h-full flex-col overflow-clip rounded-[28px] border border-white/[0.08] bg-white/[0.03] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
         <div
-          {...(label ? { role: 'img', 'aria-label': label } : {})}
+          {...(label && !ownLabel ? { role: 'img', 'aria-label': label } : {})}
           className={`feat-art relative overflow-clip ${artClassName}`}
           style={fade ? { WebkitMaskImage: FADE, maskImage: FADE } : undefined}
         >
-          <div className="on-phone contents">{art}</div>
+          {ownLabel ? <div role="img" aria-label={label} className="on-phone absolute inset-0">{art}</div> : <div className="on-phone contents">{art}</div>}
           {wide}
         </div>
         <div className="feat-text move px-6 pb-7 pt-2 sm:px-7">
@@ -223,11 +225,12 @@ export default function Features() {
 
           <Tile
             title={t.search.title}
-            art={<div className="absolute left-1/2 top-5 w-[90%] max-w-[350px] -translate-x-1/2"><SearchPhone d={d} found="97:3" /></div>}
+            art={<div className="absolute left-1/2 top-5 w-[90%] max-w-[350px] -translate-x-1/2"><SearchPhone d={d} found={['97:3']} /></div>}
             artClassName={ROW2}
             label={fill(t.search.artLabel, { reference: d.ayah('97:3').ref })}
+            ownLabel
             scene="s-search"
-            wide={<WideSearch found="97:3" />}
+            wide={<WideSearch />}
             index={1}
           >
             <p>{t.search.description}</p>

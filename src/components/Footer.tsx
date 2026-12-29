@@ -19,10 +19,10 @@ const GUIDE = 'flex min-h-[44px] items-center text-sm leading-snug text-white/65
 type FooterLink = { name: string; href: string; hrefLang?: string };
 
 /** One topic of guides: a list on wider screens; on phones only its heading, the arrow folds it open (the links stay in the HTML). */
-function FooterGroup({ heading, href, children }: { heading: string; href: string; children: ReactNode }) {
+function FooterGroup({ heading, href, long, children }: { heading: string; href: string; /** a topic with many guides: a row of its own from 744 px up */ long?: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-surface-border sm:border-0">
+    <div className={`border-b border-surface-border sm:border-0 ${long ? 'min-[744px]:col-span-full' : ''}`}>
       <p className="flex items-center justify-between font-semibold text-white sm:mb-4">
         <Link to={href} className="flex-1 py-3.5 transition-colors hover:text-brand sm:py-0">{heading}</Link>
         <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={heading} className="-mr-3 grid h-12 w-12 place-items-center text-white/60 sm:hidden">
@@ -30,7 +30,7 @@ function FooterGroup({ heading, href, children }: { heading: string; href: strin
         </button>
       </p>
       <div className="fold fold-phone" data-open={open || undefined}>
-        <ul className="pb-3 sm:space-y-3 sm:pb-0">{children}</ul>
+        <ul className={`pb-3 sm:space-y-3 sm:pb-0 ${long ? 'min-[744px]:columns-3 min-[744px]:gap-x-8 min-[744px]:[&>li]:break-inside-avoid xl:columns-5' : ''}`}>{children}</ul>
       </div>
     </div>
   );
@@ -198,9 +198,9 @@ export default function Footer() {
 
         {!localized && (
         <nav aria-label={t.guidesLabel} className="mb-14 border-t border-surface-border pt-4 sm:mb-16 sm:pt-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-x-8 sm:gap-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 min-[744px]:grid-cols-3 xl:grid-cols-5 gap-x-8 sm:gap-y-10">
             {guideGroups.map(({ cluster, posts }) => (
-              <FooterGroup key={cluster} heading={CLUSTER_HEADING[cluster]} href={clusterHref(cluster)}>
+              <FooterGroup key={cluster} heading={CLUSTER_HEADING[cluster]} href={clusterHref(cluster)} long={posts.length > 8}>
                   {posts.map((post) => (
                     <li key={post.slug}>
                       <Link

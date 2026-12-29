@@ -11,7 +11,9 @@ import type { DemoAyah } from './data';
 // iw_19 (New Crescent) stays out: its small moon lands between the ayah and the reference and reads like a letter mark.
 export const LOOKS = [18, 23, 29, 15] as const;
 export type Look = (typeof LOOKS)[number];
-export const lookSrc = (l: Look) => `/app/looks/iw_${l}.webp`;
+export const lookSrc = (l: Look | 20) => (l === 20 ? '/app/scenes/iw_20.webp' : `/app/looks/iw_${l}.webp`);
+/** From 744 px up: "Twin Minarets" for the Kaaba's cover, whose woven Quran text a preview would crop. */
+export const WIDE_LOOKS = [18, 23, 29, 20] as const;
 /** The app's photographs at the size a phone in a card needs (540 px wide). */
 export const photoSrc = (id: '02' | '05' | '13' | '15' | '16' | '18' | '20' | '24') => `/app/looks/iw_${id}-540.webp`;
 /** The app's Settings > Qur'an > Show. */
@@ -46,7 +48,7 @@ export function Words({ ayah, size = BIG, font = CLASSIC, color = '#fff', show =
 const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 /** `from`: the photograph is loaded only on screens at least that wide. */
-function Photo({ look, src = lookSrc(look), lazy = false, from }: { look: Look; src?: string; lazy?: boolean; from?: number }) {
+function Photo({ look, src = lookSrc(look), lazy = false, from }: { look: Look | 20; src?: string; lazy?: boolean; from?: number }) {
   if (from) {
     return (
       <picture>
@@ -60,7 +62,7 @@ function Photo({ look, src = lookSrc(look), lazy = false, from }: { look: Look; 
 }
 
 /** The person's Lock Screen on iOS. */
-export const LockScreenReal = memo(function LockScreenReal({ ayah, look = 18, date, src, size, show, font, color, from, refSize, children }: { refSize?: number; ayah?: DemoAyah; look?: Look; date: string; src?: string; from?: number; size?: number; show?: Show; children?: ReactNode } & Ink) {
+export const LockScreenReal = memo(function LockScreenReal({ ayah, look = 18, date, src, size, show, font, color, from, refSize, children }: { refSize?: number; ayah?: DemoAyah; look?: Look | 20; date: string; src?: string; from?: number; size?: number; show?: Show; children?: ReactNode } & Ink) {
   return (
     <Glass dir="ltr">
       <Photo look={look} src={src} lazy={!!src} from={from} />
@@ -75,7 +77,7 @@ export const LockScreenReal = memo(function LockScreenReal({ ayah, look = 18, da
 });
 
 /** The picture inside the app while an ayah is being looked at (CalmLockPicture). */
-export function LockPicture({ ayah, look, date, label, size, font, color }: { ayah: DemoAyah; look: Look; date: string; label: string; size?: number } & Ink) {
+export function LockPicture({ ayah, look, date, label, size, font, color }: { ayah: DemoAyah; look: Look | 20; date: string; label: string; size?: number } & Ink) {
   return (
     <div role="img" aria-label={`${label}: ${ayah.ref}`} className="relative mx-auto h-full overflow-hidden" style={{ aspectRatio: '1290 / 2796', borderRadius: u(28), background: C.surface }}>
       <Glass dir="ltr">

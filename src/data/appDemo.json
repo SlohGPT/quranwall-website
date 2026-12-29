@@ -37,8 +37,20 @@
   ]
  },
  "arabic": {
+  "1:1": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+  "1:2": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+  "1:3": "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+  "1:5": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+  "2:21": "يَٰٓأَيُّهَا ٱلنَّاسُ ٱعۡبُدُواْ رَبَّكُمُ ٱلَّذِي خَلَقَكُمۡ وَٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
+  "2:37": "فَتَلَقَّىٰٓ ءَادَمُ مِن رَّبِّهِۦ كَلِمَٰتࣲ فَتَابَ عَلَيۡهِۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ",
+  "2:43": "وَأَقِيمُواْ ٱلصَّلَوٰةَ وَءَاتُواْ ٱلزَّكَوٰةَ وَٱرۡكَعُواْ مَعَ ٱلرَّٰكِعِينَ",
   "2:45": "وَٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلۡخَٰشِعِينَ",
+  "2:47": "يَٰبَنِيٓ إِسۡرَٰٓءِيلَ ٱذۡكُرُواْ نِعۡمَتِيَ ٱلَّتِيٓ أَنۡعَمۡتُ عَلَيۡكُمۡ وَأَنِّي فَضَّلۡتُكُمۡ عَلَى ٱلۡعَٰلَمِينَ",
+  "2:52": "ثُمَّ عَفَوۡنَا عَنكُم مِّنۢ بَعۡدِ ذَٰلِكَ لَعَلَّكُمۡ تَشۡكُرُونَ",
+  "2:56": "ثُمَّ بَعَثۡنَٰكُم مِّنۢ بَعۡدِ مَوۡتِكُمۡ لَعَلَّكُمۡ تَشۡكُرُونَ",
   "2:115": "وَلِلَّهِ ٱلۡمَشۡرِقُ وَٱلۡمَغۡرِبُۚ فَأَيۡنَمَا تُوَلُّواْ فَثَمَّ وَجۡهُ ٱللَّهِۚ إِنَّ ٱللَّهَ وَٰسِعٌ عَلِيمࣱ‏",
+  "2:122": "يَٰبَنِيٓ إِسۡرَٰٓءِيلَ ٱذۡكُرُواْ نِعۡمَتِيَ ٱلَّتِيٓ أَنۡعَمۡتُ عَلَيۡكُمۡ وَأَنِّي فَضَّلۡتُكُمۡ عَلَى ٱلۡعَٰلَمِينَ",
+  "2:131": "إِذۡ قَالَ لَهُۥ رَبُّهُۥٓ أَسۡلِمۡۖ قَالَ أَسۡلَمۡتُ لِرَبِّ ٱلۡعَٰلَمِينَ",
   "2:152": "فَٱذۡكُرُونِيٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِي وَلَا تَكۡفُرُونِ",
   "2:153": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
   "2:155": "وَلَنَبۡلُوَنَّكُم بِشَيۡءࣲ مِّنَ ٱلۡخَوۡفِ وَٱلۡجُوعِ وَنَقۡصࣲ مِّنَ ٱلۡأَمۡوَٰلِ وَٱلۡأَنفُسِ وَٱلثَّمَرَٰتِۗ وَبَشِّرِ ٱلصَّٰبِرِينَ",
@@ -70,6 +82,7 @@
     "Well-loved": "Well-loved",
     "How are you today?": "How are you today?",
     "%@, or a word": "%@, or a word",
+    "Twin Minarets": "Twin Minarets",
     "All surahs": "All surahs",
     "Write my own": "Write my own",
     "When I'm anxious": "When I'm anxious",
@@ -87,6 +100,18 @@
     "Pick your look": "Pick your look"
    },
    "ayahs": {
+    "1:5": {
+     "ref": "Al-Faatiha 5",
+     "text": "It is You we worship and You we ask for help"
+    },
+    "2:21": {
+     "ref": "Al-Baqara 21",
+     "text": "O mankind, worship your Lord, who created you and those before you, that you may become righteous"
+    },
+    "2:43": {
+     "ref": "Al-Baqara 43",
+     "text": "And establish prayer and give zakah and bow with those who bow [in worship and obedience]"
+    },
     "2:45": {
      "ref": "Al-Baqara 45",
      "text": "And seek help through patience and prayer, and indeed, it is difficult except for the humbly submissive [to Allah]"
@@ -183,6 +208,14 @@
      "ref": "Al-Qadr 3",
      "text": "The Night of Decree is better than a thousand months"
     }
+   },
+   "search": {
+    "word": "worship",
+    "found": [
+     "1:5",
+     "2:21",
+     "2:43"
+    ]
    }
   },
   "de": {
@@ -192,6 +225,7 @@
     "Well-loved": "Beliebt",
     "How are you today?": "Wie geht es dir heute?",
     "%@, or a word": "%@ oder ein Wort",
+    "Twin Minarets": "Zwei Minarette",
     "All surahs": "Alle Suren",
     "Write my own": "Selbst schreiben",
     "When I'm anxious": "Wenn ich Angst habe",
@@ -209,6 +243,18 @@
     "Pick your look": "Wähle deinen Look"
    },
    "ayahs": {
+    "1:1": {
+     "ref": "Al-Faatiha 1",
+     "text": "Im Namen Allahs, des Allerbarmers, des Barmherzigen"
+    },
+    "1:3": {
+     "ref": "Al-Faatiha 3",
+     "text": "dem Allerbarmer, dem Barmherzigen"
+    },
+    "2:37": {
+     "ref": "Al-Baqara 37",
+     "text": "Da empfing Adam von seinem Herrn Worte, und darauf nahm Er seine Reue an. Er ist ja der Reue-Annehmende und Barmherzige"
+    },
     "2:45": {
      "ref": "Al-Baqara 45",
      "text": "Und sucht Hilfe in der Standhaftigkeit und im Gebet! Es ist freilich schwer, nur nicht für die Demütigen"
@@ -305,6 +351,14 @@
      "ref": "Al-Qadr 3",
      "text": "Die Nacht der Bestimmung ist besser als tausend Monate"
     }
+   },
+   "search": {
+    "word": "barmherzig",
+    "found": [
+     "1:1",
+     "1:3",
+     "2:37"
+    ]
    }
   },
   "fr": {
@@ -314,6 +368,7 @@
     "Well-loved": "Appréciées de tous",
     "How are you today?": "Comment allez-vous aujourd’hui ?",
     "%@, or a word": "%@, ou un mot",
+    "Twin Minarets": "Deux minarets",
     "All surahs": "Toutes les sourates",
     "Write my own": "Écrire mon texte",
     "When I'm anxious": "Quand je m’inquiète",
@@ -331,6 +386,10 @@
     "Pick your look": "Choisissez votre style"
    },
    "ayahs": {
+    "1:5": {
+     "ref": "Al-Faatiha 5",
+     "text": "C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours"
+    },
     "2:45": {
      "ref": "Al-Baqara 45",
      "text": "Et cherchez secours dans l'endurance et la salât: certes, la Salât est une lourde obligation, sauf pour les humbles"
@@ -427,6 +486,14 @@
      "ref": "Al-Qadr 3",
      "text": "La nuit d'Al-Qadr est meilleure que mille mois"
     }
+   },
+   "search": {
+    "word": "secours",
+    "found": [
+     "1:5",
+     "2:45",
+     "2:153"
+    ]
    }
   },
   "id": {
@@ -436,6 +503,7 @@
     "Well-loved": "Ayat pilihan",
     "How are you today?": "Bagaimana kabar Anda hari ini?",
     "%@, or a word": "%@, atau sebuah kata",
+    "Twin Minarets": "Menara Kembar",
     "All surahs": "Semua surah",
     "Write my own": "Tulis sendiri",
     "When I'm anxious": "Saat saya cemas",
@@ -456,6 +524,14 @@
     "2:45": {
      "ref": "Al-Baqara 45",
      "text": "Dan mohonlah pertolongan (kepada Allah) dengan sabar dan salat. Dan (salat) itu sungguh berat, kecuali bagi orang-orang yang khusyuk"
+    },
+    "2:52": {
+     "ref": "Al-Baqara 52",
+     "text": "Kemudian Kami memaafkan kamu setelah itu, agar kamu bersyukur"
+    },
+    "2:56": {
+     "ref": "Al-Baqara 56",
+     "text": "Kemudian, Kami membangkitkan kamu setelah kamu mati, agar kamu bersyukur"
     },
     "2:115": {
      "ref": "Al-Baqara 115",
@@ -549,6 +625,14 @@
      "ref": "Al-Qadr 3",
      "text": "Malam kemuliaan itu lebih baik daripada seribu bulan"
     }
+   },
+   "search": {
+    "word": "syukur",
+    "found": [
+     "2:52",
+     "2:56",
+     "2:152"
+    ]
    }
   },
   "tr": {
@@ -558,6 +642,7 @@
     "Well-loved": "Çok sevilen",
     "How are you today?": "Bugün nasılsınız?",
     "%@, or a word": "%@ veya bir kelime",
+    "Twin Minarets": "İkiz Minareler",
     "All surahs": "Tüm sureler",
     "Write my own": "Kendim yazayım",
     "When I'm anxious": "Kaygılıyken",
@@ -575,13 +660,25 @@
     "Pick your look": "Görünümünüzü seçin"
    },
    "ayahs": {
+    "1:2": {
+     "ref": "Al-Faatiha 2",
+     "text": "Hamd, Alemlerin Rabbi Allah'a mahsustur"
+    },
     "2:45": {
      "ref": "Al-Baqara 45",
      "text": "Sabır ve namazla Allah'a sığınıp yardım isteyin; Rablerine kavuşacaklarını ve Ona döneceklerini umanlar ve huşu duyanlardan başkasına namaz elbette ağır gelir"
     },
+    "2:47": {
+     "ref": "Al-Baqara 47",
+     "text": "Ey İsrailoğulları! Size verdiğim nimeti ve sizi bir zamanlar alemlere üstün kıldığımı hatırlayın"
+    },
     "2:115": {
      "ref": "Al-Baqara 115",
      "text": "Doğu da batı da Allah'ındır, nereye dönerseniz Allah'ın yönü orasıdır. Doğrusu Allah her yeri kaplar ve her şeyi bilir"
+    },
+    "2:122": {
+     "ref": "Al-Baqara 122",
+     "text": "Ey İsrailoğulları! Size verdiğim nimeti ve sizi bir zamanlar alemlere üstün tuttuğumu hatırlayın"
     },
     "2:152": {
      "ref": "Al-Baqara 152",
@@ -671,6 +768,14 @@
      "ref": "Al-Qadr 3",
      "text": "Kadir gecesi bin aydan hayırlıdır"
     }
+   },
+   "search": {
+    "word": "alemler",
+    "found": [
+     "1:2",
+     "2:47",
+     "2:122"
+    ]
    }
   },
   "ar": {
@@ -680,6 +785,7 @@
     "Well-loved": "محبّبة إلى القلوب",
     "How are you today?": "كيف حالك اليوم؟",
     "%@, or a word": "%@ أو كلمة",
+    "Twin Minarets": "مئذنتان",
     "All surahs": "كل السور",
     "Write my own": "أكتب نصي",
     "When I'm anxious": "عند القلق",
@@ -697,11 +803,23 @@
     "Pick your look": "اختر المظهر"
    },
    "ayahs": {
+    "1:2": {
+     "ref": "ٱلْفَاتِحَةِ 2"
+    },
     "2:45": {
      "ref": "البَقَرَةِ 45"
     },
+    "2:47": {
+     "ref": "البَقَرَةِ 47"
+    },
     "2:115": {
      "ref": "البَقَرَةِ 115"
+    },
+    "2:122": {
+     "ref": "البَقَرَةِ 122"
+    },
+    "2:131": {
+     "ref": "البَقَرَةِ 131"
     },
     "2:152": {
      "ref": "البَقَرَةِ 152"
@@ -769,6 +887,15 @@
     "97:3": {
      "ref": "القَدۡرِ 3"
     }
+   },
+   "search": {
+    "word": "العالمين",
+    "found": [
+     "1:2",
+     "2:47",
+     "2:122",
+     "2:131"
+    ]
    }
   }
  }
