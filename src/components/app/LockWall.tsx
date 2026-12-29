@@ -57,7 +57,7 @@ export const LockScreenReal = memo(function LockScreenReal({ ayah, look = 18, da
       {ayah && <div key={ayah.key} className="app-page"><Words ayah={ayah} size={size} show={show} font={font} color={color} /></div>}
       {children}
       <LockButtons />
-      <HomeBar />
+      <HomeBar lock />
     </Glass>
   );
 });

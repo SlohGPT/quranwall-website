@@ -10,7 +10,9 @@ export function useToday(first = '\u00a0'): string {
   const [today, setToday] = useState(first);
   useEffect(() => {
     const locale = htmlLang === 'en' ? 'en-US' : htmlLang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : htmlLang;
-    setToday(new Date().toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' }));
+    // short and without commas, the first letter large: "Tue Dec 29", "Di. 29. Dez.", "Mar. 29 déc."
+    const s = new Date().toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' }).replace(/[,،]/g, '');
+    setToday(s.charAt(0).toLocaleUpperCase(locale) + s.slice(1));
   }, [htmlLang]);
   return today;
 }

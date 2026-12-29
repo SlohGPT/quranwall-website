@@ -54,8 +54,8 @@ export function Stage({ top, room, shot, fadeTop = 104, glow, children }: {
   );
 }
 
-/** iOS 27 writes the day short. */
-export const Clock = () => <LockClock date="Mon, Dec 28" />;
+/** iOS writes the day short. */
+export const Clock = () => <LockClock date="Mon Dec 28" />;
 
 /** Their picture with the clock: what every page's phone shows behind. */
 export function Wallpaper({ ayah }: { ayah: DemoAyah }) {
@@ -65,7 +65,7 @@ export function Wallpaper({ ayah }: { ayah: DemoAyah }) {
       <Words ayah={ayah} />
       <Clock />
       <LockButtons />
-      <HomeBar />
+      <HomeBar lock />
     </div>
   );
 }

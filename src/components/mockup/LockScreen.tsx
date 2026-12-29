@@ -63,7 +63,7 @@ export default function LockScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'ni
       <LockClock date={date ?? t.lockDate} className="ls-clock" />
 
       {/* the ayah, as the app sets it under the clock */}
-      <div className="absolute inset-x-0" style={{ top: u(compact ? 226 : 246), padding: '0 7cqw' }}>
+      <div className="absolute inset-x-0" style={{ top: u(compact ? 220 : 248), padding: '0 7cqw' }}>
         {verseLayers.map((l, i) => {
           const latest = i === verseLayers.length - 1;
           return (
@@ -107,7 +107,7 @@ export default function LockScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'ni
       </div>
 
       {!preview && <LockButtons />}
-      {!preview && <HomeBar />}
+      {!preview && <HomeBar lock />}
       </div>
     </div>
   );

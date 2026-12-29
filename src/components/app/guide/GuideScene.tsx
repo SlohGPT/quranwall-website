@@ -51,7 +51,7 @@ function scene(id: SceneId): ReactNode {
   const picture = <Wallpaper ayah={ayah} />;
   switch (id) {
     case 'lock':
-      return <LockScreenReal ayah={ayah} look={18} date="Mon, Dec 28" />;
+      return <LockScreenReal ayah={ayah} look={18} date="Mon Dec 28" />;
     case 'tour':
       return <Tour ayah={ayah} />;
     case 'look': {
