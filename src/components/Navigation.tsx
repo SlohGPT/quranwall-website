@@ -166,7 +166,7 @@ export default function Navigation() {
           page and no ancestor may clip (overflow). Same as on faithwall.app. */}
       <div className="site-bar chrome-pin sticky top-0 z-50 h-0">
         <nav className="px-4 md:px-6 nav-safe-pt" style={{ willChange: 'transform' }}>
-          <div className="relative mx-auto max-w-6xl">
+          <div className="relative mx-auto max-w-6xl lg:max-w-[calc(var(--page)+2rem)]">
             <div
               ref={containerRef}
               className="absolute inset-0 rounded-2xl md:rounded-[40px] overflow-visible"
@@ -256,7 +256,7 @@ export default function Navigation() {
             </div>
 
             <div className="relative">
-              <div className={`flex items-center justify-between ${rtl ? 'pr-5 pl-2 py-1.5 md:pr-7 md:pl-3 md:py-2' : 'pl-5 pr-2 py-1.5 md:pl-7 md:pr-3 md:py-2'}`}>
+              <div className={`flex items-center justify-between ${rtl ? 'pr-5 pl-2 py-1.5 md:pr-7 md:pl-3 md:py-2 lg:pr-2.5 lg:pl-4' : 'pl-5 pr-2 py-1.5 md:pl-7 md:pr-3 md:py-2 lg:pl-2.5 lg:pr-4'}`}>
                 <Link to={home} className={`flex items-center gap-2.5 group ${rtl ? 'pr-1.5' : 'pl-1.5'}`}>
                   <img
                     src="/icon-app-96.webp"

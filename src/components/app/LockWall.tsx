@@ -21,7 +21,7 @@ const BIG = 26.9;
 
 type Ink = { font?: string; color?: string };
 
-export function Words({ ayah, size = BIG, font = CLASSIC, color = '#fff', show = 'both' }: { ayah: DemoAyah; size?: number; show?: Show } & Ink) {
+export function Words({ ayah, size = BIG, font = CLASSIC, color = '#fff', show = 'both', refSize = 0.78 }: { ayah: DemoAyah; size?: number; show?: Show; /** the reference beside the Arabic's size; the app has 0.78 */ refSize?: number } & Ink) {
   // The translation alone is set at the full size; under the Arabic it is the companion at 0.6 (WallpaperRenderer.swift).
   const text = show === 'arabic' ? undefined : ayah.text;
   const alone = show === 'translation' && !!text;
@@ -35,7 +35,7 @@ export function Words({ ayah, size = BIG, font = CLASSIC, color = '#fff', show =
         <p lang={ayah.lang} className="relative" style={{ ...type(1), fontFamily: font, fontWeight: 700, fontSize: u(alone ? s : s * 0.6), lineHeight: 1.34, marginTop: alone ? 0 : u(s * 0.34), opacity: alone ? 1 : 0.9 }}>{text}</p>
       )}
       {text ? (
-        <p className="relative" style={{ fontFamily: font, fontWeight: 700, fontSize: u(s * 0.78), lineHeight: 1.34, marginTop: u(s * 0.3), opacity: 0.78 }}>{ayah.ref}</p>
+        <p className="relative" style={{ fontFamily: font, fontWeight: 700, fontSize: u(s * refSize), lineHeight: 1.34, marginTop: u(s * 0.3), opacity: 0.78 }}>{ayah.ref}</p>
       ) : (
         <p lang="ar" dir="rtl" className="relative" style={{ fontFamily: ARABIC, fontSize: u(s * 0.78), lineHeight: 2.449, marginTop: u(s * 0.3), opacity: 0.78 }}>{ayah.ref}</p>
       )}
@@ -43,18 +43,30 @@ export function Words({ ayah, size = BIG, font = CLASSIC, color = '#fff', show =
   );
 }
 
-function Photo({ look, src = lookSrc(look), lazy = false }: { look: Look; src?: string; lazy?: boolean }) {
+const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
+/** `from`: the photograph is loaded only on screens at least that wide. */
+function Photo({ look, src = lookSrc(look), lazy = false, from }: { look: Look; src?: string; lazy?: boolean; from?: number }) {
+  if (from) {
+    return (
+      <picture>
+        <source media={`(min-width:${from}px)`} type="image/avif" srcSet={src.replace(/webp$/, 'avif')} />
+        <source media={`(min-width:${from}px)`} srcSet={src} />
+        <img src={EMPTY} alt="" width={1080} height={2348} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      </picture>
+    );
+  }
   return <img src={src} alt="" width={720} height={1564} loading={lazy ? 'lazy' : undefined} decoding="async" className="app-page absolute inset-0 h-full w-full bg-[#2b3050] object-cover" key={src} />;
 }
 
 /** The person's Lock Screen on iOS. */
-export const LockScreenReal = memo(function LockScreenReal({ ayah, look = 18, date, src, size, show, font, color, children }: { ayah?: DemoAyah; look?: Look; date: string; src?: string; size?: number; show?: Show; children?: ReactNode } & Ink) {
+export const LockScreenReal = memo(function LockScreenReal({ ayah, look = 18, date, src, size, show, font, color, from, refSize, children }: { refSize?: number; ayah?: DemoAyah; look?: Look; date: string; src?: string; from?: number; size?: number; show?: Show; children?: ReactNode } & Ink) {
   return (
     <Glass dir="ltr">
-      <Photo look={look} src={src} lazy={!!src} />
+      <Photo look={look} src={src} lazy={!!src} from={from} />
       <StatusBar time={false} />
       <LockClock date={date} />
-      {ayah && <div key={ayah.key} className="app-page"><Words ayah={ayah} size={size} show={show} font={font} color={color} /></div>}
+      {ayah && <div key={ayah.key} className="app-page"><Words ayah={ayah} size={size} show={show} font={font} color={color} refSize={refSize} /></div>}
       {children}
       <LockButtons />
       <HomeBar lock />

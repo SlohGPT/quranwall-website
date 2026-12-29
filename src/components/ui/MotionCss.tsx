@@ -29,10 +29,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .hero .hero-sub { animation-delay: 140ms; }
   .hero .hero-ctas { animation-delay: 210ms; }
   .hero .hero-rating { animation-delay: 280ms; }
-  .hero :is(.hero-phone-frame, .hero-stage) { --from: 0; --by: 20px; animation: enter 800ms var(--soft) 350ms backwards; }
+  .hero .hero-phone-frame { --from: 0; --by: 20px; animation: enter 800ms var(--soft) 350ms backwards; }
   .hero :is(.ls-clock, .ls-verse) { --from: 0; --by: 0px; animation: enter 500ms ease-out 650ms backwards; }
   .hero .ls-verse { animation-delay: 750ms; }
-  .seen .hero :is(.hero-proof, .hero-h1, .hero-sub, .hero-ctas, .hero-rating, .hero-phone-frame, .hero-stage, .ls-clock, .ls-verse) { animation: none; }
+  .seen .hero :is(.hero-proof, .hero-h1, .hero-sub, .hero-ctas, .hero-rating, .hero-phone-frame, .ls-clock, .ls-verse) { animation: none; }
 
   /* a pressed link or button gives way a little (scale, so it never fights a transform); the drawn app has its own */
   :where(a, button) { transition: scale 120ms ease-out; }

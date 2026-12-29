@@ -108,6 +108,9 @@ html:not([lang='en']) .font-quran {
 
 @layer base {
   html {
+    /* Width of the wide page: the menu bar on every page and the first screen of the home page. 1240 px on a 1512 px window,
+       1410 on 1920, 1720 from 2650 on. */
+    --page: clamp(77.5rem, 605px + 42vw, 107.5rem);
     /* Hash-target offset: fixed navigation is ~76px tall, give breathing room
        so anchor landings don't sit under it. ScrollManager respects this via
        scrollIntoView({ block: 'start' }). */
