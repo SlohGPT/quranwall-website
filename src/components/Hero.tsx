@@ -11,7 +11,8 @@ import facts from '../data/facts.json';
 import { useAppStoreUrl, useCopy } from '../i18n/LangContext';
 import { useToday } from '../lib/today';
 import { useMockupEdition, useShowcaseVerses, withAppSurah } from '../i18n/verses';
-import { useDownloads, useRtl } from './copyVars';
+import BelieversText from './BelieversText';
+import { useRtl } from './copyVars';
 import PhoneFrame from './mockup/PhoneFrame';
 import LockScreen from './mockup/LockScreen';
 import { ReviewScreen } from './mockup/AppScreens';
@@ -58,6 +59,11 @@ const HERO_CSS = `
 .hero-fold{display:flex;flex-direction:column;min-height:calc(var(--svh)*100);padding-top:calc(var(--nav) + .75rem)}
 .hero-text{text-align:center}
 .hero-text > * + *{margin-top:var(--gap)}
+.hero-proof{display:inline-flex;align-items:center;gap:10px;height:36px;font-size:15px;line-height:20px;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.56)}
+.hero-proof :is(span,bdi) > :is(span,bdi){letter-spacing:-.005em}
+.hero-faces{display:flex;flex:none}
+.hero-faces img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #1E1338}
+.hero-faces img + img{margin-inline-start:-7px}
 .hero-h1{font-size:clamp(1.95rem,8.6vw,2.75rem);line-height:1.1}
 .hero-sub{font-size:1rem;line-height:1.55;margin-inline:auto;text-wrap:balance}
 .hero-ctas,.hero-rating{justify-content:center}
@@ -84,15 +90,12 @@ const HERO_CSS = `
 }
 
 /*
- * Phones (the order and spacing of faithwall.app's hero): downloads pill, two-line title, narrow text, two buttons side
+ * Phones (the order and spacing of faithwall.app's hero): believers line, two-line title, narrow text, two buttons side
  * by side, rating, then one drawn iPhone at 62 % of the width that shows a whole ayah on the first screen. Spaces of 8
  * inside a group, 16 and 32 between groups. The demo stage, step pill and fact chips are for wider screens.
  */
 @media (max-width:767px){
   .hero-fold{padding-top:calc(var(--nav) + 4px)}
-  .hero-proof{gap:8px;border-width:1px;padding:3px 12px 3px 4px}
-  .hero-proof img{width:24px;height:24px}
-  .hero-proof > span{font-size:12px}
   .hero-h1{margin-top:16px;font-size:min(2.375rem,calc((100vw - 2rem) / (var(--chars) * .5)));line-height:1.08;letter-spacing:-.03em;white-space:nowrap}
   .hero-accent{color:rgba(255,255,255,.55)}
   .hero-sub{margin-top:8px;font-size:15px;line-height:1.5;max-width:21rem}
@@ -346,7 +349,6 @@ export default function Hero() {
   const verses = [first, ...shown.filter((v) => v.key !== first.key && v.key !== '94:6')];
   const cycle = useDemoLoop(verses.length);
   const rtl = useRtl();
-  const downloads = useDownloads();
   // the longer of the title's two lines sets its size on phones, so neither line wraps
   const chars = Math.max(t.titleLine1.length, t.titleLine2.length);
 
@@ -368,19 +370,11 @@ export default function Hero() {
       <div className="container-main relative">
         <div className="hero-fold">
           <div className="hero-text">
-            <div className="hero-proof inline-flex items-center gap-2.5 sm:gap-4 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full bg-surface-card border-2 border-brand/30">
-              <div className={rtl ? 'flex -space-x-2 space-x-reverse' : 'flex -space-x-2'}>
-                {avatars.map((src, i) => (
-                  <img
-                    key={i}
-                    src={src}
-                    alt=""
-                    className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-surface-card object-cover ring-1 ring-brand/20"
-                    loading="lazy"
-                  />
-                ))}
+            <div className="hero-proof">
+              <div className="hero-faces">
+                {avatars.map((src) => <img key={src} src={src} alt="" width={24} height={24} loading="lazy" />)}
               </div>
-              <span className="text-sm sm:text-base whitespace-nowrap text-white/70 font-medium">{fill(t.proof, { downloads })}</span>
+              <span><BelieversText text={t.proof} /></span>
             </div>
 
             <h1 className="hero-h1 font-bold text-white tracking-tight">

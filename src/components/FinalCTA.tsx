@@ -3,19 +3,16 @@ import Reveal from './ui/Reveal';
 import StarPattern from './ui/StarPattern';
 import { CAMPAIGNS } from '../lib/app-store';
 import en from '../data/i18n/en/home.json';
-import { splitAt } from '../i18n/format';
 import { useAppStoreUrl, useCopy, useLang } from '../i18n/LangContext';
 import { appData, type AppLang } from './app/data';
 import PhotoPhone from './home/PhotoPhone';
-import { useDownloads } from './copyVars';
+import BelieversText from './BelieversText';
 
 // The closing card: words and the button, and the person's Lock Screen on one of the app's photographs, cropped by the card.
 export default function FinalCTA() {
   const t = useCopy('home', en).finalCta;
   const store = useAppStoreUrl();
-  const downloads = useDownloads();
   const d = appData(useLang().code as AppLang);
-  const [joinBefore, joinAfter] = splitAt(t.join, 'downloads');
   return (
     <section data-hides-sticky className="bg-surface pb-20 sm:pb-28 lg:pb-36">
       <div className="container-main">
@@ -33,7 +30,7 @@ export default function FinalCTA() {
                   <AppStoreButton href={store(CAMPAIGNS.home)} size="lg" />
                 </div>
                 <p className="mt-5 text-sm text-white/65">
-                  {joinBefore}<span className="font-semibold text-white">{downloads}</span>{joinAfter}
+                  <BelieversText text={t.join} />
                 </p>
               </div>
               <div aria-hidden="true" className="mx-auto h-[23.5rem] w-[15.5rem] sm:h-[25.5rem] sm:w-[17rem] lg:mt-16 lg:h-[28rem]">
