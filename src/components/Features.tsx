@@ -219,7 +219,7 @@ export default function Features() {
           <Tile title={t.languages.title} art={<LanguagesArt />} artClassName={ROW2} label={t.languages.description} scene="s-lang" wide={<WideLanguages />}>
             <p>{t.languages.description}</p>
             <ul aria-label={t.languages.listLabel} className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-white/60">
-              {t.languages.names.map((name) => <li key={name}>{name}</li>)}
+              {t.languages.names.map((name) => <li key={name}><span aria-hidden="true" className="flag" />{name}</li>)}
             </ul>
           </Tile>
 

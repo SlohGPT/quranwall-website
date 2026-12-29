@@ -20,8 +20,13 @@ import { useToday } from '../lib/today';
  * 1280 for an iPad held wide, 960 for an iPad held upright, which has its own arrangement at the end. Arabic is mirrored: places
  * are written as start and end, --dir turns the rest, photographs with a side are flipped, phones and the book never.
  */
+/** A flag before each of the twelve languages, in the order of home.json `features.languages.names` (the same in every language):
+ * the country usually shown for the language. Decorative only (flag-icons, MIT: public/app/flags/LICENSE). */
+const FLAGS = ['sa', 'gb', 'fr', 'de', 'tr', 'id', 'my', 'pk', 'bd', 'ir', 'ru', 'uz'];
+
 export const SCENES_CSS = `
 .on-wide{display:none}
+.flag{display:none}
 @media (min-width:744px){
   :root{--dir:1;--p:calc(100vw/960);--edge:max(2.5rem,calc((100vw - var(--page))/2));--ink:#2a1a5e;--ink2:rgba(42,26,94,.78);--sand:#fcdfce}
   [dir=rtl]{--dir:-1}
@@ -54,15 +59,13 @@ export const SCENES_CSS = `
   .feat-art{position:absolute!important;inset:0;height:auto!important;min-height:0!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible}
   .feat-text{position:absolute;z-index:3;padding:0!important}
 
-  /* 1. three Lock Screens in the arcade */
-  .feat-head{background:var(--sand);margin:0!important;padding:calc(var(--p)*76) var(--edge) 0;--second:#5a3bc2;--eyebrow:#8a5a1c}
-  .feat-head h2{color:var(--ink)}
-  .s-lock{height:calc(var(--p)*800);background:var(--sand)}
+  /* 1. three Lock Screens in the brand's indigo, lit from behind */
+  .feat-head{background:#1E1338;margin:0!important;padding:calc(var(--p)*96) var(--edge) 0}
+  .s-lock{height:calc(var(--p)*800);background:#1E1338}
+  .s-lock::before{content:'';position:absolute;left:50%;top:calc(var(--p)*150);width:calc(var(--p)*1500);height:calc(var(--p)*900);translate:-50%;background:radial-gradient(closest-side,rgba(126,92,236,.5),rgba(92,62,196,.2) 55%,rgba(92,62,196,0))}
   .s-lock .feat-text{inset:calc(var(--p)*22) 2.5rem auto;text-align:center}
-  .wide .s-lock h3{font-size:clamp(1.25rem,calc(var(--p)*26),2rem);letter-spacing:-.015em;color:var(--ink)}
-  .wide .s-lock .say{color:var(--ink2);margin-top:calc(var(--p)*5)}
-  .s-lock .scene-bg picture{-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
-  .s-lock .scene-bg img{inset:auto;left:50%;top:calc(var(--p)*-4);width:calc(var(--p)*2600);height:calc(var(--p)*867);max-width:none;translate:-50%;object-fit:fill}
+  .wide .s-lock h3{font-size:clamp(1.25rem,calc(var(--p)*26),2rem);letter-spacing:-.015em}
+  .wide .s-lock .say{margin-top:calc(var(--p)*5)}
   .s-lock .scene-phone{top:calc(var(--p)*var(--t));left:calc(50% + var(--p)*var(--x)*var(--dir));translate:-50%}
 
   /* 2. the widget in the light of the prayer hall */
@@ -83,7 +86,17 @@ export const SCENES_CSS = `
   .s-lang .feat-text{inset-inline-start:var(--edge);top:calc(var(--p)*126);width:calc(var(--p)*528)}
   .s-lang ul{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 calc(var(--p)*52)!important;margin-top:calc(var(--p)*44)!important;font-size:clamp(1.75rem,calc(var(--p)*50),4rem);line-height:1.34;font-weight:600;letter-spacing:-.025em;color:rgba(255,255,255,.93)}
   .s-lang li:first-child{color:#efcf8f}
-  :lang(de) .s-lang ul{font-size:calc(var(--p)*42);column-gap:calc(var(--p)*36)!important}
+  /* The list with its flags is as large as the room beside the phone allows: --lem is the width of the two columns in em, per language. */
+  .s-lang{--lem:10.9}
+  :lang(ar) .s-lang{--lem:9.6}
+  :lang(fr) .s-lang{--lem:11.3}
+  :lang(tr) .s-lang{--lem:11.8}
+  :lang(id) .s-lang{--lem:10.5}
+  :lang(de) .s-lang{--lem:13.4}
+  .s-lang li{white-space:nowrap}
+  .wide .s-lang ul{column-gap:calc(var(--p)*40)!important;font-size:min(calc(var(--p)*46),calc((100vw - var(--edge) - max(var(--p)*398,var(--edge) + var(--p)*306) - var(--p)*432 - 16px)/var(--lem)))}
+  .s-lang .flag{display:inline-block;width:.84em;height:.63em;margin-inline-end:.26em;border-radius:.13em;background:50%/cover no-repeat;box-shadow:inset 0 0 0 .025em rgba(255,255,255,.28),0 .05em .2em rgba(8,4,30,.4)}
+${FLAGS.map((f, i) => `  .s-lang li:nth-child(${i + 1}) .flag{background-image:url(/app/flags/${f}.svg)}`).join('\n')}
   .s-lang .one{--w:392;inset-inline-end:max(calc(var(--p)*398),calc(var(--edge) + var(--p)*306));top:calc(var(--p)*72)}
   .s-lang .two{--w:352;inset-inline-end:max(calc(var(--p)*30),calc(var(--edge) - var(--p)*62));top:calc(var(--p)*196)}
 
@@ -217,11 +230,13 @@ export const SCENES_CSS = `
   .s-end .scene-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(calc(var(--p)*620) calc(var(--p)*420) at calc(50% + 12%*var(--dir)) 46%,rgba(62,22,92,.62),rgba(62,22,92,.34) 50%,rgba(62,22,92,0))}
   .s-end .scene-bg img{object-position:50% 100%}
   .s-end .end-in{position:absolute;inset:0;display:block;padding:0;text-align:start}
-  .s-end .end-text{position:absolute;padding:0;inset-inline-start:calc(50% - var(--p)*66);top:calc(var(--p)*236);width:calc(var(--p)*560);z-index:2}
+  .s-end .end-text{position:absolute;padding:0;inset-inline-start:calc(50% - var(--p)*104);top:calc(var(--p)*214);width:calc(var(--p)*590);z-index:2}
+  .wide .s-end .end-text h2{font-size:clamp(3rem,calc(var(--p)*74),6rem)}
+  .s-end .end-text a img{height:clamp(3.5rem,calc(var(--p)*72),5rem);width:auto}
   .s-end .end-text > *{justify-content:flex-start;margin-inline:0}
   .s-end .end-text .lead{color:#fff;max-width:23em;text-shadow:0 1px calc(var(--p)*14) rgba(60,20,70,.5)}
   .s-end .end-text p:last-child{font-size:1.125rem;color:#fff}
-  .s-end .end-phone{position:absolute;margin:0;height:auto;width:calc(var(--p)*430);inset-inline-start:calc(var(--edge) + var(--p)*70);top:calc(var(--p)*88)}
+  .s-end .end-phone{position:absolute;margin:0;height:auto;width:calc(var(--p)*430);inset-inline-start:calc(var(--edge) + var(--p)*40);top:calc(var(--p)*88)}
   .s-end .end-lamp{position:absolute;z-index:2;inset-inline-end:calc(var(--edge) - var(--p)*4);top:0;width:calc(var(--p)*150);height:calc(var(--p)*560)}
   .s-end .end-lamp i{position:absolute;left:43.5%;top:0;width:13%;bottom:calc(var(--p)*374);background:url(/app/hero/chain.webp) 50% 100%/100% auto repeat-y}
   .s-end .end-lamp picture,.s-end .end-lamp img{position:absolute;left:0;bottom:0;width:100%;height:auto}
@@ -243,28 +258,25 @@ export const SCENES_CSS = `
   .style-row{top:calc(var(--p)*424)}
   .s-style{min-height:calc(var(--p)*960)}
   .s-lang .feat-text{width:calc(var(--p)*440)}
-  .s-lang ul{font-size:calc(var(--p)*42)}
-  :lang(de) .s-lang ul{font-size:calc(var(--p)*36)}
+  .wide .s-lang ul{font-size:min(calc(var(--p)*42),calc((100vw - var(--edge) - var(--p)*752 - 16px)/var(--lem)))}
   .s-try > .container-main{grid-template-columns:calc(var(--p)*390) calc(var(--p)*332) 1fr;column-gap:calc(var(--p)*26)}
   .s-faq{padding-inline-start:calc(var(--p)*520)}
   .s-faq > .scene-bg{width:calc(var(--p)*450)}
   .s-read ul{grid-template-columns:calc(var(--p)*560) 1fr;column-gap:calc(var(--p)*44)}
   .s-read li a{gap:calc(var(--p)*22)}
-  .s-end .end-text{width:calc(var(--p)*440);inset-inline-start:calc(50% - var(--p)*40)}
+  .s-end .end-text{width:calc(var(--p)*470);inset-inline-start:calc(50% - var(--p)*40)}
 }
 
 /* an iPad held upright: words above, pictures below */
 @media (min-width:744px) and (max-width:1023px){
   .s-lock{--p:calc(100vw/1370);height:calc(var(--p)*936)}
   .s-lock .feat-text{top:calc(var(--p)*34)}
-  .s-lock .scene-bg img{top:calc(var(--p)*130)}
   .s-lock .scene-phone{top:calc(var(--p)*(var(--t) + 134))}
   .s-widget .feat-text{width:calc(var(--p)*388)}
   .s-widget .scene-bg::after{background:linear-gradient(calc(90deg*var(--dir)),rgba(10,5,4,.7),rgba(10,5,4,.5) 40%,rgba(10,5,4,.84) 56%,rgba(10,5,4,.92))}
   .s-lang{height:calc(var(--p)*1150)}
   .s-lang .feat-text{top:calc(var(--p)*96);width:auto;inset-inline-end:var(--edge)}
-  .s-lang ul{grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:calc(var(--p)*42);margin-top:calc(var(--p)*30)!important}
-  :lang(de) .s-lang ul{font-size:calc(var(--p)*40)}
+  .wide .s-lang ul{grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:min(calc(var(--p)*42),calc((100vw - 2*var(--edge) - var(--p)*80)/(var(--lem)*1.5)));margin-top:calc(var(--p)*30)!important}
   .s-lang .one{--w:410;inset-inline-end:auto;inset-inline-start:var(--edge);top:calc(var(--p)*520)}
   .s-lang .two{--w:390;inset-inline-end:var(--edge);top:calc(var(--p)*580)}
   .s-search{height:calc(var(--p)*1190);background:linear-gradient(#e2c0a8 0,#dcb79d 80%,#c39a7f 80.2%,#d8b095 100%)}
@@ -281,7 +293,9 @@ export const SCENES_CSS = `
   .s-calm{padding-block:calc(var(--p)*120)}
   .s-ram .ram-text{width:calc(var(--p)*410);top:calc(var(--p)*340)}
   .s-ram .scene-bg img{object-position:63% 30%}
-  .s-ram h2,.s-end .end-text h2{font-size:calc(var(--p)*50)}
+  .s-ram h2{font-size:calc(var(--p)*50)}
+  /* the room beside the phone sets the size: an iPad of 744 points has little */
+  .wide .s-end .end-text h2{font-size:min(calc(var(--p)*58),calc((100vw - 2*var(--edge) - var(--p)*420 - 24px)/8.2))}
   .s-ram .ram-phone{width:calc(var(--p)*420)!important;inset-inline-end:calc(var(--edge) - var(--p)*4)}
   .s-try > .container-main{grid-template-columns:calc(var(--p)*448) calc(var(--p)*386);grid-template-rows:auto auto auto;justify-content:space-between;column-gap:0}
   .s-try .try-head{grid-area:1/1/2/3;margin:0 0 calc(var(--p)*52)!important}
@@ -306,7 +320,7 @@ export const SCENES_CSS = `
   .s-read li:first-child{height:calc(var(--p)*480)}
   .s-read li a{gap:calc(var(--p)*34)}
   .s-end .end-phone{width:calc(var(--p)*420);inset-inline-start:var(--edge)}
-  .s-end .end-text{inset-inline-start:auto;inset-inline-end:var(--edge);width:calc(var(--p)*404);top:calc(var(--p)*380)}
+  .s-end .end-text{inset-inline-start:auto;inset-inline-end:var(--edge);width:min(calc(var(--p)*440),calc(100vw - 2*var(--edge) - var(--p)*420 - 24px));top:calc(var(--p)*370)}
   .s-end .end-lamp{inset-inline-end:calc(var(--edge) + var(--p)*146);width:calc(var(--p)*112);height:calc(var(--p)*340)}
   .s-end .end-lamp i{bottom:calc(var(--p)*280)}
   .s-end .end-lamp::after{bottom:calc(var(--p)*112)}
@@ -317,7 +331,7 @@ const pic = (name: string) => `/app/scenes/${name}.webp`;
 
 /** Pictures as wide as the window have a second file for screens with 2 pixels to a point: [width, width of "-l", share of the window]. */
 const TWO: Record<string, [number, number, string]> = {
-  arcade: [2800, 5200, '186vw'], dawn: [1900, 2900, '(max-width:1023px) 220vw, 98vw'], dusk: [1900, 3000, '(max-width:1023px) 130vw, 98vw'], ramadan: [1900, 3024, '(max-width:1023px) 150vw, 98vw'],
+  dawn: [1900, 2900, '(max-width:1023px) 220vw, 98vw'], dusk: [1900, 3000, '(max-width:1023px) 130vw, 98vw'], ramadan: [1900, 3024, '(max-width:1023px) 150vw, 98vw'],
 };
 
 /** A photograph of a scene: lazy, AVIF first. */
@@ -354,7 +368,6 @@ export function WideLocks({ keys }: { keys: string[] }) {
   const d = appData(useLang().code as AppLang);
   return (
     <div dir="ltr" className="on-wide">
-      <Ground name="arcade" />
       <Lock photo="18" ayah={d.ayah(keys[1])} at={{ w: 326, x: -520, t: 226 }} />
       <Lock photo="16" ayah={d.ayah(keys[2])} at={{ w: 326, x: 520, t: 226 }} />
       <Lock photo="26" size={44} ayah={d.ayah(keys[0])} at={{ w: 388, x: 0, t: 170 }} />
