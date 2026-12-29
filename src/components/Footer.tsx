@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import AppStoreButton from './AppStoreButton';
 import { CAMPAIGNS } from '../lib/app-store';
+import { featureNav } from '../data/featureNav';
 import { CLUSTER_HEADING, clusterHref, listingsByCluster } from '../lib/clusters';
 import ui from '../data/i18n/en/ui.json';
 import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
@@ -191,7 +192,7 @@ export default function Footer() {
 
         {!localized && (
         <nav aria-label={t.guidesLabel} className="mb-14 border-t border-surface-border pt-4 sm:mb-16 sm:pt-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-8 sm:gap-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-x-8 sm:gap-y-10">
             {guideGroups.map(({ cluster, posts }) => (
               <FooterGroup key={cluster} heading={CLUSTER_HEADING[cluster]} href={clusterHref(cluster)}>
                   {posts.map((post) => (
@@ -206,6 +207,14 @@ export default function Footer() {
                   ))}
               </FooterGroup>
             ))}
+            {/* The parts of /features: they were in the header menu until 2026-12-29. */}
+            <FooterGroup heading="What QuranWall does" href="/features">
+              {featureNav.map((f) => (
+                <li key={f.id}>
+                  <Link to={`/features#${f.id}`} className="text-white/65 hover:text-white transition-colors text-sm leading-snug block">{f.label}</Link>
+                </li>
+              ))}
+            </FooterGroup>
           </div>
         </nav>
         )}

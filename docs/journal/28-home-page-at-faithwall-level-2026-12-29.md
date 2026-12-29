@@ -16,7 +16,7 @@ The bar is faithwall.app: every section leads with a picture, then a two-tone ti
 7. The footer's guide lists took three screens. Page length on a phone 15,573 px, FaithWall 12,414.
 
 ## What was built (branch `site/home-polish`)
-- **Order:** hero, features, Ramadan (English only), try it, how it works, reviews and questions, links, closing card. Phone length now 11,593 px.
+- **Order:** hero, features, Ramadan (English only), try it, how it works, reviews and questions, links, closing card. Phone length now about 11,650 px.
 - **Feature cards** (`Features.tsx`, `components/home/`): picture first, no icon box, no glow, each picture another kind: three Lock Screens on the app's photographs; the widget on a Home Screen and on a Lock Screen (both rectangular widgets as the app draws them); one ayah in French, Arabic and Indonesian; the search with a reference typed in; a phone that follows background, font and colour. "No ads. Offline browsing." closes the section as a line of text.
 - **Ramadan card** (`RamadanCard.tsx`, words in `homeRamadan.json`): 2:183, whole, the first day of the app's own Ramadan 2027 list, over the app's photographs "Maghrib Sky" (phone) and "Crescent and Palm" (card). Title, two lines, the link to the guide.
 - **How it works:** three pictures (pick, look, done), a swipe row on phones, a quiet link to set-up and help.
@@ -24,6 +24,9 @@ The bar is faithwall.app: every section leads with a picture, then a two-tone ti
 - **One heading** (`SectionHeading`) everywhere, centred on phones; new `align="start"` for the two-column part on desktop.
 - **Footer:** on phones the five guide lists fold open; every link stays in the HTML. **Floating bar:** the site's indigo and gold.
 - **Drawn phones** show today's date (`lib/today.ts`, taken out of the hero) and only whole ayahs without square brackets. The desktop and tablet hero start with 85:14 like the phone hero.
+
+## The menu (own commit, can be left out)
+The same on faithwall.app, quranwall.com and notewall.info: Features, How it works, Guides (folds open, six entries, the last one leads to all), Free tools (folds open), Help, the app button. Closed it fits on one phone screen. The folded links are real links in the HTML. What left the menu is in the footer: About Karol and the blog's topics were there, the nine parts of /features are a new list there. The five language pages keep their own short menu (only pages that exist in the language).
 
 ## Where each text went (nothing deleted without a home)
 | Text | Now |
