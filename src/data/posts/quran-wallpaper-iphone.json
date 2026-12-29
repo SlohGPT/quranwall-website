@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Quran Wallpaper iPhone: How to Set One and Which Kind to Choose",
-    "description": "A Quran wallpaper iPhone guide: set one with Apple's Settings steps, what a verse wallpaper must get right, and how Ayatul Kursi works on your Lock Screen.",
+    "description": "Set a Quran wallpaper on your iPhone and keep the ayah readable: Apple's steps, where to place the text below the clock, and what to do with a long ayah.",
     "date": "December 05, 2026",
     "datePublished": "2026-12-05",
-    "dateModified": "2026-12-28",
-    "readTime": "6 min read",
+    "dateModified": "2026-12-29",
+    "readTime": "7 min read",
     "image": "/blog-thumbnails/quran-wallpaper-iphone-cover.jpg",
     "keywords": [
       "quran wallpaper iphone",
@@ -25,11 +25,11 @@
       "type": "callout",
       "icon": "zap",
       "title": "Quick Answer",
-      "content": "**Quran wallpaper iPhone** setup, in short: open Settings, tap Wallpaper, tap Add New Wallpaper and choose Photos, per Apple's iPhone User Guide. Pick an image with an exactly worded, named ayah clear of the clock. To choose the ayah yourself, QuranWall draws it for your Lock Screen (iOS 16 or later)."
+      "content": "**Quran wallpaper iPhone** setup: open Settings, tap Wallpaper, tap Add New Wallpaper and choose Photos, per Apple's iPhone User Guide. Use an image whose text starts at least a third of the way down, so the clock stays clear of the ayah. QuranWall can draw an ayah you choose for your Lock Screen (iOS 16 or later)."
     },
     {
       "type": "paragraph",
-      "text": "A **Quran wallpaper iPhone** search turns up two kinds of result. Some are collections of ready-made images, sorted into \"aesthetic\", \"HD\" and \"4K\" folders. Others are apps that draw an ayah for you. This guide covers Apple's route for setting any image, what to check before you set a verse wallpaper, and when an app that draws the ayah is the better tool."
+      "text": "Finding a **Quran wallpaper iPhone** users can save is the easy part. The harder part is setting it so that the ayah can still be read once the clock is on top of it. This guide covers Apple's route for any image, where the text has to sit, what to do with a long ayah, and when an app that draws the ayah is the better tool."
     },
     {
       "type": "heading",
@@ -38,7 +38,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Set it from Settings: tap Wallpaper, then Add New Wallpaper, then Photos, and choose your image. Apple's iPhone User Guide page \"Change the wallpaper on iPhone\", read on 5 December 2026, tells you to \"Tap Wallpaper, tap Add New Wallpaper\" and then to \"Tap a button at the top of the wallpaper gallery—for example, Photos, Emoji, or Color—to design your wallpaper.\""
+      "text": "Set it from Settings: tap Wallpaper, then Add New Wallpaper, then Photos, and choose your image. Apple's iPhone User Guide page \"Change the wallpaper on iPhone\", read on 29 December 2026, tells you to \"Tap Wallpaper, tap Add New Wallpaper\" and then to \"Tap a button at the top of the wallpaper gallery—for example, Photos, Emoji, or Color—to design your wallpaper.\""
     },
     {
       "type": "steps",
@@ -51,7 +51,59 @@
     },
     {
       "type": "paragraph",
-      "text": "Apple's page covers the route, not the image. For the other Lock Screen options, including widgets, see [how to put a Quran verse on your iPhone Lock Screen](/blog/quran-verse-iphone-lock-screen)."
+      "text": "Apple's page covers the route, not the image. If you still need one, our [library of ayah wallpapers](/wallpapers) has them in English and in Arabic, sized 1290 by 2796. For the other Lock Screen options, including widgets, see [how to put a Quran verse on your iPhone Lock Screen](/blog/quran-verse-iphone-lock-screen)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Where should the ayah sit so the clock does not cover it?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Start the text about a third of the way down and end it by about four fifths. Those are the limits we draw our own wallpapers to. Each image is 1290 by 2796 pixels. The top 960 pixels stay empty for the clock, the text stays between 960 and 2260, and each side keeps a margin of 110."
+    },
+    {
+      "type": "paragraph",
+      "text": "Inside that space, length decides how large the letters can be. These are six of our English images, from the shortest text to the longest:"
+    },
+    {
+      "type": "paragraph",
+      "text": "| Ayah | Words in English | Lines | Letter size | First line starts |\n|---|---|---|---|---|\n| 36:58 | 8 | 2 | 76 px | 53% down |\n| 94:5-6 | 13 | 4 | 76 px | 48% down |\n| 2:183 | 23 | 5 | 76 px | 47% down |\n| 67:1-2 | 42 | 8 | 76 px | 40% down |\n| 2:185 | 90 | 13 | 59 px | 37% down |\n| 2:255 | 97 | 14 | 56 px | 36% down |"
+    },
+    {
+      "type": "paragraph",
+      "text": "We measured this on 29 December 2026 by running the script that draws the images again and reading where each line landed. A single ayah of up to 45 words kept the full size of 76 pixels in English. At 97 words it was down to 56, about a quarter smaller. Several short ayahs shrink sooner, because each one starts a new line: Al-Fatihah, with its seven, came out at 50. The Arabic shrinks as well: from 132 pixels for 36:58 to 82 for 2:255."
+    },
+    {
+      "type": "paragraph",
+      "text": "Two languages need more room still. When both are on one image, our script stops shrinking the English at 38 pixels, and at that limit four of the 15 passages did not fit with the Arabic and the English together: 2:185, 2:255, Al-Fatihah and Al-Qadr. Those four come in one language per image."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Why does the clock cover the text?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Because the clock is drawn on top of your picture, near the top, and an ordinary image was not made with that in mind. While you customize the Lock Screen, Apple's guide lets you zoom in on the photo and drag it with two fingers to move it. It also lets you make the clock taller by dragging its bottom right corner, so leave that alone if your ayah starts high."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "What should you do with a long ayah?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use one language instead of two, and leave the widgets off that Lock Screen. If it is still too small to read, choose a shorter ayah rather than cutting a long one, because part of an ayah can read differently from the whole."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "How do you change the picture later?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Touch and hold the Lock Screen until Customize appears, then tap the add button to make a new one, or swipe to one you made before and tap it. Your older Lock Screens stay there until you delete them, so you can keep several ayahs and switch between them."
     },
     {
       "type": "heading",
@@ -68,7 +120,7 @@
         "**Exact wording.** Check the English against a named translation, such as Sahih International on Quran.com.",
         "**A named source.** The surah and ayah number, and the translation, on the image or in its description, so you can find the ayah again.",
         "**Readable Arabic.** Keep the marks intact on a plain, high-contrast background; a busy photo hides small marks.",
-        "**Room for the clock.** Leave the clock and any Lock Screen widgets a clear area, or an ayah placed there is covered.",
+        "**Room for the clock.** Keep the top third empty, as measured above. Lock Screen widgets need that space too.",
         "**A romanized line, if you want one.** If you read Arabic slowly, a romanized line under the ayah helps you say it aloud."
       ]
     },
@@ -101,7 +153,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The block below shows only the opening words of Ayatul Kursi, not the whole ayah. The ayah continues past them, so read it in full before you set it: this site has [Ayatul Kursi in English, Arabic and transliteration](/blog/ayatul-kursi) on one page, and you can also read it in the app or on Quran.com."
+      "text": "The block below shows only the opening words of Ayatul Kursi, not the whole ayah. The ayah continues past them, so read it in full before you set it: the Ayatul Kursi page in our wallpaper library prints the whole ayah under the images, and you can also read it in the app or on Quran.com."
     },
     {
       "type": "verse",
