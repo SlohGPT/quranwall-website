@@ -91,8 +91,10 @@ const escRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 if (!facts.downloadsFloor || !facts.downloadsAsOf) throw new Error('lint-facts: facts.json needs downloadsFloor and downloadsAsOf');
 // The number the build shows: facts.downloadsFloor, or a newer one the build read (scripts/user-count.mjs).
 const FLOOR_TEXT = userFloorText();
-// The exact, always odd number the home page shows with the word believers ("4,529", same script).
-const BELIEVERS_TEXT = believers().toLocaleString('en-US');
+// The exact, always odd number the home page shows with the word believers, and a plus because it grows every day
+// ("4,529+", same script). BELIEVERS_N is the number alone.
+const BELIEVERS_N = believers().toLocaleString('en-US');
+const BELIEVERS_TEXT = `${BELIEVERS_N}+`;
 
 const BRAND = String.raw`Quran ?Wall`;
 // A clause about the app, without crossing a sentence, comma, semicolon, colon, dash, bar (title separator) or bracket (keeps a
@@ -504,8 +506,8 @@ const normCount = (v) => String(v).replace(/[,\s]/g, '').toLowerCase();
  * 1,000+ believers" and "Join 1,000 believers" stay FAIL):
  *   "Trusted by <floor> believers", "Join <floor> believers", the stat "<floor> Believers using QuranWall",
  *   and the stat "92% Early users feel closer to Allah" (real waitlist responses, Karol confirmed 2026-11-17).
- * 2026-12-29 (journal 30): the home page shows the exact number, "<exact> believers" and "Join <exact> believers", without "+",
- * qualifier or rounding. Any other number with the word fails, also in the translated pages (translatedBelieverHits).
+ * 2026-12-29 (journal 30): the home page shows the exact number with a plus, "<exact>+ believers" and "Join <exact>+ believers",
+ * without qualifier or rounding (journal 31: the plus is Karol's, "every single day people increase"). Any other number with the word fails, also in the translated pages (translatedBelieverHits).
  * 2026-12-29: Karol had the home page's three number cards removed ("completely useless"), so no page shows the two stats now.
  * Their allowed wording stays as it was: nothing here requires them, and any other value or label still fails.
  */
@@ -525,7 +527,7 @@ function allowedProofStripped(s) {
 /** The two kept stats with a drifted value after the label (built-HTML order): "Believers using QuranWall 2,000+", "Early users feel closer to Allah 93%". */
 const STAT_LABEL_FIRST_DRIFT = /\b(?:Believers using QuranWall|Early users feel closer to Allah)\s+\d[\d,.]*\s?(?:\+|%)?/i;
 
-/** "<number> believers" in the languages of the translated pages: only the exact number, without a "+". */
+/** "<number> believers" in the languages of the translated pages: only the exact number with its "+". */
 const BELIEVERS_TRANSLATED = /(?<![\d.,])((?:\d{1,3}(?:[.,\s]\d{3})+|\d{3,})\+?)\s*(?:gläubige|croyant|mümin|mukmin|orang beriman|(?:من\s+ال)?مؤمن)/gi;
 function translatedBelieverHits(s) {
   return [...s.matchAll(BELIEVERS_TRANSLATED)].filter((m) => m[1].replace(/[.,\s]/g, '') !== normCount(BELIEVERS_TEXT));
@@ -1571,28 +1573,31 @@ const SELF_TEST = [
   ['FAIL', 'site', `Early users feel closer to Allah 93% Believers using QuranWall ${FLOOR_N}+ Surahs, all searchable 114`, 'social-proof'],
   ['FAIL', 'site', `Believers using QuranWall ${FLOOR_N} Surahs, all searchable 114`, 'social-proof'],
   ['FAIL', 'site', `Believers using QuranWall ${OTHER_N}+`, 'social-proof'],
-  // 2026-12-29 (journal 30): the home page's exact odd number, only as it is.
+  // 2026-12-29 (journals 30, 31): the home page's exact odd number with its plus, only as it is.
   ['PASS', 'site', BELIEVERS_TEXT + ' believers'],
   ['PASS', 'site', 'Join ' + BELIEVERS_TEXT + ' believers'],
   ['PASS', 'tsx', '<p>Join <span className="text-white">' + BELIEVERS_TEXT + '</span> believers</p>'],
   ['PASS', 'site', BELIEVERS_TEXT.replace(',', '.') + ' Gläubige'],
+  ['PASS', 'site', BELIEVERS_TEXT.replace(',', '.') + ' mümine katılın'],
   ['PASS', 'site', 'Rejoignez ' + BELIEVERS_TEXT.replace(',', '\u202f') + ' croyants'],
   ['PASS', 'site', 'انضم إلى ' + BELIEVERS_TEXT + ' من المؤمنين'],
-  ['FAIL', 'site', (believers() + 2).toLocaleString('en-US') + ' believers', 'social-proof'],
-  ['FAIL', 'site', 'Join ' + (believers() + 1).toLocaleString('en-US') + ' believers', 'social-proof'],
-  ['FAIL', 'site', 'Join ' + (believers() - 2).toLocaleString('en-US') + ' believers', 'social-proof'],
-  ['FAIL', 'site', '50,001 believers', 'social-proof'],
+  ['PASS', 'tsx', '<p>انضم إلى <bdi dir="ltr">' + BELIEVERS_TEXT + '</bdi> من المؤمنين</p>'],
+  ['FAIL', 'site', BELIEVERS_N + ' believers', 'social-proof'],
+  ['FAIL', 'site', 'Join ' + BELIEVERS_N + ' believers', 'social-proof'],
+  ['FAIL', 'site', (believers() + 2).toLocaleString('en-US') + '+ believers', 'social-proof'],
+  ['FAIL', 'site', 'Join ' + (believers() + 1).toLocaleString('en-US') + '+ believers', 'social-proof'],
+  ['FAIL', 'site', 'Join ' + (believers() - 2).toLocaleString('en-US') + '+ believers', 'social-proof'],
+  ['FAIL', 'site', '50,001+ believers', 'social-proof'],
   ['FAIL', 'site', FLOOR_TEXT + ' believers', 'social-proof'],
-  ['FAIL', 'site', BELIEVERS_TEXT + '+ believers', 'social-proof'],
   ['FAIL', 'site', 'Join over ' + BELIEVERS_TEXT + ' believers', 'social-proof'],
   ['FAIL', 'site', 'Used by ' + BELIEVERS_TEXT + ' believers', 'social-proof'],
   ['FAIL', 'site', BELIEVERS_TEXT + ' Muslims', 'social-proof'],
   ['FAIL', 'site', BELIEVERS_TEXT + ' downloads', 'social-proof-downloads'],
-  ['FAIL', 'site', '50.001 Gläubige', 'social-proof'],
-  ['FAIL', 'site', 'Rejoignez 50 001 croyants', 'social-proof'],
-  ['FAIL', 'site', BELIEVERS_TEXT.replace(',', '.') + '+ mümin', 'social-proof'],
-  ['FAIL', 'site', 'Bergabunglah dengan 50.001 orang beriman', 'social-proof'],
-  ['FAIL', 'site', '50,001 من المؤمنين', 'social-proof'],
+  ['FAIL', 'site', '50.001+ Gläubige', 'social-proof'],
+  ['FAIL', 'site', 'Rejoignez 50 001+ croyants', 'social-proof'],
+  ['FAIL', 'site', BELIEVERS_N.replace(',', '.') + ' mümin', 'social-proof'],
+  ['FAIL', 'site', 'Bergabunglah dengan 50.001+ orang beriman', 'social-proof'],
+  ['FAIL', 'site', '50,001+ من المؤمنين', 'social-proof'],
   ['FAIL', 'site', 'Trusted by 2,000+ believers', 'social-proof'],
   ['FAIL', 'site', `Join ${FLOOR_N} believers`, 'social-proof'],
   ['FAIL', 'site', `Join ${OTHER_N}+ believers`, 'social-proof'],

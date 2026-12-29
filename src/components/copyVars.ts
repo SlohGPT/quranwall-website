@@ -12,10 +12,11 @@ export function useRtl(): boolean {
   return useLang().dir === 'rtl';
 }
 
-/** The number of believers ("4,529", src/data/userCount.ts) written the way the page's language writes it. */
+/** The number of believers with its plus ("4,529+", src/data/userCount.ts), written the way the page's language writes it. */
 export function useDownloads(): string {
   const numberFormat = useNumberFormat();
-  return numberFormat ? localNumber(BELIEVERS, 0, numberFormat) : BELIEVERS.toLocaleString('en-US');
+  const n = numberFormat ? localNumber(BELIEVERS, 0, numberFormat) : BELIEVERS.toLocaleString('en-US');
+  return `${n}+`;
 }
 
 /** The values the language files fill into their {placeholders}. */
