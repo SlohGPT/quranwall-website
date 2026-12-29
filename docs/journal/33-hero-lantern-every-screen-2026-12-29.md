@@ -18,6 +18,7 @@ Karol: "on PC it still looks a bit vibe coded, with the tiny little badges... ta
 - **Swing:** 1.2 degrees, once, to rest. Still with reduced motion.
 - **Pictures:** AVIF with WebP behind it, loaded only from 744 px, the two large ones preloaded there.
 - **Arabic status symbols** are mirrored as a whole (battery, Wi-Fi, signal from the left), as an iPhone in Arabic shows them. Seen on a simulator with iOS 26.5; before, only their side changed.
+- **Dates on the Lock Screen, now compared with iOS 26.5** (closes the open point of journal 32): Turkish "29 Ara Sal" and Indonesian "Sel 29 Des" were right. Arabic writes the weekday without its article: "ثلاثاء 29 ديسمبر", repaired in `src/lib/today.ts`. With an Arab region set, iOS also puts the Hijri date in front ("20 رجب، 1448 هـ · ثلاثاء 29 ديسمبر"), and Saudi Arabia and Egypt use Arabic-Indic digits; the site shows the short Gregorian part with Latin digits, as the rest of the page does.
 
 ## Checked
 - 18 screens from 360 x 640 to 3440 x 1305; every width from 700 to 2000 px in steps of 50 at three heights in six languages: no text touches lantern, chain or phone, no menu wraps, stars on the first screen. Chrome and WebKit, no console errors.
