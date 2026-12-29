@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Breadcrumbs from '../components/Breadcrumbs';
 import StickyInstallBar from '../components/StickyInstallBar';
 import AppStoreButton from '../components/AppStoreButton';
 import { CAMPAIGNS, appStoreUrl } from '../lib/app-store';
+import { LOOK_CSS } from '../components/article/look';
+import { Lantern, Photo } from '../components/article/scenes';
 import GuideScene from '../components/app/guide/GuideScene';
 import { breadcrumbSchema } from '../lib/breadcrumbs';
 import { faqPageSchemaOf } from '../data/faqs';
@@ -40,18 +41,15 @@ function rich(text: string): ReactNode[] {
 function BlockView({ block }: { block: Block }) {
   switch (block.kind) {
     case 'p':
-      return <p className="mt-4 text-lg leading-relaxed text-white/75">{rich(block.text)}</p>;
+      return <p className="p">{rich(block.text)}</p>;
     case 'steps':
       return (
-        <ol className="mt-6 space-y-5">
-          {block.items.map((s, i) => (
-            <li key={s.title} className="flex gap-4">
-              <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brand/30 bg-brand/10 text-base font-semibold text-brand">
-                {i + 1}
-              </span>
-              <div className="pt-1">
-                <h3 className="text-lg font-semibold leading-snug text-white">{s.title}</h3>
-                <p className="mt-1 text-lg leading-relaxed text-white/75">{rich(s.text)}</p>
+        <ol className="qa-steps">
+          {block.items.map((s) => (
+            <li key={s.title}>
+              <div>
+                <h3>{s.title}</h3>
+                <p className="mt-1">{rich(s.text)}</p>
               </div>
             </li>
           ))}
@@ -59,70 +57,69 @@ function BlockView({ block }: { block: Block }) {
       );
     case 'list':
       return (
-        <ul className="mt-5 list-disc space-y-3 pl-6 text-lg leading-relaxed text-white/75 marker:text-brand">
+        <ul className="qa-list">
           {block.items.map((t) => (
             <li key={t}>{rich(t)}</li>
           ))}
         </ul>
       );
     case 'table':
-      // Cards on a phone, a table from md up: one <table> either way, the header cells move into the rows with data-label.
+      // Rows of blocks on a phone, a table from 744 px up: one <table> either way.
       return (
-        <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-surface-card">
-          <table className="w-full text-left text-base leading-relaxed">
-            <thead className="hidden md:table-header-group">
-              <tr>
-                {block.head.map((h) => (
-                  <th key={h} scope="col" className="px-5 py-4 font-semibold text-white">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row) => (
-                <tr key={row[0]} className="block border-t border-white/10 px-5 py-4 first:border-t-0 md:table-row md:px-0 md:py-0">
-                  {row.map((cell, i) =>
-                    i === 0 ? (
-                      <th key={i} scope="row" className="block pb-1 text-lg font-semibold text-brand md:table-cell md:px-5 md:py-4 md:align-top md:text-base">
-                        {cell}
-                      </th>
-                    ) : (
-                      <td key={i} className="block py-1 text-white/75 md:table-cell md:px-5 md:py-4 md:align-top">
-                        <span className="block text-sm text-white/65 md:hidden">{block.head[i]}</span>
-                        {cell}
-                      </td>
-                    ),
-                  )}
-                </tr>
+        <table className="qg-table">
+          <thead>
+            <tr>
+              {block.head.map((h) => (
+                <th key={h} scope="col">{h}</th>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row) => (
+              <tr key={row[0]}>
+                {row.map((cell, i) =>
+                  i === 0 ? (
+                    <th key={i} scope="row">{cell}</th>
+                  ) : (
+                    <td key={i}>
+                      <span>{block.head[i]}</span>
+                      {cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       );
     case 'shots':
       return (
-        <div className={`mt-8 grid gap-5 ${block.items.length > 2 ? 'grid-cols-2 sm:grid-cols-4 lg:-mx-28 lg:gap-7' : block.items.length === 2 ? 'mx-auto max-w-md grid-cols-2' : 'mx-auto max-w-[240px] grid-cols-1'}`}>
+        <div className={`qg-shots ${block.items.length > 2 ? 'many' : ''}`}>
           {block.items.map((s) => (
             <figure key={s.id}>
               <div role="img" aria-label={s.alt}><GuideScene id={s.id} /></div>
-              <figcaption className="mt-3 text-center text-sm leading-snug text-white/70">{s.caption}</figcaption>
+              <figcaption>{s.caption}</figcaption>
             </figure>
           ))}
         </div>
       );
     case 'fixes':
       return (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="qg-fixes">
           {block.items.map((f) => (
-            <div key={f.title} className="rounded-3xl border border-white/5 bg-surface-card p-6">
-              <h3 className="text-lg font-bold leading-snug text-white">{f.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-white/70">{f.why}</p>
-              <p className="mt-3 text-base leading-relaxed text-white/90">{f.fix}</p>
+            <div key={f.title}>
+              <h3>{f.title}</h3>
+              <p>{f.why}</p>
+              <p>{f.fix}</p>
             </div>
           ))}
         </div>
       );
   }
 }
+
+/** Two phones stand beside the steps; a section of words alone has its heading beside them. */
+const shapeOf = (blocks: Block[]) => (blocks.some((b) => b.kind === 'shots' && b.items.length < 3) ? 'shots' : blocks.some((b) => b.kind !== 'p' && b.kind !== 'list') ? '' : 'text');
 
 export default function AppGuidePage({ guide }: { guide: AppGuide }) {
   const url = `${SITE}${guide.path}`;
@@ -157,81 +154,71 @@ export default function AppGuidePage({ guide }: { guide: AppGuide }) {
         <meta name="twitter:title" content={guide.title} />
         <meta name="twitter:description" content={guide.description} />
         <meta name="twitter:image" content="https://quranwall.com/og-image.png" />
+        <link rel="preload" as="image" type="image/avif" href="/app/article/dusk-1400.avif" media="(max-width: 743px)" />
+        <link rel="preload" as="image" type="image/avif" href="/app/article/dusk.avif" media="(min-width: 744px)" />
         <script type="application/ld+json">{JSON.stringify(page)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema(crumbs))}</script>
         <script type="application/ld+json">{JSON.stringify(faqPageSchemaOf(guide.faq))}</script>
       </Helmet>
       <Navigation />
 
-      <main>
-        <section className="relative overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[1100px] rounded-full pointer-events-none bg-[radial-gradient(closest-side,rgba(217,185,104,0.07),transparent)]" />
-          <div className="container-main relative z-10 pt-28 md:pt-36 pb-8 text-center">
-            <div className="mb-6 flex justify-center">
-              <Breadcrumbs crumbs={crumbs.map((c, i) => (i === crumbs.length - 1 ? { label: c.name } : { label: c.name, to: c.path }))} />
-            </div>
-            <h1 className="mx-auto max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.08]">{guide.h1}</h1>
-            <p className="mt-4 text-lg text-white/70 leading-relaxed max-w-2xl mx-auto">{guide.intro}</p>
-          </div>
-        </section>
+      <main className="qa">
+        <style dangerouslySetInnerHTML={{ __html: LOOK_CSS }} />
+        <div className="qa-in">
+          <section className="qa-wide qg-hero">
+            <Photo name="dusk" first />
+            <Lantern />
+            <Breadcrumbs crumbs={crumbs.map((c, i) => (i === crumbs.length - 1 ? { label: c.name } : { label: c.name, to: c.path }))} />
+            <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08]">{guide.h1}</h1>
+            <p className="i mt-4 text-lg text-white/85 leading-relaxed max-w-2xl mx-auto">{guide.intro}</p>
+          </section>
 
-        <section aria-labelledby="answer" className="container-main pb-4">
-          <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-surface-card p-6 sm:p-8">
-            <h2 id="answer" className="text-xl font-semibold text-white">{guide.answer.heading}</h2>
-            <p className="mt-3 text-lg leading-relaxed text-white/75">{rich(guide.answer.text)}</p>
-          </div>
-        </section>
+          <section aria-labelledby="answer" className="qa-answer qg-answer">
+            <h2 id="answer">{guide.answer.heading}</h2>
+            <p className="qa-txt text-lg leading-relaxed text-white/90">{rich(guide.answer.text)}</p>
+          </section>
 
-        {guide.sections.map((s) => (
-          <section key={s.id} aria-labelledby={s.id} className="container-main py-8 md:py-10">
-            <div className="mx-auto max-w-3xl">
-              <h2 id={s.id} className="scroll-mt-3 text-2xl sm:text-3xl font-bold text-white tracking-tight">{s.heading}</h2>
+          {guide.sections.map((s) => (
+            <section key={s.id} aria-labelledby={s.id} className={`qg-sec ${shapeOf(s.blocks)}`}>
+              <h2 id={s.id} className="h scroll-mt-3 text-2xl sm:text-3xl font-bold text-white tracking-tight">{s.heading}</h2>
               {s.blocks.map((b, i) => (
                 <BlockView key={i} block={b} />
               ))}
-            </div>
-          </section>
-        ))}
+            </section>
+          ))}
 
-        <section aria-labelledby="questions" className="container-main py-8 md:py-10">
-          <div className="mx-auto max-w-3xl">
-            <h2 id="questions" className="scroll-mt-3 text-2xl sm:text-3xl font-bold text-white tracking-tight">Questions</h2>
-            <div className="mt-6 space-y-6">
+          <section aria-labelledby="questions" className="qg-sec">
+            <h2 id="questions" className="h scroll-mt-3 text-2xl sm:text-3xl font-bold text-white tracking-tight">Questions</h2>
+            <div className="qg-faq mt-6">
               {guide.faq.map((f) => (
                 <div key={f.question}>
-                  <h3 className="text-lg font-semibold text-white">{f.question}</h3>
-                  <p className="mt-1 text-lg leading-relaxed text-white/75">{f.answer}</p>
+                  <h3>{f.question}</h3>
+                  <p>{f.answer}</p>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section aria-label="Read next" className="container-main pb-14">
-          <div className="mx-auto grid max-w-3xl gap-3 sm:grid-cols-3">
+          <section aria-label="Read next" className="qg-next">
             {guide.next.map((n) => (
-              <Link key={n.to} to={n.to} className="flex items-start justify-between gap-2 rounded-2xl border border-white/10 bg-surface-card p-5 transition-colors hover:border-white/25">
-                <span>
-                  <span className="block font-semibold text-white">{n.label}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-white/70">{n.text}</span>
-                </span>
-                <ChevronRight size={18} className="mt-1 shrink-0 text-brand" aria-hidden="true" />
+              <Link key={n.to} to={n.to}>
+                <b>{n.label}</b>
+                <span>{n.text}</span>
               </Link>
             ))}
-          </div>
-        </section>
+          </section>
 
-        {guide.install && (
-          <section aria-labelledby="get" className="container-main pb-14" data-hides-sticky>
-            <div className="mx-auto max-w-3xl rounded-2xl border border-brand/25 bg-gradient-to-b from-surface-elevated to-surface p-6 text-center sm:p-8">
-              <h2 id="get" className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Put an ayah where you look first</h2>
-              <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-white/70">Choose an ayah in QuranWall, and it is on your Lock Screen each time you pick up your iPhone.</p>
+          {guide.install && (
+            <section aria-labelledby="get" className="qa-wide qa-end qa-night" data-hides-sticky>
+              <Photo name="ramadan" />
+              <h2 id="get" className="h text-2xl sm:text-3xl font-bold text-white tracking-tight">Put an ayah where you look first</h2>
+              <p className="d mx-auto mt-3 max-w-xl text-lg leading-relaxed text-white/85">Choose an ayah in QuranWall, and it is on your Lock Screen each time you pick up your iPhone.</p>
               <div className="mt-6 flex justify-center">
                 <AppStoreButton href={appStoreUrl(CAMPAIGNS.pillar)} size="lg" />
               </div>
-            </div>
-          </section>
-        )}
+            </section>
+          )}
+        </div>
       </main>
 
       <Footer />

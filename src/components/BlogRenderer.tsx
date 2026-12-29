@@ -1,42 +1,22 @@
 import { Fragment, createElement, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import Icon, { type IconName } from './visuals/icons';
-import { StatBlock, VerseCard, VerseQuote } from './visuals/blocks';
+import { AyahPhone, Niche, Photo, StepsPhone, type PhonePicture } from './article/scenes';
+import { LIGHT, articlePictures } from '../lib/article-pictures';
 import AppStoreButton from './AppStoreButton';
 import AppNudge from './AppNudge';
 import AyatBlock from './AyatBlock';
 import { APP_STORE_ID, CAMPAIGNS, appStoreUrl } from '../lib/app-store';
 import { headingIds } from '../lib/headings';
-import { FALLBACK_ICON, leadItems, pickIcon } from '../lib/postIcons';
+import { leadItems } from '../lib/postIcons';
 import { bigFlexIndexes, type RhythmItem } from '../lib/visualRhythm';
 import { renderMarkdown, type MdComponents } from '../lib/markdown';
 import type { BlogSection } from '../types/blog';
 import enArticle from '../data/i18n/en/article.json';
-import { useAppStoreUrl, useCopy, useIsLocalized, useLang, usePagePath } from '../i18n/LangContext';
+import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
 import { localLinks } from '../i18n/format';
 
-/**
- * Reading measure is set once, on the post column (BlogPostContent), not per block. Only the figures that earn the
- * width break out of it: stat cards, verse cards, tables (and the hero, in BlogPostContent). The breakout is 60 px each
- * side from md (the 720 px a 768 px screen leaves), 84 px each side from lg (768 px wide), and from 1180 px the right
- * side is limited to 64 px so it stays 32 px clear of the table-of-contents rail.
- */
-const BREAKOUT = 'md:-mx-[60px] lg:-mx-[84px] min-[1180px]:-mr-16';
-
-/** Body copy: one size token for paragraphs, list items, steps, callout text and table cells. */
-const BODY = 'text-[18px] leading-[1.7] min-[1180px]:text-[19px] min-[1180px]:leading-[1.65]';
-
-/** Callout family: 16 px padding on phones, 24 px from md up. */
-const CALLOUT_PAD = 'p-4 md:p-6';
-
-/** Icon tile of a callout: one 24-grid line icon per block type, gold on a soft gold tile. */
-function IconTile({ name }: { name: IconName }) {
-  return (
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand/15 text-brand">
-      <Icon name={name} className="h-6 w-6" />
-    </span>
-  );
-}
+/** Body copy: one size for paragraphs, list items, steps and callout text (from 744 px up: .qa-txt in article/look.ts). */
+const BODY = 'qa-txt text-[18px] leading-[1.7]';
 
 const MD: MdComponents = {
   a: ({ href, children }) => {
@@ -73,7 +53,7 @@ const MD: MdComponents = {
   blockquote: ({ children }) => (
     <blockquote className="my-4 border-l-4 border-brand pl-5 font-serif text-[20px] leading-[1.5] text-white min-[1180px]:text-[22px]">{children}</blockquote>
   ),
-  code: ({ children }) => <code className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[15px] text-white">{children}</code>,
+  code: ({ children }) => <code className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[15px] text-white min-[744px]:text-[.88em]">{children}</code>,
   // From 640 px up a scrolling table; under 640 px every row is a stacked card (cells carry their column header).
   table: ({ label, children }) => (
     <div className="relative my-4">
@@ -83,7 +63,7 @@ const MD: MdComponents = {
         aria-label={label}
         className="overflow-x-auto rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        <table className="min-w-[520px] w-full border-collapse text-left text-[16px] leading-[1.5] max-sm:block max-sm:min-w-0 min-[1180px]:text-[17px]">{children}</table>
+        <table className="min-w-[520px] w-full border-collapse text-left text-[16px] leading-[1.5] max-sm:block max-sm:min-w-0 min-[744px]:text-[18px]">{children}</table>
       </div>
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-surface to-transparent max-sm:hidden" />
     </div>
@@ -174,16 +154,54 @@ function midCardIndex(sections: BlogSection[], h2Indexes: number[]): number {
 type CalloutSection = Extract<BlogSection, { type: 'callout' }>;
 
 /** The "Quick Answer" callout. Exported so the post page can lift it above the cover. */
-export function Callout({ section, className = 'my-8' }: { section: CalloutSection; className?: string }) {
+export function Callout({ section, className = '' }: { section: CalloutSection; className?: string }) {
   return (
-    <div className={`${className} ${CALLOUT_PAD} flex gap-3 rounded-2xl border border-brand/30 bg-brand/10 sm:gap-4`}>
-      <IconTile name="answer" />
-      <div className="min-w-0 flex-1">
-        {section.title && <p className="mb-2 text-lg font-bold text-white">{section.title}</p>}
-        <div className={`text-white/85 ${BODY}`}>
-          <Markdown text={section.content} />
-        </div>
+    <div className={`qa-answer ${className}`}>
+      {section.title && <p>{section.title}</p>}
+      <div className={`text-white/90 ${BODY}`}>
+        <Markdown text={section.content} />
       </div>
+    </div>
+  );
+}
+
+type VerseSection = Extract<BlogSection, { type: 'verse' }>;
+
+/** "Quran 13:28 (Sahih International)" -> "Quran 13:28": the Lock Screen shows the short reference, the caption keeps the full one. */
+const shortReference = (reference: string) => reference.replace(/\s*\([^)]*\)\s*$/, '');
+
+function VerseFigure({ section, wall }: { section: VerseSection; wall: string }) {
+  return (
+    <figure>
+      <blockquote dir="ltr" className="qa-phone">
+        <AyahPhone text={section.text} reference={shortReference(section.reference)} wall={wall} />
+      </blockquote>
+      <figcaption>{section.reference} on an iPhone Lock Screen</figcaption>
+    </figure>
+  );
+}
+
+function Steps({ items }: { items: string[] }) {
+  return (
+    <ol className="qa-steps">
+      {items.map((item, idx) => (
+        <li key={idx}>
+          <div className={`min-w-0 ${BODY}`}>
+            <Markdown text={item} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A phone on a scene with steps or rows beside it. */
+function PhoneBeside({ kind, wall, on, children }: { kind: PhonePicture; wall: string; on?: string; children: ReactNode }) {
+  return (
+    <div className={`qa-wide qa-scene qa-pair ${on ? 'qa-shade' : 'qa-violet'}`}>
+      {on && <Photo name={on} />}
+      <StepsPhone kind={kind} wall={wall} />
+      <div className="qa-side">{children}</div>
     </div>
   );
 }
@@ -192,8 +210,8 @@ interface Props {
   sections: BlogSection[];
   /** The post page already rendered sections[0] (a callout) above the cover: skip it here, indexes stay the same. */
   skipLead?: boolean;
-  /** Spot scene: drawn right before the first H2, i.e. after the opening paragraph(s), never before the first one. */
-  scene?: ReactNode;
+  /** The post, for its pictures (src/data/article-pictures.json). Guide pages in a language pass their page id. */
+  slug?: string;
   /**
    * 'blog' = posts: a mid card and the post's closing CTA as an install card.
    * 'pillar' = guide pages: the closing CTA keeps the plain block, no mid card.
@@ -201,17 +219,16 @@ interface Props {
   pageType?: 'blog' | 'pillar';
 }
 
-export default function BlogRenderer({ sections, skipLead = false, scene, pageType = 'blog' }: Props) {
+export default function BlogRenderer({ sections, skipLead = false, slug = '', pageType = 'blog' }: Props) {
   const isPost = pageType === 'blog';
   const t = useCopy('article', enArticle);
   const store = useAppStoreUrl();
-  // Forward-pointing fallback icons are flipped in a right-to-left language.
-  const rtl = useLang().dir === 'rtl';
+  const pictures = articlePictures(slug);
   const h2Indexes = sections.flatMap((sec, i) => (sec.type === 'heading' && sec.level === 2 ? [i] : []));
   const midAt = isPost ? midCardIndex(sections, h2Indexes) : -1;
   // Verses and stats draw as a phone or a figure only with enough reading text around them; the rest render quiet
   // (src/lib/visualRhythm.ts). A verse that fits as a Lock Screen phone is the post's own picture, so it takes the
-  // place of the generic spot scene; posts with no such verse keep the scene before the first H2.
+  // place of the wide view; posts with no such verse have the view before the first H2.
   const rhythm = sections.map((sec, i): RhythmItem => ({
     kind: sec.type === 'verse' || sec.type === 'stat' ? 'flex' : sec.type === 'cta' ? 'end' : 'text',
     chars: skipLead && i === 0 ? 0 : textLength(sec),
@@ -219,22 +236,32 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
   }));
   const withoutScene = bigFlexIndexes(rhythm, [midAt]);
   const verseCarries = [...withoutScene].some((i) => sections[i].type === 'verse');
-  const sceneAt = scene && !verseCarries ? (h2Indexes[0] ?? -1) : -1;
+  const sceneAt = isPost && !verseCarries ? (h2Indexes[0] ?? -1) : -1;
   const bigFlex = sceneAt === -1 ? withoutScene : bigFlexIndexes(rhythm, [sceneAt, midAt]);
   const ids = headingIds(sections);
 
-  // Heading margins (both sides) are !important so they beat the wrapper's space-y; the first block after a heading sits 16 px under it.
+  // A verse on a phone and the steps next to it share one scene: the verse stands before its steps, or right after them.
+  const isBigVerse = (i: number) => sections[i]?.type === 'verse' && bigFlex.has(i);
+  const stepsFirst = (i: number): boolean => sections[i]?.type === 'steps' && isBigVerse(i + 1) && !phoneFirst(i - 1);
+  const phoneFirst = (i: number): boolean => isBigVerse(i) && sections[i + 1]?.type === 'steps' && !stepsFirst(i - 1);
+
+  /** The id of the heading a section stands under: pictures are chosen by it. */
+  let under = '';
+  let nicheUnder = 'none yet';
+  let h2 = 0;
+
   return (
-    <div className="post-prose space-y-[22px] min-[1180px]:space-y-6 [&>:is(h2,h3)+*:not(h2,h3)]:!mt-0">
+    <div className="post-prose">
       {sections.map((section, i) => {
+        if (section.type === 'heading') under = ids[i] ?? '';
+        if (section.type === 'heading' && section.level === 2) h2 += 1;
+        const picture = pictures.under[under] ?? (section.type !== 'heading' || section.level === 2 ? pictures.under[`#${h2}`] : undefined) ?? {};
+        const beside = { on: picture.on, wall: picture.wall ?? pictures.walls[0] };
         const block = (() => {
           switch (section.type) {
             case 'heading': {
               const Tag = section.level === 2 ? 'h2' : 'h3';
-              const size =
-                section.level === 2
-                  ? 'text-[26px] leading-[1.25] md:text-[29px] min-[1180px]:text-[32px] min-[1180px]:leading-[1.2] !mt-14 !mb-4'
-                  : 'text-[21px] leading-[1.3] md:text-[22px] min-[1180px]:text-[23px] !mt-9 !mb-2';
+              const size = section.level === 2 ? 'text-[26px] leading-[1.25]' : 'text-[21px] leading-[1.3]';
               return (
                 <Tag id={ids[i]} className={`${size} scroll-mt-3 font-bold tracking-tight text-white`}>
                   {section.text}
@@ -251,145 +278,122 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
 
             case 'callout':
               if (skipLead && i === 0) return null;
-              return <Callout section={section} />;
+              return <Callout section={section} className="qa-again" />;
 
             case 'tip':
+            case 'important':
               return (
-                <div className={`my-6 flex gap-3 ${CALLOUT_PAD} rounded-xl border-l-4 border-brand bg-surface-card sm:gap-4`}>
-                  <IconTile name="tip" />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs uppercase tracking-widest text-brand font-bold mb-2">{t.tip}</p>
-                    <div className={`text-white/85 ${BODY}`}>
-                      <Markdown text={section.content} />
-                    </div>
+                <div className="qa-note">
+                  <p>{section.type === 'tip' ? t.tip : t.important}</p>
+                  <div className={`text-white/90 ${BODY}`}>
+                    <Markdown text={section.content} />
                   </div>
                 </div>
               );
 
             case 'highlight':
               return (
-                <div className={`my-6 flex gap-3 ${CALLOUT_PAD} rounded-xl border border-brand/20 bg-brand/10 sm:gap-4`}>
-                  <IconTile name="highlight" />
-                  <div className={`min-w-0 flex-1 text-white/90 ${BODY}`}>
+                <div className="qa-keep">
+                  <div className={`text-white/90 ${BODY}`}>
                     <Markdown text={section.content} />
-                  </div>
-                </div>
-              );
-
-            case 'important':
-              return (
-                <div className={`my-6 flex gap-3 ${CALLOUT_PAD} rounded-xl border-l-4 border-yellow-500/70 bg-surface-card sm:gap-4`}>
-                  <IconTile name="important" />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs uppercase tracking-widest text-yellow-400 font-bold mb-2">{t.important}</p>
-                    <div className={`text-white/85 ${BODY}`}>
-                      <Markdown text={section.content} />
-                    </div>
                   </div>
                 </div>
               );
 
             case 'stat':
               return (
-                <StatBlock
-                  section={section}
-                  quiet={!bigFlex.has(i)}
-                  className={`my-6 p-6 rounded-2xl bg-surface-card border border-surface-border text-center ${BREAKOUT}`}
-                />
+                <div className={`qa-figure ${section.number.length > 5 ? 'long' : ''}`}>
+                  <p>{section.number}</p>
+                  <p>{section.label}</p>
+                  {section.description && <p>{section.description}</p>}
+                </div>
               );
 
-            case 'steps':
-              // A numbered rail: the steps are a real sequence, so a line runs from badge to badge.
-              return (
-                <ol className="my-4 list-none pl-0">
-                  {section.items.map((item, idx) => (
-                    <li key={idx} className="relative flex items-start gap-4 pb-5 last:pb-0">
-                      {idx < section.items.length - 1 && (
-                        <span aria-hidden="true" className="absolute bottom-0 left-4 top-9 -ml-px w-0.5 rounded-full bg-brand/45" />
-                      )}
-                      <span className="relative z-[1] flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-ink">
-                        {idx + 1}
-                      </span>
-                      <div className={`text-white/85 ${BODY} pt-0.5 flex-1 min-w-0`}>
-                        <Markdown text={item} />
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              );
-
-            case 'list': {
-              // Items that start with a bold label ("**Widget:** text") render as icon rows (2026-11-18 design pass).
-              const rows = leadItems(section.items);
-              if (rows) {
+            case 'steps': {
+              // Steps right after a verse on a phone stand beside it (case 'verse'); steps right before one take its phone in here.
+              if (phoneFirst(i - 1)) return null;
+              const after = sections[i + 1];
+              if (after?.type === 'verse' && stepsFirst(i)) {
                 return (
-                  <ul className="post-keylist my-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-                    {rows.map((row, idx) => {
-                      const RowIcon = pickIcon(row.label, row.text);
-                      return (
-                        <li key={idx} className="flex gap-4 border-t border-white/[0.07] p-4 first:border-t-0 md:gap-5 md:px-6 md:py-5">
-                          <span
-                            aria-hidden="true"
-                            className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-inset ring-brand/30"
-                          >
-                            <RowIcon className={rtl && RowIcon === FALLBACK_ICON ? 'h-5 w-5 -scale-x-100' : 'h-5 w-5'} strokeWidth={1.75} />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            {row.label && (
-                              <div className="text-[17px] font-bold leading-snug text-white md:text-[18px] [&_strong]:font-bold">
-                                <Markdown text={row.label} />
-                              </div>
-                            )}
-                            {row.text && (
-                              <div className={`${row.label ? 'mt-1' : ''} text-[16px] leading-[1.6] text-white/75 md:text-[17px]`}>
-                                <Markdown text={row.text} />
-                              </div>
-                            )}
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <div className="qa-wide qa-scene qa-pair qa-flip qa-shade">
+                    <Photo name={pictures.ground} />
+                    <div className="qa-side"><Steps items={section.items} /></div>
+                    <VerseFigure section={after} wall={pictures.walls[1]} />
+                  </div>
                 );
               }
-              return (
-                <ul className="my-4 space-y-2 list-disc list-outside pl-6 marker:text-brand">
+              if (!picture.steps) return <Steps items={section.items} />;
+              return <PhoneBeside kind={picture.steps} {...beside}><Steps items={section.items} /></PhoneBeside>;
+            }
+
+            case 'list': {
+              // Items that start with a bold label ("**Widget:** text") are rows: the label, then its words.
+              // post-keylist and font-bold are what scripts/lint-facts.mjs (postListLeads) reads the labels by.
+              const rows = leadItems(section.items);
+              const list = rows ? (
+                <ul className="post-keylist qa-rows">
+                  {rows.map((row, idx) => (
+                    <li key={idx}>
+                      {row.label && <div className={`lab font-bold ${/^[*\d:–-]+$/.test(row.label) ? 'num' : ''}`}><Markdown text={row.label} /></div>}
+                      {row.text && <div className="say"><Markdown text={row.text} /></div>}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="qa-list">
                   {section.items.map((item, idx) => (
-                    <li key={idx} className={`text-white/85 ${BODY} pl-1`}>
+                    <li key={idx} className={BODY}>
                       <Markdown text={item} />
                     </li>
                   ))}
                 </ul>
               );
+              if (picture.list) return <PhoneBeside kind={picture.list} {...beside}>{list}</PhoneBeside>;
+              // One niche under a heading, beside its first list.
+              if (!picture.niche || nicheUnder === under) return list;
+              nicheUnder = under;
+              return <div className="qa-beside">{list}<Niche name={picture.niche} /></div>;
             }
 
-            case 'verse':
-              return bigFlex.has(i) ? <VerseCard section={section} /> : <VerseQuote section={section} />;
+            case 'verse': {
+              if (!bigFlex.has(i)) {
+                return (
+                  <blockquote className="qa-quote">
+                    <p dir="auto" className="font-serif text-[20px] leading-[1.55]">{section.text}</p>
+                    <cite>{section.reference}</cite>
+                  </blockquote>
+                );
+              }
+              const next = sections[i + 1];
+              if (stepsFirst(i - 1)) return null;
+              const figure = <VerseFigure section={section} wall={pictures.walls[1]} />;
+              if (next?.type !== 'steps' || !phoneFirst(i)) {
+                const light = LIGHT.includes(pictures.ground) ? 'qa-light' : 'qa-dark';
+                return <div className={`qa-wide qa-scene ${pictures.ground === 'arcade' ? 'qa-arch' : 'qa-solo'} ${light}`}><Photo name={pictures.ground} />{figure}</div>;
+              }
+              return (
+                <div className="qa-wide qa-scene qa-pair qa-shade">
+                  <Photo name={pictures.ground} />
+                  {figure}
+                  <div className="qa-side"><Steps items={next.items} /></div>
+                </div>
+              );
+            }
 
             case 'ayat':
               return <AyatBlock section={section} />;
 
             case 'cta':
               if (isPost) {
-                // The post's own closing copy, as an install card (no price line: no pricing on the website).
-                return (
-                  <AppNudge
-                    placement="end"
-                    campaign={CAMPAIGNS.blogEnd}
-                    title={section.title}
-                    description={section.description}
-                    className="my-10"
-                  />
-                );
+                // The post's own closing copy, as the last scene (no price line: no pricing on the website).
+                return <AppNudge placement="end" campaign={CAMPAIGNS.blogEnd} title={section.title} description={section.description} />;
               }
-              // Guide pages keep the plain closing block; it is not an install card, so it hides the sticky bar.
+              // Guide pages keep their plain closing words; not an install card, so it hides the sticky bar.
               return (
-                <div
-                  data-hides-sticky
-                  className="my-10 p-8 rounded-3xl bg-gradient-to-br from-brand/20 to-brand-dark/10 border border-brand/30 text-center"
-                >
-                  <h3 className="text-2xl md:text-3xl font-black text-white mb-3">{section.title}</h3>
-                  <p className="text-white/80 mb-6 max-w-xl mx-auto">{section.description}</p>
+                <div data-hides-sticky className="qa-wide qa-end">
+                  <Photo name="ramadan" />
+                  <h3 className="h text-2xl font-bold text-white">{section.title}</h3>
+                  <p className="d mx-auto mt-3 mb-6 max-w-xl text-white/90">{section.description}</p>
                   <div className="flex justify-center">
                     <AppStoreButton href={store(CAMPAIGNS.pillar)} theme="light" size="lg" />
                   </div>
@@ -403,8 +407,10 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
 
         return (
           <Fragment key={i}>
-            {i === sceneAt && scene}
-            {i === midAt && <AppNudge placement="mid" campaign={CAMPAIGNS.blogMid} className="!mt-10 mb-10" />}
+            {i === midAt && <AppNudge placement="mid" campaign={CAMPAIGNS.blogMid} />}
+            {(i === sceneAt || (section.type === 'heading' && picture.view)) && (
+              <div aria-hidden="true" className="qa-wide qa-view"><Photo name={i === sceneAt ? pictures.ground : picture.view!} /></div>
+            )}
             {block}
           </Fragment>
         );

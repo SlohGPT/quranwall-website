@@ -1,9 +1,10 @@
 {
-  "_comment": "Cover per blog post (quranwall-covers skill). Edit, then run: node scripts/build-covers.mjs {slug} && node scripts/build-blog-thumbnails.mjs. ayah.text must be quoted word for word from the post verse section or src/data/showcaseVerses.ts (English, Saheeh International; no Arabic on covers). hook: 2-5 words, one *accent* word, never the title. file and alt are filled in by the script.",
+  "_comment": "Cover per blog post (quranwall-covers skill). Edit, then run: node scripts/build-covers.mjs {slug} && node scripts/build-blog-thumbnails.mjs. ayah.text must be quoted word for word from the post verse section or src/data/showcaseVerses.ts (English, Saheeh International; no Arabic on covers). wallpaper: a photograph public/app/article/wall-<name>.webp, ground: the photograph behind the phone, <name>.webp there. hook: 2-5 words, one *accent* word, never the title. file and alt are filled in by the script.",
   "covers": [
     {
       "slug": "best-dhikr-app-for-iphone",
-      "wallpaper": "emerald",
+      "wallpaper": "sunset",
+      "ground": "fire-dunes",
       "ayah": {
         "key": "13:28",
         "text": "Unquestionably, by the remembrance of Allāh hearts are assured."
@@ -18,7 +19,8 @@
     },
     {
       "slug": "best-islamic-lock-screen-app-iphone",
-      "wallpaper": "dusk",
+      "wallpaper": "dunes-moon",
+      "ground": "istanbul",
       "ayah": {
         "key": "94:6",
         "text": "Indeed, with hardship [will be] ease."
@@ -33,7 +35,8 @@
     },
     {
       "slug": "best-muslim-app-for-iphone-2026",
-      "wallpaper": "emerald",
+      "wallpaper": "dusk",
+      "ground": "arches-night",
       "ayah": {
         "key": "65:3",
         "text": "And whoever relies upon Allāh - then He is sufficient for him."
@@ -48,7 +51,8 @@
     },
     {
       "slug": "how-to-set-dhikr-reminders-iphone",
-      "wallpaper": "night",
+      "wallpaper": "dunes-moon",
+      "ground": "domes",
       "ayah": {
         "key": "2:152",
         "text": "So remember Me; I will remember you. And be grateful to Me and do not deny Me."
@@ -62,7 +66,8 @@
     },
     {
       "slug": "muslim-morning-routine-iphone",
-      "wallpaper": "dusk",
+      "wallpaper": "sky",
+      "ground": "dawn",
       "ayah": {
         "key": "17:78",
         "text": "Indeed, the recitation of dawn is ever witnessed."
@@ -76,7 +81,8 @@
     },
     {
       "slug": "quran-focus-mode-iphone",
-      "wallpaper": "photo",
+      "wallpaper": "dusk",
+      "ground": "carved",
       "ayah": {
         "key": "2:286",
         "text": "Allāh does not charge a soul except [with that within] its capacity."
@@ -91,7 +97,8 @@
     },
     {
       "slug": "quran-reading-plan-app-iphone",
-      "wallpaper": "emerald",
+      "wallpaper": "sunset",
+      "ground": "hall",
       "ayah": {
         "key": "17:106",
         "text": "And We have sent it down progressively."
@@ -110,7 +117,8 @@
     },
     {
       "slug": "quran-verse-iphone-lock-screen",
-      "wallpaper": "night",
+      "wallpaper": "dunes-moon",
+      "ground": "medina",
       "ayah": {
         "key": "51:55",
         "text": "And remind, for indeed, the reminder benefits the believers."
@@ -124,7 +132,8 @@
     },
     {
       "slug": "quran-transliteration-iphone-lock-screen",
-      "wallpaper": "dusk",
+      "wallpaper": "sky",
+      "ground": "istanbul",
       "ayah": {
         "key": "54:17",
         "text": "And We have certainly made the Qur'an easy for remembrance, so is there any who will remember?"
@@ -138,7 +147,8 @@
     },
     {
       "slug": "quran-wallpaper-iphone",
-      "wallpaper": "night",
+      "wallpaper": "minarets",
+      "ground": "domes",
       "ayah": {
         "key": "2:255",
         "text": "Allāh - there is no deity except Him, the Ever-Living"
@@ -152,7 +162,8 @@
     },
     {
       "slug": "ayatul-kursi",
-      "wallpaper": "emerald",
+      "wallpaper": "dusk",
+      "ground": "fire-dunes",
       "ayah": {
         "key": "2:255",
         "text": "Neither drowsiness overtakes Him nor sleep."
@@ -166,7 +177,8 @@
     },
     {
       "slug": "islamic-widgets-iphone",
-      "wallpaper": "dusk",
+      "wallpaper": "sunset",
+      "ground": "hall",
       "ayah": {
         "key": "33:41",
         "text": "O you who have believed, remember Allah with much remembrance"
@@ -185,7 +197,8 @@
     },
     {
       "slug": "ramadan-lock-screen-iphone",
-      "wallpaper": "night",
+      "wallpaper": "dunes-moon",
+      "ground": "ramadan",
       "ayah": {
         "key": "2:183",
         "text": "O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous"
@@ -200,7 +213,8 @@
     },
     {
       "slug": "quran-verses-about-ramadan",
-      "wallpaper": "emerald",
+      "wallpaper": "minarets",
+      "ground": "medina",
       "ayah": {
         "key": "97:3",
         "text": "The Night of Decree is better than a thousand months."
@@ -216,7 +230,8 @@
     },
     {
       "slug": "last-2-ayat-of-surah-baqarah",
-      "wallpaper": "dusk",
+      "wallpaper": "dunes-moon",
+      "ground": "istanbul",
       "ayah": {
         "key": "2:286",
         "text": "Our Lord, do not impose blame upon us if we have forgotten or erred."
@@ -231,7 +246,8 @@
     },
     {
       "slug": "finish-quran-in-ramadan",
-      "wallpaper": "night",
+      "wallpaper": "dusk",
+      "ground": "ramadan",
       "ayah": {
         "key": "73:20",
         "text": "So recite what is easy [for you] of the Qur'an."
@@ -251,7 +267,8 @@
     },
     {
       "slug": "first-10-ayat-of-surah-kahf",
-      "wallpaper": "emerald",
+      "wallpaper": "sky",
+      "ground": "domes",
       "ayah": {
         "key": "18:10",
         "text": "Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance."
@@ -266,7 +283,8 @@
     },
     {
       "slug": "short-quran-verses",
-      "wallpaper": "dusk",
+      "wallpaper": "sunset",
+      "ground": "zayed",
       "ayah": {
         "key": "94:6",
         "text": "Indeed, with hardship [will be] ease."
@@ -281,7 +299,8 @@
     },
     {
       "slug": "surah-mulk",
-      "wallpaper": "night",
+      "wallpaper": "dunes-moon",
+      "ground": "arches-night",
       "ayah": {
         "key": "67:1",
         "text": "Blessed is He in whose hand is dominion, and He is over all things competent"
@@ -297,7 +316,8 @@
     },
     {
       "slug": "dua-wallpaper-iphone",
-      "wallpaper": "emerald",
+      "wallpaper": "minarets",
+      "ground": "fire-dunes",
       "ayah": {
         "key": "14:41",
         "text": "Our Lord, forgive me and my parents and the believers the Day the account is established."
@@ -312,7 +332,8 @@
     },
     {
       "slug": "arabic-quran-wallpaper",
-      "wallpaper": "photo",
+      "wallpaper": "dusk",
+      "ground": "carved",
       "ayah": {
         "key": "39:28",
         "text": "[It is] an Arabic Qur’ān, without any deviance that they might become righteous."

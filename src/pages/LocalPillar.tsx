@@ -4,13 +4,14 @@
  * BlogRenderer as the English pages. A translated guide links only to pages that exist in its own language.
  */
 import { Helmet } from 'react-helmet-async';
-import { Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import StickyInstallBar from '../components/StickyInstallBar';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { Lantern, Photo } from '../components/article/scenes';
 import BlogRenderer from '../components/BlogRenderer';
+import { LOOK_CSS } from '../components/article/look';
 import NotFound from './NotFound';
 import { useCopy, useLang } from '../i18n/LangContext';
 import { SITE } from '../i18n/langs';
@@ -124,26 +125,24 @@ export default function LocalPillar({ id }: { id: string }) {
         {howToSchema && <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>}
       </Helmet>
       <Navigation />
-      <main className="container-main pt-28 md:pt-32 pb-20">
-        <article className="max-w-3xl mx-auto">
-          <div className="mb-8">
+      <main className="qa pb-20">
+        <style dangerouslySetInnerHTML={{ __html: LOOK_CSS }} />
+        <article className="qa-in">
+          <header className="qa-wide qg-hero">
+            <Photo name="dusk" first />
+            <Lantern />
             <Breadcrumbs
               crumbs={[...(home ? [{ label: t.crumbHome, to: home }] : []), { label: copy.title, truncate: true }]}
             />
-          </div>
-
-          <header className="mb-10">
-            <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight leading-tight">{copy.title}</h1>
-            <p className="mt-5 text-lg text-white/70 leading-relaxed">{copy.intro}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/60">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4" aria-hidden="true" /> <time dateTime={date}>{fill(t.updated, { date: dateText })}</time>
-              </span>
+            <h1 className="text-3xl font-bold text-white tracking-tight leading-tight">{copy.title}</h1>
+            <p className="i mt-5 mx-auto text-lg text-white/85 leading-relaxed">{copy.intro}</p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-white/75 md:text-base">
+              <time dateTime={date}>{fill(t.updated, { date: dateText })}</time>
               <span>{t.by}</span>
             </div>
           </header>
 
-          <BlogRenderer sections={copy.sections} pageType="pillar" />
+          <BlogRenderer sections={copy.sections} pageType="pillar" slug={`pillar-${id}`} />
 
           {more.length > 0 && (
             <nav aria-label={t.more} className="mt-14 border-t border-white/10 pt-8">

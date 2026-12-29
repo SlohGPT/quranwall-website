@@ -1,11 +1,11 @@
 /**
  * Renders the QuranWall blog covers (2026-11-18, the quranwall-covers skill). Layout and rules come from
  * scripts/cover-engine.mjs, the same file on FaithWall, QuranWall and NoteWall: a short HOOK with one gold
- * accent word, a topic pill with an icon and an optional badge on the left; on the right a tilted iPhone whose
- * lock screen is QuranWall's own mockup (the Wallpaper art from src/components/mockup/Wallpaper.tsx) with one
- * ayah in English, Saheeh International, exactly as the post or src/data/showcaseVerses.ts quotes it.
+ * accent word, the topic above it and a short fact below it as plain type (no pills, 2026-12-29); beside them an iPhone
+ * with one of the app's photographs and one ayah in English, Saheeh International, exactly as the post or
+ * src/data/showcaseVerses.ts quotes it, on a photograph of the articles (public/app/article).
  *
- * Input:  src/data/blogCovers.json  ({slug, wallpaper, ayah: {key, text}, hook, tag, icon, badge?} per post)
+ * Input:  src/data/blogCovers.json  ({slug, wallpaper, ground, ayah: {key, text}, hook, tag, icon, badge?} per post)
  * Output: public/blog-thumbnails/<slug>-cover.jpg, and each post's meta.image + the listing's thumbnail point
  *         at it. The old cover jpg and its variants are removed once nothing points at them (covers are served
  *         immutable, so a new look needs a new file name). Then run `node scripts/build-blog-thumbnails.mjs`
@@ -20,15 +20,14 @@
  *   node scripts/build-covers.mjs --out <dir> ... # samples to a folder, no data file touched
  *   node scripts/build-covers.mjs --dry           # check the entries only
  *
- * Needs Google Chrome (CHROME_PATH to override); esbuild (from Vite) compiles the mockup wallpaper for Node.
+ * Needs Google Chrome (CHROME_PATH to override).
  */
-import { readFileSync, writeFileSync, rmSync, readdirSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync, rmSync, readdirSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as Lucide from 'lucide-react';
-import { build } from 'esbuild';
 import { launch, coverHtml, esc, LAYOUT_NAMES } from './cover-engine.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,22 +35,8 @@ const coversPath = join(root, 'src/data/blogCovers.json');
 const listingPath = join(root, 'src/data/blogPosts.json');
 const postPath = (slug) => join(root, `src/data/posts/${slug}.json`);
 
-// ---------- the app's wallpaper art, compiled from the site's own mockup ----------
-const bundled = await build({
-  stdin: {
-    contents: `import { createElement } from 'react'; import { renderToStaticMarkup } from 'react-dom/server';
-import Wallpaper from './src/components/mockup/Wallpaper.tsx';
-export const wallpaperSvg = (variant) => renderToStaticMarkup(createElement(Wallpaper, { variant }));`,
-    resolveDir: root, loader: 'tsx',
-  },
-  bundle: true, format: 'esm', platform: 'node', write: false, jsx: 'automatic', external: ['react', 'react-dom'], logLevel: 'error',
-});
-const tmpMod = join(root, 'node_modules/.cache-qw-covers.mjs');
-writeFileSync(tmpMod, bundled.outputFiles[0].text);
-const { wallpaperSvg } = await import(tmpMod);
-rmSync(tmpMod);
-
-const SHOWCASE = readFileSync(join(root, 'src/data/showcaseVerses.ts'), 'utf-8');
+// The site's own checked quotes in Saheeh International: the ayat of the home page's phones and its English texts.
+const SHOWCASE = readFileSync(join(root, 'src/data/showcaseVerses.ts'), 'utf-8') + readFileSync(join(root, 'src/data/i18n/en/home.json'), 'utf-8');
 
 // ---------- brand ----------
 const b64 = (p) => readFileSync(join(root, p)).toString('base64');
@@ -61,9 +46,6 @@ const FONT_CSS = `
 @font-face{font-family:'QW Verse Serif';font-weight:300 700;src:url(data:font/woff2;base64,${b64('public/fonts/qw-verse-serif-latin-var.woff2')}) format('woff2')}`;
 const SANS = "'DM Sans', system-ui, sans-serif";
 const GOLD = '#D9B968';
-// eight-pointed star (khatam) lattice, the same motif as the app's Emerald wallpaper
-const KHATAM = `url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><g fill="none" stroke="#f3e4b0" stroke-width="1.2" opacity=".16"><rect x="30" y="30" width="60" height="60"/><rect x="30" y="30" width="60" height="60" transform="rotate(45 60 60)"/></g></svg>')}")`;
-
 const BRAND_CFG = {
   name: 'QuranWall',
   markHtml: '<span>Quran<b style="color:#D9B968">Wall</b></span>',
@@ -72,31 +54,44 @@ const BRAND_CFG = {
   display: SANS,
   accent: '#E3C46B',
   accentInk: '#0C0D24',
-  base: 'radial-gradient(120% 90% at 72% 0%, #2c1c58 0%, #1e1338 42%, #0f0a22 100%)',
-  pattern: KHATAM,
-  screenCss: `.screen svg.absolute{position:absolute;inset:0;width:100%;height:100%}
-.veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,0) 35%,rgba(0,0,0,.28))}
-.ayah{display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;justify-content:center;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-.ayah p{font-family:'QW Verse Serif',Georgia,serif;font-weight:500;line-height:1.38;color:rgba(255,255,255,.96);text-wrap:balance}
-.ayah .ref{margin-top:24px;font-family:${SANS};font-weight:600;font-size:25px;color:rgba(255,255,255,.78)}`,
+  // Words are plain type on a photograph: no pills, no boxes, no icons. The phone is larger than the engine draws it.
+  screenCss: `.glow,.pattern,.tag svg{display:none}
+.tag{height:auto;padding:0;border-radius:0;background:none;box-shadow:none;color:${GOLD};font-weight:600;font-size:36px;letter-spacing:-.01em;text-transform:none;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hook{margin-top:22px;font-weight:700}
+.badge{display:block;height:auto;margin-top:34px;padding:0;border-radius:0;background:none;box-shadow:none;color:rgba(255,255,255,.92);font-weight:500;font-size:36px;line-height:1.35;white-space:pre-line;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.num{font-weight:700;background:none;color:${GOLD}}
+.phone{transform-origin:50% 0;box-shadow:0 0 0 2px rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08),0 50px 110px rgba(4,1,14,.75)}
+.front{scale:1.13;top:96px!important}
+.closeup .front{scale:1;top:-14px!important}
+.date,.time{font-family:-apple-system,system-ui,sans-serif}
+.date{font-weight:600;font-size:29px;opacity:1}.time{font-weight:600;letter-spacing:-6px}
+.veil{position:absolute;inset:0;background:linear-gradient(rgba(6,3,20,.12),rgba(6,3,20,.3) 34%,rgba(6,3,20,.3) 60%,rgba(6,3,20,.05) 78%)}
+.ayah{display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;justify-content:center;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.ayah p{font-family:'QW Verse Serif',Georgia,serif;font-weight:600;line-height:1.36;color:#fff;text-wrap:balance}
+.ayah .ref{margin-top:24px;font-family:${SANS};font-weight:600;font-size:25px;color:rgba(255,255,255,.9)}`,
 };
-const GLOW = { night: '#6a4fd6', emerald: '#1f9a72', dusk: '#d0644f', photo: '#3f86a8' };
+const photo = (name) => `url(data:image/webp;base64,${b64(`public/app/article/${name}.webp`)})`;
+/** The photograph behind the phone, dark where the words stand (they stand right of the phone in the `left` layout). */
+const ground = (c) => `linear-gradient(to ${c.layout === 'left' ? 'left' : 'right'},rgba(16,8,38,.93) 12%,rgba(16,8,38,.6) 46%,rgba(16,8,38,0) 74%),${photo(c.ground)} 50% 50%/cover`;
 
-/** fan layout: the same content on two other wallpapers behind the front phone (one post, three styles). */
+const has = (file) => existsSync(join(root, 'public/app/article', file));
+const WALLS = readdirSync(join(root, 'public/app/article')).map((f) => /^wall-(.+)\.webp$/.exec(f)?.[1]).filter(Boolean);
+
+/** fan layout: two more phones with other wallpapers behind the front one. They carry no ayah: it would be half covered. */
 function fanWallpapers(c) {
   if (c.fanWallpapers) return c.fanWallpapers;
-  const all = Object.keys(GLOW).filter((w) => w !== c.wallpaper);
+  const all = WALLS.filter((w) => w !== c.wallpaper);
   const h = [...c.slug].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
   return [all[h % all.length], all[(h + 1 + (h >> 3) % (all.length - 1)) % all.length]];
 }
 
-function screen(c) {
+function screen(c, wallpaper = c.wallpaper) {
   return {
-    bg: '#090731',
-    overlay: wallpaperSvg(c.wallpaper) + '<div class="veil"></div>',
-    time: 'rgba(255,255,255,.94)',
+    bg: `${photo(`wall-${wallpaper}`)} 50% 50%/cover`,
+    overlay: '<div class="veil"></div>',
+    time: 'rgba(255,255,255,.96)',
     date: c.date || 'Friday, 20 June',
-    inner: `<div class="ayah"><p class="fit" data-min="26" data-max="60">${esc(c.ayah.text)}</p><div class="ref">Quran ${esc(c.ayah.key)} &middot; Saheeh Intl.</div></div>`,
+    inner: wallpaper !== c.wallpaper ? '' : `<div class="ayah"><p class="fit" data-min="26" data-max="60">${esc(c.ayah.text)}</p><div class="ref">Quran ${esc(c.ayah.key)} &middot; Saheeh Intl.</div></div>`,
   };
 }
 
@@ -121,8 +116,8 @@ let listingSrc = readFileSync(listingPath, 'utf-8');
 const listing = JSON.parse(listingSrc);
 const problems = [];
 for (const c of data.covers) {
-  if (!wallpaperSvg(c.wallpaper || 'x').includes('<svg')) problems.push(`${c.slug}: unknown wallpaper ${c.wallpaper}`);
-  if (!GLOW[c.wallpaper]) problems.push(`${c.slug}: no glow colour for wallpaper ${c.wallpaper}`);
+  if (!has(`wall-${c.wallpaper}.webp`)) problems.push(`${c.slug}: unknown wallpaper ${c.wallpaper}`);
+  if (!has(`${c.ground}.webp`)) problems.push(`${c.slug}: unknown ground ${c.ground}`);
   if (!c.hook) problems.push(`${c.slug}: no hook`);
   else {
     const words = c.hook.replace(/\*/g, '').split(/\s+/).filter(Boolean).length;
@@ -144,9 +139,9 @@ for (const c of data.covers) {
   let post;
   try { post = JSON.parse(readFileSync(postPath(c.slug), 'utf-8')); } catch { problems.push(`${c.slug}: no post file`); continue; }
   const quoted = post.sections.filter((s) => s.type === 'verse' && s.reference.match(/(\d+:\d+)/)?.[1] === c.ayah?.key).map((s) => norm(s.text));
-  const inShowcase = SHOWCASE.includes(`key: '${c.ayah?.key}'`) && norm(SHOWCASE).includes(norm(c.ayah?.text || '§'));
+  const inShowcase = SHOWCASE.includes(c.ayah?.key ?? '\u00a7') && norm(SHOWCASE).includes(norm(c.ayah?.text || '§'));
   if (!c.ayah?.text || !(quoted.some((q) => q.includes(norm(c.ayah.text))) || inShowcase)) {
-    problems.push(`${c.slug}: ayah ${c.ayah?.key} text is not quoted word for word in the post or showcaseVerses.ts`);
+    problems.push(`${c.slug}: ayah ${c.ayah?.key} text is not quoted word for word in the post, showcaseVerses.ts or the English home.json`);
   }
   c.file = `/blog-thumbnails/${c.slug}-cover.jpg`;
   c.alt = `iPhone lock screen with Quran ${c.ayah?.key} (Saheeh International) on a QuranWall wallpaper`;
@@ -158,6 +153,7 @@ for (const c of data.covers) {
   const grid = listing.map((p) => bySlug.get(p.slug)).filter(Boolean);
   for (let i = 1; i < grid.length; i++) {
     if (grid[i].layout === grid[i - 1].layout) problems.push(`${grid[i].slug}: same layout (${grid[i].layout}) as its grid neighbour ${grid[i - 1].slug}`);
+    if (grid[i].ground === grid[i - 1].ground) problems.push(`${grid[i].slug}: same photograph (${grid[i].ground}) as its grid neighbour ${grid[i - 1].slug}`);
   }
 }
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
@@ -168,10 +164,11 @@ let n = 0;
 try {
   for (const c of data.covers) {
     if (only.size && !only.has(c.slug)) continue;
-    const html = coverHtml(BRAND_CFG, {
-      hook: c.hook, tag: c.tag, tagIconSvg: iconSvg(c.icon), badge: c.badge, layout: c.layout, number: c.number, float: c.float && { iconSvg: iconSvg(c.float.icon), title: c.float.title, text: c.float.text },
-      glow: GLOW[c.wallpaper], screens: [screen(c), ...(c.layout === 'fan' ? fanWallpapers(c).map((w) => screen({ ...c, wallpaper: w })) : [])],
-    });
+    const html = coverHtml({ ...BRAND_CFG, base: ground(c) }, {
+      hook: c.hook, tag: c.tag, tagIconSvg: iconSvg(c.icon), layout: c.layout, number: c.number,
+      badge: [c.badge, c.float && `${c.float.title} \u00b7 ${c.float.text}`].filter(Boolean).join('\n'),
+      glow: '#100826', screens: [screen(c), ...(c.layout === 'fan' ? fanWallpapers(c).map((w) => screen(c, w)) : [])],
+    }).replace('class="stage', `class="stage ${c.layout}`);
     const { jpg, fit } = await engine.render(html);
     n++;
     if (outDir) {

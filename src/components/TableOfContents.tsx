@@ -47,6 +47,38 @@ export default function TableOfContents({ entries, variant }: { entries: TocEntr
     };
   }, [variant, entries]);
 
+  // A wide picture, page or arch sliding over the rail: the whole list fades out until it has passed, never half covered.
+  const railRef = useRef<HTMLElement>(null);
+  const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    const nav = railRef.current;
+    if (variant !== 'rail' || !nav) return;
+    const root = nav.closest('article') ?? document.querySelector('main') ?? document.body;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const r = nav.getBoundingClientRect();
+      if (!r.width) return;
+      setCovered(
+        Array.from(root.querySelectorAll('.qa-wide, .qa-beside, .qa-page, .qa-niche, .qa-side')).some((el) => {
+          const b = el.getBoundingClientRect();
+          return b.right > r.left && b.left < r.right && b.bottom > r.top - 8 && b.top < r.bottom + 24;
+        }),
+      );
+    };
+    const ask = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    return () => {
+      window.removeEventListener('scroll', ask);
+      window.removeEventListener('resize', ask);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [variant, entries]);
+
   const label = `On this page (${entries.length})`;
 
   if (variant === 'details') {
@@ -74,8 +106,11 @@ export default function TableOfContents({ entries, variant }: { entries: TocEntr
   return (
     <aside data-toc className="hidden min-[1180px]:block min-[1180px]:pt-4">
       <nav
+        ref={railRef}
         aria-label="On this page"
-        className="sticky top-[120px] max-h-[calc(100vh-152px)] overflow-y-auto pr-1"
+        className={`sticky top-[120px] max-h-[calc(100vh-152px)] overflow-y-auto pr-1 transition-[opacity,visibility] duration-200 motion-reduce:transition-none ${
+          covered ? 'invisible opacity-0' : 'opacity-100'
+        }`}
       >
         <p className="mb-3 text-[15px] font-semibold text-white">{label}</p>
         <ol className="space-y-0.5 border-l border-white/10">

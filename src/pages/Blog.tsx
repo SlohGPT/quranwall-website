@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import { BLOG_CSS } from '../components/article/look';
 import BlogListing from '../components/BlogListing';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { PILLAR_SLUGS, getPillar } from '../lib/pillars';
@@ -12,7 +13,7 @@ const groups = listingsByCluster();
 // Cards that precede each section, so only the first three on the page load eagerly.
 const offset = groups.map((_, i) => groups.slice(0, i).reduce((n, g) => n + g.posts.length, 0));
 const CHIP =
-  'inline-flex h-11 items-center gap-1.5 rounded-full border border-white/15 px-4 text-[15px] font-semibold text-white hover:border-brand/50 hover:text-brand transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand';
+  'qb-chip inline-flex h-11 items-center gap-1.5 rounded-full border border-white/15 px-4 text-[15px] font-semibold text-white hover:border-brand/50 hover:text-brand transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -46,11 +47,12 @@ export default function Blog() {
       </Helmet>
       <Navigation />
       {/* Not .container-main: its overflow-hidden would stop the chip row from sticking. */}
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 pt-[88px] md:pt-28 pb-20">
+      <main className="qb mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 pt-[88px] md:pt-28 pb-20">
+        <style dangerouslySetInnerHTML={{ __html: BLOG_CSS }} />
         <div className="mb-2 md:mb-8">
           <Breadcrumbs crumbs={[{ label: 'Home', to: '/' }, { label: 'Blog' }]} />
         </div>
-        <header id="all" className="scroll-mt-3 mb-3 md:mb-8 max-w-3xl">
+        <header id="all" className="qb-top scroll-mt-3 mb-3 md:mb-8 max-w-3xl">
           <p className="hidden md:block text-brand text-sm font-semibold uppercase tracking-widest mb-3">The QuranWall Blog</p>
           <h1 className="text-[32px] md:text-[44px] font-black text-white tracking-tight leading-[1.15] md:leading-tight">
             The Quran on your iPhone, every day.
@@ -105,11 +107,11 @@ export default function Blog() {
         {groups.map(({ cluster, posts }, gi) => (
           <Fragment key={cluster}>
             {/* The first topic is on the fold, so it is laid out at once; only the later ones skip rendering (cv-auto). */}
-            <section aria-labelledby={cluster} className={`${gi === 0 ? '' : 'cv-auto '}mb-6 md:mb-14 last:mb-0`}>
+            <section aria-labelledby={cluster} className={`${gi === 0 ? '' : 'cv-auto '}qb-topic mb-6 md:mb-14 last:mb-0`}>
               <h2 id={cluster} className="scroll-mt-3 text-[22px] md:text-3xl font-bold text-white mb-2 md:mb-5">
                 {CLUSTER_HEADING[cluster]}
               </h2>
-              <BlogListing posts={posts} offset={offset[gi]} />
+              <BlogListing posts={posts} offset={offset[gi]} lead={gi === 0} />
             </section>
           </Fragment>
         ))}
