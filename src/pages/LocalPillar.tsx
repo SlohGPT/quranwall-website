@@ -11,6 +11,7 @@ import Footer from '../components/Footer';
 import StickyInstallBar from '../components/StickyInstallBar';
 import Breadcrumbs from '../components/Breadcrumbs';
 import BlogRenderer from '../components/BlogRenderer';
+import { LOOK_CSS } from '../components/article/look';
 import NotFound from './NotFound';
 import { useCopy, useLang } from '../i18n/LangContext';
 import { SITE } from '../i18n/langs';
@@ -124,8 +125,9 @@ export default function LocalPillar({ id }: { id: string }) {
         {howToSchema && <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>}
       </Helmet>
       <Navigation />
-      <main className="container-main pt-28 md:pt-32 pb-20">
-        <article className="max-w-3xl mx-auto">
+      <main className="qa pt-28 md:pt-32 pb-20">
+        <style dangerouslySetInnerHTML={{ __html: LOOK_CSS }} />
+        <article className="qa-in">
           <div className="mb-8">
             <Breadcrumbs
               crumbs={[...(home ? [{ label: t.crumbHome, to: home }] : []), { label: copy.title, truncate: true }]}

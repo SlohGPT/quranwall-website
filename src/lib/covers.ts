@@ -32,6 +32,6 @@ export function coverSrcSet(path: string, widths: readonly CoverWidth[]): { avif
 /** The generic site card (og-image.png): shared by every page, so it is never used as a post cover or hero. */
 export const GENERIC_CARD = '/og-image.png';
 
-/** Hero sizes: the 768 px column from md up, the full viewport below. */
-export const HERO_SIZES = '(min-width: 768px) 768px, 100vw';
+/** Hero sizes: beside the title from 1180 px up, the 640 px column from 744 px up, the full viewport below. */
+export const HERO_SIZES = '(min-width: 1180px) 600px, (min-width: 744px) 640px, 100vw';
 export const HERO_WIDTHS = [640, 960, 1280] as const;

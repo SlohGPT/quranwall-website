@@ -25,40 +25,42 @@ export default function AyatBlock({ section }: { section: Ayat }) {
   const hasTranslation = section.rows.some((row) => row.translation);
   const t = useCopy('article', en).ayat;
   return (
-    <figure className="my-8 rounded-3xl border border-brand/25 bg-gradient-to-b from-surface-elevated to-surface-card px-4 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:px-7 sm:py-8">
-      <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-brand sm:text-sm">{section.title}</p>
+    <figure className="qa-page">
+      <p className="t">{section.title}</p>
       {section.basmala && (
-        <p lang="ar" dir="rtl" className="mt-5 text-center text-xl leading-[2.1] text-white/70 sm:text-2xl" style={ARABIC_FONT}>
+        <p lang="ar" dir="rtl" className="bas" style={ARABIC_FONT}>
           {section.basmala}
         </p>
       )}
-      <div className={many ? 'mt-2 divide-y divide-white/10' : 'mt-2'}>
+      <div className="rows">
         {section.rows.map((row) => (
-          <blockquote key={row.n} cite={`https://quran.com/${surah}/${row.n}`} className={many ? 'py-6 first:pt-4 last:pb-2' : 'pt-4'}>
-            <p lang="ar" dir="rtl" className="break-words text-[1.55rem] leading-[2.15] text-white sm:text-[1.85rem]" style={ARABIC_FONT}>
+          <blockquote key={row.n} cite={`https://quran.com/${surah}/${row.n}`}>
+            <p lang="ar" dir="rtl" className="ar" style={ARABIC_FONT}>
               {row.arabic}
             </p>
             {row.transliteration && (
-              <p lang="ar-Latn" className="mt-4 text-[16px] italic leading-[1.7] text-white/65 sm:text-[17px]">
+              <p lang="ar-Latn" className="la">
                 {row.transliteration}
               </p>
             )}
             {row.translation && (
-              <p lang={lang} dir="auto" className="mt-3 font-serif text-[18px] leading-[1.65] text-white/90 sm:text-[19px]">
+              <p lang={lang} dir="auto" className="tr font-serif">
                 {displayAyah(row.translation, section.edition)}
               </p>
             )}
+            {/* the number in its rosette; the surah's number is read out and copied, not shown */}
             {many && (
-              <p className="mt-3 text-[13px] font-semibold tracking-[0.08em] text-brand/80">
-                {surah}:{row.n}
+              <p className="n">
+                <span className="qa-sr">{surah}:</span>
+                {row.n}
               </p>
             )}
           </blockquote>
         ))}
       </div>
-      <figcaption className="mt-6 border-t border-white/10 pt-4 text-xs leading-relaxed text-white/50">
+      <figcaption>
         {parts(t.source, { ref: section.ref })}{' '}
-        <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white/70">
+        <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">
           tanzil.net
         </a>
         {t.license}

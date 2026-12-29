@@ -1,0 +1,17 @@
+{
+  "_note": "Pictures of articles (src/lib/article-pictures.ts, docs/ARTICLE-LOOK.md). walls: the wallpapers of the drawn iPhones, first the one beside steps, then the one with the ayah. ground: the photograph behind the ayah and its steps. under: heading id -> steps (lock-widget, home-widget) or niche (a photograph in an arch beside the list). A post without an entry gets walls and a ground by its slug.",
+  "surah-mulk": {
+    "walls": ["dome", "dunes-moon"],
+    "ground": "arches-night",
+    "under": { "what-are-the-30-ayat-about": { "niche": "istanbul-night" } }
+  },
+  "islamic-widgets-iphone": {
+    "walls": ["dome", "sunset"],
+    "under": {
+      "how-do-i-add-a-quran-verse-widget-to-my-iphone-lock-screen": { "steps": "lock-widget" },
+      "which-kinds-of-islamic-widgets-exist-for-iphone": { "niche": "courtyard" },
+      "how-do-you-add-an-islamic-widget-to-the-iphone-home-screen": { "steps": "home-widget" },
+      "which-job-does-quranwall-s-widget-do": { "niche": "zayed-sunset" }
+    }
+  }
+}
