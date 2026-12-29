@@ -8,18 +8,18 @@ import ui from '../data/i18n/en/ui.json';
 import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
 import { useRtl } from './copyVars';
 
-const DESK_LINK = 'text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3';
+const DESK_LINK = 'whitespace-nowrap font-semibold text-white hover:text-white/70 transition-colors duration-300 px-3 xl:px-4 py-3';
 const MOBILE_LINK = 'flex min-h-[52px] w-full items-center rounded-lg px-4 text-xl font-semibold text-white/85 transition-colors hover:bg-white/5 hover:text-white';
 
 /** Desktop list: opens on hover and focus, CSS only. The panel is always rendered, so its links are in the prerendered HTML. */
-function DeskGroup({ label, links }: { label: string; links: NavLink[] }) {
+function DeskGroup({ label, links, className }: { label: string; links: NavLink[]; className: string }) {
   return (
     <div className="relative group">
-      <button type="button" aria-haspopup="true" className={`inline-flex items-center gap-1 ${DESK_LINK}`}>
+      <button type="button" aria-haspopup="true" className={`inline-flex items-center gap-1 ${className}`}>
         {label}
         <ChevronDown className="w-4 h-4 mt-0.5 transition-transform duration-200 group-hover:rotate-180" aria-hidden="true" />
       </button>
-      <div className="absolute left-0 top-full min-w-[19rem] pt-3 opacity-0 invisible translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
+      <div className="absolute start-0 top-full min-w-[19rem] pt-3 opacity-0 invisible translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
         <ul className="rounded-2xl border border-white/10 bg-surface-elevated p-2 shadow-2xl shadow-black/40">
           {links.map((l) => (
             <li key={l.to}>
@@ -42,7 +42,7 @@ function MobileGroup({ id, label, links, open, onToggle, onNavigate }: { id: str
         {label}
         <ChevronDown className={`h-5 w-5 text-white/60 transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
-      <ul id={id} className={`mb-2 ml-4 border-l border-white/10 pl-2 ${open ? '' : 'hidden'}`}>
+      <ul id={id} className={`mb-2 ms-4 border-s border-white/10 ps-2 ${open ? '' : 'hidden'}`}>
         {links.map((l) => (
           <li key={l.to}>
             <Link to={l.to} onClick={onNavigate} className="flex min-h-[44px] items-center rounded-lg px-3 text-[17px] font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-white">
@@ -56,23 +56,31 @@ function MobileGroup({ id, label, links, open, onToggle, onNavigate }: { id: str
 }
 
 export default function Navigation() {
-  const t = useCopy('ui', ui).nav;
+  const { nav: t, footer } = useCopy('ui', ui);
   const store = useAppStoreUrl();
   const localized = useIsLocalized();
   const pagePath = usePagePath();
   const rtl = useRtl();
   const APP_STORE_URL = store(CAMPAIGNS.nav);
-  // A translated page shows the anchors of its own home page and the pages that exist in its language (none of the English-only pages).
+  // One menu for all languages. A translated page lists only what exists in its language: the parts of its own home page, its
+  // guides in the fold, its one tool as a plain row (a fold with one entry would hide it) and its questions where English has Help.
   const home = localized ? (pagePath('home') ?? '/') : '/';
-  const kursi = localized ? pagePath('ayatul-kursi') : null;
-  const randomVerse = localized ? pagePath('random-verse') : null;
-  const localLinks = [
-    { to: `${home}#features`, label: t.features },
-    { to: `${home}#how-it-works`, label: t.howItWorks },
-    { to: `${home}#faq`, label: t.faq },
-    ...(kursi ? [{ to: kursi, label: t.ayatulKursi }] : []),
-    ...(randomVerse ? [{ to: randomVerse, label: t.randomVerse }] : []),
+  const own = (key: Parameters<typeof pagePath>[0], label: string): NavLink[] => {
+    const to = pagePath(key);
+    return to ? [{ label, to }] : [];
+  };
+  const guides = localized ? [...own('quran-wallpaper', footer.quranWallpaper), ...own('ayatul-kursi', t.ayatulKursi)] : guideNav;
+  const menu: (NavLink | { id: 'guides' | 'tools'; label: string; links: NavLink[] })[] = [
+    { label: t.features, to: localized ? `${home}#features` : '/features' },
+    { label: t.howItWorks, to: `${home}#how-it-works` },
+    ...(guides.length ? [{ id: 'guides' as const, label: t.guides, links: guides }] : []),
+    ...(localized
+      ? [...own('random-verse', t.randomVerse), { label: t.faq, to: `${home}#faq` }]
+      : [{ id: 'tools' as const, label: 'Free tools', links: toolNav }, { label: 'Help', to: '/support' }]),
   ];
+  // The words of the language pages are longer (French): their row starts at 1280 px, a step smaller; below that the button opens the list.
+  const row = localized ? { flex: 'hidden xl:flex', button: 'hidden xl:inline-flex', phone: 'xl:hidden' } : { flex: 'hidden lg:flex', button: 'hidden lg:inline-flex', phone: 'lg:hidden' };
+  const deskLink = `${DESK_LINK} ${localized ? 'text-base !px-3' : 'text-lg'}`;
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<'guides' | 'tools' | null>(null);
@@ -309,40 +317,24 @@ export default function Navigation() {
               </Link>
 
               <div className={`flex items-center gap-6 ${rtl ? 'mr-auto' : 'ml-auto'}`}>
-                <div className="hidden lg:flex items-center gap-1">
-                  {localized ? (
-                    localLinks.map((l) => (
-                      <Link
-                        key={l.to}
-                        to={l.to}
-                        className={DESK_LINK}
-                      >
-                        {l.label}
-                      </Link>
-                    ))
-                  ) : (
-                    <>
-                      <Link to="/features" className={DESK_LINK}>{t.features}</Link>
-                      <Link to="/#how-it-works" className={DESK_LINK}>{t.howItWorks}</Link>
-                      <DeskGroup label={t.guides} links={guideNav} />
-                      <DeskGroup label="Free tools" links={toolNav} />
-                      <Link to="/support" className={DESK_LINK}>Help</Link>
-                    </>
-                  )}
+                <div className={`${row.flex} items-center gap-1`}>
+                  {menu.map((l) => 'links' in l
+                    ? <DeskGroup key={l.id} label={l.label} links={l.links} className={deskLink} />
+                    : <Link key={l.to} to={l.to} className={deskLink}>{l.label}</Link>)}
                 </div>
 
                 <a
                   href={APP_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden lg:inline-flex items-center justify-center px-7 py-3 bg-white text-surface text-xl font-semibold rounded-full hover:bg-white/90 transition-all duration-300"
+                  className={`${row.button} items-center justify-center px-7 py-3 bg-white text-surface text-xl font-semibold rounded-full hover:bg-white/90 transition-all duration-300`}
                 >
                   {t.download}
                 </a>
 
                 <button
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                  className="lg:hidden p-2 text-white hover:text-white/70 transition-colors duration-300"
+                  className={`${row.phone} p-2 text-white hover:text-white/70 transition-colors duration-300`}
                   aria-label={t.toggleMenu}
                   aria-expanded={isMobileMenuOpen}
                 >
@@ -355,7 +347,7 @@ export default function Navigation() {
       </nav>
 
       <div
-        className={`lg:hidden fixed inset-0 z-40 transition-opacity duration-200 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
+        className={`${row.phone} fixed inset-0 z-40 transition-opacity duration-200 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
           }`}
       >
         <div
@@ -368,21 +360,9 @@ export default function Navigation() {
           style={{ top: 'calc(5rem + env(safe-area-inset-top, 0px) + var(--browser-top-inset, 0px))' }}
         >
           <div className="flex max-h-[calc(100dvh-6.5rem)] flex-col gap-1 overflow-y-auto overscroll-contain p-3">
-            {localized ? (
-              localLinks.map((l) => (
-                <Link key={l.to} to={l.to} className={MOBILE_LINK} onClick={closeMobileMenu}>
-                  {l.label}
-                </Link>
-              ))
-            ) : (
-              <>
-                <Link to="/features" className={MOBILE_LINK} onClick={closeMobileMenu}>{t.features}</Link>
-                <Link to="/#how-it-works" className={MOBILE_LINK} onClick={closeMobileMenu}>{t.howItWorks}</Link>
-                <MobileGroup id="mobile-guides" label={t.guides} links={guideNav} open={openGroup === 'guides'} onToggle={() => setOpenGroup((g) => (g === 'guides' ? null : 'guides'))} onNavigate={closeMobileMenu} />
-                <MobileGroup id="mobile-tools" label="Free tools" links={toolNav} open={openGroup === 'tools'} onToggle={() => setOpenGroup((g) => (g === 'tools' ? null : 'tools'))} onNavigate={closeMobileMenu} />
-                <Link to="/support" className={MOBILE_LINK} onClick={closeMobileMenu}>Help</Link>
-              </>
-            )}
+            {menu.map((l) => 'links' in l
+              ? <MobileGroup key={l.id} id={`mobile-${l.id}`} label={l.label} links={l.links} open={openGroup === l.id} onToggle={() => setOpenGroup((g) => (g === l.id ? null : l.id))} onNavigate={closeMobileMenu} />
+              : <Link key={l.to} to={l.to} className={MOBILE_LINK} onClick={closeMobileMenu}>{l.label}</Link>)}
 
             <div className="pt-2 mt-2 border-t border-surface-border">
               <a

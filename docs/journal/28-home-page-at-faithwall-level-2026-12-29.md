@@ -26,7 +26,7 @@ The bar is faithwall.app: every section leads with a picture, then a two-tone ti
 - **Drawn phones** show today's date (`lib/today.ts`, taken out of the hero) and only whole ayahs without square brackets. The desktop and tablet hero start with 85:14 like the phone hero.
 
 ## The menu (own commit, can be left out)
-The same on faithwall.app, quranwall.com and notewall.info: Features, How it works, Guides (folds open, six entries, the last one leads to all), Free tools (folds open), Help, the app button. Closed it fits on one phone screen. The folded links are real links in the HTML. What left the menu is in the footer: About Karol and the blog's topics were there, the nine parts of /features are a new list there. The five language pages keep their own short menu (only pages that exist in the language).
+The same on faithwall.app, quranwall.com and notewall.info: Features, How it works, Guides (folds open, six entries, the last one leads to all), Free tools (folds open), Help, the app button. Closed it fits on one phone screen. The folded links are real links in the HTML. What left the menu is in the footer: About Karol and the blog's topics were there, the nine parts of /features are a new list there. The five language pages have the same menu since the second round, with the site's own words and only pages that exist in the language: Guides folds open (wallpapers, Ayatul Kursi), the random verse is a plain row because it is the only tool, and the page's questions stand where English has Help (the help page is English only). Below 1280 px they use the fold-out button, French needs the room.
 
 ## Where each text went (nothing deleted without a home)
 | Text | Now |

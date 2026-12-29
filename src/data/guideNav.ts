@@ -1,7 +1,7 @@
 /**
  * The two lists of the English header menu that fold open (components/Navigation.tsx). The same menu as on faithwall.app and
  * notewall.info: Features, How it works, Guides, Free tools, Help, then the app button. At most six guides, the last one
- * leads to all of them. The blog's topics and the parts of /features are linked in the footer.
+ * leads to all of them. The language pages have the same menu with the pages of their language (Navigation.tsx). The blog's topics and the parts of /features are linked in the footer.
  */
 export type NavLink = { label: string; to: string };
 
