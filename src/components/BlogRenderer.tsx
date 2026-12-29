@@ -1,7 +1,7 @@
-import { Fragment, createElement } from 'react';
+import { Fragment, createElement, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { AyahPhone, Niche, Photo, StepsPhone } from './article/scenes';
-import { articlePictures } from '../lib/article-pictures';
+import { AyahPhone, Niche, Photo, StepsPhone, type PhonePicture } from './article/scenes';
+import { LIGHT, articlePictures } from '../lib/article-pictures';
 import AppStoreButton from './AppStoreButton';
 import AppNudge from './AppNudge';
 import AyatBlock from './AyatBlock';
@@ -53,7 +53,7 @@ const MD: MdComponents = {
   blockquote: ({ children }) => (
     <blockquote className="my-4 border-l-4 border-brand pl-5 font-serif text-[20px] leading-[1.5] text-white min-[1180px]:text-[22px]">{children}</blockquote>
   ),
-  code: ({ children }) => <code className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[15px] text-white">{children}</code>,
+  code: ({ children }) => <code className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[15px] text-white min-[744px]:text-[.88em]">{children}</code>,
   // From 640 px up a scrolling table; under 640 px every row is a stacked card (cells carry their column header).
   table: ({ label, children }) => (
     <div className="relative my-4">
@@ -63,7 +63,7 @@ const MD: MdComponents = {
         aria-label={label}
         className="overflow-x-auto rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        <table className="min-w-[520px] w-full border-collapse text-left text-[16px] leading-[1.5] max-sm:block max-sm:min-w-0 min-[1180px]:text-[17px]">{children}</table>
+        <table className="min-w-[520px] w-full border-collapse text-left text-[16px] leading-[1.5] max-sm:block max-sm:min-w-0 min-[744px]:text-[18px]">{children}</table>
       </div>
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-surface to-transparent max-sm:hidden" />
     </div>
@@ -195,6 +195,17 @@ function Steps({ items }: { items: string[] }) {
   );
 }
 
+/** A phone on a scene with steps or rows beside it. */
+function PhoneBeside({ kind, wall, on, children }: { kind: PhonePicture; wall: string; on?: string; children: ReactNode }) {
+  return (
+    <div className={`qa-wide qa-scene qa-pair ${on ? 'qa-shade' : 'qa-violet'}`}>
+      {on && <Photo name={on} />}
+      <StepsPhone kind={kind} wall={wall} />
+      <div className="qa-side">{children}</div>
+    </div>
+  );
+}
+
 interface Props {
   sections: BlogSection[];
   /** The post page already rendered sections[0] (a callout) above the cover: skip it here, indexes stay the same. */
@@ -229,14 +240,23 @@ export default function BlogRenderer({ sections, skipLead = false, slug = '', pa
   const bigFlex = sceneAt === -1 ? withoutScene : bigFlexIndexes(rhythm, [sceneAt, midAt]);
   const ids = headingIds(sections);
 
+  // A verse on a phone and the steps next to it share one scene: the verse stands before its steps, or right after them.
+  const isBigVerse = (i: number) => sections[i]?.type === 'verse' && bigFlex.has(i);
+  const stepsFirst = (i: number): boolean => sections[i]?.type === 'steps' && isBigVerse(i + 1) && !phoneFirst(i - 1);
+  const phoneFirst = (i: number): boolean => isBigVerse(i) && sections[i + 1]?.type === 'steps' && !stepsFirst(i - 1);
+
   /** The id of the heading a section stands under: pictures are chosen by it. */
   let under = '';
+  let nicheUnder = 'none yet';
+  let h2 = 0;
 
   return (
     <div className="post-prose">
       {sections.map((section, i) => {
         if (section.type === 'heading') under = ids[i] ?? '';
-        const picture = pictures.under[under] ?? {};
+        if (section.type === 'heading' && section.level === 2) h2 += 1;
+        const picture = pictures.under[under] ?? (section.type !== 'heading' || section.level === 2 ? pictures.under[`#${h2}`] : undefined) ?? {};
+        const beside = { on: picture.on, wall: picture.wall ?? pictures.walls[0] };
         const block = (() => {
           switch (section.type) {
             case 'heading': {
@@ -290,34 +310,27 @@ export default function BlogRenderer({ sections, skipLead = false, slug = '', pa
               );
 
             case 'steps': {
-              // Steps right after a verse on a phone stand beside it (case 'verse').
-              if (sections[i - 1]?.type === 'verse' && bigFlex.has(i - 1)) return null;
+              // Steps right after a verse on a phone stand beside it (case 'verse'); steps right before one take its phone in here.
+              if (phoneFirst(i - 1)) return null;
+              const after = sections[i + 1];
+              if (after?.type === 'verse' && stepsFirst(i)) {
+                return (
+                  <div className="qa-wide qa-scene qa-pair qa-flip qa-shade">
+                    <Photo name={pictures.ground} />
+                    <div className="qa-side"><Steps items={section.items} /></div>
+                    <VerseFigure section={after} wall={pictures.walls[1]} />
+                  </div>
+                );
+              }
               if (!picture.steps) return <Steps items={section.items} />;
-              return (
-                <div className={`qa-wide qa-scene qa-pair ${picture.steps === 'home-widget' ? 'qa-shade' : 'qa-violet'}`}>
-                  {picture.steps === 'home-widget' && <Photo name="hall" />}
-                  <StepsPhone kind={picture.steps} wall={pictures.walls[0]} />
-                  <div className="qa-side"><Steps items={section.items} /></div>
-                </div>
-              );
+              return <PhoneBeside kind={picture.steps} {...beside}><Steps items={section.items} /></PhoneBeside>;
             }
 
             case 'list': {
               // Items that start with a bold label ("**Widget:** text") are rows: the label, then its words.
               // post-keylist and font-bold are what scripts/lint-facts.mjs (postListLeads) reads the labels by.
               const rows = leadItems(section.items);
-              if (!rows) {
-                return (
-                  <ul className="qa-list">
-                    {section.items.map((item, idx) => (
-                      <li key={idx} className={BODY}>
-                        <Markdown text={item} />
-                      </li>
-                    ))}
-                  </ul>
-                );
-              }
-              const list = (
+              const list = rows ? (
                 <ul className="post-keylist qa-rows">
                   {rows.map((row, idx) => (
                     <li key={idx}>
@@ -326,8 +339,20 @@ export default function BlogRenderer({ sections, skipLead = false, slug = '', pa
                     </li>
                   ))}
                 </ul>
+              ) : (
+                <ul className="qa-list">
+                  {section.items.map((item, idx) => (
+                    <li key={idx} className={BODY}>
+                      <Markdown text={item} />
+                    </li>
+                  ))}
+                </ul>
               );
-              return picture.niche ? <div className="qa-beside">{list}<Niche name={picture.niche} /></div> : list;
+              if (picture.list) return <PhoneBeside kind={picture.list} {...beside}>{list}</PhoneBeside>;
+              // One niche under a heading, beside its first list.
+              if (!picture.niche || nicheUnder === under) return list;
+              nicheUnder = under;
+              return <div className="qa-beside">{list}<Niche name={picture.niche} /></div>;
             }
 
             case 'verse': {
@@ -340,8 +365,12 @@ export default function BlogRenderer({ sections, skipLead = false, slug = '', pa
                 );
               }
               const next = sections[i + 1];
+              if (stepsFirst(i - 1)) return null;
               const figure = <VerseFigure section={section} wall={pictures.walls[1]} />;
-              if (next?.type !== 'steps') return <div className="qa-wide qa-scene qa-arch qa-light"><Photo name="arcade" w={2200} h={734} />{figure}</div>;
+              if (next?.type !== 'steps' || !phoneFirst(i)) {
+                const light = LIGHT.includes(pictures.ground) ? 'qa-light' : 'qa-dark';
+                return <div className={`qa-wide qa-scene ${pictures.ground === 'arcade' ? 'qa-arch' : 'qa-solo'} ${light}`}><Photo name={pictures.ground} />{figure}</div>;
+              }
               return (
                 <div className="qa-wide qa-scene qa-pair qa-shade">
                   <Photo name={pictures.ground} />
@@ -362,7 +391,7 @@ export default function BlogRenderer({ sections, skipLead = false, slug = '', pa
               // Guide pages keep their plain closing words; not an install card, so it hides the sticky bar.
               return (
                 <div data-hides-sticky className="qa-wide qa-end">
-                  <Photo name="ramadan" h={1265} />
+                  <Photo name="ramadan" />
                   <h3 className="h text-2xl font-bold text-white">{section.title}</h3>
                   <p className="d mx-auto mt-3 mb-6 max-w-xl text-white/90">{section.description}</p>
                   <div className="flex justify-center">
@@ -378,8 +407,10 @@ export default function BlogRenderer({ sections, skipLead = false, slug = '', pa
 
         return (
           <Fragment key={i}>
-            {i === sceneAt && <div aria-hidden="true" className="qa-wide qa-view"><Photo name={pictures.ground} /></div>}
             {i === midAt && <AppNudge placement="mid" campaign={CAMPAIGNS.blogMid} />}
+            {(i === sceneAt || (section.type === 'heading' && picture.view)) && (
+              <div aria-hidden="true" className="qa-wide qa-view"><Photo name={i === sceneAt ? pictures.ground : picture.view!} /></div>
+            )}
             {block}
           </Fragment>
         );

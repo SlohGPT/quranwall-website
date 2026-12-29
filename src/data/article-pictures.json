@@ -1,17 +1,395 @@
 {
-  "_note": "Pictures of articles (src/lib/article-pictures.ts, docs/ARTICLE-LOOK.md). walls: the wallpapers of the drawn iPhones, first the one beside steps, then the one with the ayah. ground: the photograph behind the ayah and its steps. under: heading id -> steps (lock-widget, home-widget) or niche (a photograph in an arch beside the list). A post without an entry gets walls and a ground by its slug.",
+  "_note": "Pictures of articles (src/lib/article-pictures.ts, docs/ARTICLE-LOOK.md). walls: the wallpapers of the drawn iPhones, first the one beside steps, then the one with the ayah. ground: the photograph behind the ayah of the post. under: heading id -> steps or list (a phone: lock-widget, lock-sizes, home-widget, wallpaper) with on (its photograph), niche (a photograph in an arch beside the list), view (a photograph from edge to edge before the heading). A post without an entry gets walls and a ground by its slug. Translated guides name a heading by its number (\"#3\" = the third H2), the same in every language.",
+  "arabic-quran-wallpaper": {
+    "walls": [
+      "minarets",
+      "dusk"
+    ],
+    "ground": "arcade",
+    "under": {
+      "what-makes-an-arabic-quran-wallpaper-easy-to-read": {
+        "niche": "carved"
+      },
+      "how-do-you-set-an-arabic-ayah-on-your-iphone-lock-screen": {
+        "steps": "wallpaper",
+        "on": "istanbul"
+      }
+    }
+  },
+  "dua-wallpaper-iphone": {
+    "walls": [
+      "sunset",
+      "dunes-moon"
+    ],
+    "ground": "fire-dunes",
+    "under": {
+      "duas-inside-a-longer-ayah": {
+        "niche": "moon"
+      },
+      "how-do-you-set-a-dua-wallpaper-on-iphone": {
+        "steps": "wallpaper"
+      }
+    }
+  },
   "surah-mulk": {
-    "walls": ["dome", "dunes-moon"],
+    "walls": [
+      "dome",
+      "dunes-moon"
+    ],
     "ground": "arches-night",
-    "under": { "what-are-the-30-ayat-about": { "niche": "istanbul-night" } }
+    "under": {
+      "what-are-the-30-ayat-about": {
+        "niche": "istanbul-night"
+      }
+    }
+  },
+  "short-quran-verses": {
+    "walls": [
+      "minarets",
+      "sunset"
+    ],
+    "ground": "arcade",
+    "under": {
+      "eleven-short-quran-verses-with-english-translation": {
+        "niche": "window"
+      },
+      "which-short-verses-suit-an-iphone-lock-screen": {
+        "steps": "wallpaper",
+        "on": "medina"
+      }
+    }
+  },
+  "first-10-ayat-of-surah-kahf": {
+    "walls": [
+      "minarets",
+      "sky"
+    ],
+    "ground": "domes",
+    "under": {
+      "is-the-dajjal-hadith-about-the-first-10-or-the-last-10-ayat": {
+        "niche": "fire-dunes"
+      }
+    }
+  },
+  "finish-quran-in-ramadan": {
+    "walls": [
+      "sunset",
+      "dusk"
+    ],
+    "ground": "arches-night",
+    "under": {
+      "where-each-juz-starts-the-30-day-schedule": {
+        "niche": "teal"
+      },
+      "how-to-split-one-juz-around-the-five-daily-prayers": {
+        "niche": "evening"
+      },
+      "keeping-today-s-juz-on-your-iphone-lock-screen": {
+        "steps": "wallpaper",
+        "on": "hall"
+      }
+    }
+  },
+  "last-2-ayat-of-surah-baqarah": {
+    "walls": [
+      "sunset",
+      "dunes-moon"
+    ],
+    "ground": "istanbul",
+    "under": {
+      "which-hadith-is-about-reciting-the-last-2-ayat-of-surah-baqarah-at-night": {
+        "niche": "minaret"
+      }
+    }
+  },
+  "quran-verses-about-ramadan": {
+    "walls": [
+      "minarets",
+      "dusk"
+    ],
+    "ground": "ramadan",
+    "under": {
+      "how-many-times-is-ramadan-mentioned-in-the-quran": {
+        "niche": "crescent"
+      },
+      "which-quran-verses-about-ramadan-fit-an-iphone-lock-screen": {
+        "steps": "wallpaper",
+        "on": "hall"
+      }
+    }
+  },
+  "ramadan-lock-screen-iphone": {
+    "walls": [
+      "dunes-moon",
+      "minarets"
+    ],
+    "ground": "arches-night",
+    "under": {
+      "is-there-a-ramadan-widget-app-for-iphone": {
+        "niche": "moon"
+      },
+      "how-do-you-set-a-ramadan-lock-screen-wallpaper-on-iphone": {
+        "steps": "wallpaper",
+        "on": "medina"
+      }
+    }
   },
   "islamic-widgets-iphone": {
-    "walls": ["dome", "sunset"],
+    "walls": [
+      "dome",
+      "sunset"
+    ],
+    "ground": "arcade",
     "under": {
-      "how-do-i-add-a-quran-verse-widget-to-my-iphone-lock-screen": { "steps": "lock-widget" },
-      "which-kinds-of-islamic-widgets-exist-for-iphone": { "niche": "courtyard" },
-      "how-do-you-add-an-islamic-widget-to-the-iphone-home-screen": { "steps": "home-widget" },
-      "which-job-does-quranwall-s-widget-do": { "niche": "zayed-sunset" }
+      "how-do-i-add-a-quran-verse-widget-to-my-iphone-lock-screen": {
+        "steps": "lock-widget"
+      },
+      "which-kinds-of-islamic-widgets-exist-for-iphone": {
+        "niche": "courtyard"
+      },
+      "which-widget-sizes-does-ios-offer-on-iphone": {
+        "list": "lock-sizes",
+        "on": "istanbul",
+        "wall": "dunes-moon"
+      },
+      "how-do-you-add-an-islamic-widget-to-the-iphone-home-screen": {
+        "steps": "home-widget",
+        "on": "hall",
+        "wall": "minarets"
+      },
+      "which-job-does-quranwall-s-widget-do": {
+        "niche": "zayed-sunset"
+      }
+    }
+  },
+  "ayatul-kursi": {
+    "walls": [
+      "minarets",
+      "dusk"
+    ],
+    "ground": "fire-dunes",
+    "under": {
+      "how-to-read-the-letters-in-the-romanized-line": {
+        "niche": "carved"
+      },
+      "what-does-ayatul-kursi-mean": {
+        "niche": "domes"
+      }
+    }
+  },
+  "quran-wallpaper-iphone": {
+    "walls": [
+      "sunset",
+      "dunes-moon"
+    ],
+    "ground": "arcade",
+    "under": {
+      "how-do-you-set-a-quran-wallpaper-on-iphone": {
+        "steps": "wallpaper",
+        "on": "domes"
+      },
+      "what-should-a-quran-verse-wallpaper-get-right": {
+        "niche": "white-dome"
+      },
+      "when-does-an-app-beat-a-saved-image": {
+        "niche": "dunes"
+      }
+    }
+  },
+  "quran-transliteration-iphone-lock-screen": {
+    "walls": [
+      "dusk",
+      "sky"
+    ],
+    "ground": "istanbul",
+    "under": {
+      "what-does-quran-transliteration-look-like-on-the-lock-screen": {
+        "niche": "window"
+      },
+      "who-a-romanized-line-helps-and-what-it-cannot-do": {
+        "view": "dawn"
+      }
+    }
+  },
+  "best-dhikr-app-for-iphone": {
+    "walls": [
+      "sunset",
+      "minarets"
+    ],
+    "ground": "fire-dunes",
+    "under": {
+      "the-best-dhikr-apps-for-iphone-ranked": {
+        "view": "istanbul"
+      },
+      "how-to-set-it-up": {
+        "steps": "wallpaper"
+      }
+    }
+  },
+  "quran-reading-plan-app-iphone": {
+    "walls": [
+      "sunset",
+      "dunes-moon"
+    ],
+    "ground": "hall",
+    "under": {
+      "how-much-should-you-read-each-day-to-finish-the-quran": {
+        "niche": "minaret"
+      },
+      "what-a-reading-plan-app-actually-needs-to-do": {
+        "niche": "carved"
+      },
+      "step-3-anchor-it-to-something-you-already-do": {
+        "niche": "teal"
+      }
+    }
+  },
+  "muslim-morning-routine-iphone": {
+    "walls": [
+      "sky",
+      "sunset"
+    ],
+    "ground": "dawn",
+    "under": {
+      "the-four-blocks-of-a-muslim-morning": {
+        "niche": "dunes"
+      },
+      "a-muslim-morning-routine-checklist": {
+        "niche": "white-dome"
+      }
+    }
+  },
+  "how-to-set-dhikr-reminders-iphone": {
+    "walls": [
+      "dusk",
+      "dunes-moon"
+    ],
+    "ground": "istanbul",
+    "under": {
+      "which-iphone-tool-should-you-use-for-a-dhikr-reminder": {
+        "niche": "courtyard"
+      },
+      "method-3-use-a-clock-alarm-when-a-silent-reminder-is-not-enough": {
+        "view": "arches-night"
+      },
+      "make-it-stick": {
+        "niche": "fire-dunes"
+      }
+    }
+  },
+  "best-muslim-app-for-iphone-2026": {
+    "walls": [
+      "dusk",
+      "minarets"
+    ],
+    "ground": "arches-night",
+    "under": {
+      "the-five-apps-side-by-side": {
+        "view": "dawn"
+      },
+      "how-to-set-up-the-1-pick": {
+        "steps": "wallpaper"
+      }
+    }
+  },
+  "best-islamic-lock-screen-app-iphone": {
+    "walls": [
+      "dunes-moon",
+      "dusk"
+    ],
+    "ground": "sand",
+    "under": {
+      "what-makes-a-great-islamic-lock-screen-app": {
+        "niche": "domes"
+      },
+      "apps-worth-keeping-for-other-jobs": {
+        "view": "istanbul"
+      },
+      "how-to-set-it-up": {
+        "steps": "wallpaper"
+      }
+    }
+  },
+  "quran-verse-iphone-lock-screen": {
+    "walls": [
+      "sunset",
+      "dunes-moon"
+    ],
+    "ground": "medina",
+    "under": {
+      "wallpaper-or-widget-which-one-shows-where": {
+        "niche": "white-dome"
+      },
+      "how-to-set-an-ayah-as-your-lock-screen-wallpaper-with-quranwall": {
+        "steps": "wallpaper",
+        "on": "domes"
+      },
+      "on-the-lock-screen-ios-16-or-later": {
+        "steps": "lock-widget",
+        "wall": "dome"
+      },
+      "on-the-home-screen": {
+        "steps": "home-widget",
+        "on": "hall",
+        "wall": "minarets"
+      },
+      "which-languages-and-translations-can-the-lock-screen-show": {
+        "niche": "teal"
+      },
+      "troubleshooting-verse-not-showing": {
+        "view": "fire-dunes"
+      }
+    }
+  },
+  "quran-focus-mode-iphone": {
+    "walls": [
+      "dusk",
+      "sky"
+    ],
+    "ground": "arches-night",
+    "under": {
+      "what-you-need-before-you-start": {
+        "niche": "moon"
+      },
+      "step-2-give-it-a-quran-lock-screen": {
+        "steps": "wallpaper"
+      },
+      "troubleshooting": {
+        "view": "fire-dunes"
+      }
+    }
+  },
+  "pillar-ayatul-kursi": {
+    "walls": [
+      "minarets",
+      "dusk"
+    ],
+    "ground": "fire-dunes",
+    "under": {
+      "#3": {
+        "niche": "domes"
+      },
+      "#5": {
+        "view": "arches-night"
+      }
+    }
+  },
+  "pillar-quran-wallpaper": {
+    "walls": [
+      "sunset",
+      "dunes-moon"
+    ],
+    "ground": "istanbul",
+    "under": {
+      "#2": {
+        "niche": "white-dome"
+      },
+      "#3": {
+        "view": "istanbul"
+      },
+      "#5": {
+        "niche": "dunes"
+      }
     }
   }
 }

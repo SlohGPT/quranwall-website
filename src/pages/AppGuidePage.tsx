@@ -154,7 +154,8 @@ export default function AppGuidePage({ guide }: { guide: AppGuide }) {
         <meta name="twitter:title" content={guide.title} />
         <meta name="twitter:description" content={guide.description} />
         <meta name="twitter:image" content="https://quranwall.com/og-image.png" />
-        <link rel="preload" as="image" type="image/avif" href="/app/article/dusk.avif" />
+        <link rel="preload" as="image" type="image/avif" href="/app/article/dusk-1400.avif" media="(max-width: 743px)" />
+        <link rel="preload" as="image" type="image/avif" href="/app/article/dusk.avif" media="(min-width: 744px)" />
         <script type="application/ld+json">{JSON.stringify(page)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema(crumbs))}</script>
         <script type="application/ld+json">{JSON.stringify(faqPageSchemaOf(guide.faq))}</script>
@@ -165,7 +166,7 @@ export default function AppGuidePage({ guide }: { guide: AppGuide }) {
         <style dangerouslySetInnerHTML={{ __html: LOOK_CSS }} />
         <div className="qa-in">
           <section className="qa-wide qg-hero">
-            <Photo name="dusk" h={1607} first />
+            <Photo name="dusk" first />
             <Lantern />
             <Breadcrumbs crumbs={crumbs.map((c, i) => (i === crumbs.length - 1 ? { label: c.name } : { label: c.name, to: c.path }))} />
             <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08]">{guide.h1}</h1>
@@ -209,7 +210,7 @@ export default function AppGuidePage({ guide }: { guide: AppGuide }) {
 
           {guide.install && (
             <section aria-labelledby="get" className="qa-wide qa-end qa-night" data-hides-sticky>
-              <Photo name="ramadan" h={1265} />
+              <Photo name="ramadan" />
               <h2 id="get" className="h text-2xl sm:text-3xl font-bold text-white tracking-tight">Put an ayah where you look first</h2>
               <p className="d mx-auto mt-3 max-w-xl text-lg leading-relaxed text-white/85">Choose an ayah in QuranWall, and it is on your Lock Screen each time you pick up your iPhone.</p>
               <div className="mt-6 flex justify-center">

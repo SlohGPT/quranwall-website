@@ -186,7 +186,7 @@ export default function BlogPostContent({ post, slug, related }: Props) {
                     src={p.thumbnail}
                     alt=""
                     sizes="(min-width: 768px) 33vw, 112px"
-                    widths={[240, 480, 640]}
+                    widths={[240, 480, 640, 800]}
                     loading="lazy"
                     className="aspect-[3/2] w-full object-cover"
                   />

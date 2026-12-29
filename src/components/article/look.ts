@@ -78,6 +78,7 @@ export const LOOK_CSS = `
 .qa-violet .qa-steps>li::before{color:#ffe0a0}
 .qa-shade::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(14,8,28,.2),rgba(14,8,28,.72) 46%,rgba(14,8,28,.86))}
 .qa-light figcaption{color:#3a2a68}
+.qa-dark::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(14,8,28,.62),rgba(14,8,28,.2) 40%,rgba(14,8,28,.35))}
 
 /* the quiet line to the App Store in the middle, the last scene at the end */
 .qa-mid{margin:3rem 0!important;padding:2rem 0;border-block:1px solid rgba(227,192,122,.45);text-align:center}
@@ -124,6 +125,7 @@ export const LOOK_CSS = `
   .qa .qa-txt{font-size:1.1875rem;line-height:1.72}
   .post-prose>*+*{margin-top:1.625rem}
   .qa-view{height:34rem;margin-block:5rem 0}
+  .qa-view img[src*=dawn]{object-position:50% 90%}
   .qa-quote{margin-block:3rem;padding-inline-start:2rem}
   .qa .qa-quote p{font-size:1.75rem;line-height:1.45}
   .qa .post-prose>h2{position:relative;font-size:2.5rem;line-height:1.12;letter-spacing:-.03em;margin:6rem 0 1.75rem!important;padding:0;border:0}
@@ -134,14 +136,15 @@ export const LOOK_CSS = `
   .qa-answer{display:grid;grid-template-columns:9.5rem 1fr;gap:1.5rem;padding:2.25rem 2.5rem;border-radius:1.25rem}
   .qa-answer>p:first-child{font-size:1.25rem;line-height:1.6;margin:0}
   .qa-answer .qa-txt{font-size:1.25rem;line-height:1.6;color:#fff}
+  .qa-answer>:only-child{grid-column:1/-1}
   .qa-note{margin:3.25rem 0!important;padding:2rem 2.25rem 2.125rem;outline-offset:5px}
-  .qa-note>p{font-size:1.0625rem}
+  .qa-note>p{font-size:1.125rem}
   .qa-keep{margin:4.5rem 0!important;padding-top:4.5rem;background-size:3rem}
   .qa-keep .qa-txt{font-size:1.75rem;line-height:1.42;letter-spacing:-.015em;color:#fff}
   .qa-figure{display:grid;grid-template-columns:auto 1fr;column-gap:2.75rem;align-content:center;margin:4.5rem 0!important}
   .qa-figure>p:first-child{grid-row:1/3;font-size:10rem;line-height:.8}
   .qa-figure>p:nth-child(2){align-self:end;margin:0;font-size:1.5rem;line-height:1.25;letter-spacing:-.015em}
-  .qa-figure>p:nth-child(3){font-size:1.0625rem;color:rgba(255,255,255,.76)}
+  .qa-figure>p:nth-child(3){font-size:1.125rem;color:rgba(255,255,255,.76)}
   .qa-figure>p:nth-child(2):last-child{grid-row:1/3;align-self:center}
   .qa-figure.long{display:block}.qa-figure.long>p:first-child{font-size:5rem;line-height:1;margin-bottom:1.25rem}
 
@@ -161,21 +164,35 @@ export const LOOK_CSS = `
 
   .qa-scene{margin-block:5.5rem!important;padding-block:5.5rem 0}
   .qa-scene .qa-phone{width:380px}
-  .qa-scene figcaption{font-size:1rem}
+  .qa-scene figcaption{font-size:1.125rem}
   .qa-pair{display:grid;grid-template-columns:330px 1fr;column-gap:3.25rem;align-items:center;padding-inline:3rem}
   .qa-pair .qa-phone{width:330px;margin:0 0 -9rem}
   .qa-pair>.qa-side{padding-bottom:5rem}
   .qa-pair .qa-steps{margin:0}
   .qa-pair .qa-steps>li{grid-template-columns:4.25rem 1fr}
   .qa-pair .qa-steps>li::before{font-size:3.5rem}
-  .qa-pair figure{display:flex;flex-direction:column}
-  .qa-pair figcaption{margin:0 0 1.5rem;order:-1}
+  .qa-pair>figure{display:contents}
+  .qa-pair .qa-phone{grid-column:1;grid-row:1/3}
+  .qa-pair>.qa-side{grid-column:2}
+  .qa-pair:has(figcaption){row-gap:0}
+  .qa-pair:has(figcaption)>.qa-side{grid-row:1;padding-bottom:0;align-self:end}
+  .qa-pair figcaption{grid-column:2;grid-row:2;align-self:start;margin:1.75rem 0 5rem;text-align:start}
+  .qa-pair .qa-rows{margin:0}
+  .qa-pair .qa-rows>li{display:block;border-color:rgba(255,255,255,.22)}
+  .qa-pair .qa-rows .say{margin-top:.375rem;color:rgba(255,255,255,.9)}
+  .qa-flip{grid-template-columns:1fr 330px}
+  .qa-flip .qa-phone{grid-column:2}
+  .qa-flip>.qa-side,.qa-flip figcaption{grid-column:1}
+  .qa-solo figure{display:flex;flex-direction:column}
+  .qa-solo figcaption{order:-1;margin:0 0 2.25rem}
+  .qa-solo .qa-phone{margin-bottom:-9rem}
+  .qa-solo{padding-top:3.5rem}
   .qa-shade::after{background:linear-gradient(to right,rgba(14,8,28,.1),rgba(14,8,28,.72) 46%,rgba(14,8,28,.88))}
-  [dir=rtl] .qa-shade::after{scale:-1 1}
+  [dir=rtl] .qa-shade::after,.qa-flip::after{scale:-1 1}
   .qa-arch{padding-block:0;background:#fcdfce;height:900px}
   .qa-arch>picture>img{width:2600px;max-width:none;left:50%;translate:-50%;inset:auto;left:50%;top:0;height:930px;object-fit:fill}
   .qa-arch .qa-phone{width:390px;padding-top:150px}
-  .qa-arch figcaption{position:absolute;inset:44px 0 auto;margin:0;font-size:1.0625rem;font-weight:500}
+  .qa-arch figcaption{position:absolute;inset:44px 0 auto;margin:0;font-size:1.125rem;font-weight:500}
 
   .qa-mid{display:grid;grid-template-columns:5rem 1fr auto;column-gap:1.75rem;align-items:center;margin:5rem 0!important;padding:2.25rem 0;text-align:start}
   .qa-mid>*{margin:0!important}
@@ -186,7 +203,8 @@ export const LOOK_CSS = `
   .qa-end{margin-top:7rem!important;padding-block:20rem 7rem}
   .qa-end .h{font-size:clamp(2.75rem,3.7vw,4.25rem);line-height:1.06;letter-spacing:-.032em;max-width:16em;margin-inline:auto;text-wrap:balance}
   .qa-end .d{font-size:1.3125rem;max-width:33rem;color:#fff;margin-top:1.25rem}
-  .qa-end ul,.qa-end .r{font-size:1.0625rem;color:rgba(255,255,255,.86)}
+  .qa-mid ul,.qa-mid .r{font-size:1rem}
+  .qa-end ul,.qa-end .r{font-size:1.125rem;color:rgba(255,255,255,.86)}
   .qa-end summary{color:rgba(255,255,255,.86)}
   .qa-lamp{display:block;position:absolute;left:50%;top:0;width:150px;height:300px;translate:-50%}
   .qa-lamp i{position:absolute;left:43.5%;top:0;width:13%;height:52px;background:url(/app/hero/chain.webp) 50% 100%/100% auto repeat-y}
@@ -205,7 +223,7 @@ export const LOOK_CSS = `
   .qa-page .la{margin-top:1.5rem;font-size:1.125rem;line-height:1.7;color:#6d5a86}
   .qa-page .tr{margin-top:.875rem;font-size:1.4375rem;line-height:1.6;color:#33215f}
   .qa-page .n{position:absolute;margin:0;inset-inline-start:-6rem;top:4.25rem;width:3.75rem;height:3.75rem;font-size:1.0625rem;color:#6b4710;background-image:${rosette('#b07f2c', '#faf0dc')}}
-  .qa-page figcaption{padding-top:2rem;border-top:1px solid rgba(160,112,40,.32);font-size:.875rem;color:#6a5470}
+  .qa-page figcaption{padding-top:2rem;border-top:1px solid rgba(160,112,40,.32);font-size:1rem;color:#6a5470}
 
   .qa-next{grid-template-columns:1fr 1fr;column-gap:2.5rem;margin-top:1.5rem}
   .qa-next a{font-size:1.1875rem;padding:1.25rem 0}
@@ -269,7 +287,7 @@ export const LOOK_CSS = `
   .qg-table td span{display:none}
   .qg-shots{gap:2.5rem;max-width:36rem;margin-top:3.5rem}
   .qg-shots.many{grid-template-columns:repeat(4,1fr);gap:1.75rem}
-  .qg-shots figcaption{margin-top:1.25rem;font-size:1rem}
+  .qg-shots figcaption{margin-top:1.25rem;font-size:1.125rem}
   .qg-faq{margin-top:2.5rem}
   .qg-faq>div{display:grid;grid-template-columns:2fr 3fr;column-gap:3rem;padding:1.75rem 0}
   .qg-faq p{margin:0}
@@ -277,7 +295,7 @@ export const LOOK_CSS = `
   .qg-fixes h3{font-size:1.3125rem}.qg-fixes p{font-size:1.125rem}
   .qg-next{grid-template-columns:repeat(3,1fr);column-gap:2.5rem;padding-top:6rem}
   .qg-next a{padding:1.5rem 0}
-  .qg-next b{font-size:1.3125rem;letter-spacing:-.01em}.qg-next span{font-size:1.0625rem}
+  .qg-next b{font-size:1.3125rem;letter-spacing:-.01em}.qg-next span{font-size:1.125rem}
 }
 @media (min-width:1180px){
   .qg-sec.shots{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);column-gap:5rem;align-items:start}
@@ -293,6 +311,7 @@ export const LOOK_CSS = `
   .qa-page{padding-inline:8rem 4rem}
   .qa-page .n{inset-inline-start:-4.75rem;width:3.25rem;height:3.25rem;font-size:.9375rem}
   .qa-pair{grid-template-columns:290px 1fr;column-gap:2.25rem;padding-inline:2.25rem}
+  .qa-flip{grid-template-columns:1fr 290px}
   .qa-pair .qa-phone{width:290px}
   .qa-pair .qa-steps>li{grid-template-columns:3.25rem 1fr}
   .qa-pair .qa-steps>li::before{font-size:2.75rem}
@@ -306,6 +325,7 @@ export const LOOK_CSS = `
   .qa-two .qa-cover{grid-column:2;grid-row:2;margin:0;align-self:center}
   .qa-two .qa-answer{grid-column:1/3;margin-top:3.5rem;grid-template-columns:12rem 1fr;padding:2.5rem 3rem}
   .qa-pair{grid-template-columns:380px 520px;justify-content:center;column-gap:6.5rem}
+  .qa-flip{grid-template-columns:520px 380px}
   .qa-pair .qa-phone{width:380px}
   .qa-pair .qa-steps>li{grid-template-columns:5.25rem 1fr}
   .qa-pair .qa-steps>li::before{font-size:4.25rem}
@@ -316,4 +336,33 @@ export const LOOK_CSS = `
 }
 
 @media (min-width:1700px){.qa{--col:760px;--grid:1140px}.qa .qa-txt{font-size:1.25rem}.qa-keep .qa-txt{font-size:1.875rem}}
+`;
+
+/* The overview of the articles, from 768 px up: a title in the evening light, one article large, the rest open in three columns. */
+export const BLOG_CSS = `
+@media (min-width:768px){
+  .qb{position:relative;isolation:isolate}
+  .qb::before{content:'';position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:48rem;translate:-50%;background:linear-gradient(90deg,#1e1338 18%,rgba(30,19,56,.78) 42%,rgba(30,19,56,0) 78%),linear-gradient(rgba(30,19,56,.55),rgba(30,19,56,0) 24%,rgba(30,19,56,0) 52%,#1e1338 96%),url(/app/article/arches-night.avif) 50% 30%/cover}
+  .qb-top{max-width:60rem!important;margin-block:3.5rem 2.5rem!important}
+  .qb-top p:first-child{font-size:1.125rem;letter-spacing:0;text-transform:none}
+  .qb-top h1{font-size:clamp(3.25rem,5.2vw,5.25rem)!important;line-height:1.03!important;letter-spacing:-.04em;font-weight:700;text-wrap:balance}
+  .qb-top h1+p{font-size:1.375rem;line-height:1.5;color:rgba(255,255,255,.86);max-width:40rem;margin-top:1.5rem}
+  .qb-chip{border:0!important;border-radius:0;padding:0;margin-inline-end:1.75rem;font-size:1.0625rem;font-weight:500;color:rgba(255,255,255,.86)}
+  .qb nav+section,.qb nav{margin-bottom:3.5rem}
+  .qb-topic{margin-bottom:7rem!important}.qb-topic:last-of-type{margin-bottom:3rem!important}
+  .qb-topic>h2{font-size:2.5rem;line-height:1.1;letter-spacing:-.03em;margin-bottom:2.25rem}
+  .qb-grid{grid-template-columns:repeat(6,1fr);gap:3.75rem 2rem}
+  .qb-card{grid-column:span 2;flex-direction:column;gap:1.375rem}
+  .qb-half{grid-column:span 3}
+  .qb-cover{width:100%;border-radius:1rem}
+  .qb-label{display:none}
+  .qb-title{font-size:1.4375rem;line-height:1.25;letter-spacing:-.018em}
+  .qb-say{margin-top:.75rem;font-size:1.125rem;line-height:1.55;color:rgba(255,255,255,.76)}
+  .qb-meta{margin-top:.875rem;font-size:.9375rem}
+  .qb-large{grid-column:1/-1;flex-direction:row;align-items:center;gap:clamp(2rem,4vw,4rem)}
+  .qb-large .qb-cover{width:57%;border-radius:1.25rem}
+  .qb-large .qb-title{font-size:clamp(1.75rem,2.9vw,2.75rem);line-height:1.1;letter-spacing:-.032em}
+  .qb-large .qb-say{font-size:1.25rem}
+}
+@media (min-width:768px) and (max-width:1023px){.qb-card:not(.qb-large){grid-column:span 3}}
 `;

@@ -7,9 +7,9 @@ description: Make or redo the cover (thumbnail) of a quranwall.com blog post —
 
 A cover is one 1600x1067 jpg, rendered by `scripts/build-covers.mjs` on top of `scripts/cover-engine.mjs` (the
 same engine file on FaithWall, QuranWall and NoteWall; ENGINE_VERSION in it). It shows a short **hook** with one
-gold accent word, a topic **pill** (icon + tag, optional badge), the app mark (icon + "QuranWall"), and an iPhone
-whose lock screen is QuranWall's own mockup (the Wallpaper art of `src/components/mockup/Wallpaper.tsx`) with one
-ayah in English. Cards and the post hero crop it to 16:9, so everything important sits in the centre band.
+gold accent word, the topic above it and a fact below it as plain type (no pills, no boxes, no icons, 2026-12-29), the app mark (icon + "QuranWall"), and an iPhone
+with one of the app's photographs as its wallpaper and one ayah in English, in front of a second photograph
+(`public/app/article/`). Cards and the post hero crop it to 16:9, so everything important sits in the centre band.
 
 People click covers that say one clear thing and look different from their neighbours. Same style, different
 idea: the layout, the wallpaper and the float card change from post to post.
@@ -19,7 +19,7 @@ idea: the layout, the wallpaper and the float card change from post to post.
 Append to `covers` in `src/data/blogCovers.json`:
 
 ```json
-{ "slug": "best-dhikr-app-for-iphone", "wallpaper": "emerald",
+{ "slug": "best-dhikr-app-for-iphone", "wallpaper": "sunset", "ground": "fire-dunes",
   "ayah": { "key": "13:28", "text": "Unquestionably, by the remembrance of Allāh hearts are assured." },
   "hook": "Dhikr that *stays* with you", "tag": "Dhikr apps", "icon": "Sparkles", "badge": "Ranked for 2026",
   "layout": "right" }
@@ -27,8 +27,9 @@ Append to `covers` in `src/data/blogCovers.json`:
 
 - `ayah`: one short ayah (or one sentence of it) in Saheeh International, **word for word** as the post's own
   `verse` section or `src/data/showcaseVerses.ts` quotes it. The script fails otherwise. Never type or reword
-  scripture. **No Arabic on covers** (the Uthmani text needs its own credit line).
-- `wallpaper`: `night`, `emerald`, `dusk` or `photo`, different from the two newest covers.
+  scripture. The English `home.json` counts as a source too. **No Arabic on covers** (the Uthmani text needs its own credit line).
+- `wallpaper`: a `wall-<name>.webp` of `public/app/article/` (`dunes-moon`, `minarets`, `sunset`, `sky`, `dusk`; `dome` is
+  too light under an ayah). `ground`: a wide photograph there (`<name>.webp`), different from the grid neighbours.
 - `hook`: 2-6 words, exactly one `*accent*` word, never the post title.
 - `tag` + `icon` (a lucide-react name) + optional `badge` (a true fact from the post).
 - **Banned on covers and floats:** free, price, cost, trial, subscribe, subscription, paywall, premium, $ amounts,
@@ -44,10 +45,10 @@ one uses:
 | `duo` | "X vs Y", comparisons, alternatives |
 | `number` | the hook starts with a count: set `"number": "7"`; the numeral is drawn big and stripped from the hook |
 | `closeup` | how-to / setup / widget posts (big phone, no float) |
-| `fan` | style or collection posts (three phones; the back two show the same ayah on other wallpapers) |
+| `fan` | style or collection posts (three phones; the back two show only a wallpaper, never a half covered ayah) |
 | `right` / `left` | everything else; alternate them |
 
-**Float card** (optional, `right` / `left` / `number` only): `"float": {"icon": "AlarmClock", "title": "Alarm,
+**Float** (optional, drawn as a second plain line under the hook, `right` / `left` / `number` only): `"float": {"icon": "AlarmClock", "title": "Alarm,
 5:12 AM", "text": "Fajr"}`, each field at most 24 characters. Only a generic iOS thing that fits the post (an
 alarm, a Focus, a calendar day, a reminder). Never an app feature claim.
 
@@ -62,7 +63,7 @@ node scripts/build-blog-thumbnails.mjs     # avif/webp variants + src/data/cover
 `build-covers.mjs` writes `public/blog-thumbnails/<slug>-cover.jpg` and points the post's `meta.image` and the
 listing's `thumbnail` at it. Look at it before committing, downscaled (`sips -Z 800 <jpg> --out /tmp/c.jpg`), next to
 its grid neighbours: the hook reads at a glance, nothing is cut off in the 16:9 centre band, the phone looks like an
-iPhone, the float card does not cover the ayah, the layout differs from the neighbours.
+iPhone, the layout differs from the neighbours.
 
 Commit the jpg, its variants, `cover-sizes.json`, `blogCovers.json`, the post JSON and `blogPosts.json`.
 

@@ -243,6 +243,7 @@ Run this checklist on your generated JSON **before** writing it:
 - [ ] 2–3 internal links (relative `/...` paths only; no `/{cluster}` or `/compare`).
 - [ ] `meta.cluster` exactly matches one of the 5 cluster slugs.
 - [ ] The cover entry passes `node scripts/build-covers.mjs --dry`; `meta.image` and `thumbnail` point at `/blog-thumbnails/{slug}-cover.jpg` (or `/og-image.png` on a cloud run), no `imageAttribution`.
+- [ ] Pictures: an entry in `src/data/article-pictures.json` (rules in `docs/ARTICLE-LOOK.md`): two or three photographs or phones by heading id, none twice on the page, not the ones of the neighbours in the grid. Without an entry the post still gets a ground and wallpapers.
 - [ ] Picture ratio: the template draws the `verse` block as a Lock Screen phone and keeps about one big picture per 250 words (`src/lib/visualRhythm.ts`); put the verse where it helps the text, not right before the third H2 (the mid install card), and add no image blocks.
 - [ ] **Conversion checks:**
   - [ ] Sales temperature matches the keyword's intent.

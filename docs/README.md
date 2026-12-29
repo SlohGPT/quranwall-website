@@ -3,7 +3,7 @@
 Public repo: qualitative only, never raw Search Console numbers.
 
 ## Status (2026-12-29)
-**2026-12-29 (journal 35):** articles and guides get their own look: the surah as a book page, brass numbers, notes in a double gold frame, photographs, real phones. First step for three pages on `site/blog-look`, not merged or pushed.
+**2026-12-29 (journal 35):** articles and guides get their own look: the surah as a book page, brass numbers, notes in a double gold frame, photographs, real phones. All 21 posts, the guides, the overview and the covers on `site/blog-look`; not merged or pushed.
 
 **2026-12-29 (journal 33):** new first screen from tablets up: one phone, one lantern, sized by width and height for every screen; the menu bar shares its edges on every page. On `site/pc-hero`, not merged or pushed.
 
@@ -126,4 +126,4 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [31 — The believers line, without the pill, 2026-12-29](journal/31-believers-line-2026-12-29.md): design, the plus in every language and on Arabic pages, lint.
 - [32 — The drawn iPhones look like real ones, 2026-12-29](journal/32-native-iphones-2026-12-29.md): one component for all phones, measured values, dates per language, night sky.
 - [33 — The lantern hero, and every screen, 2026-12-29](journal/33-hero-lantern-every-screen-2026-12-29.md): what was asked and chosen, the size formula, light, checks on 18 screens and in six languages.
-- [35 — Articles and guides, a look of their own, 2026-12-29](journal/35-article-look-2026-12-29.md): the building blocks, what must never change, how it was compared, what is left for the roll-out.
+- [35 — Articles and guides, a look of their own, 2026-12-29](journal/35-article-look-2026-12-29.md): the building blocks, what must never change, how it was compared, the roll-out to all posts, guides, covers and the overview.

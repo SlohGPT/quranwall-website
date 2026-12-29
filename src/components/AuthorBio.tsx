@@ -12,10 +12,10 @@ export default function AuthorBio() {
         KB
       </Link>
       <div>
-        <Link to="/about/karol-billik" className="text-white font-semibold hover:text-brand transition-colors">
+        <Link to="/about/karol-billik" className="text-white font-semibold md:text-[18px] hover:text-brand transition-colors">
           Karol Billik
         </Link>
-        <p className="text-white/75 text-sm md:text-base leading-relaxed">
+        <p className="text-white/75 text-sm md:text-[18px] leading-relaxed">
           Founder of QuranWall. Building iPhone tools that turn ordinary phone moments into moments with Allah.{' '}
           <Link to="/about/karol-billik" className="text-brand hover:text-brand-light underline underline-offset-2">
             More about Karol →

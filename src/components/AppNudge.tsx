@@ -53,7 +53,7 @@ export default function AppNudge({
     <div role="group" aria-label="Get QuranWall on iPhone" data-install-card={placement} data-nosnippet="" className={`${end ? 'qa-wide qa-end' : 'qa-mid'} ${className}`}>
       {end ? (
         <>
-          <Photo name="dusk" h={1607} />
+          <Photo name="dusk" />
           <Lantern />
         </>
       ) : (

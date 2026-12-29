@@ -4,24 +4,33 @@ import { LockScreenReal } from '../app/LockWall';
 import { CLASSIC, Glass, StatusBar, u } from '../app/kit';
 import { HomeBar, LockButtons, LockClock } from '../mockup/ios';
 import { Crescent } from '../mockup/QuranWidget';
-import HomeWidgetPhone from '../home/WidgetPhones';
+import HomeScreen from './HomeScreen';
 import { SHOWCASE_VERSES } from '../../data/showcaseVerses';
 import { useToday } from '../../lib/today';
 
 /* Pictures of articles and guides: photographs in public/app/article, iPhones drawn with real text. All of them are decoration. */
 
-export function Photo({ name, w = 2200, h = 1300, className, first = false }: { name: string; w?: number; h?: number; className?: string; /** on the first screen: loaded at once */ first?: boolean }) {
+/** `wide`: a scene from edge to edge. Its AVIF comes in 1400 px for phones and about 3000 px, so that it stays sharp on a 2560 px window and at 2x. */
+export function Photo({ name, w = 3000, h = 2000, className, first = false, wide = true }: { name: string; w?: number; h?: number; className?: string; /** on the first screen: loaded at once */ first?: boolean; wide?: boolean }) {
+  const file = `/app/article/${name}`;
   return (
     <picture className={className}>
-      <source type="image/avif" srcSet={`/app/article/${name}.avif`} />
-      <img src={`/app/article/${name}.webp`} alt="" width={w} height={h} loading={first ? 'eager' : 'lazy'} decoding="async" {...(first ? { fetchpriority: 'high' } : {})} />
+      {wide ? (
+        <>
+          <source type="image/avif" media="(max-width: 743px)" srcSet={`${file}-1400.avif`} />
+          <source type="image/avif" srcSet={`${file}.avif`} />
+        </>
+      ) : (
+        <source type="image/avif" srcSet={`${file}.avif`} />
+      )}
+      <img src={`${file}.webp`} alt="" width={w} height={h} loading={first ? 'eager' : 'lazy'} decoding="async" {...(first ? { fetchpriority: 'high' } : {})} />
     </picture>
   );
 }
 
 /** A photograph in the shape of a mosque's niche. */
 export const Niche = ({ name }: { name: string }) => (
-  <div aria-hidden="true" className="qa-niche"><Photo name={`niche-${name}`} w={900} h={1200} /></div>
+  <div aria-hidden="true" className="qa-niche"><Photo name={`niche-${name}`} w={900} h={1200} wide={false} /></div>
 );
 
 const src = (wall: string) => `/app/article/wall-${wall}.webp`;
@@ -45,7 +54,7 @@ export function LockWidgetPhone({ wall }: { wall: string }) {
   return (
     <PhoneFrame>
       <Glass dir="ltr">
-        <img src={src(wall)} alt="" width={720} height={1564} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={src(wall)} alt="" width={860} height={1869} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <StatusBar time={false} />
         <LockClock date={useToday()} />
         <div className="absolute flex items-center justify-center" style={{ top: u(238), left: u(34), right: u(34), gap: u(14), color: '#fff', textShadow: `0 ${u(1)} ${u(6)} rgba(10,6,30,.45)` }}>
@@ -67,9 +76,37 @@ export const Drawn = ({ children }: { children: ReactNode }) => (
   <div aria-hidden="true" data-drawn data-nosnippet="" dir="ltr" className="qa-phone">{children}</div>
 );
 
-export type StepsPicture = 'lock-widget' | 'home-widget';
-export function StepsPhone({ kind, wall }: { kind: StepsPicture; wall: string }) {
-  return <Drawn>{kind === 'home-widget' ? <HomeWidgetPhone verse={SHOWCASE_VERSES[1]} /> : <LockWidgetPhone wall={wall} />}</Drawn>;
+/** The other two shapes the Lock Screen has for the widget: the line above the clock, beside the date, and the ayah alone in the row. */
+function LockSizesPhone({ wall }: { wall: string }) {
+  const v = SHOWCASE_VERSES[1];
+  return (
+    <PhoneFrame>
+      <Glass dir="ltr">
+        <img src={src(wall)} alt="" width={860} height={1869} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <StatusBar time={false} />
+        <LockClock date={`${useToday()}  \u2022  ${v.surah} ${v.key.split(':')[1]}`} />
+        <div className="absolute flex" style={{ top: u(238), left: u(38), width: u(172), color: '#fff', textShadow: `0 ${u(1)} ${u(6)} rgba(10,6,30,.45)` }}>
+          <p style={{ fontSize: u(14.5), lineHeight: 1.24, fontWeight: 600 }}>{v.translation}</p>
+        </div>
+        <LockButtons />
+        <HomeBar lock />
+      </Glass>
+    </PhoneFrame>
+  );
+}
+
+/** The phone beside steps or a list: the widgets of the Lock Screen, its other shapes, the Home Screen, or an ayah as the wallpaper. */
+export type PhonePicture = 'lock-widget' | 'lock-sizes' | 'home-widget' | 'wallpaper';
+export function StepsPhone({ kind, wall }: { kind: PhonePicture; wall: string }) {
+  const v = SHOWCASE_VERSES[1];
+  return (
+    <Drawn>
+      {kind === 'home-widget' ? <HomeScreen verse={v} wall={src(wall)} />
+        : kind === 'lock-sizes' ? <LockSizesPhone wall={wall} />
+        : kind === 'wallpaper' ? <AyahPhone text={v.translation} reference={`Quran ${v.key}`} wall={wall} />
+        : <LockWidgetPhone wall={wall} />}
+    </Drawn>
+  );
 }
 
 /** The lantern of the first screen, once more. */
