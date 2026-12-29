@@ -35,7 +35,7 @@ function Row({ emoji, title, value, last }: { emoji: string; title: string; valu
   );
 }
 
-function Card({ ayah, onPick }: { ayah: DemoAyah; onPick: () => void }) {
+export function Card({ ayah, onPick }: { ayah: DemoAyah; onPick: () => void }) {
   return (
     <button type="button" onClick={onPick} className="app-press block w-full text-start" style={{ padding: u(14), borderRadius: u(16), background: C.surface }}>
       <span className="block" style={{ ...type(15, 700, 20), color: C.gold }}>{ayah.ref}</span>

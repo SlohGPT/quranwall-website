@@ -41,7 +41,11 @@ def usable(r):
 skipped = [f'{s}:{a}' for r in [loved, *feelings.values()] for s, a in r if not usable((s, a))]
 loved = [r for r in loved if usable(r)][:2]
 feelings = {k: [r for r in v if usable(r)] for k, v in feelings.items()}
-used = sorted({r for v in [loved, *feelings.values()] for r in v})
+# Shown on the drawn Lock Screens of the home page only (Features.tsx, RamadanCard.tsx), never in the drawn app's lists.
+# 2:183 is the first day of the app's own Ramadan 2027 list (RamadanPackList.json).
+WALL = [(2, 183), (97, 3)]
+assert all(usable(r) for r in WALL)
+used = sorted({r for v in [loved, *feelings.values(), WALL] for r in v})
 
 def label(lang, key):
     strings = (APP / f'{lang}.lproj/Localizable.strings').read_text()

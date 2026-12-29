@@ -170,7 +170,7 @@ export default function Navigation() {
               // Mobile Safari composites multiple backdrop-filter layers slowly.
               // Use a solid translucent background on mobile, keep the glass look on desktop.
               background: pill
-                ? (isMobileView ? 'rgba(10, 10, 12, 0.92)' : 'rgba(0, 0, 0, 0.25)')
+                ? (isMobileView ? 'rgba(36, 24, 70, 0.96)' : 'rgba(30, 19, 56, 0.55)')
                 : 'transparent',
               backdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
               WebkitBackdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
@@ -196,10 +196,10 @@ export default function Navigation() {
               >
                 <defs>
                   <linearGradient id="borderGradient" gradientUnits="userSpaceOnUse" x1="0" y1={height} x2={width} y2="0">
-                    <stop offset="0%" stopColor="rgba(234, 88, 12, 0.15)" />
-                    <stop offset="30%" stopColor="rgba(245, 158, 11, 0.6)" />
-                    <stop offset="70%" stopColor="rgba(251, 191, 36, 0.9)" />
-                    <stop offset="100%" stopColor="rgba(251, 191, 36, 1)" />
+                    <stop offset="0%" stopColor="rgba(217, 185, 104, 0.15)" />
+                    <stop offset="30%" stopColor="rgba(217, 185, 104, 0.6)" />
+                    <stop offset="70%" stopColor="rgba(227, 196, 107, 0.9)" />
+                    <stop offset="100%" stopColor="rgba(227, 196, 107, 1)" />
                   </linearGradient>
                   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                     <feGaussianBlur stdDeviation="2" result="coloredBlur" />

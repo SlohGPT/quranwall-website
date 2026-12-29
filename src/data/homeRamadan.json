@@ -1,8 +1,14 @@
 {
-  "$note": "English home page only (src/pages/Home.tsx renders it when the page is not localized; the language files stay frozen). SEO queue p17, 2026-12-16. Refresh the date line each year.",
-  "heading": "Ramadan 2027 on your Lock Screen",
-  "text": "Ramadan 2027 is expected to begin around 8 February 2027, and the moon sighting sets the exact day. QuranWall has one ayah for each day from 8 February to 9 March. On iOS 27 it comes to your Lock Screen by itself once you switch on the daily time; on older iOS the first update of the day brings it, and the widget follows the list too. When Ramadan begins, a card on the Home tab offers to start it.",
-  "linkLead": "Which ayah to pick, and how to set it:",
-  "linkText": "the Ramadan Lock Screen guide",
-  "href": "/blog/ramadan-lock-screen-iphone"
+  "$note": "English home page only (src/components/RamadanCard.tsx; the language files stay as they are). SEO queue p17, 2026-12-16; a card since 2026-12-29 (docs/journal/27). The details (expected start and moon sighting, iOS 27 and older iOS, the widget, how to start it) are in the guide it links to. Refresh the dates each year.",
+  "eyebrow": "Starts around 8 February",
+  "title": "Ramadan 2027",
+  "muted": "on your Lock Screen",
+  "lines": [
+    "An ayah for each day of the month.",
+    "A new one every morning on iOS 27, once you switch it on."
+  ],
+  "linkText": "The Ramadan Lock Screen guide",
+  "href": "/blog/ramadan-lock-screen-iphone",
+  "ayah": "2:183",
+  "phoneLabel": "An iPhone Lock Screen with {reference} in Arabic and in translation, over an evening sky"
 }

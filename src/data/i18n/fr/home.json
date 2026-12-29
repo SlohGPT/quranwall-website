@@ -10,10 +10,6 @@
     "howToTool": "iPhone sous iOS {minIOS} ou version ultérieure",
     "appDescription": "QuranWall est une app iPhone qui affiche un verset du Coran sur le fond d'écran de l'écran verrouillé et dans un widget de l'écran d'accueil, en arabe ou en traduction, 12 langues en tout."
   },
-  "whatIs": {
-    "heading": "Qu'est-ce que QuranWall ?",
-    "text": "{brand} (sur l'App Store : {storeName}) est une app iPhone qui affiche un verset du Coran sur le fond d'écran de votre écran verrouillé et dans un widget de l'écran d'accueil. Cherchez dans les 114 sourates par sourate, verset ou mot-clé, et lisez le verset en arabe (graphie othmanienne) ou en traduction, 12 langues en tout. L'app n'affiche aucune publicité, et le texte du Coran fonctionne hors ligne."
-  },
   "hero": {
     "proof": "{downloads} téléchargements",
     "titleLine1": "Le Coran",
@@ -50,19 +46,16 @@
     "titleLine2": "que vous voyez le plus",
     "lock": {
       "title": "Le Coran sur votre écran verrouillé",
-      "description": "Le verset que vous choisissez devient le fond d'écran de l'écran verrouillé de votre iPhone : votre propre fond d'écran Coran.",
-      "artLabel": "Le haut d'un écran verrouillé d'iPhone avec l'heure et {reference} dans la traduction {edition}"
+      "description": "Le verset que vous choisissez devient le fond d'écran de l'écran verrouillé de votre iPhone : votre propre fond d'écran Coran."
     },
     "widget": {
       "title": "Un widget pour l'écran d'accueil",
-      "description": "Ajoutez le widget à votre écran d'accueil ou à votre écran verrouillé.",
-      "artLabel": "Le widget QuranWall sur l'écran d'accueil d'un iPhone, en taille moyenne et petite, chacun avec un verset et sa référence"
+      "artLabel": "Le widget QuranWall sur l'écran d'accueil d'un iPhone et sous l'heure de l'écran verrouillé, avec un verset et sa référence"
     },
     "languages": {
       "title": "Douze langues",
       "description": "Lisez-le en arabe ou en traduction : 12 langues en tout.",
       "listLabel": "Les douze langues de l'app : l'arabe et onze langues de traduction",
-      "uthmani": "Othmani",
       "names": [
         "Arabe",
         "Anglais",
@@ -81,7 +74,7 @@
     "search": {
       "title": "Les 114 sourates, avec recherche",
       "description": "Cherchez dans les 114 sourates par sourate, verset ou mot-clé.",
-      "artLabel": "Le champ de recherche de l'écran Changez votre verset de QuranWall, avec des résultats qui affichent chacun une référence et un texte : {reference1} et {reference2}"
+      "artLabel": "L'écran Changez votre verset de QuranWall : une référence dans le champ de recherche et le verset trouvé, {reference}"
     },
     "customise": {
       "title": "Votre fond, votre police, vos couleurs",
@@ -93,33 +86,17 @@
       "backgroundOption": "Fond : {name}",
       "fontOption": "Police : {name}",
       "colourOption": "Exemple de couleur de texte {number}",
-      "backgrounds": [
-        "Sombre",
-        "Vert",
-        "Violet",
-        "Votre photo"
-      ],
-      "fonts": [
-        "Serif",
-        "Sans"
-      ],
       "sample": "Aa"
     },
     "offline": {
       "title": "Sans publicité. Lecture hors ligne.",
-      "description": "QuranWall n'affiche aucune publicité. Parcourez les 114 sourates et faites vos recherches hors ligne.",
-      "artLabel": "Mode Avion activé et Wi-Fi coupé, avec un widget QuranWall qui affiche toujours un verset, et un badge Sans publicité",
-      "noAds": "Sans publicité",
-      "airplaneMode": "Mode Avion",
-      "wifi": "Wi-Fi",
-      "off": "Désactivé"
+      "description": "QuranWall n'affiche aucune publicité. Parcourez les 114 sourates et faites vos recherches hors ligne."
     }
   },
   "how": {
     "eyebrow": "Comment ça marche",
     "title": "De l'App Store",
     "muted": "à votre écran verrouillé",
-    "intro": "Voici ce qui se passe dans l'app, écran par écran.",
     "listLabel": "Le fonctionnement de QuranWall, étape par étape",
     "editionLanguage": "français",
     "steps": [
@@ -145,11 +122,10 @@
       }
     ],
     "widget": {
-      "eyebrow": "Ensuite",
       "title": "Ajoutez le widget",
-      "text": "Ajoutez le widget QuranWall à votre écran d'accueil ou à votre écran verrouillé. Il affiche votre verset et, avec la rotation automatique, il en apporte un nouveau chaque jour, toutes les 8 heures ou toutes les heures. Réglé sur chaque jour, c'est votre verset du jour, toujours sous les yeux.",
-      "label": "Le widget QuranWall sur un écran d'accueil, en taille moyenne et petite, chacun avec un verset du Coran et sa référence"
-    }
+      "text": "Ajoutez le widget QuranWall à votre écran d'accueil ou à votre écran verrouillé. Il affiche votre verset et, avec la rotation automatique, il en apporte un nouveau chaque jour, toutes les 8 heures ou toutes les heures. Réglé sur chaque jour, c'est votre verset du jour, toujours sous les yeux."
+    },
+    "done": "QuranWall le place sur votre écran verrouillé. Changez-le quand vous voulez."
   },
   "testimonials": {
     "eyebrow": "Témoignages",
@@ -181,7 +157,7 @@
     "items": [
       {
         "question": "Qu'est-ce que QuranWall ?",
-        "answer": "QuranWall est une app iPhone qui affiche un verset du Coran sur le fond d'écran de votre écran verrouillé et dans un widget de l'écran d'accueil, en arabe ou en traduction. Elle s'installe sous iOS 15.0 ou version ultérieure ; le fond d'écran et le widget de l'écran verrouillé demandent iOS 16 ou version ultérieure."
+        "answer": "QuranWall (sur l'App Store : Coran & Islam: QuranWall) est une app iPhone qui affiche un verset du Coran sur le fond d'écran de votre écran verrouillé et dans un widget de l'écran d'accueil. Cherchez dans les 114 sourates par sourate, verset ou mot-clé, et lisez le verset en arabe (graphie othmanienne) ou en traduction, 12 langues en tout. L'app n'affiche aucune publicité, et le texte du Coran fonctionne hors ligne. Elle s'installe sous iOS 15.0 ou version ultérieure ; le fond d'écran et le widget de l'écran verrouillé demandent iOS 16 ou version ultérieure."
       },
       {
         "question": "Comment fonctionne QuranWall ?",

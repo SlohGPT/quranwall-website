@@ -1,0 +1,53 @@
+# 27. The home page under the hero, at FaithWall's level (2026-12-29)
+
+Public repo: qualitative only.
+
+## What was asked
+Karol, with a phone picture of the two text blocks under the hero: "focus on details when you are editing the website ... I'm not sure about these sections on Quran right after the hero section. Like, it's great maybe like for AI or something, but for a person from the design perspective, it doesn't work like that. ... consult with your SEO expert and the design expert, so we'll know how to kind of polish Quran wall design, because I love faith wall design ... Maybe we need to polish both note wall and Quran wall to be at least similar to faith wall."
+The bar is faithwall.app: every section leads with a picture, then a two-tone title and at most three lines; real photographs on phones, another one in every section; explanations live in the questions.
+
+## What was weak (as a stranger on a 390 px phone, worst first)
+1. Two walls of centred text right after the hero, the first one a copy of question 1.
+2. Six feature cards with one recipe (icon in a box, title, line, small drawing) and two of them very tall.
+3. "How it works" opened with the App Store page, a row of icons and the shortcut set-up; the widget came a second time in a card of its own.
+4. "Before you download": four tall cards with drawn arches over two screens.
+5. Gold glows behind cards, phones and the icon; three heading styles; left and centred sections mixed.
+6. Drawn phones with "[will be]" and with parts of longer ayahs. The floating menu bar was black with an orange line.
+7. The footer's guide lists took three screens. Page length on a phone 15,573 px, FaithWall 12,414.
+
+## What was built (branch `site/home-polish`)
+- **Order:** hero, features, Ramadan (English only), try it, how it works, reviews and questions, links, closing card. Phone length now 11,593 px.
+- **Feature cards** (`Features.tsx`, `components/home/`): picture first, no icon box, no glow, each picture another kind: three Lock Screens on the app's photographs; the widget on a Home Screen and on a Lock Screen (both rectangular widgets as the app draws them); one ayah in French, Arabic and Indonesian; the search with a reference typed in; a phone that follows background, font and colour. "No ads. Offline browsing." closes the section as a line of text.
+- **Ramadan card** (`RamadanCard.tsx`, words in `homeRamadan.json`): 2:183, whole, the first day of the app's own Ramadan 2027 list, over the app's photographs "Maghrib Sky" (phone) and "Crescent and Palm" (card). Title, two lines, the link to the guide.
+- **How it works:** three pictures (pick, look, done), a swipe row on phones, a quiet link to set-up and help.
+- **Reviews:** word for word, smaller cards. **Links:** four rows in one card with a photograph each. **Closing card:** words, button and a phone instead of the glowing icon.
+- **One heading** (`SectionHeading`) everywhere, centred on phones; new `align="start"` for the two-column part on desktop.
+- **Footer:** on phones the five guide lists fold open; every link stays in the HTML. **Floating bar:** the site's indigo and gold.
+- **Drawn phones** show today's date (`lib/today.ts`, taken out of the hero) and only whole ayahs without square brackets. The desktop and tablet hero start with 85:14 like the phone hero.
+
+## Where each text went (nothing deleted without a home)
+| Text | Now |
+|---|---|
+| "What is QuranWall?" passage (six languages) | the answer to question 1, joined with its iOS sentence; the same text is in the FAQPage schema |
+| Ramadan: expected start, moon sighting, dates to 9 March, iOS 27 and older iOS, widget, the card on Home | the Ramadan Lock Screen guide, which already said all of it; the card keeps the start, iOS 27 and the switch |
+| How it works, step 1 (App Store, the one-time shortcut) | question 2, `/support/set-up` and the HowTo schema (unchanged) |
+| Step "It's on your Lock Screen": Shortcuts sets the picture | question 2 and the schema; the page says "QuranWall puts it on your Lock Screen. Change it whenever you like." (new line `how.done`, put together from each language's hero text) |
+| "Add the widget" card with the auto-rotate sentence | the widget feature card |
+| "Here is what happens in the app, screen by screen." | dropped, the pictures say it |
+| 94:5 in other languages, turning in the languages card | dropped; the twelve names stay as text |
+
+## Sources of the ayahs
+`showcaseVerses.ts`: 85:14, 93:5, 2:152, 97:3, 16:128. Arabic from the Tanzil copy, English from the app's Saheeh International, copied by script. Those five and 2:183 were compared with quran.com on 2026-12-29: Arabic equal, English equal apart from end punctuation and accents. `app-demo-data.py` adds 2:183 and 97:3 from the app's 3.0 files. The Amiri subset was rebuilt with the new letters. The French edition brackets a word in 93:5, so the French page shows 94:5 there.
+
+## Kept
+Title, description, h1, addresses, all structured data types, every internal link of the home page, the numbers and the rating, all six languages.
+
+## Checked
+Built site in headless Chrome: 390 in six languages, 360, 768 and 1440 (English, Arabic, German at 768): no sideways scrolling, no errors, no missing picture, nothing left hidden with motion on, all visible with reduced motion. On the same machine, throttled, five runs each: largest paint no later than with the build before, layout shift the same. HTML a little smaller compressed. Text contrast: body at least 6:1, muted title lines 3.5:1 (large text). Typecheck, build 70 of 70, gates 0 FAIL, engine tests 140 of 140, facts lint in all modes 0 FAIL.
+
+## Open
+- Not merged, not pushed: Karol sees pictures first.
+- `site/motion` (scroll-in animations) changes some of the same files. On a merge take this branch's Features, HowItWorksAndPreview, ExploreMore and FinalCTA and add that branch's `variant` props; SectionHeading and Reveal keep their interface.
+- Queue p82 (after 9 March 2027): the card now lives in `RamadanCard.tsx` and `homeRamadan.json`; take it off the home page or turn it to the next year.
+- Question 1 carries the App Store names as text. If a store name changes, change it there too.
+- The words on the three small phones are small on a 390 px screen, as on FaithWall.

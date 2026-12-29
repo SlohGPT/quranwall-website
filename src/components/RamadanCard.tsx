@@ -1,0 +1,49 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import ramadan from '../data/homeRamadan.json';
+import { fill } from '../i18n/format';
+import { appData } from './app/data';
+import { lookSrc } from './app/LockWall';
+import PhotoPhone from './home/PhotoPhone';
+import Reveal from './ui/Reveal';
+
+const ayah = appData('en').ayah(ramadan.ayah);
+
+/**
+ * Seasonal card, English home page only: the first day's ayah of the app's Ramadan 2027 list on a drawn iPhone, over the
+ * app's own photograph "Crescent and Palm". Words in src/data/homeRamadan.json; the details are in the guide.
+ */
+export default function RamadanCard() {
+  return (
+    <section aria-labelledby="ramadan-lock-screen" className="bg-surface pb-20 sm:pb-28 lg:pb-36">
+      <div className="container-main">
+        <Reveal y={16}>
+          <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#262a45] lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
+            <picture className="absolute inset-0">
+              <source media="(min-width: 1024px)" srcSet="/app/looks/ramadan-night-wide.webp" width={1320} height={760} />
+              <img src="/app/looks/ramadan-night.webp" alt="" width={740} height={1430} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+            </picture>
+            <div aria-hidden="true" className="absolute inset-0 bg-surface/30" />
+            <div className="relative px-6 pt-9 sm:px-12 sm:pt-14 lg:py-20 lg:pl-20">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-light sm:text-[13px]">{ramadan.eyebrow}</p>
+              <h2 id="ramadan-lock-screen" className="mt-4 text-[2rem] font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
+                {ramadan.title}{' '}
+                <span className="block text-white/65">{ramadan.muted}</span>
+              </h2>
+              <div className="mt-4 max-w-md text-base leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
+                {ramadan.lines.map((line) => <p key={line} className="[text-wrap:balance]">{line}</p>)}
+              </div>
+              <Link to={ramadan.href} className="group mt-5 inline-flex min-h-[44px] items-center gap-2 font-semibold text-brand-light hover:text-white focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+                {ramadan.linkText}
+                <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+              </Link>
+            </div>
+            <div role="img" aria-label={fill(ramadan.phoneLabel, { reference: ayah.ref })} className="relative mx-auto mt-6 h-[26rem] w-[17rem] sm:h-[29rem] sm:w-[19rem] lg:mb-0 lg:mt-14 lg:h-[31.5rem] lg:w-[20.5rem]">
+              <PhotoPhone src={lookSrc(29)} ayah={ayah} size={27.5} />
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

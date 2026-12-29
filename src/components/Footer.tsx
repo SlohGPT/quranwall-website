@@ -1,3 +1,5 @@
+import { useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import AppStoreButton from './AppStoreButton';
 import { CAMPAIGNS } from '../lib/app-store';
@@ -10,6 +12,22 @@ import LanguageSwitcher from './LanguageSwitcher';
 const guideGroups = listingsByCluster();
 
 type FooterLink = { name: string; href: string; hrefLang?: string };
+
+/** One topic of guides: a list on wider screens; on phones only its heading, the arrow folds it open (the links stay in the HTML). */
+function FooterGroup({ heading, href, children }: { heading: string; href: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-surface-border sm:border-0">
+      <p className="flex items-center justify-between font-semibold text-white sm:mb-4">
+        <Link to={href} className="py-3.5 transition-colors hover:text-brand sm:py-0">{heading}</Link>
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={heading} className="-mr-3 grid h-12 w-12 place-items-center text-white/60 sm:hidden">
+          <ChevronDown aria-hidden="true" className={`h-5 w-5 transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
+        </button>
+      </p>
+      <ul className={`space-y-3 pb-5 sm:block sm:pb-0 ${open ? '' : 'hidden'}`}>{children}</ul>
+    </div>
+  );
+}
 
 export default function Footer() {
   const t = useCopy('ui', ui).footer;
@@ -74,8 +92,8 @@ export default function Footer() {
 
   return (
     <footer data-site-footer className="bg-surface border-t border-surface-border relative">
-      <div className="container-main py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-16">
+      <div className="container-main py-14 sm:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-12 sm:mb-16">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
               <img
@@ -172,16 +190,10 @@ export default function Footer() {
         </div>
 
         {!localized && (
-        <nav aria-label={t.guidesLabel} className="mb-16 pt-12 border-t border-surface-border">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10">
+        <nav aria-label={t.guidesLabel} className="mb-14 border-t border-surface-border pt-4 sm:mb-16 sm:pt-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-8 sm:gap-y-10">
             {guideGroups.map(({ cluster, posts }) => (
-              <div key={cluster}>
-                <p className="font-semibold text-white mb-4">
-                  <Link to={clusterHref(cluster)} className="hover:text-brand transition-colors">
-                    {CLUSTER_HEADING[cluster]}
-                  </Link>
-                </p>
-                <ul className="space-y-3">
+              <FooterGroup key={cluster} heading={CLUSTER_HEADING[cluster]} href={clusterHref(cluster)}>
                   {posts.map((post) => (
                     <li key={post.slug}>
                       <Link
@@ -192,8 +204,7 @@ export default function Footer() {
                       </Link>
                     </li>
                   ))}
-                </ul>
-              </div>
+              </FooterGroup>
             ))}
           </div>
         </nav>

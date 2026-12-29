@@ -10,10 +10,6 @@
     "howToTool": "iPhone dengan iOS {minIOS} atau lebih baru",
     "appDescription": "QuranWall adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama, dalam bahasa Arab atau terjemahan, total 12 bahasa."
   },
-  "whatIs": {
-    "heading": "Apa itu QuranWall?",
-    "text": "{brand} (di App Store bernama {storeName}) adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama Anda. Cari di seluruh 114 surah menurut surah, ayat, atau kata kunci, lalu baca ayatnya dalam bahasa Arab dengan rasm Utsmani atau terjemahan, total 12 bahasa. Aplikasi ini tidak menampilkan iklan, dan teks Al-Quran dapat dibaca secara offline."
-  },
   "hero": {
     "proof": "{downloads} unduhan",
     "titleLine1": "Al-Quran",
@@ -50,19 +46,16 @@
     "titleLine2": "yang paling sering Anda lihat",
     "lock": {
       "title": "Al-Quran di Layar Terkunci Anda",
-      "description": "Ayat pilihan Anda menjadi wallpaper Layar Terkunci iPhone: wallpaper Al-Quran milik Anda sendiri.",
-      "artLabel": "Bagian atas Layar Terkunci iPhone dengan jam dan {reference} dalam terjemahan {edition}"
+      "description": "Ayat pilihan Anda menjadi wallpaper Layar Terkunci iPhone: wallpaper Al-Quran milik Anda sendiri."
     },
     "widget": {
       "title": "Widget Layar Utama",
-      "description": "Tambahkan widget ke Layar Utama atau Layar Terkunci Anda.",
-      "artLabel": "Widget QuranWall di Layar Utama iPhone, ukuran sedang dan kecil, masing-masing menampilkan satu ayat beserta rujukannya"
+      "artLabel": "Widget QuranWall di Layar Utama iPhone dan di bawah jam Layar Terkunci, dengan satu ayat dan rujukannya"
     },
     "languages": {
       "title": "Dua belas bahasa",
       "description": "Baca dalam bahasa Arab atau terjemahan: total 12 bahasa.",
       "listLabel": "Dua belas bahasa di aplikasi: bahasa Arab dan sebelas bahasa terjemahan",
-      "uthmani": "Utsmani",
       "names": [
         "Arab",
         "Inggris",
@@ -81,7 +74,7 @@
     "search": {
       "title": "Seluruh 114 surah, bisa dicari",
       "description": "Cari di seluruh 114 surah menurut surah, ayat, atau kata kunci.",
-      "artLabel": "Kolom pencarian di layar Ubah ayat Anda di QuranWall, dengan hasil ayat yang masing-masing menampilkan rujukan dan satu teks: {reference1} dan {reference2}"
+      "artLabel": "Layar Ubah ayat Anda di QuranWall: rujukan di kolom pencarian dan ayat yang ditemukan, {reference}"
     },
     "customise": {
       "title": "Latar, font, dan warna pilihan Anda",
@@ -93,33 +86,17 @@
       "backgroundOption": "Latar: {name}",
       "fontOption": "Font: {name}",
       "colourOption": "Contoh warna teks {number}",
-      "backgrounds": [
-        "Gelap",
-        "Hijau",
-        "Ungu",
-        "Foto Anda"
-      ],
-      "fonts": [
-        "Serif",
-        "Sans"
-      ],
       "sample": "Aa"
     },
     "offline": {
       "title": "Tanpa iklan. Jelajahi secara offline.",
-      "description": "QuranWall tidak menampilkan iklan. Jelajahi dan cari di seluruh 114 surah secara offline.",
-      "artLabel": "Mode pesawat menyala dan Wi-Fi mati, sementara widget QuranWall tetap menampilkan satu ayat, dengan lencana Tanpa iklan",
-      "noAds": "Tanpa iklan",
-      "airplaneMode": "Mode Pesawat",
-      "wifi": "Wi-Fi",
-      "off": "Mati"
+      "description": "QuranWall tidak menampilkan iklan. Jelajahi dan cari di seluruh 114 surah secara offline."
     }
   },
   "how": {
     "eyebrow": "Cara Kerja",
     "title": "Dari App Store",
     "muted": "ke Layar Terkunci Anda",
-    "intro": "Inilah yang terjadi di aplikasi, layar demi layar.",
     "listLabel": "Cara kerja QuranWall, langkah demi langkah",
     "editionLanguage": "bahasa Indonesia",
     "steps": [
@@ -145,11 +122,10 @@
       }
     ],
     "widget": {
-      "eyebrow": "Lalu",
       "title": "Tambahkan widget",
-      "text": "Tambahkan widget QuranWall ke Layar Utama atau Layar Terkunci Anda. Widget menampilkan ayat Anda, dan saat putar otomatis aktif, ia menampilkan ayat baru setiap hari, setiap 8 jam, atau setiap jam. Dengan pilihan setiap hari, itulah ayat hari ini, selalu di depan mata.",
-      "label": "Widget QuranWall di Layar Utama, ukuran sedang dan kecil, masing-masing menampilkan satu ayat Al-Quran beserta rujukannya"
-    }
+      "text": "Tambahkan widget QuranWall ke Layar Utama atau Layar Terkunci Anda. Widget menampilkan ayat Anda, dan saat putar otomatis aktif, ia menampilkan ayat baru setiap hari, setiap 8 jam, atau setiap jam. Dengan pilihan setiap hari, itulah ayat hari ini, selalu di depan mata."
+    },
+    "done": "QuranWall menaruhnya di Layar Terkunci Anda. Ganti kapan saja Anda mau."
   },
   "testimonials": {
     "eyebrow": "Testimoni",
@@ -181,7 +157,7 @@
     "items": [
       {
         "question": "Apa itu QuranWall?",
-        "answer": "QuranWall adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama Anda, dalam bahasa Arab atau terjemahan. Aplikasi ini dapat dipasang di iOS 15.0 atau lebih baru; wallpaper dan widget Layar Terkunci memerlukan iOS 16 atau lebih baru."
+        "answer": "QuranWall (di App Store bernama Al Quran & Ayat: QuranWall) adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama Anda. Cari di seluruh 114 surah menurut surah, ayat, atau kata kunci, lalu baca ayatnya dalam bahasa Arab dengan rasm Utsmani atau terjemahan, total 12 bahasa. Aplikasi ini tidak menampilkan iklan, dan teks Al-Quran dapat dibaca secara offline. Aplikasi ini dapat dipasang di iOS 15.0 atau lebih baru; wallpaper dan widget Layar Terkunci memerlukan iOS 16 atau lebih baru."
       },
       {
         "question": "Bagaimana cara kerja QuranWall?",

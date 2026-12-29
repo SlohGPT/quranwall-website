@@ -26,7 +26,7 @@ export function referenceOf(v: ShowcaseVerse, arabic = false) {
 export const refDir = (arabic: boolean) => (arabic ? ({ lang: 'ar', dir: 'rtl' } as const) : {});
 
 /** The app's star-and-crescent symbol (StarCrescentSymbol in the widget source): a disc with a bite taken out, plus a five-point star. */
-function Crescent({ width, height }: { width: string; height: string }) {
+export function Crescent({ width, height, color = GOLD }: { width: string; height: string; color?: string }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   // star centred at (50,50), outer radius 15, inner radius 6
   const star = Array.from({ length: 10 }, (_, i) => {
@@ -40,8 +40,8 @@ function Crescent({ width, height }: { width: string; height: string }) {
         <rect width="100" height="100" fill="#fff" />
         <circle cx="63" cy="50" r="40" fill="#000" />
       </mask>
-      <circle cx="42" cy="50" r="40" fill={GOLD} mask={`url(#${id})`} />
-      <polygon points={star} fill={GOLD} />
+      <circle cx="42" cy="50" r="40" fill={color} mask={`url(#${id})`} />
+      <polygon points={star} fill={color} />
     </svg>
   );
 }

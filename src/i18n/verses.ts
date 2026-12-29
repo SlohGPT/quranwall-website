@@ -3,7 +3,7 @@
  *
  * English pages get SHOWCASE_VERSES (src/data/showcaseVerses.ts) unchanged. A translated page gets the five verses of
  * its own src/data/i18n/<lang>/home.json (`verses`, same shape as ShowcaseVerse plus a first key "$v": "<surah>:<ayah>"):
- * index 0 is always 94:6 and index 3 is always a short ayah, so a mockup may rely on those two positions only.
+ * whole ayahs only, and index 3 is always a short one. English has five of its own (since 2026-12-29 not 94:6 any more).
  * The `translation` of a verse is an empty string on the Arabic site (Arabic edition only): mockups use their Arabic
  * mode there (useMockupEdition).
  */

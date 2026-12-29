@@ -3,6 +3,8 @@
 Public repo: qualitative only, never raw Search Console numbers.
 
 ## Status (2026-12-29)
+**2026-12-29 (journal 27):** the home page under the hero is rebuilt at FaithWall's level: pictures first, the two text walls gone, a Ramadan card, a quarter shorter on phones. On `site/home-polish`, not merged or pushed: Karol sees pictures first.
+
 **2026-12-29 (journal 26):** new home hero on phones in the shape of FaithWall's, the real download floor everywhere, a rating line. On `site/app-1.6`, not yet merged or pushed: Karol looks first.
 
 **2026-12-29 (journal 25):** the three number cards are removed from the home page in all six languages, on `site/app-1.6`, not yet merged or pushed.

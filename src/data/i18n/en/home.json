@@ -10,10 +10,6 @@
     "howToTool": "iPhone running iOS {minIOS} or later",
     "appDescription": "QuranWall is an iPhone app that puts an ayah of the Quran on the Lock Screen wallpaper and Home Screen widget, in Arabic or a translation, 12 languages in all."
   },
-  "whatIs": {
-    "heading": "What is QuranWall?",
-    "text": "{brand} (listed on the App Store as {storeName}) is an iPhone app that puts an ayah of the Quran on your Lock Screen wallpaper and Home Screen widget. Search all 114 surahs by surah, ayah or keyword, and read the ayah in Uthmani Arabic or a translation, 12 languages in all. It shows no ads, and the Quran text works offline."
-  },
   "hero": {
     "proof": "{downloads} downloads",
     "titleLine1": "The Quran",
@@ -50,19 +46,16 @@
     "titleLine2": "you see most",
     "lock": {
       "title": "The Quran on your Lock Screen",
-      "description": "The ayah you choose, as your iPhone Lock Screen wallpaper.",
-      "artLabel": "The top of an iPhone Lock Screen with the clock and {reference} in the {edition} translation"
+      "description": "The ayah you choose, as your iPhone Lock Screen wallpaper."
     },
     "widget": {
       "title": "A Home Screen widget",
-      "description": "Add the widget to your Home Screen or Lock Screen.",
-      "artLabel": "The QuranWall widget on an iPhone Home Screen, in a medium and a small size, each showing one ayah and its reference"
+      "artLabel": "The QuranWall widget on an iPhone Home Screen and under the clock of the Lock Screen, with one ayah and its reference"
     },
     "languages": {
       "title": "Twelve languages",
       "description": "Read it in Arabic or a translation: 12 languages in all.",
       "listLabel": "The twelve languages in the app: Arabic and eleven translation languages",
-      "uthmani": "Uthmani",
       "names": [
         "Arabic",
         "English",
@@ -81,7 +74,7 @@
     "search": {
       "title": "All 114 surahs, searchable",
       "description": "Search all 114 surahs by surah, ayah or keyword.",
-      "artLabel": "The search field of the QuranWall Change your ayah screen, with ayah results showing a reference and the ayah text each: {reference1} and {reference2}"
+      "artLabel": "The page \"Change your ayah\" in QuranWall: a reference in the search field and the ayah it finds, {reference}"
     },
     "customise": {
       "title": "Your background, font and colours",
@@ -93,33 +86,17 @@
       "backgroundOption": "Background: {name}",
       "fontOption": "Font: {name}",
       "colourOption": "Example text colour {number}",
-      "backgrounds": [
-        "Dark",
-        "Green",
-        "Violet",
-        "Your photo"
-      ],
-      "fonts": [
-        "Serif",
-        "Sans"
-      ],
       "sample": "Aa"
     },
     "offline": {
       "title": "No ads. Offline browsing.",
-      "description": "QuranWall shows no ads. Browse and search all 114 surahs offline.",
-      "artLabel": "Airplane mode switched on and Wi-Fi off, with a QuranWall widget still showing one ayah, and a No ads badge",
-      "noAds": "No ads",
-      "airplaneMode": "Airplane Mode",
-      "wifi": "Wi-Fi",
-      "off": "Off"
+      "description": "QuranWall shows no ads. Browse and search all 114 surahs offline."
     }
   },
   "how": {
     "eyebrow": "How It Works",
     "title": "From the App Store",
     "muted": "to your Lock Screen",
-    "intro": "Here is what happens in the app, screen by screen.",
     "listLabel": "How QuranWall works, step by step",
     "editionLanguage": "English",
     "steps": [
@@ -145,11 +122,10 @@
       }
     ],
     "widget": {
-      "eyebrow": "Then",
       "title": "Add the widget",
-      "text": "Add the QuranWall widget to your Home Screen or Lock Screen. It shows your ayah, and with auto-rotate on it brings a new one every day, every 8 hours or every hour.",
-      "label": "The QuranWall widget on a Home Screen, in a medium and a small size, each showing a Quran ayah and its reference"
-    }
+      "text": "Add the QuranWall widget to your Home Screen or Lock Screen. It shows your ayah, and with auto-rotate on it brings a new one every day, every 8 hours or every hour."
+    },
+    "done": "QuranWall puts it on your Lock Screen. Change it whenever you like."
   },
   "testimonials": {
     "eyebrow": "Testimonials",
@@ -181,7 +157,7 @@
     "items": [
       {
         "question": "What is QuranWall?",
-        "answer": "QuranWall is an iPhone app that puts an ayah of the Quran on your Lock Screen wallpaper and Home Screen widget, in Arabic or a translation. It installs on iOS 15.0 or later; the wallpaper and the Lock Screen widget need iOS 16 or later."
+        "answer": "QuranWall (listed on the App Store as Quran Widget: QuranWall) is an iPhone app that puts an ayah of the Quran on your Lock Screen wallpaper and Home Screen widget. Search all 114 surahs by surah, ayah or keyword, and read the ayah in Uthmani Arabic or a translation, 12 languages in all. It shows no ads, and the Quran text works offline. It installs on iOS 15.0 or later; the wallpaper and the Lock Screen widget need iOS 16 or later."
       },
       {
         "question": "How does QuranWall work?",

@@ -8,7 +8,8 @@ import type { ShowcaseVerse } from '../data/showcaseVerses';
 import en from '../data/i18n/en/home.json';
 import { fill } from '../i18n/format';
 import facts from '../data/facts.json';
-import { useAppStoreUrl, useCopy, useLang } from '../i18n/LangContext';
+import { useAppStoreUrl, useCopy } from '../i18n/LangContext';
+import { useToday } from '../lib/today';
 import { useMockupEdition, useShowcaseVerses } from '../i18n/verses';
 import { useDownloads, useRtl } from './copyVars';
 import PhoneFrame from './mockup/PhoneFrame';
@@ -262,6 +263,7 @@ function StepPill({ cycle, rtl }: { cycle: Cycle; rtl: boolean }) {
 // button; the front phone is the Lock Screen that takes the ayah after the tap.
 function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVerse[]; rtl: boolean }) {
   const { front, back, pressed, tapKey, reduced } = cycle;
+  const today = useToday();
   const t = useCopy('home', en).hero;
   // The Arabic site has the Arabic edition only: every phone shows it. Elsewhere the phones alternate as before.
   const arabicSite = useMockupEdition('translation') === 'arabic';
@@ -293,7 +295,7 @@ function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVers
           {/* front phone: Lock Screen */}
           <div className="hero-front">
             <PhoneFrame>
-              <LockScreen verse={verses[front]} edition={editionFor(front)} wallpaper={WALLPAPERS[front % WALLPAPERS.length]} />
+              <LockScreen verse={verses[front]} edition="both" wallpaper={WALLPAPERS[front % WALLPAPERS.length]} date={today} />
             </PhoneFrame>
           </div>
 
@@ -321,14 +323,7 @@ const LOCK_PHRASE = /(Lock Screen|kilit ekranınıza|écran verrouillé|Layar Te
 function MobilePhone() {
   const t = useCopy('home', en).hero;
   const verse = t.verse as ShowcaseVerse;
-  const { htmlLang } = useLang();
-  // Today's date on the drawn Lock Screen, filled in after mount: the server and the first client render hold the
-  // line with a space, so there is no hydration mismatch and nothing moves.
-  const [today, setToday] = useState('\u00a0');
-  useEffect(() => {
-    const locale = htmlLang === 'en' ? 'en-US' : htmlLang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : htmlLang;
-    setToday(new Date().toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' }));
-  }, [htmlLang]);
+  const today = useToday();
   return (
     <div role="img" aria-label={t.phoneLabel} className="hero-phone">
       <div className="hero-phone-frame">
@@ -344,7 +339,10 @@ function MobilePhone() {
 export default function Hero() {
   const t = useCopy('home', en).hero;
   const store = useAppStoreUrl();
-  const verses = useShowcaseVerses();
+  const shown = useShowcaseVerses();
+  // The demo loop starts with the ayah of the phone hero, so every width shows the same one first.
+  const first = t.verse as ShowcaseVerse;
+  const verses = [first, ...shown.filter((v) => v.key !== first.key && v.key !== '94:6')];
   const cycle = useDemoLoop(verses.length);
   const rtl = useRtl();
   const downloads = useDownloads();

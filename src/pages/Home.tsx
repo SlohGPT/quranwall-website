@@ -1,9 +1,9 @@
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
 import TryApp from '../components/TryApp';
 import Features from '../components/Features';
+import RamadanCard from '../components/RamadanCard';
 import HowItWorksAndPreview from '../components/HowItWorksAndPreview';
 import TestimonialsAndFAQ from '../components/TestimonialsAndFAQ';
 import FinalCTA from '../components/FinalCTA';
@@ -11,9 +11,8 @@ import ExploreMore from '../components/ExploreMore';
 import { faqPageSchemaOf } from '../data/faqs';
 import Footer from '../components/Footer';
 import facts from '../data/facts.json';
-import ramadan from '../data/homeRamadan.json';
 import en from '../data/i18n/en/home.json';
-import { fill, parts } from '../i18n/format';
+import { fill } from '../i18n/format';
 import { SITE } from '../i18n/langs';
 import { useCopy, useIsLocalized, useLang, useLangSite, usePagePath } from '../i18n/LangContext';
 import { useFactVars } from '../components/copyVars';
@@ -31,7 +30,8 @@ export default function Home() {
     const homeUrl = `${SITE}${homePath}`;
     const howToUrl = `${homeUrl}#how-it-works`;
 
-    // The how-to steps are the four storyboard steps of the page plus the widget step: the same strings are shown and put in the schema.
+    // The how-to steps: the app from the App Store and the one-time shortcut (said under "Common questions"), the three
+    // steps in pictures, then the widget (its sentence stands in the widget card).
     const howSteps = [
         ...t.how.steps.map((s) => ({ name: s.title, text: s.description })),
         { name: t.how.widget.title, text: t.how.widget.text },
@@ -107,43 +107,10 @@ export default function Home() {
             </Helmet>
             <Navigation />
             <Hero />
-            {/* Answer-first passage (SEO queue p11): one self-contained, quotable paragraph near the top for AI answers
-                and snippets. Facts only from src/data/facts.json and the live listing; no pricing, no new feature claims. */}
-            <section aria-labelledby="what-is-quranwall" className="bg-surface pt-16 sm:pt-20">
-                <div className="container-main">
-                    <div className="mx-auto max-w-3xl text-center">
-                        <h2 id="what-is-quranwall" className="text-sm font-semibold uppercase tracking-widest text-brand">
-                            {t.whatIs.heading}
-                        </h2>
-                        <p className="mt-4 text-lg leading-relaxed text-white/70 sm:text-xl">
-                            {parts(t.whatIs.text, vars)}
-                        </p>
-                    </div>
-                </div>
-            </section>
-            {/* Seasonal answer-first passage (SEO queue p17): English page only, because the language files are frozen
-                (fixes only). Text in src/data/homeRamadan.json; refresh its date line each year. */}
-            {!localized && (
-                <section aria-labelledby="ramadan-lock-screen" className="bg-surface pt-10 sm:pt-12">
-                    <div className="container-main">
-                        <div className="mx-auto max-w-3xl text-center">
-                            <h2 id="ramadan-lock-screen" className="text-sm font-semibold uppercase tracking-widest text-brand">
-                                {ramadan.heading}
-                            </h2>
-                            <p className="mt-4 text-base leading-relaxed text-white/70 sm:text-lg">{ramadan.text}</p>
-                            <p className="mt-3 text-base leading-relaxed text-white/70 sm:text-lg">
-                                {ramadan.linkLead}{' '}
-                                <Link to={ramadan.href} className="text-brand underline underline-offset-4 hover:text-white">
-                                    {ramadan.linkText}
-                                </Link>
-                                .
-                            </p>
-                        </div>
-                    </div>
-                </section>
-            )}
-            <TryApp />
             <Features />
+            {/* English page only: its words are not in the language files. */}
+            {!localized && <RamadanCard />}
+            <TryApp />
             <HowItWorksAndPreview />
             <TestimonialsAndFAQ />
             <ExploreMore />

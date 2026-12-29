@@ -9,7 +9,8 @@ interface SectionHeadingProps {
   muted?: ReactNode;
   /** Optional supporting paragraph under the headline. */
   children?: ReactNode;
-  align?: 'left' | 'center';
+  /** 'start': centred on phones and tablets like the other sections, at the reading edge in the two-column layout (lg). */
+  align?: 'left' | 'center' | 'start';
   id?: string;
   className?: string;
 }
@@ -26,19 +27,20 @@ export default function SectionHeading({
   className = '',
 }: SectionHeadingProps) {
   const center = align === 'center';
+  const start = align === 'start';
   const rtl = useRtl();
   return (
-    <Reveal className={`${center ? 'text-center mx-auto' : rtl ? 'text-right' : 'text-left'} ${className}`}>
+    <Reveal className={`${center ? 'text-center mx-auto' : start ? `text-center ${rtl ? 'lg:text-right' : 'lg:text-left'}` : rtl ? 'text-right' : 'text-left'} ${className}`}>
       <p
         className={`mb-5 flex items-center gap-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-brand ${
-          center ? 'justify-center' : ''
+          center ? 'justify-center' : start ? 'justify-center lg:justify-start' : ''
         }`}
       >
         <span aria-hidden="true" className={`h-px w-8 ${rtl ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-transparent to-brand/60`} />
         {eyebrow}
-        {center && <span aria-hidden="true" className={`h-px w-8 ${rtl ? 'bg-gradient-to-r' : 'bg-gradient-to-l'} from-transparent to-brand/60`} />}
+        {(center || start) && <span aria-hidden="true" className={`h-px w-8 ${start ? 'lg:hidden' : ''} ${rtl ? 'bg-gradient-to-r' : 'bg-gradient-to-l'} from-transparent to-brand/60`} />}
       </p>
-      <h2 id={id} className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white">
+      <h2 id={id} className="text-[2rem] min-[400px]:text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white [text-wrap:balance]">
         {title}
         {muted && (
           <>
