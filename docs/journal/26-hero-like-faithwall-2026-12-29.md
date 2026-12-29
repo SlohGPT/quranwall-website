@@ -29,3 +29,4 @@ Layout approved. Asked: more air and a larger ayah in the drawn phone, no square
 - Mockup font subset rebuilt from the app's Amiri Quran (same version) with the new letters; both ayat render pixel for pixel as with the full font.
 - `facts.storeRating` now says its date, source and that nothing refreshes it.
 - Desktop and tablet phones are unchanged and still show 94:6 with "[will be]".
+- The moon's soft halo is off in the phone hero too (alone it looked like a smudge); desktop and tablet keep moon and halo.

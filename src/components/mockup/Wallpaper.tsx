@@ -63,7 +63,7 @@ function Night({ id, moon = true }: { id: string; moon?: boolean }) {
       {NIGHT_STARS.map((st, i) => (
         <circle key={i} cx={st.x} cy={st.y} r={st.r} fill="#fff" opacity={st.o} />
       ))}
-      <circle cx="326" cy="74" r="150" fill={`url(#${id}moon)`} />
+      {moon && <circle cx="326" cy="74" r="150" fill={`url(#${id}moon)`} />}
       {moon && <circle cx="326" cy="74" r="20" fill="#f3e4b0" opacity="0.85" mask={`url(#${id}cres)`} />}
       {/* soft dome and minaret skyline */}
       <g fill={`url(#${id}sil)`} opacity="0.96">
