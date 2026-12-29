@@ -81,8 +81,6 @@ export default function LockScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'ni
           <Wallpaper variant={l.value} moon={!compact} />
         </FadeLayer>
       ))}
-      {/* dark until the screen wakes (home hero only, MotionCss.tsx) */}
-      <div className="ls-wake absolute inset-0 bg-[#03020c] opacity-0" aria-hidden="true" />
       {/* legibility veil */}
       <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom,rgba(0,0,0,0.12),rgba(0,0,0,0) 35%,rgba(0,0,0,0.28))' }} aria-hidden="true" />
 
@@ -126,12 +124,12 @@ export default function LockScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'ni
               style={{ padding: '0 7cqw', ...textStyle }}
             >
               {l.value.edition !== 'translation' && (
-                <p lang="ar" dir="rtl" className="ls-ar font-quran" style={{ fontSize: compact ? '11.5cqw' : '8.4cqw', lineHeight: compact ? 1.6 : 1.75, color: l.value.accent ?? GOLD, marginBottom: l.value.edition === 'both' ? '3.2cqw' : undefined }}>
+                <p lang="ar" dir="rtl" className="font-quran" style={{ fontSize: compact ? '11.5cqw' : '8.4cqw', lineHeight: compact ? 1.6 : 1.75, color: l.value.accent ?? GOLD, marginBottom: l.value.edition === 'both' ? '3.2cqw' : undefined }}>
                   {l.value.verse.arabic}
                 </p>
               )}
               {l.value.edition !== 'arabic' && (
-                <p className={`ls-tr ${serif ? 'font-serif' : 'font-sans'} font-medium`} style={{ fontSize: '5.6cqw', lineHeight: compact ? 1.35 : 1.4, color: l.value.accent ?? 'rgba(255,255,255,0.96)' }}>
+                <p className={`${serif ? 'font-serif' : 'font-sans'} font-medium`} style={{ fontSize: '5.6cqw', lineHeight: compact ? 1.35 : 1.4, color: l.value.accent ?? 'rgba(255,255,255,0.96)' }}>
                   {l.value.verse.translation}
                 </p>
               )}
@@ -140,13 +138,13 @@ export default function LockScreen({ verse = SHOWCASE_VERSES[0], wallpaper = 'ni
               {l.value.edition === 'arabic' ? (
                 <p
                   {...refDir(true)}
-                  className="ls-ref font-quran"
+                  className="font-quran"
                   style={{ marginTop: compact ? '-0.6cqw' : '2cqw', fontSize: compact ? '8cqw' : '6.55cqw', lineHeight: 1.6, color: l.value.accent ?? GOLD, opacity: 0.78 }}
                 >
                   {referenceOf(l.value.verse, true)}
                 </p>
               ) : (
-                <p className="ls-ref font-semibold" style={{ marginTop: compact ? '0.2cqw' : '4cqw', fontSize: '4.4cqw', color: l.value.accent ?? '#fff', opacity: 0.78 }}>
+                <p className="font-semibold" style={{ marginTop: compact ? '0.2cqw' : '4cqw', fontSize: '4.4cqw', color: l.value.accent ?? '#fff', opacity: 0.78 }}>
                   {reference ?? referenceOf(l.value.verse)}
                 </p>
               )}

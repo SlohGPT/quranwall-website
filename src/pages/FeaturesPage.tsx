@@ -154,7 +154,7 @@ export default function FeaturesPage() {
                   as="section"
                   key={feature.id}
                   id={feature.id}
-                  y={16}
+                 
                   className={`-scroll-mt-4 md:-scroll-mt-6 py-12 md:py-16 grid grid-cols-[minmax(0,1fr)] gap-6 md:gap-10 ${art ? 'md:grid-cols-[auto_1fr_minmax(200px,260px)]' : 'md:grid-cols-[auto_1fr]'}`}
                 >
                   <div className="flex md:block items-center gap-4">

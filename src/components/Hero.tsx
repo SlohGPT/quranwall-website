@@ -1,9 +1,8 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, Languages, BookOpen, Smartphone, type LucideIcon } from 'lucide-react';
 import AppStoreButton from './AppStoreButton';
 import StoreRating from './ui/StoreRating';
 import StarPattern from './ui/StarPattern';
-import Line from './ui/Lines';
 import { CAMPAIGNS } from '../lib/app-store';
 import type { ShowcaseVerse } from '../data/showcaseVerses';
 import en from '../data/i18n/en/home.json';
@@ -318,12 +317,13 @@ function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVers
 const LOCK_PHRASE = /(Lock Screen|kilit ekranınıza|écran verrouillé|Layar Terkunci|شاشة القفل)/;
 
 /**
- * The phone of the phone layout: a still Lock Screen, in the prerendered HTML, with no entrance animation. Its ayah is
+ * The phone of the phone layout: a still Lock Screen, in the prerendered HTML. Its ayah is
  * hero.verse of the language file (written and checked like every verse there, scripts/i18n-verses.mjs).
  */
 function MobilePhone() {
   const t = useCopy('home', en).hero;
-  const verse = withAppSurah(t.verse as ShowcaseVerse);
+  // One object for as long as the text is the same: the Lock Screen fades to a new ayah when it gets another one.
+  const verse = useMemo(() => withAppSurah(t.verse as ShowcaseVerse), [t.verse]);
   const today = useToday();
   return (
     <div role="img" aria-label={t.phoneLabel} className="hero-phone">
@@ -342,7 +342,7 @@ export default function Hero() {
   const store = useAppStoreUrl();
   const shown = useShowcaseVerses();
   // The demo loop starts with the ayah of the phone hero, so every width shows the same one first.
-  const first = withAppSurah(t.verse as ShowcaseVerse);
+  const first = useMemo(() => withAppSurah(t.verse as ShowcaseVerse), [t.verse]);
   const verses = [first, ...shown.filter((v) => v.key !== first.key && v.key !== '94:6')];
   const cycle = useDemoLoop(verses.length);
   const rtl = useRtl();
@@ -384,9 +384,9 @@ export default function Hero() {
             </div>
 
             <h1 className="hero-h1 font-bold text-white tracking-tight">
-              <Line>{t.titleLine1}</Line>
+              <span className="block">{t.titleLine1}</span>
               {' '}
-              <Line n={1} className="hero-accent text-white/40">{t.titleLine2}</Line>
+              <span className="block hero-accent text-white/40">{t.titleLine2}</span>
             </h1>
 
             <p className="hero-sub text-white/60 max-w-lg">

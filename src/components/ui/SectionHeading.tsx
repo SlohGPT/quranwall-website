@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import Reveal from './Reveal';
-import Line from './Lines';
 import { useRtl } from '../copyVars';
 
 interface SectionHeadingProps {
@@ -31,9 +30,9 @@ export default function SectionHeading({
   const start = align === 'start';
   const rtl = useRtl();
   return (
-    <Reveal variant="lines" className={`${center ? 'text-center mx-auto' : start ? `text-center ${rtl ? 'lg:text-right' : 'lg:text-left'}` : rtl ? 'text-right' : 'text-left'} ${className}`}>
+    <Reveal className={`${center ? 'text-center mx-auto' : start ? `text-center ${rtl ? 'lg:text-right' : 'lg:text-left'}` : rtl ? 'text-right' : 'text-left'} ${className}`}>
       <p
-        className={`m-fade mb-5 flex items-center gap-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-brand ${
+        className={`mb-5 flex items-center gap-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-brand ${
           center ? 'justify-center' : start ? 'justify-center lg:justify-start' : ''
         }`}
       >
@@ -42,16 +41,16 @@ export default function SectionHeading({
         {(center || start) && <span aria-hidden="true" className={`h-px w-8 ${start ? 'lg:hidden' : ''} ${rtl ? 'bg-gradient-to-r' : 'bg-gradient-to-l'} from-transparent to-brand/60`} />}
       </p>
       <h2 id={id} className="text-[2rem] min-[400px]:text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white [text-wrap:balance]">
-        <Line>{title}</Line>
+        <span className="block">{title}</span>
         {muted && (
           <>
             {' '}
-            <Line n={1} className="text-white/40">{muted}</Line>
+            <span className="block text-white/40">{muted}</span>
           </>
         )}
       </h2>
       {children && (
-        <p className={`m-fade mt-5 text-base sm:text-lg leading-relaxed text-white/60 ${center ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
+        <p className={`mt-5 text-base sm:text-lg leading-relaxed text-white/60 ${center ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
           {children}
         </p>
       )}

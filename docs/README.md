@@ -3,6 +3,8 @@
 Public repo: qualitative only, never raw Search Console numbers.
 
 ## Status (2026-12-29)
+**2026-12-29 (journal 29):** softer entrances, one small fade and glide everywhere (Karol: "not too chaotic, not too big"). On `site/enter-soft`.
+
 **2026-12-29 (journal 28):** the home page under the hero is rebuilt at FaithWall's level: pictures first, the two text walls gone, a Ramadan card, a quarter shorter on phones. On `site/home-polish` with the entrances of journal 27, not merged or pushed: Karol sees pictures first.
 
 **2026-12-29 (journal 27):** new entrance motion on the home page ("light comes in"), branch `site/motion`. Motion CSS lives in `ui/MotionCss.tsx`, outside the stylesheet's 16 KB inline limit.
@@ -109,3 +111,4 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [26 — Hero like FaithWall's, 2026-12-29](journal/26-hero-like-faithwall-2026-12-29.md): new phone hero, the download floor, the rating line.
 - [27 — Home page motion, 2026-12-29](journal/27-home-motion-light-comes-in-2026-12-29.md): "light comes in" entrances, speed and visibility checks, the stylesheet inline limit.
 - [28 — Home page at FaithWall's level, 2026-12-29](journal/28-home-page-at-faithwall-level-2026-12-29.md): what was weak, what was built, where every text went.
+- [29 — Soft entrances, 2026-12-29](journal/29-soft-entrances-2026-12-29.md): one movement for all three sites, what was removed, speed checks.
