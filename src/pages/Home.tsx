@@ -4,6 +4,8 @@ import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
 import TryApp from '../components/TryApp';
 import Features from '../components/Features';
+import Reveal from '../components/ui/Reveal';
+import Line from '../components/ui/Lines';
 import HowItWorksAndPreview from '../components/HowItWorksAndPreview';
 import TestimonialsAndFAQ from '../components/TestimonialsAndFAQ';
 import FinalCTA from '../components/FinalCTA';
@@ -111,14 +113,14 @@ export default function Home() {
                 and snippets. Facts only from src/data/facts.json and the live listing; no pricing, no new feature claims. */}
             <section aria-labelledby="what-is-quranwall" className="bg-surface pt-16 sm:pt-20">
                 <div className="container-main">
-                    <div className="mx-auto max-w-3xl text-center">
+                    <Reveal variant="lines" className="mx-auto max-w-3xl text-center">
                         <h2 id="what-is-quranwall" className="text-sm font-semibold uppercase tracking-widest text-brand">
-                            {t.whatIs.heading}
+                            <Line>{t.whatIs.heading}</Line>
                         </h2>
-                        <p className="mt-4 text-lg leading-relaxed text-white/70 sm:text-xl">
+                        <p className="m-fade mt-4 text-lg leading-relaxed text-white/70 sm:text-xl">
                             {parts(t.whatIs.text, vars)}
                         </p>
-                    </div>
+                    </Reveal>
                 </div>
             </section>
             {/* Seasonal answer-first passage (SEO queue p17): English page only, because the language files are frozen
@@ -126,19 +128,19 @@ export default function Home() {
             {!localized && (
                 <section aria-labelledby="ramadan-lock-screen" className="bg-surface pt-10 sm:pt-12">
                     <div className="container-main">
-                        <div className="mx-auto max-w-3xl text-center">
+                        <Reveal variant="lines" className="mx-auto max-w-3xl text-center">
                             <h2 id="ramadan-lock-screen" className="text-sm font-semibold uppercase tracking-widest text-brand">
-                                {ramadan.heading}
+                                <Line>{ramadan.heading}</Line>
                             </h2>
-                            <p className="mt-4 text-base leading-relaxed text-white/70 sm:text-lg">{ramadan.text}</p>
-                            <p className="mt-3 text-base leading-relaxed text-white/70 sm:text-lg">
+                            <p className="m-fade mt-4 text-base leading-relaxed text-white/70 sm:text-lg">{ramadan.text}</p>
+                            <p className="m-fade mt-3 text-base leading-relaxed text-white/70 sm:text-lg">
                                 {ramadan.linkLead}{' '}
                                 <Link to={ramadan.href} className="text-brand underline underline-offset-4 hover:text-white">
                                     {ramadan.linkText}
                                 </Link>
                                 .
                             </p>
-                        </div>
+                        </Reveal>
                     </div>
                 </section>
             )}

@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import ScrollManager from './components/ScrollManager';
+import MotionCss from './components/ui/MotionCss';
 import { lazyPage } from './lib/chunk-fallback';
 import { LOCAL_LANGS } from './i18n/langs';
 
@@ -38,6 +39,7 @@ const page = (node: React.ReactNode) => <Suspense fallback={pageFallback}>{node}
 export default function App() {
   return (
     <>
+      <MotionCss />
       <ScrollManager />
       <Routes>
         <Route path="/" element={<Home />} />

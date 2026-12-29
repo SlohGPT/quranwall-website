@@ -3,6 +3,8 @@
 Public repo: qualitative only, never raw Search Console numbers.
 
 ## Status (2026-12-29)
+**2026-12-29 (journal 27):** new entrance motion on the home page ("light comes in"), on branch `site/motion` on top of the live main, not merged or pushed. Motion CSS lives in `ui/MotionCss.tsx`, outside the stylesheet's 16 KB inline limit.
+
 **2026-12-29 (journal 26):** new home hero on phones in the shape of FaithWall's, the real download floor everywhere, a rating line. On `site/app-1.6`, not yet merged or pushed: Karol looks first.
 
 **2026-12-29 (journal 25):** the three number cards are removed from the home page in all six languages, on `site/app-1.6`, not yet merged or pushed.
@@ -101,3 +103,6 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [22 — The site prepared for app 1.6, 2026-12-28](journal/22-app-1-6-pages-2026-12-28.md): every page against the app, three new pages, changed rules, go-live steps.
 - [23 — The site brought to app 3.0, 2026-12-28](journal/23-app-3-0-site-2026-12-28.md): 1.6 is never released; "Change your ayah" replaces the old steps, table of what each page said and what the code says.
 - [24 — Release day of app 3.0, 2026-12-29](journal/24-app-3-0-release-day-2026-12-29.md): widget help as in build 41, dates set, gates; not yet published.
+- [25 — Number cards removed, 2026-12-29](journal/25-number-cards-removed-2026-12-29.md): the three big cards under the hero are gone in all six languages.
+- [26 — Hero like FaithWall's, 2026-12-29](journal/26-hero-like-faithwall-2026-12-29.md): new phone hero, the download floor, the rating line.
+- [27 — Home page motion, 2026-12-29](journal/27-home-motion-light-comes-in-2026-12-29.md): "light comes in" entrances, speed and visibility checks, the stylesheet inline limit.

@@ -70,14 +70,14 @@ export default function HowItWorksAndPreview() {
                 >
                     {steps.map((step, i) => (
                         <li key={step.number} className="w-[72vw] max-w-[270px] flex-none snap-center lg:w-auto lg:max-w-none">
-                            <Reveal delay={i * 0.06} y={16}>
+                            <Reveal variant="card" delay={i * 0.08}>
                                 <div className="flex items-center gap-3">
                                     <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-brand/40 bg-surface-elevated text-base font-bold tracking-wide text-brand shadow-[0_0_20px_rgba(217,185,104,0.15)]">
                                         {step.number}
                                     </span>
                                     <span
                                         aria-hidden="true"
-                                        className={`h-px flex-1 ${rtl ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-brand/50 to-transparent ${i === steps.length - 1 ? 'opacity-0' : ''}`}
+                                        className={`m-draw h-px flex-1 ${rtl ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-brand/50 to-transparent ${i === steps.length - 1 ? 'opacity-0' : ''}`}
                                     />
                                 </div>
 
@@ -93,7 +93,7 @@ export default function HowItWorksAndPreview() {
                 </ol>
 
                 {/* The widget: what can change by itself after setup */}
-                <Reveal className="mt-10 lg:mt-16" y={16}>
+                <Reveal variant="light" className="mt-10 lg:mt-16">
                     <div className={`${glassCardClass} grid items-center gap-8 overflow-hidden p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-12 lg:p-10`}>
                         <div>
                             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand">{t.widget.eyebrow}</p>

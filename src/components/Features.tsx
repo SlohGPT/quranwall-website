@@ -8,6 +8,7 @@ import { appData, type AppLang } from './app/data';
 import { CLASSIC, ROUNDED } from './app/kit';
 import { LockPicture, LockScreenReal, LOOKS, lookSrc, type Look } from './app/LockWall';
 import Reveal from './ui/Reveal';
+import Line from './ui/Lines';
 import Icon, { type IconName } from './visuals/icons';
 import en from '../data/i18n/en/home.json';
 import { fill } from '../i18n/format';
@@ -32,9 +33,9 @@ type TileProps = {
 function Tile({ title, description, icon, className = '', textClassName = '', backdrop, children, index }: TileProps) {
   // The wrapper carries the grid placement and the entrance; the article keeps the card look and the hover lift.
   return (
-    <Reveal delay={index * 0.06} y={16} className={`flex ${className}`}>
+    <Reveal variant="card" delay={index * 0.07} className={`flex ${className}`}>
     <article
-      className="group relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-[28px] border border-white/[0.08] bg-white/[0.03] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[transform,border-color] duration-300 hover:-translate-y-[3px] hover:border-brand/30 sm:p-7"
+      className="group relative flex min-w-0 flex-1 flex-col overflow-clip rounded-[28px] border border-white/[0.08] bg-white/[0.03] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[transform,border-color] duration-300 hover:-translate-y-[3px] hover:border-brand/30 sm:p-7"
     >
       <div
         aria-hidden="true"
@@ -44,7 +45,7 @@ function Tile({ title, description, icon, className = '', textClassName = '', ba
       {backdrop}
       <div className={`relative z-10 ${textClassName}`}>
         <span aria-hidden="true" className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-brand/30 bg-brand/[0.08] text-brand">
-          <Icon name={icon} className="h-6 w-6" />
+          <Icon name={icon} className="m-draw h-6 w-6" />
         </span>
         <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">{title}</h3>
         <p className="mt-1.5 max-w-md text-sm leading-relaxed text-white/55 sm:text-[15px]">{description}</p>
@@ -77,7 +78,7 @@ function LockScreenArt() {
       <div
         role="img"
         aria-label={fill(t.features.lock.artLabel, { reference: ayah.ref, edition })}
-        className={`absolute left-1/2 top-[214px] z-10 w-[250px] -translate-x-1/2 sm:w-[270px] ${rtl ? 'md:right-auto md:left-[7%]' : 'md:left-auto md:right-[7%]'} md:top-[44px] md:translate-x-0 lg:left-1/2 lg:right-auto lg:top-[240px] lg:w-[300px] lg:-translate-x-1/2`}
+        className={`m-showpiece absolute left-1/2 top-[214px] z-10 w-[250px] -translate-x-1/2 sm:w-[270px] ${rtl ? 'md:right-auto md:left-[7%]' : 'md:left-auto md:right-[7%]'} md:top-[44px] md:translate-x-0 lg:left-1/2 lg:right-auto lg:top-[240px] lg:w-[300px] lg:-translate-x-1/2`}
       >
         <PhoneFrame>
           <LockScreenReal ayah={ayah} look={18} date={t.demo.date} />
@@ -394,12 +395,12 @@ export default function Features() {
       <div className="container-main relative">
         <>
           <div className="mb-14 text-center sm:mb-16">
-            <Reveal>
-              <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-brand">{t.eyebrow}</p>
+            <Reveal variant="lines">
+              <p className="m-fade mb-3 text-sm font-medium uppercase tracking-[0.2em] text-brand">{t.eyebrow}</p>
               <h2 className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {t.titleLine1}
-                <br />
-                <span className="text-white/40">{t.titleLine2}</span>
+                <Line>{t.titleLine1}</Line>
+                {' '}
+                <Line n={1} className="text-white/40">{t.titleLine2}</Line>
               </h2>
             </Reveal>
           </div>

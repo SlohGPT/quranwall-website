@@ -1,5 +1,6 @@
 import AppStoreButton from './AppStoreButton';
 import Reveal from './ui/Reveal';
+import Line from './ui/Lines';
 import StarPattern from './ui/StarPattern';
 import { CAMPAIGNS } from '../lib/app-store';
 import en from '../data/i18n/en/home.json';
@@ -16,7 +17,7 @@ export default function FinalCTA() {
   return (
     <section data-hides-sticky className="section-space bg-surface">
       <div className="container-main">
-        <Reveal>
+        <Reveal variant="light">
           <div className="relative overflow-hidden rounded-[2rem] border border-brand/25 bg-gradient-to-b from-surface-elevated via-[#241748] to-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
             <StarPattern opacity={0.04} />
             <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[44rem] max-w-none -translate-x-1/2 -translate-y-1/4 rounded-full bg-[radial-gradient(closest-side,rgba(217,185,104,0.22),transparent)]" />
@@ -40,9 +41,9 @@ export default function FinalCTA() {
               </div>
 
               <h2 className="mb-6 max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {t.titleLine1}
-                <br />
-                <span className="text-white/40">{t.titleLine2}</span>
+                <Line n={2}>{t.titleLine1}</Line>
+                {' '}
+                <Line n={3} className="text-white/40">{t.titleLine2}</Line>
               </h2>
               <p className="mb-9 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
                 {t.sub}
