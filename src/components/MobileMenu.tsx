@@ -23,9 +23,6 @@ const CSS = `
 .mm[data-open] .mm-card{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 1rem);transition-duration:80ms,320ms,320ms}
 .mm-item{opacity:0;transform:translateY(8px);transition:opacity ${CLOSE_MS}ms ease-out,transform 0s ${CLOSE_MS}ms}
 .mm[data-open] .mm-item{opacity:1;transform:none;transition:opacity 220ms ease-out,transform 240ms ${EASE};transition-delay:calc(50ms + var(--i)*28ms)}
-.mm-fold{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows 260ms ${EASE},opacity 200ms ease-out,visibility 0s 260ms}
-.mm-fold[data-open]{grid-template-rows:1fr;opacity:1;visibility:inherit;transition-delay:0s}
-.mm-arrow{transition:transform 260ms ${EASE}}
 .mm-icon path{transform-box:view-box;transform-origin:12px 12px;transform:rotate(0deg) translateY(0);transition:transform ${CLOSE_MS}ms ${EASE},opacity ${CLOSE_MS}ms}
 .mm-icon[data-open] path{transition-duration:320ms}
 .mm-icon[data-open] path:nth-child(1){transform:rotate(45deg) translateY(6px)}
@@ -130,10 +127,10 @@ export default function MobileMenu({ open, onClose, entries, download, toggle, c
                   <>
                     <button type="button" onClick={() => setGroup((g) => (g === entry.id ? null : entry.id))} className={`${ROW} justify-between`} aria-expanded={group === entry.id} aria-controls={`mobile-${entry.id}`}>
                       {entry.label}
-                      <ChevronDown className={`mm-arrow h-5 w-5 text-white/60 ${group === entry.id ? 'rotate-180' : ''}`} aria-hidden="true" />
+                      <ChevronDown className={`fold-arrow h-5 w-5 text-white/60 ${group === entry.id ? 'rotate-180' : ''}`} aria-hidden="true" />
                     </button>
-                    <div id={`mobile-${entry.id}`} className="mm-fold" data-open={group === entry.id || undefined}>
-                      <div className="min-h-0 overflow-hidden">
+                    <div id={`mobile-${entry.id}`} className="fold" data-open={group === entry.id || undefined}>
+                      <div>
                         <ul className="mb-2 ms-4 border-s border-white/10 ps-2">
                           {entry.links.map((l) => (
                             <li key={l.to}>

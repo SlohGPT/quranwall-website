@@ -43,7 +43,7 @@ export function Words({ ayah, size = BIG, font = CLASSIC, color = '#fff', show =
 }
 
 function Photo({ look, src = lookSrc(look), lazy = false }: { look: Look; src?: string; lazy?: boolean }) {
-  return <img src={src} alt="" width={720} height={1564} loading={lazy ? 'lazy' : undefined} decoding="async" className="app-page absolute inset-0 h-full w-full object-cover" key={src} />;
+  return <img src={src} alt="" width={720} height={1564} loading={lazy ? 'lazy' : undefined} decoding="async" className="app-page absolute inset-0 h-full w-full bg-[#2b3050] object-cover" key={src} />;
 }
 
 /** The person's Lock Screen on iOS. */
@@ -74,7 +74,7 @@ export const LockScreenReal = memo(function LockScreenReal({ ayah, look = 18, da
 });
 
 /** The picture inside the app while an ayah is being looked at (CalmLockPicture). */
-export function LockPicture({ ayah, look, date, label, font, color }: { ayah: DemoAyah; look: Look; date: string; label: string } & Ink) {
+export function LockPicture({ ayah, look, date, label, size, font, color }: { ayah: DemoAyah; look: Look; date: string; label: string; size?: number } & Ink) {
   return (
     <div role="img" aria-label={`${label}: ${ayah.ref}`} className="relative mx-auto h-full overflow-hidden" style={{ aspectRatio: '1290 / 2796', borderRadius: u(28), background: C.surface }}>
       <Glass dir="ltr">
@@ -83,7 +83,7 @@ export function LockPicture({ ayah, look, date, label, font, color }: { ayah: De
           <p style={type(24, 600, 29, PLAIN)}>{date}</p>
           <p style={type(96, 600, 115)}>9:41</p>
         </div>
-        <Words ayah={ayah} font={font} color={color} />
+        <Words ayah={ayah} size={size} font={font} color={color} />
       </Glass>
     </div>
   );

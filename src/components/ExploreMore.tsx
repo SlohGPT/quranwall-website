@@ -29,7 +29,7 @@ export default function ExploreMore() {
                 <Link to={link.to} className="group flex h-full items-center gap-4 p-4 transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:gap-5 sm:p-5">
                   <img src={`/app/photo-${link.photo}.webp`} alt="" width={330} height={717} loading="lazy" decoding="async" className="h-[5.5rem] w-[4.25rem] flex-none rounded-2xl object-cover" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[17px] font-semibold leading-snug text-white">{t.items[i].anchor}</span>
+                    <span className="block text-[17px] font-semibold leading-snug text-white [text-wrap:balance]">{t.items[i].anchor}</span>
                     <span className="mt-1 block text-sm leading-relaxed text-white/60">{t.items[i].body}</span>
                   </span>
                   <ChevronRight size={20} aria-hidden="true" className="flex-none text-white/45 transition-colors group-hover:text-brand" />

@@ -16,7 +16,7 @@ The bar is faithwall.app: every section leads with a picture, then a two-tone ti
 7. The footer's guide lists took three screens. Page length on a phone 15,573 px, FaithWall 12,414.
 
 ## What was built (branch `site/home-polish`)
-- **Order:** hero, features, Ramadan (English only), try it, how it works, reviews and questions, links, closing card. Phone length now about 11,650 px.
+- **Order:** hero, features, Ramadan (English only), try it, how it works, reviews and questions, links, closing card. Phone length after the first round about 11,650 px.
 - **Feature cards** (`Features.tsx`, `components/home/`): picture first, no icon box, no glow, each picture another kind: three Lock Screens on the app's photographs; the widget on a Home Screen and on a Lock Screen (both rectangular widgets as the app draws them; one large Home Screen since the second round); one ayah in French, Arabic and Indonesian; the search with a reference typed in; a phone that follows background, font and colour. "No ads. Offline browsing." closes the section as a line of text.
 - **Ramadan card** (`RamadanCard.tsx`, words in `homeRamadan.json`): 2:183, whole, the first day of the app's own Ramadan 2027 list, over the app's photographs "Maghrib Sky" (phone) and "Crescent and Palm" (card). Title, two lines, the link to the guide.
 - **How it works:** three pictures (pick, look, done), a swipe row on phones, a quiet link to set-up and help.
@@ -51,7 +51,7 @@ Title, description, h1, addresses, all structured data types, every internal lin
 - **First card's text** follows "puts it on your Lock Screen" in all six languages, put together from each language's own hero sentence.
 - **Tried in WebKit 27.2 (Safari's engine, not a real iPhone):** fold-out menu in six languages, entrances, Ramadan card: work, nothing left hidden, no ayah cut (Safari's own serif wraps some translations into one line more, the cards have room for it).
 - Phone length 12,108 px in WebKit, FaithWall 12,414.
-- Still small: the app screens in "How it works" (they show the app at phone size) and the phone beside the colours between 1024 and 1280 px.
+- Still small: the phone beside the colours between 1024 and 1280 px.
 
 ## The bar and the pull-down at the top (own commit)
 Karol, on faithwall.app in Chrome on an iPhone, pulling the page down at the very top: "it messes up the layout like this. It doesn't feel really smooth." QuranWall had the same bar and the same script, so FaithWall's fix (its journal 114, commit 90f9b39) is carried over: the bar sits in a zero-height sticky slot, first in the page flow, instead of `fixed`; the script that read the pull as a browser bar (`--browser-top-inset`, `visualViewport`) is gone from bar, menu and hero; `scroll-margin-top` keeps keyboard focus on the bar from scrolling the page. Nothing may take a size from the scroll position or `visualViewport`, and `<Navigation />` must stay a direct child of the full-height page with no `overflow` on an ancestor.
@@ -60,6 +60,19 @@ Checked before and after in Chrome and WebKit, ten page types at 390 and 1280 px
 ## The phone menu's motion (own commit)
 Karol: "we can do smoother animations when I click the mobile menu". One motion for the three sites, in `components/MobileMenu.tsx`: open 320 ms (the card grows out of the bar behind a clip, the entries follow 28 ms apart, done after 450 ms), close 200 ms without a stagger, groups 260 ms and one closes while the other opens, three lines that turn into the X as one drawing. CSS transitions only, so a quick second tap turns it round where it is. While it is open the page behind is held by blocking touch, wheel and keys, not by `overflow`, so no scrollbar and no scroll position changes. Closed it is `inert`; Escape, a tap beside it and browser back close it; Tab stays inside; the focus returns to the button. Reduced motion: a 120 ms fade.
 Checked in Chrome and WebKit, English and Arabic; with a four times slower processor the slowest frame was 17 ms; counted layout shift 0.
+
+## Details round (own commit)
+Karol: "Focus on details like these". The home page used like a person on an iPhone, 390 px. Found and fixed:
+- **Going back in the browser** always landed at the top of the page (on the live site too). `ScrollManager` now remembers where each page was left, for back and forward; a tap on the logo glides to the top; the same section link works a second time.
+- **Touch areas:** footer links were 18 px high, languages 28 px, the feelings in the drawn app 34 px, its close button 32 px: all 44 px on phones now.
+- **Press state:** every link and button gives way a little (scale .98, 120 ms; `ui/MotionCss.tsx`).
+- **Folding:** questions and the footer's lists fold with the menu's time and curve (`.fold`); the footer's jumped open before.
+- **Anchor links** to a section landed on 80 px of empty space: the title now stands 52 px below the bar.
+- **How it works:** the last picture of the sideways row could not reach the middle; the phones are larger (304 px instead of 250) and the ayah on them is set at 40 points, so it can be read.
+- **Titles** with one word alone on the last line are balanced. **Distances:** "Tap the app" had twice the distance to the section above it. **Photographs** have a dark blue ground until they are there, not black.
+- Turning the phone: nothing broken. Pull-down at the top: see above.
+Phone length after all rounds: 12,329 px, FaithWall 12,414.
+Left as it is: on guides a contents link lands 196 px from the top (two offsets add up, `scroll-mt-24` in `BlogRenderer.tsx`), not part of the home page; the ayahs in the drawn app's list keep the brackets of the app's edition.
 
 ## Checked
 Built site in headless Chrome: 390 in six languages, 360, 768 and 1440 (English, Arabic, German at 768): no sideways scrolling, no errors, no missing picture, nothing left hidden with motion on, all visible with reduced motion. On the same machine, throttled, five runs each: largest paint no later than with the build before, layout shift the same. HTML a little smaller compressed. Text contrast: body at least 6:1, muted title lines 3.5:1 (large text). Typecheck, build 70 of 70, gates 0 FAIL, engine tests 140 of 140, facts lint in all modes 0 FAIL.

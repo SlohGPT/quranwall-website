@@ -120,6 +120,9 @@ html:not([lang='en']) .font-quran {
     scroll-margin-top: -100px;
   }
 
+  h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
   body {
     @apply antialiased bg-surface text-white font-sans;
   }
@@ -143,6 +146,10 @@ html:not([lang='en']) .font-quran {
   .section-space {
     @apply py-20 sm:py-28 lg:py-36;
   }
+
+  /* A link to such a section lands on its title, not on the empty space above it. */
+  .section-space[id] { scroll-margin-top: -3.25rem; }
+  @media (min-width: 1024px) { .section-space[id] { scroll-margin-top: -6rem; } }
 
   .card-glass {
     @apply bg-surface-card/90 md:backdrop-blur-sm border border-surface-border rounded-3xl;

@@ -26,13 +26,13 @@ export default function HowItWorksAndPreview() {
     // The drawn app as a still picture: nothing in it takes a tap or the focus.
     const still = (start: Page) => (
         <div {...{ inert: '' }} className="absolute inset-0">
-            <AppScreen d={app} date={today} look={15} set={ayah} onSet={() => {}} justSet={false} previewLabel={home.demo.preview} start={start} hint={false} />
+            <AppScreen d={app} date={today} look={15} set={ayah} onSet={() => {}} justSet={false} previewLabel={home.demo.preview} start={start} hint={false} size={40} />
         </div>
     );
     const screens: ReactNode[] = [
         still({ at: 'list', feeling: 'strength' }),
         still({ at: 'picked', ayah, from: { at: 'choices' } }),
-        <LockScreenReal ayah={ayah} look={15} date={today} />,
+        <LockScreenReal ayah={ayah} look={15} date={today} size={40} />,
     ];
     const steps = t.steps.slice(1).map((step, i) => ({
         title: step.title,
@@ -52,13 +52,13 @@ export default function HowItWorksAndPreview() {
 
                 {/* Three columns from md, a swipeable row below that (it bleeds to the screen edge, the next phone shows). */}
                 <ol
-                    className="-mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[14vw] pb-2 [scrollbar-width:none] sm:mt-14 md:mx-auto md:grid md:max-w-5xl md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
+                    className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(11vw,calc(50vw-160px))] pb-2 [scrollbar-width:none] sm:mt-14 md:mx-auto md:grid md:max-w-5xl md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
                     aria-label={t.listLabel}
                 >
                     {steps.map((step, i) => (
-                        <li key={step.title} className="w-[64vw] max-w-[270px] flex-none snap-center md:w-auto md:max-w-none">
+                        <li key={step.title} className="w-[78vw] max-w-[320px] flex-none snap-center md:w-auto md:max-w-none">
                             <Reveal variant="card" delay={i * 0.08} className="text-center">
-                                <div role="img" aria-label={step.label} className="mx-auto w-full max-w-[250px]">
+                                <div role="img" aria-label={step.label} className="mx-auto w-full md:max-w-[250px]">
                                     <PhoneFrame>{step.screen}</PhoneFrame>
                                 </div>
                                 <h3 className="mt-6 text-xl font-bold tracking-tight text-white sm:text-[1.375rem]">

@@ -7,6 +7,15 @@ const CSS = `
 .m-line { display: block; }
 .m-line > span { display: block; }
 
+/* lists that fold open: the phone menu's groups, the questions, the footer's guide lists on phones */
+.fold { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 260ms cubic-bezier(.22,1,.36,1), opacity 200ms ease-out, visibility 0s 260ms; }
+.fold[data-open] { grid-template-rows: 1fr; opacity: 1; visibility: inherit; transition-delay: 0s; }
+.fold > * { min-height: 0; overflow: hidden; }
+.fold-arrow { transition: transform 260ms cubic-bezier(.22,1,.36,1); }
+@media (min-width: 640px) { .fold-phone { grid-template-rows: 1fr; opacity: 1; visibility: inherit; } .fold-phone > * { overflow: visible; } }
+
+a, button { -webkit-tap-highlight-color: transparent; }
+
 @media (prefers-reduced-motion: no-preference) {
   :root { --light: cubic-bezier(0.16, 1, 0.3, 1); }
 
@@ -95,6 +104,12 @@ const CSS = `
     .reveal .m-showpiece [data-words] { transition: opacity 0.8s var(--light) 0.45s, transform 0.8s var(--light) 0.45s; }
     .reveal-pending .m-showpiece [data-words] { opacity: 0.25; transform: translateY(60px) scale(1.16); }
   }
+
+  /* a pressed link or button gives way a little (scale, so it never fights a transform); the drawn app has its own */
+  :where(a, button) { transition: scale 120ms ease-out; }
+  .transition-colors:is(a, button) { transition-property: color, background-color, border-color, fill, stroke, scale; }
+  .transition-opacity:is(a, button) { transition-property: opacity, scale; }
+  :is(a, button):not(.app-press):active { scale: 0.98; transition: scale 120ms ease-out; }
 }
 `
   .replace(/\/\*[\s\S]*?\*\//g, '')

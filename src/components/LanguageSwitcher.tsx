@@ -19,7 +19,7 @@ type Twin = ReturnType<typeof liveTwins>[number];
 
 function Row({ prefix, twins, currentCode }: { prefix?: string; twins: Twin[]; currentCode?: string }) {
   return (
-    <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+    <ul className="flex flex-wrap items-center justify-center gap-x-3 md:gap-x-5 md:gap-y-1">
       {prefix && (
         <li>
           <span className="inline-block py-1 text-sm text-white/65">{prefix}</span>
@@ -34,7 +34,7 @@ function Row({ prefix, twins, currentCode }: { prefix?: string; twins: Twin[]; c
               hrefLang={lang.hreflang}
               lang={lang.htmlLang}
               aria-current={active ? 'page' : undefined}
-              className={`inline-block py-1 text-sm transition-colors ${active ? 'font-semibold text-white' : 'text-white/65 hover:text-white'}`}
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-sm transition-colors md:min-h-[28px] md:min-w-0 ${active ? 'font-semibold text-white' : 'text-white/65 hover:text-white'}`}
             >
               {lang.name}
             </a>

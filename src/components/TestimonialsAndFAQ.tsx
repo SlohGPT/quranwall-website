@@ -88,7 +88,7 @@ export default function TestimonialsAndFAQ() {
                                                     </span>
                                                     <span
                                                         aria-hidden="true"
-                                                        className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                                                        className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-all duration-[260ms] ease-[cubic-bezier(.22,1,.36,1)] ${
                                                             open ? 'rotate-45 bg-brand text-brand-ink' : 'bg-white/[0.06] text-white/50 group-hover:text-white'
                                                         }`}
                                                     >
@@ -98,17 +98,16 @@ export default function TestimonialsAndFAQ() {
                                                     </span>
                                                 </button>
                                             </h3>
-                                            {/* grid-rows 0fr -> 1fr animates height without measuring; text stays in the DOM */}
+                                            {/* .fold (MotionCss.tsx): the row grows, nothing is measured; the text stays in the DOM */}
                                             <div
                                                 id={`faq-answer-${index}`}
                                                 role={open ? 'region' : undefined}
                                                 aria-labelledby={`faq-question-${index}`}
                                                 aria-hidden={!open}
-                                                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
-                                                    open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                                                }`}
+                                                className="fold"
+                                                data-open={open || undefined}
                                             >
-                                                <div className="overflow-hidden">
+                                                <div>
                                                     <p className="px-5 pb-6 text-[15px] leading-relaxed text-white/65 sm:px-6 lg:text-base">
                                                         {faq.answer}
                                                     </p>
