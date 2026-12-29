@@ -131,7 +131,8 @@ export default function PcHero({ label }: { label: string }) {
         <div className="pc-phone">
           <span className="pc-shadow" />
           <PhoneFrame>
-            <LockScreenReal src="/app/hero/lock-sunset.webp" from={744} ayah={appData(code as AppLang).ayah('85:14')} date={date} size={44} refSize={0.48} />
+            {/* Turkish: its 85:14 carries words of 85:15 too, so another ayah, as in Features.tsx */}
+            <LockScreenReal src="/app/hero/lock-sunset.webp" from={744} ayah={appData(code as AppLang).ayah(code === 'tr' ? '94:5' : '85:14')} date={date} size={44} refSize={0.48} />
           </PhoneFrame>
           <span className="pc-glass" />
           <span className="pc-rim" />

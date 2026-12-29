@@ -14,7 +14,7 @@ Karol: "on PC it still looks a bit vibe coded, with the tiny little badges... ta
 - **One left and one right edge:** `--page` in `src/index.css` is the width of the menu bar on every page and of this hero (1240 px on a 1512 window, up to 1720). Logo, faces, headline, line, button share one x; Download and phone end on the same x.
 - **The chain never meets a menu word:** the menu stands on a beam (a darker band with a fine gold line) and the lantern hangs under it.
 - **Light:** gold to amber to violet, strongest at the flame, warm edge on the phone's rim, grain against colour steps, and it runs out into the next section's colour.
-- **The ayah** (85:14) comes from the app's data; nothing stands over it. The reference is 80 % of the translation here (asked for in the review of the picture). The app's own renderer writes it larger, at .78 of the Arabic; other phones of the site keep that.
+- **The ayah** (85:14; Turkish 94:5, because the Turkish text of 85:14 carries words of 85:15 too) comes from the app's data; nothing stands over it. The reference is 80 % of the translation here (asked for in the review of the picture). The app's own renderer writes it larger, at .78 of the Arabic; other phones of the site keep that.
 - **Swing:** 1.2 degrees, once, to rest. Still with reduced motion.
 - **Pictures:** AVIF with WebP behind it, loaded only from 744 px, the two large ones preloaded there.
 - **Arabic status symbols** are mirrored as a whole (battery, Wi-Fi, signal from the left), as an iPhone in Arabic shows them. Seen on a simulator with iOS 26.5; before, only their side changed.
