@@ -3,11 +3,12 @@
  *
  * English pages get SHOWCASE_VERSES (src/data/showcaseVerses.ts) unchanged. A translated page gets the five verses of
  * its own src/data/i18n/<lang>/home.json (`verses`, same shape as ShowcaseVerse plus a first key "$v": "<surah>:<ayah>"):
- * index 0 is always 94:6 and index 3 is always a short ayah, so a mockup may rely on those two positions only.
+ * whole ayahs only, and index 3 is always a short one. English has five of its own (since 2026-12-29 not 94:6 any more).
  * The `translation` of a verse is an empty string on the Arabic site (Arabic edition only): mockups use their Arabic
  * mode there (useMockupEdition).
  */
 import { useMemo } from 'react';
+import appSurahs from '../data/appSurahs.json';
 import en from '../data/i18n/en/home.json';
 import { SHOWCASE_VERSES, type ShowcaseVerse } from '../data/showcaseVerses';
 import { useCopy, useIsLocalized, useLangSite } from './LangContext';
@@ -25,6 +26,13 @@ export function displayAyah(text: string, edition: string): string {
   );
 }
 
+/** The verse with the surah's name as the app writes it (Al-Burooj, not Al-Buruj): one spelling on the whole home page. */
+export function withAppSurah(v: ShowcaseVerse): ShowcaseVerse {
+  const surah = v.key.split(':')[0];
+  const { latin, arabic } = appSurahs as { latin: Record<string, string>; arabic: Record<string, string> };
+  return { ...v, surah: latin[surah] ?? v.surah, surahNameAr: arabic[surah] ?? v.surahNameAr };
+}
+
 /** The five showcase verses of the current page's language. */
 export function useShowcaseVerses(): ShowcaseVerse[] {
   const localized = useIsLocalized();
@@ -33,7 +41,7 @@ export function useShowcaseVerses(): ShowcaseVerse[] {
   const own = copy.verses as unknown as ShowcaseVerse[];
   return useMemo(
     () =>
-      localized ? own.map((v) => ({ ...v, translation: displayAyah(v.translation, edition) })) : SHOWCASE_VERSES,
+      (localized ? own.map((v) => ({ ...v, translation: displayAyah(v.translation, edition) })) : SHOWCASE_VERSES).map(withAppSurah),
     [localized, own, edition],
   );
 }

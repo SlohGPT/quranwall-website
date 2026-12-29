@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import PhoneFrame from '../mockup/PhoneFrame';
 import { useLang } from '../../i18n/LangContext';
+import { useToday } from '../../lib/today';
 import { appData, type AppLang, type DemoAyah } from './data';
 import AppScreen from './AppScreen';
 import { LOOKS, LockScreenReal, lookSrc, type Look } from './LockWall';
@@ -30,6 +31,7 @@ const CSS = `
 `;
 
 export default function AppDemo({ copy }: { copy: DemoCopy }) {
+  const date = useToday(copy.date);
   const lang = useLang().code as AppLang;
   const d = useMemo(() => appData(lang), [lang]);
   const [set, setSet] = useState<DemoAyah>(() => d.ayah('2:152'));
@@ -51,14 +53,14 @@ export default function AppDemo({ copy }: { copy: DemoCopy }) {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="demo-app">
         <PhoneFrame>
-          <AppScreen d={d} date={copy.date} look={look} set={set} onSet={take} justSet={justSet} previewLabel={copy.preview} />
+          <AppScreen d={d} date={date} look={look} set={set} onSet={take} justSet={justSet} previewLabel={copy.preview} />
           <button type="button" className="demo-cover" data-down={down} aria-label={`${copy.again} (${set.ref})`} onClick={() => setDown(false)}>
-            <LockScreenReal ayah={set} look={look} date={copy.date} />
+            <LockScreenReal ayah={set} look={look} date={date} />
           </button>
         </PhoneFrame>
       </div>
       <div className="demo-lock" role="img" aria-label={`${copy.lock}: ${set.ref}`}>
-        <PhoneFrame><LockScreenReal ayah={set} look={look} date={copy.date} /></PhoneFrame>
+        <PhoneFrame><LockScreenReal ayah={set} look={look} date={date} /></PhoneFrame>
       </div>
       <div className="demo-looks">
         <p id="demo-look" className="text-center text-sm font-semibold text-white/70">{copy.look}</p>

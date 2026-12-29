@@ -10,10 +10,6 @@
     "howToTool": "iOS {minIOS} veya sonrası yüklü iPhone",
     "appDescription": "QuranWall, bir Kur'an ayetini kilit ekranı duvar kağıdına ve ana ekran widget'ına koyan bir iPhone uygulamasıdır: Arapça ya da meal olarak, toplam 12 dilde."
   },
-  "whatIs": {
-    "heading": "QuranWall nedir?",
-    "text": "{brand} (App Store'daki adı: {storeName}), bir Kur'an ayetini kilit ekranı duvar kağıdınıza ve ana ekran widget'ınıza koyan bir iPhone uygulamasıdır. 114 surenin tamamında sure, ayet ya da kelimeyle arama yapın; ayeti Osmani hatla Arapça ya da meal olarak okuyun, toplam 12 dil var. Reklam göstermez ve Kur'an metni çevrimdışı çalışır."
-  },
   "hero": {
     "proof": "{downloads} indirme",
     "titleLine1": "Kur'an",
@@ -50,19 +46,16 @@
     "titleLine2": "ekran için yapıldı",
     "lock": {
       "title": "Kur'an kilit ekranınızda",
-      "description": "Seçtiğiniz ayet, iPhone kilit ekranı duvar kağıdınız olur: kendi ayetli duvar kağıdınız.",
-      "artLabel": "Bir iPhone kilit ekranının üst kısmı: saat ve {edition} mealiyle {reference}"
+      "description": "Bir ayet seçin, QuranWall onu iPhone kilit ekranınıza koysun: kendi ayetli duvar kağıdınız."
     },
     "widget": {
       "title": "Ana ekran widget'ı",
-      "description": "Widget'ı ana ekranınıza ya da kilit ekranınıza ekleyin.",
-      "artLabel": "Bir iPhone ana ekranında orta ve küçük boyda QuranWall widget'ı; her biri bir ayeti ve kaynağını gösteriyor"
+      "artLabel": "QuranWall widget'ı bir iPhone'un ana ekranında; bir ayet ve kaynağıyla"
     },
     "languages": {
       "title": "On iki dil",
       "description": "Arapça ya da meal olarak okuyun: toplam 12 dil.",
       "listLabel": "Uygulamadaki on iki dil: Arapça ve on bir meal dili",
-      "uthmani": "Osmani hat",
       "names": [
         "Arapça",
         "İngilizce",
@@ -81,7 +74,7 @@
     "search": {
       "title": "114 surenin tamamında arama",
       "description": "114 surenin tamamında sure, ayet ya da kelimeyle arayın.",
-      "artLabel": "QuranWall Ayetinizi değiştirin ekranının arama alanı; sonuçlarda her ayetin kaynağı ve tek bir metni var: {reference1} ve {reference2}"
+      "artLabel": "QuranWall'da Ayetinizi değiştirin ekranı: arama alanında bir kaynak ve bulunan ayet, {reference}"
     },
     "customise": {
       "title": "Arka plan, yazı tipi ve renkler sizin",
@@ -93,33 +86,17 @@
       "backgroundOption": "Arka plan: {name}",
       "fontOption": "Yazı tipi: {name}",
       "colourOption": "Örnek yazı rengi {number}",
-      "backgrounds": [
-        "Koyu",
-        "Yeşil",
-        "Mor",
-        "Kendi fotoğrafınız"
-      ],
-      "fonts": [
-        "Serif",
-        "Sans"
-      ],
       "sample": "Aa"
     },
     "offline": {
       "title": "Reklam yok. Çevrimdışı gezinme.",
-      "description": "QuranWall reklam göstermez. 114 surenin tamamında çevrimdışı gezinin ve arama yapın.",
-      "artLabel": "Uçak modu açık, Wi-Fi kapalı; QuranWall widget'ı yine de bir ayet gösteriyor, yanında Reklam yok rozeti",
-      "noAds": "Reklam yok",
-      "airplaneMode": "Uçak Modu",
-      "wifi": "Wi-Fi",
-      "off": "Kapalı"
+      "description": "QuranWall reklam göstermez. 114 surenin tamamında çevrimdışı gezinin ve arama yapın."
     }
   },
   "how": {
     "eyebrow": "Nasıl Çalışır",
     "title": "App Store'dan",
     "muted": "kilit ekranınıza",
-    "intro": "Uygulamada neler olduğunu ekran ekran görün.",
     "listLabel": "QuranWall adım adım nasıl çalışır",
     "editionLanguage": "Türkçe",
     "steps": [
@@ -145,11 +122,10 @@
       }
     ],
     "widget": {
-      "eyebrow": "Sonra",
       "title": "Widget'ı ekleyin",
-      "text": "QuranWall widget'ını ana ekranınıza ya da kilit ekranınıza ekleyin. Ayetinizi gösterir; otomatik değiştirme açıkken her gün, 8 saatte bir ya da saatte bir yeni bir ayet getirir. Günlük ayarda bu, hep gözünüzün önünde duran günün ayetidir.",
-      "label": "Bir ana ekranda orta ve küçük boyda QuranWall widget'ı; her biri bir Kur'an ayetini ve kaynağını gösteriyor"
-    }
+      "text": "QuranWall widget'ını ana ekranınıza ya da kilit ekranınıza ekleyin. Ayetinizi gösterir; otomatik değiştirme açıkken her gün, 8 saatte bir ya da saatte bir yeni bir ayet getirir. Günlük ayarda bu, hep gözünüzün önünde duran günün ayetidir."
+    },
+    "done": "QuranWall onu kilit ekranınıza koyar. İstediğiniz zaman değiştirin."
   },
   "testimonials": {
     "eyebrow": "Yorumlar",
@@ -181,7 +157,7 @@
     "items": [
       {
         "question": "QuranWall nedir?",
-        "answer": "QuranWall, bir Kur'an ayetini kilit ekranı duvar kağıdınıza ve ana ekran widget'ınıza koyan bir iPhone uygulamasıdır; ayet Arapça ya da meal olarak görünür. iOS 15.0 ve sonrasına yüklenir; duvar kağıdı ve kilit ekranı widget'ı için iOS 16 veya sonrası gerekir."
+        "answer": "QuranWall (App Store'daki adı: Kuran, Ayet & Dua: QuranWall), bir Kur'an ayetini kilit ekranı duvar kağıdınıza ve ana ekran widget'ınıza koyan bir iPhone uygulamasıdır. 114 surenin tamamında sure, ayet ya da kelimeyle arama yapın; ayeti Osmani hatla Arapça ya da meal olarak okuyun, toplam 12 dil var. Reklam göstermez ve Kur'an metni çevrimdışı çalışır. iOS 15.0 ve sonrasına yüklenir; duvar kağıdı ve kilit ekranı widget'ı için iOS 16 veya sonrası gerekir."
       },
       {
         "question": "QuranWall nasıl çalışır?",

@@ -1,0 +1,27 @@
+{
+ "$note": "Made by scripts/app-demo-data.py from the app. Do not edit by hand.",
+ "latin": {
+  "2": "Al-Baqara",
+  "3": "Aal-i-Imraan",
+  "13": "Ar-Ra'd",
+  "16": "An-Nahl",
+  "55": "Ar-Rahmaan",
+  "65": "At-Talaaq",
+  "85": "Al-Burooj",
+  "93": "Ad-Dhuhaa",
+  "94": "Ash-Sharh",
+  "97": "Al-Qadr"
+ },
+ "arabic": {
+  "2": "البَقَرَةِ",
+  "3": "آلِ عِمۡرَانَ",
+  "13": "الرَّعۡدِ",
+  "16": "النَّحۡلِ",
+  "55": "الرَّحۡمَٰن",
+  "65": "الطَّلَاقِ",
+  "85": "البُرُوجِ",
+  "93": "الضُّحَىٰ",
+  "94": "الشَّرۡحِ",
+  "97": "القَدۡرِ"
+ }
+}

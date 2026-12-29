@@ -43,6 +43,7 @@
   "2:153": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
   "2:155": "وَلَنَبۡلُوَنَّكُم بِشَيۡءࣲ مِّنَ ٱلۡخَوۡفِ وَٱلۡجُوعِ وَنَقۡصࣲ مِّنَ ٱلۡأَمۡوَٰلِ وَٱلۡأَنفُسِ وَٱلثَّمَرَٰتِۗ وَبَشِّرِ ٱلصَّٰبِرِينَ",
   "2:156": "ٱلَّذِينَ إِذَآ أَصَٰبَتۡهُم مُّصِيبَةࣱ قَالُوٓاْ إِنَّا لِلَّهِ وَإِنَّآ إِلَيۡهِ رَٰجِعُونَ",
+  "2:183": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
   "2:186": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌۖ أُجِيبُ دَعۡوَةَ ٱلدَّاعِ إِذَا دَعَانِۖ فَلۡيَسۡتَجِيبُواْ لِي وَلۡيُؤۡمِنُواْ بِي لَعَلَّهُمۡ يَرۡشُدُونَ",
   "3:139": "وَلَا تَهِنُواْ وَلَا تَحۡزَنُواْ وَأَنتُمُ ٱلۡأَعۡلَوۡنَ إِن كُنتُم مُّؤۡمِنِينَ",
   "9:51": "قُل لَّن يُصِيبَنَآ إِلَّا مَا كَتَبَ ٱللَّهُ لَنَا هُوَ مَوۡلَىٰنَاۚ وَعَلَى ٱللَّهِ فَلۡيَتَوَكَّلِ ٱلۡمُؤۡمِنُونَ",
@@ -58,7 +59,8 @@
   "85:14": "وَهُوَ ٱلۡغَفُورُ ٱلۡوَدُودُ",
   "93:3": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
   "93:5": "وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ فَتَرۡضَىٰٓ",
-  "94:5": "فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا"
+  "94:5": "فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا",
+  "97:3": "لَيۡلَةُ ٱلۡقَدۡرِ خَيۡرࣱ مِّنۡ أَلۡفِ شَهۡرࣲ‏"
  },
  "langs": {
   "en": {
@@ -108,6 +110,10 @@
     "2:156": {
      "ref": "Al-Baqara 156",
      "text": "Who, when disaster strikes them, say, \"Indeed we belong to Allah, and indeed to Him we will return"
+    },
+    "2:183": {
+     "ref": "Al-Baqara 183",
+     "text": "O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous"
     },
     "2:186": {
      "ref": "Al-Baqara 186",
@@ -172,6 +178,10 @@
     "94:5": {
      "ref": "Ash-Sharh 5",
      "text": "For indeed, with hardship [will be] ease"
+    },
+    "97:3": {
+     "ref": "Al-Qadr 3",
+     "text": "The Night of Decree is better than a thousand months"
     }
    }
   },
@@ -222,6 +232,10 @@
     "2:156": {
      "ref": "Al-Baqara 156",
      "text": "die, wenn sie ein Unglück trifft, sagen: \"Wir gehören Allah, und zu Ihm kehren wir zurück"
+    },
+    "2:183": {
+     "ref": "Al-Baqara 183",
+     "text": "O die ihr glaubt, vorgeschrieben ist euch das Fasten, so wie es denjenigen vor euch vorgeschrieben war, auf daß ihr gottesfürchtig werden möget"
     },
     "2:186": {
      "ref": "Al-Baqara 186",
@@ -286,6 +300,10 @@
     "94:5": {
      "ref": "Ash-Sharh 5",
      "text": "Also gewiß, mit der Erschwernis ist Erleichterung"
+    },
+    "97:3": {
+     "ref": "Al-Qadr 3",
+     "text": "Die Nacht der Bestimmung ist besser als tausend Monate"
     }
    }
   },
@@ -336,6 +354,10 @@
     "2:156": {
      "ref": "Al-Baqara 156",
      "text": "qui disent, quand un malheur les atteint: «Certes nous sommes à Allah, et c'est à Lui que nous retournerons"
+    },
+    "2:183": {
+     "ref": "Al-Baqara 183",
+     "text": "O les croyants! On vous a prescrit aS-Siyâm comme on l'a prescrit à ceux d'avant vous, ainsi atteindrez-vous la piété"
     },
     "2:186": {
      "ref": "Al-Baqara 186",
@@ -400,6 +422,10 @@
     "94:5": {
      "ref": "Ash-Sharh 5",
      "text": "A côté de la difficulté est, certes, une facilité"
+    },
+    "97:3": {
+     "ref": "Al-Qadr 3",
+     "text": "La nuit d'Al-Qadr est meilleure que mille mois"
     }
    }
   },
@@ -450,6 +476,10 @@
     "2:156": {
      "ref": "Al-Baqara 156",
      "text": "(yaitu) orang-orang yang apabila ditimpa musibah, mereka berkata \"Innā lillāhi wa innā ilaihi rāji'ūn\" 52) (sesungguhnya kami milik Allah dan kepada-Nyalah kami kembali)"
+    },
+    "2:183": {
+     "ref": "Al-Baqara 183",
+     "text": "Wahai orang-orang yang beriman! Diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang sebelum kamu agar kamu bertakwa"
     },
     "2:186": {
      "ref": "Al-Baqara 186",
@@ -514,6 +544,10 @@
     "94:5": {
      "ref": "Ash-Sharh 5",
      "text": "Maka sesungguhnya bersama kesulitan ada kemudahan"
+    },
+    "97:3": {
+     "ref": "Al-Qadr 3",
+     "text": "Malam kemuliaan itu lebih baik daripada seribu bulan"
     }
    }
   },
@@ -564,6 +598,10 @@
     "2:156": {
      "ref": "Al-Baqara 156",
      "text": "Onlara bir musibet geldiğinde: \"Biz Allah'ınız ve elbette O'na döneceğiz\" derler"
+    },
+    "2:183": {
+     "ref": "Al-Baqara 183",
+     "text": "Ey İnananlar! Oruç, sizden öncekilere farz kılındığı gibi, Allah'a karşı gelmekten sakınasınız diye, size sayılı günlerde farz kılındı. İçinizden hasta olan veya yolculukta bulunan, tutamadığı günlerin sayısınca diğer günlerde tutar. Oruca dayanamıyanlar, bir düşkünü doyuracak kadar fidye verir. Kim gönülden iyilik yaparsa o iyilik kendisinedir. Oruç tutmanız eğer bilirseniz sizin için hayırlıdır"
     },
     "2:186": {
      "ref": "Al-Baqara 186",
@@ -628,6 +666,10 @@
     "94:5": {
      "ref": "Ash-Sharh 5",
      "text": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır"
+    },
+    "97:3": {
+     "ref": "Al-Qadr 3",
+     "text": "Kadir gecesi bin aydan hayırlıdır"
     }
    }
   },
@@ -672,6 +714,9 @@
     },
     "2:156": {
      "ref": "البَقَرَةِ 156"
+    },
+    "2:183": {
+     "ref": "البَقَرَةِ 183"
     },
     "2:186": {
      "ref": "البَقَرَةِ 186"
@@ -720,6 +765,9 @@
     },
     "94:5": {
      "ref": "الشَّرۡحِ 5"
+    },
+    "97:3": {
+     "ref": "القَدۡرِ 3"
     }
    }
   }

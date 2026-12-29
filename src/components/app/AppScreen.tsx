@@ -35,7 +35,7 @@ function Row({ emoji, title, value, last }: { emoji: string; title: string; valu
   );
 }
 
-function Card({ ayah, onPick }: { ayah: DemoAyah; onPick: () => void }) {
+export function Card({ ayah, onPick }: { ayah: DemoAyah; onPick: () => void }) {
   return (
     <button type="button" onClick={onPick} className="app-press block w-full text-start" style={{ padding: u(14), borderRadius: u(16), background: C.surface }}>
       <span className="block" style={{ ...type(15, 700, 20), color: C.gold }}>{ayah.ref}</span>
@@ -49,9 +49,9 @@ function Bar({ title, d, onBack, onClose }: { title?: string; d: Data; onBack: (
   const b = { width: u(44), height: u(44), color: C.gold };
   return (
     <div className="flex flex-none items-center" style={{ padding: `${u(16)} ${u(8)} ${u(8)}`, gap: u(4) }}>
-      <button type="button" aria-label={d.l('Back')} onClick={onBack} className="app-press grid place-items-center rtl:-scale-x-100" style={b}><Icon name="back" size={22} weight={3} /></button>
+      <button type="button" aria-label={d.l('Back')} onClick={onBack} className="app-press relative after:absolute after:-inset-1.5 after:content-[''] grid place-items-center rtl:-scale-x-100" style={b}><Icon name="back" size={22} weight={3} /></button>
       <span className="flex-1 text-center" style={type(17, 600)}>{title}</span>
-      <button type="button" aria-label={d.l('Close')} onClick={onClose} className="app-press grid place-items-center" style={b}><Icon name="close" size={18} weight={3.4} /></button>
+      <button type="button" aria-label={d.l('Close')} onClick={onClose} className="app-press relative after:absolute after:-inset-1.5 after:content-[''] grid place-items-center" style={b}><Icon name="close" size={18} weight={3.4} /></button>
     </div>
   );
 }
@@ -61,7 +61,7 @@ function Header({ children }: { children: string }) {
 }
 
 /** Home, and over it the sheet "Change your ayah". */
-export default function AppScreen({ d, date, look, set, onSet, justSet, previewLabel, start = { at: 'choices' }, hint = true }: { d: Data; date: string; look: Look; set: DemoAyah; onSet: (a: DemoAyah) => void; justSet: boolean; previewLabel: string; start?: Page | null; hint?: boolean }) {
+export default function AppScreen({ d, date, look, set, onSet, justSet, previewLabel, start = { at: 'choices' }, hint = true, size }: { d: Data; date: string; look: Look; set: DemoAyah; onSet: (a: DemoAyah) => void; justSet: boolean; previewLabel: string; start?: Page | null; hint?: boolean; /** The app's text size for the Lock Screen picture (points of a 402 wide screen). */ size?: number }) {
   const [page, setPage] = useState<Page | null>(start);
   const close = () => setPage(null);
 
@@ -108,7 +108,7 @@ export default function AppScreen({ d, date, look, set, onSet, justSet, previewL
                         <p style={type(34, 800, 41)}>{d.l('Change your ayah')}</p>
                         <p style={{ ...type(16, 400, 21), color: C.soft, marginTop: u(4) }}>{d.l('Tap an ayah, or search the whole Qur’an.')}</p>
                       </div>
-                      <button type="button" aria-label={d.l('Close')} onClick={close} className="app-press grid flex-none place-items-center" style={{ width: u(44), height: u(44) }}><Icon name="close" size={17} weight={3.4} /></button>
+                      <button type="button" aria-label={d.l('Close')} onClick={close} className="app-press relative after:absolute after:-inset-1.5 after:content-[''] grid flex-none place-items-center" style={{ width: u(44), height: u(44) }}><Icon name="close" size={17} weight={3.4} /></button>
                     </div>
                     <div className="flex items-center" style={{ marginTop: u(10), minHeight: u(48), padding: `0 ${u(12)}`, gap: u(8), borderRadius: u(14), background: C.surface, color: C.soft }}>
                       <Icon name="search" size={20} weight={2.2} />
@@ -121,7 +121,7 @@ export default function AppScreen({ d, date, look, set, onSet, justSet, previewL
                     <Header>{d.l('How are you today?')}</Header>
                     <div data-moods className="grid flex-none" style={{ gap: u(6), gridTemplateColumns: TWO_BESIDE.includes(d.lang) ? '1fr 1fr' : '1fr' }}>
                       {FEELINGS.map((f, i) => (
-                        <button key={f.id} type="button" onClick={() => setPage({ at: 'list', feeling: f.id })} className={`app-press truncate ${hint && i === 0 ? 'app-hint' : ''}`} style={{ ...type(16, 600, 21), minHeight: u(46), padding: `0 ${u(5)}`, borderRadius: u(14), background: C.surface }}>
+                        <button key={f.id} type="button" onClick={() => setPage({ at: 'list', feeling: f.id })} className={`app-press truncate ${hint && i === 0 ? 'app-hint' : ''}`} style={{ ...type(16, 600, 21), minHeight: `max(${u(46)}, 44px)`, padding: `0 ${u(5)}`, borderRadius: u(14), background: C.surface }}>
                           {f.emoji} {d.l(f.label)}
                         </button>
                       ))}
@@ -145,7 +145,7 @@ export default function AppScreen({ d, date, look, set, onSet, justSet, previewL
                 <>
                   <Bar d={d} onBack={() => setPage(page.from)} onClose={close} />
                   <div className="flex min-h-0 flex-1 flex-col" style={{ gap: u(12), padding: `0 ${u(18)} ${u(12)}` }}>
-                    <div className="min-h-0 flex-1"><LockPicture ayah={page.ayah} look={look} date={date} label={previewLabel} /></div>
+                    <div className="min-h-0 flex-1"><LockPicture ayah={page.ayah} look={look} date={date} label={previewLabel} size={size} /></div>
                     <div className="flex-none overflow-hidden" style={{ borderRadius: u(18), background: C.surface }}>
                       <Row emoji="✍️" title={d.l('Text Style')} value="Classic" />
                       <Row emoji="✏️" title={d.l('Edit Ayah Text')} last />

@@ -1,6 +1,9 @@
+import { useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import AppStoreButton from './AppStoreButton';
 import { CAMPAIGNS } from '../lib/app-store';
+import { featureNav } from '../data/featureNav';
 import { CLUSTER_HEADING, clusterHref, listingsByCluster } from '../lib/clusters';
 import ui from '../data/i18n/en/ui.json';
 import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
@@ -9,7 +12,29 @@ import LanguageSwitcher from './LanguageSwitcher';
 
 const guideGroups = listingsByCluster();
 
+// On phones every link is a row of 44 px, from the size on where a mouse is likely they stand closer together.
+const LINK = 'flex min-h-[44px] items-center text-sm text-white/65 transition-colors hover:text-white md:inline md:min-h-0';
+const GUIDE = 'flex min-h-[44px] items-center text-sm leading-snug text-white/65 transition-colors hover:text-white sm:block sm:min-h-0';
+
 type FooterLink = { name: string; href: string; hrefLang?: string };
+
+/** One topic of guides: a list on wider screens; on phones only its heading, the arrow folds it open (the links stay in the HTML). */
+function FooterGroup({ heading, href, children }: { heading: string; href: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-surface-border sm:border-0">
+      <p className="flex items-center justify-between font-semibold text-white sm:mb-4">
+        <Link to={href} className="flex-1 py-3.5 transition-colors hover:text-brand sm:py-0">{heading}</Link>
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={heading} className="-mr-3 grid h-12 w-12 place-items-center text-white/60 sm:hidden">
+          <ChevronDown aria-hidden="true" className={`fold-arrow h-5 w-5 ${open ? 'rotate-180' : ''}`} />
+        </button>
+      </p>
+      <div className="fold fold-phone" data-open={open || undefined}>
+        <ul className="pb-3 sm:space-y-3 sm:pb-0">{children}</ul>
+      </div>
+    </div>
+  );
+}
 
 export default function Footer() {
   const t = useCopy('ui', ui).footer;
@@ -74,8 +99,8 @@ export default function Footer() {
 
   return (
     <footer data-site-footer className="bg-surface border-t border-surface-border relative">
-      <div className="container-main py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-16">
+      <div className="container-main py-14 sm:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-12 sm:mb-16">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
               <img
@@ -100,15 +125,15 @@ export default function Footer() {
           </div>
 
           <nav aria-label={t.aboutLabel}>
-            <p className="font-semibold text-white mb-4">{t.aboutHeading}</p>
-            <ul className="space-y-3">
+            <p className="font-semibold text-white mb-1 md:mb-4">{t.aboutHeading}</p>
+            <ul className="md:space-y-3">
               {footerLinks.about.map((link) => (
                 <li key={link.name}>
                   {link.href.startsWith('/') ? (
                     <Link
                       to={link.href}
                       hrefLang={link.hrefLang}
-                      className="text-white/65 hover:text-white transition-colors text-sm"
+                      className={LINK}
                     >
                       {link.name}
                     </Link>
@@ -117,7 +142,7 @@ export default function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/65 hover:text-white transition-colors text-sm"
+                      className={LINK}
                     >
                       {link.name}
                     </a>
@@ -128,14 +153,14 @@ export default function Footer() {
           </nav>
 
           <nav aria-label={t.resourcesLabel}>
-            <p className="font-semibold text-white mb-4">{t.resourcesHeading}</p>
-            <ul className="space-y-3">
+            <p className="font-semibold text-white mb-1 md:mb-4">{t.resourcesHeading}</p>
+            <ul className="md:space-y-3">
               {footerLinks.resources.map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.href}
                     hrefLang={link.hrefLang}
-                    className="text-white/65 hover:text-white transition-colors text-sm"
+                    className={LINK}
                   >
                     {link.name}
                   </Link>
@@ -145,22 +170,22 @@ export default function Footer() {
           </nav>
 
           <nav aria-label={t.companyLabel}>
-            <p className="font-semibold text-white mb-4">{t.companyHeading}</p>
-            <ul className="space-y-3">
+            <p className="font-semibold text-white mb-1 md:mb-4">{t.companyHeading}</p>
+            <ul className="md:space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
                   {link.href.startsWith('/') ? (
                     <Link
                       to={link.href}
                       hrefLang={link.hrefLang}
-                      className="text-white/65 hover:text-white transition-colors text-sm"
+                      className={LINK}
                     >
                       {link.name}
                     </Link>
                   ) : (
                     <a
                       href={link.href}
-                      className="text-white/65 hover:text-white transition-colors text-sm"
+                      className={LINK}
                     >
                       {link.name}
                     </a>
@@ -172,29 +197,30 @@ export default function Footer() {
         </div>
 
         {!localized && (
-        <nav aria-label={t.guidesLabel} className="mb-16 pt-12 border-t border-surface-border">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10">
+        <nav aria-label={t.guidesLabel} className="mb-14 border-t border-surface-border pt-4 sm:mb-16 sm:pt-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-x-8 sm:gap-y-10">
             {guideGroups.map(({ cluster, posts }) => (
-              <div key={cluster}>
-                <p className="font-semibold text-white mb-4">
-                  <Link to={clusterHref(cluster)} className="hover:text-brand transition-colors">
-                    {CLUSTER_HEADING[cluster]}
-                  </Link>
-                </p>
-                <ul className="space-y-3">
+              <FooterGroup key={cluster} heading={CLUSTER_HEADING[cluster]} href={clusterHref(cluster)}>
                   {posts.map((post) => (
                     <li key={post.slug}>
                       <Link
                         to={`/blog/${post.slug}`}
-                        className="text-white/65 hover:text-white transition-colors text-sm leading-snug block"
+                        className={GUIDE}
                       >
                         {post.title}
                       </Link>
                     </li>
                   ))}
-                </ul>
-              </div>
+              </FooterGroup>
             ))}
+            {/* The parts of /features: they were in the header menu until 2026-12-29. */}
+            <FooterGroup heading="What QuranWall does" href="/features">
+              {featureNav.map((f) => (
+                <li key={f.id}>
+                  <Link to={`/features#${f.id}`} className={GUIDE}>{f.label}</Link>
+                </li>
+              ))}
+            </FooterGroup>
           </div>
         </nav>
         )}
@@ -221,7 +247,7 @@ export default function Footer() {
               href="https://www.karchi.xyz/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/65 hover:text-white transition-colors duration-300 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none"
+              className="text-white/65 hover:text-white transition-colors duration-300 inline-block py-1 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none"
               aria-label="karchi. digital agency"
             >
               karchi.

@@ -1,5 +1,6 @@
 import AppDemo from './app/AppDemo';
 import SectionHeading from './ui/SectionHeading';
+import Reveal from './ui/Reveal';
 import en from '../data/i18n/en/home.json';
 import { useCopy } from '../i18n/LangContext';
 
@@ -7,10 +8,10 @@ import { useCopy } from '../i18n/LangContext';
 export default function TryApp() {
   const t = useCopy('home', en).demo;
   return (
-    <section id="try" className="relative overflow-hidden bg-surface py-20 sm:py-28">
+    <section id="try" className="relative overflow-hidden bg-surface pb-20 sm:pb-28 lg:pb-36">
       <div className="container-main relative">
         <SectionHeading align="center" eyebrow={t.eyebrow} title={t.title} muted={t.muted}>{t.intro}</SectionHeading>
-        <div className="mt-10 sm:mt-14"><AppDemo copy={t} /></div>
+        <Reveal variant="card" className="mt-10 sm:mt-14"><AppDemo copy={t} /></Reveal>
       </div>
     </section>
   );

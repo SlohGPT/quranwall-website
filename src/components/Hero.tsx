@@ -3,13 +3,15 @@ import { ChevronLeft, ChevronRight, Languages, BookOpen, Smartphone, type Lucide
 import AppStoreButton from './AppStoreButton';
 import StoreRating from './ui/StoreRating';
 import StarPattern from './ui/StarPattern';
+import Line from './ui/Lines';
 import { CAMPAIGNS } from '../lib/app-store';
 import type { ShowcaseVerse } from '../data/showcaseVerses';
 import en from '../data/i18n/en/home.json';
 import { fill } from '../i18n/format';
 import facts from '../data/facts.json';
-import { useAppStoreUrl, useCopy, useLang } from '../i18n/LangContext';
-import { useMockupEdition, useShowcaseVerses } from '../i18n/verses';
+import { useAppStoreUrl, useCopy } from '../i18n/LangContext';
+import { useToday } from '../lib/today';
+import { useMockupEdition, useShowcaseVerses, withAppSurah } from '../i18n/verses';
 import { useDownloads, useRtl } from './copyVars';
 import PhoneFrame from './mockup/PhoneFrame';
 import LockScreen from './mockup/LockScreen';
@@ -49,7 +51,7 @@ const editionOf = (i: number): 'arabic' | 'translation' => (i % 2 === 0 ? 'trans
  * Nav bottom edge measured in the browser: 76px (< 768), 88px (md), 92px (lg+), plus safe-area / URL-bar inset.
  */
 const HERO_CSS = `
-.hero{--svh:1vh;--inset:calc(env(safe-area-inset-top,0px) + var(--browser-top-inset,0px));--nav:calc(4.75rem + var(--inset));--gap:clamp(.875rem,calc(var(--svh)*2.4),1.25rem)}
+.hero{--svh:1vh;--inset:env(safe-area-inset-top,0px);--nav:calc(4.75rem + var(--inset));--gap:clamp(.875rem,calc(var(--svh)*2.4),1.25rem)}
 @supports (height:1svh){.hero{--svh:1svh}}
 @media (min-width:768px){.hero{--nav:calc(5.5rem + var(--inset));--gap:clamp(1rem,calc(var(--svh)*2.4),1.5rem)}}
 @media (min-width:1024px){.hero{--nav:calc(5.75rem + var(--inset))}}
@@ -262,6 +264,7 @@ function StepPill({ cycle, rtl }: { cycle: Cycle; rtl: boolean }) {
 // button; the front phone is the Lock Screen that takes the ayah after the tap.
 function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVerse[]; rtl: boolean }) {
   const { front, back, pressed, tapKey, reduced } = cycle;
+  const today = useToday();
   const t = useCopy('home', en).hero;
   // The Arabic site has the Arabic edition only: every phone shows it. Elsewhere the phones alternate as before.
   const arabicSite = useMockupEdition('translation') === 'arabic';
@@ -272,7 +275,7 @@ function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVers
       <div
         role="img"
         aria-label={t.stageLabel}
-        className="hero-stage animate-fade-in-slide"
+        className="hero-stage"
       >
         <div className="hero-comp">
           {/* soft gold glow */}
@@ -293,7 +296,7 @@ function PhoneStage({ cycle, verses, rtl }: { cycle: Cycle; verses: ShowcaseVers
           {/* front phone: Lock Screen */}
           <div className="hero-front">
             <PhoneFrame>
-              <LockScreen verse={verses[front]} edition={editionFor(front)} wallpaper={WALLPAPERS[front % WALLPAPERS.length]} />
+              <LockScreen verse={verses[front]} edition="both" wallpaper={WALLPAPERS[front % WALLPAPERS.length]} date={today} />
             </PhoneFrame>
           </div>
 
@@ -320,15 +323,8 @@ const LOCK_PHRASE = /(Lock Screen|kilit ekranınıza|écran verrouillé|Layar Te
  */
 function MobilePhone() {
   const t = useCopy('home', en).hero;
-  const verse = t.verse as ShowcaseVerse;
-  const { htmlLang } = useLang();
-  // Today's date on the drawn Lock Screen, filled in after mount: the server and the first client render hold the
-  // line with a space, so there is no hydration mismatch and nothing moves.
-  const [today, setToday] = useState('\u00a0');
-  useEffect(() => {
-    const locale = htmlLang === 'en' ? 'en-US' : htmlLang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : htmlLang;
-    setToday(new Date().toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' }));
-  }, [htmlLang]);
+  const verse = withAppSurah(t.verse as ShowcaseVerse);
+  const today = useToday();
   return (
     <div role="img" aria-label={t.phoneLabel} className="hero-phone">
       <div className="hero-phone-frame">
@@ -344,7 +340,10 @@ function MobilePhone() {
 export default function Hero() {
   const t = useCopy('home', en).hero;
   const store = useAppStoreUrl();
-  const verses = useShowcaseVerses();
+  const shown = useShowcaseVerses();
+  // The demo loop starts with the ayah of the phone hero, so every width shows the same one first.
+  const first = withAppSurah(t.verse as ShowcaseVerse);
+  const verses = [first, ...shown.filter((v) => v.key !== first.key && v.key !== '94:6')];
   const cycle = useDemoLoop(verses.length);
   const rtl = useRtl();
   const downloads = useDownloads();
@@ -369,7 +368,7 @@ export default function Hero() {
       <div className="container-main relative">
         <div className="hero-fold">
           <div className="hero-text">
-            <div className="hero-proof inline-flex items-center gap-2.5 sm:gap-4 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full bg-surface-card border-2 border-brand/30 animate-fade-up-d1">
+            <div className="hero-proof inline-flex items-center gap-2.5 sm:gap-4 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full bg-surface-card border-2 border-brand/30">
               <div className={rtl ? 'flex -space-x-2 space-x-reverse' : 'flex -space-x-2'}>
                 {avatars.map((src, i) => (
                   <img
@@ -384,19 +383,19 @@ export default function Hero() {
               <span className="text-sm sm:text-base whitespace-nowrap text-white/70 font-medium">{fill(t.proof, { downloads })}</span>
             </div>
 
-            <h1 className="hero-h1 font-bold text-white tracking-tight animate-fade-up-d2">
-              {t.titleLine1}
-              <br />
-              <span className="hero-accent text-white/40">{t.titleLine2}</span>
+            <h1 className="hero-h1 font-bold text-white tracking-tight">
+              <Line>{t.titleLine1}</Line>
+              {' '}
+              <Line n={1} className="hero-accent text-white/40">{t.titleLine2}</Line>
             </h1>
 
-            <p className="hero-sub text-white/60 max-w-lg animate-fade-up-d3">
+            <p className="hero-sub text-white/60 max-w-lg">
               {fill(t.sub, { languages: facts.editionLanguages })
                 .split(LOCK_PHRASE)
                 .map((part, i) => (i % 2 ? <span key={i} className="hero-keep">{part}</span> : part))}
             </p>
 
-            <div className="hero-action animate-fade-up-d4">
+            <div className="hero-action">
               <div className="hero-ctas flex flex-row flex-wrap gap-x-4 gap-y-3 items-center">
                 <AppStoreButton href={store(CAMPAIGNS.home)} size="lg" />
                 <a

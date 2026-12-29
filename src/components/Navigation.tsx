@@ -1,39 +1,72 @@
-import { useState, useEffect, useRef } from 'react';
-import { Menu, X, ChevronDown } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { featureNav } from '../data/featureNav';
-import { guideNav } from '../data/guideNav';
+import { useCallback, useState, useEffect, useRef } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import MobileMenu, { MenuIcon, type MenuEntry } from './MobileMenu';
+import { guideNav, toolNav, type NavLink } from '../data/guideNav';
 import { CAMPAIGNS } from '../lib/app-store';
-import useStaticChrome, { isPinchZoomed } from '../lib/useStaticChrome';
+import useStaticChrome from '../lib/useStaticChrome';
 import ui from '../data/i18n/en/ui.json';
 import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
 import { useRtl } from './copyVars';
 
+const DESK_LINK = 'whitespace-nowrap font-semibold text-white hover:text-white/70 transition-colors duration-300 px-3 xl:px-4 py-3';
+
+/** Desktop list: opens on hover and focus, CSS only. The panel is always rendered, so its links are in the prerendered HTML. */
+function DeskGroup({ label, links, className }: { label: string; links: NavLink[]; className: string }) {
+  return (
+    <div className="relative group">
+      <button type="button" aria-haspopup="true" className={`inline-flex items-center gap-1 ${className}`}>
+        {label}
+        <ChevronDown className="w-4 h-4 mt-0.5 transition-transform duration-200 group-hover:rotate-180" aria-hidden="true" />
+      </button>
+      <div className="absolute start-0 top-full min-w-[19rem] pt-3 opacity-0 invisible translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
+        <ul className="rounded-2xl border border-white/10 bg-surface-elevated p-2 shadow-2xl shadow-black/40">
+          {links.map((l) => (
+            <li key={l.to}>
+              <Link to={l.to} className="block rounded-xl px-4 py-3 text-base font-medium text-white/75 hover:text-white hover:bg-white/5 transition-colors">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function Navigation() {
-  const t = useCopy('ui', ui).nav;
+  const { nav: t, footer } = useCopy('ui', ui);
   const store = useAppStoreUrl();
   const localized = useIsLocalized();
   const pagePath = usePagePath();
   const rtl = useRtl();
   const APP_STORE_URL = store(CAMPAIGNS.nav);
-  // A translated page shows the anchors of its own home page and the pages that exist in its language (none of the English-only pages).
+  // One menu for all languages. A translated page lists only what exists in its language: the parts of its own home page, its
+  // guides in the fold, its one tool as a plain row (a fold with one entry would hide it) and its questions where English has Help.
   const home = localized ? (pagePath('home') ?? '/') : '/';
-  const kursi = localized ? pagePath('ayatul-kursi') : null;
-  const randomVerse = localized ? pagePath('random-verse') : null;
-  const localLinks = [
-    { to: `${home}#features`, label: t.features },
-    { to: `${home}#how-it-works`, label: t.howItWorks },
-    { to: `${home}#faq`, label: t.faq },
-    ...(kursi ? [{ to: kursi, label: t.ayatulKursi }] : []),
-    ...(randomVerse ? [{ to: randomVerse, label: t.randomVerse }] : []),
+  const own = (key: Parameters<typeof pagePath>[0], label: string): NavLink[] => {
+    const to = pagePath(key);
+    return to ? [{ label, to }] : [];
+  };
+  const guides = localized ? [...own('quran-wallpaper', footer.quranWallpaper), ...own('ayatul-kursi', t.ayatulKursi)] : guideNav;
+  const menu: MenuEntry[] = [
+    { label: t.features, to: localized ? `${home}#features` : '/features' },
+    { label: t.howItWorks, to: `${home}#how-it-works` },
+    ...(guides.length ? [{ id: 'guides' as const, label: t.guides, links: guides }] : []),
+    ...(localized
+      ? [...own('random-verse', t.randomVerse), { label: t.faq, to: `${home}#faq` }]
+      : [{ id: 'tools' as const, label: 'Free tools', links: toolNav }, { label: 'Help', to: '/support' }]),
   ];
+  // The words of the language pages are longer (French): their row starts at 1280 px, a step smaller; below that the button opens the list.
+  const row = localized ? { flex: 'hidden xl:flex', button: 'hidden xl:inline-flex', phone: 'xl:hidden' } : { flex: 'hidden lg:flex', button: 'hidden lg:inline-flex', phone: 'lg:hidden' };
+  const deskLink = `${DESK_LINK} ${localized ? 'text-base !px-3' : 'text-lg'}`;
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMobileFeaturesOpen, setIsMobileFeaturesOpen] = useState(false);
-  const [isMobileGuidesOpen, setIsMobileGuidesOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const locationKey = useLocation().key;
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
   const [isMobileView, setIsMobileView] = useState(false);
-  // Pinch-zoomed or a short viewport: the nav sits at the document top (absolute, see .chrome-pin) and never shows the floating pill.
+  // Pinch-zoomed or a short viewport: the nav stays at the document top (relative, see .chrome-pin) and never shows the floating pill.
   const isStatic = useStaticChrome();
   const containerRef = useRef<HTMLDivElement>(null);
   // Refs for direct DOM mutation of the SVG progress ring. Updating
@@ -42,31 +75,6 @@ export default function Navigation() {
   // defs, geometry calcs) on every scroll frame.
   const progressRectRef = useRef<SVGRectElement>(null);
   const perimeterRef = useRef(0);
-
-  // iOS Chrome (and iOS 26 Safari Liquid Glass) overlay the URL bar on the
-  // layout viewport instead of reserving layout space for it. env(safe-area-inset-top)
-  // only covers the hardware notch, not the URL bar. Use the visualViewport API to
-  // measure the live URL bar overlap and expose it as --browser-top-inset so fixed
-  // top-anchored elements can clear it. On Safari iOS with reserved layout and on
-  // desktop, the delta is 0, the variable is a no-op everywhere except the broken
-  // environments.
-  useEffect(() => {
-    const vv = window.visualViewport;
-    if (!vv) return;
-    const sync = () => {
-      // Pinch zoom shrinks vv.height too (890 / 2.5 = 356 px at 2.5x), which this formula used to read as a
-      // 534 px URL bar and add to the nav's top padding: a 626 px nav covering the page. Only measure at scale 1.
-      const overlap = isPinchZoomed() ? 0 : Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-      document.documentElement.style.setProperty('--browser-top-inset', `${overlap}px`);
-    };
-    sync();
-    vv.addEventListener('resize', sync);
-    vv.addEventListener('scroll', sync);
-    return () => {
-      vv.removeEventListener('resize', sync);
-      vv.removeEventListener('scroll', sync);
-    };
-  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -147,355 +155,164 @@ export default function Navigation() {
     rect.style.strokeDashoffset = String(perimeter * (1 - progress));
   }, [perimeter]);
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-    setIsMobileFeaturesOpen(false);
-    setIsMobileGuidesOpen(false);
-  };
-
-  const mobileLinkClass =
-    'px-6 py-5 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all text-xl font-semibold';
+  const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
+  // Going back or forward in the browser with the menu open.
+  useEffect(() => setIsMobileMenuOpen(false), [locationKey]);
 
   return (
     <>
-      <nav
-        className="chrome-pin fixed top-0 left-0 right-0 z-50 px-4 md:px-6 nav-safe-pt"
-        style={{ willChange: 'transform' }}
-      >
-        <div className="relative mx-auto max-w-6xl">
-          <div
-            ref={containerRef}
-            className="absolute inset-0 rounded-2xl md:rounded-[40px] overflow-visible"
-            style={{
-              // Mobile Safari composites multiple backdrop-filter layers slowly.
-              // Use a solid translucent background on mobile, keep the glass look on desktop.
-              background: pill
-                ? (isMobileView ? 'rgba(10, 10, 12, 0.92)' : 'rgba(0, 0, 0, 0.25)')
-                : 'transparent',
-              backdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
-              WebkitBackdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
-              boxShadow: pill
-                ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05) inset'
-                : 'none',
-              transition: 'background 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
-          >
-            {width > 0 && height > 0 && (
-              <svg
-                className="absolute pointer-events-none"
-                style={{
-                  top: 0,
-                  left: 0,
-                  width: width,
-                  height: height,
-                  overflow: 'visible',
-                  opacity: showIndicator ? 1 : 0,
-                  transition: 'opacity 0.4s ease',
-                }}
-                viewBox={`0 0 ${width} ${height}`}
-              >
-                <defs>
-                  <linearGradient id="borderGradient" gradientUnits="userSpaceOnUse" x1="0" y1={height} x2={width} y2="0">
-                    <stop offset="0%" stopColor="rgba(234, 88, 12, 0.15)" />
-                    <stop offset="30%" stopColor="rgba(245, 158, 11, 0.6)" />
-                    <stop offset="70%" stopColor="rgba(251, 191, 36, 0.9)" />
-                    <stop offset="100%" stopColor="rgba(251, 191, 36, 1)" />
-                  </linearGradient>
-                  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="2" result="coloredBlur" />
-                    <feMerge>
-                      <feMergeNode in="coloredBlur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                <rect
-                  x={inset}
-                  y={inset}
-                  width={innerWidth}
-                  height={innerHeight}
-                  rx={r}
-                  ry={r}
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.06)"
-                  strokeWidth={strokeWidth}
-                  shapeRendering="geometricPrecision"
-                />
-
-                <rect
-                  ref={progressRectRef}
-                  x={inset}
-                  y={inset}
-                  width={innerWidth}
-                  height={innerHeight}
-                  rx={r}
-                  ry={r}
-                  fill="none"
-                  stroke="url(#borderGradient)"
-                  strokeWidth={strokeWidth}
-                  strokeLinecap="round"
-                  // Skip the expensive Gaussian blur glow on mobile Safari.
-                  // Keep the gradient stroke; lose only the soft halo.
-                  {...(isMobileView ? {} : { filter: 'url(#glow)' })}
-                  shapeRendering="geometricPrecision"
-                  // strokeDasharray / strokeDashoffset are mutated imperatively
-                  // by the scroll handler (and the perimeter effect for resize).
-                  // Initial values: full perimeter dash, fully offset (ring empty).
+      {/* Zero-height sticky slot, first in the page flow: at the top the bar is part of the page, so an iOS pull-down (rubber
+          band) moves it together with everything under it; once scrolled it floats at the top. Its parent must be the whole
+          page and no ancestor may clip (overflow). Same as on faithwall.app. */}
+      <div className="site-bar chrome-pin sticky top-0 z-50 h-0">
+        <nav className="px-4 md:px-6 nav-safe-pt" style={{ willChange: 'transform' }}>
+          <div className="relative mx-auto max-w-6xl">
+            <div
+              ref={containerRef}
+              className="absolute inset-0 rounded-2xl md:rounded-[40px] overflow-visible"
+              style={{
+                // Mobile Safari composites multiple backdrop-filter layers slowly.
+                // Use a solid translucent background on mobile, keep the glass look on desktop.
+                background: pill
+                  ? (isMobileView ? 'rgba(36, 24, 70, 0.96)' : 'rgba(30, 19, 56, 0.55)')
+                  : 'transparent',
+                backdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
+                WebkitBackdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
+                boxShadow: pill
+                  ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05) inset'
+                  : 'none',
+                transition: 'background 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            >
+              {width > 0 && height > 0 && (
+                <svg
+                  className="absolute pointer-events-none"
                   style={{
-                    strokeDasharray: perimeter,
-                    strokeDashoffset: perimeter,
+                    top: 0,
+                    left: 0,
+                    width: width,
+                    height: height,
+                    overflow: 'visible',
+                    opacity: showIndicator ? 1 : 0,
+                    transition: 'opacity 0.4s ease',
                   }}
-                />
-              </svg>
-            )}
-          </div>
+                  viewBox={`0 0 ${width} ${height}`}
+                >
+                  <defs>
+                    <linearGradient id="borderGradient" gradientUnits="userSpaceOnUse" x1="0" y1={height} x2={width} y2="0">
+                      <stop offset="0%" stopColor="rgba(217, 185, 104, 0.15)" />
+                      <stop offset="30%" stopColor="rgba(217, 185, 104, 0.6)" />
+                      <stop offset="70%" stopColor="rgba(227, 196, 107, 0.9)" />
+                      <stop offset="100%" stopColor="rgba(227, 196, 107, 1)" />
+                    </linearGradient>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+                      <feMerge>
+                        <feMergeNode in="coloredBlur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
 
-          <div className="relative">
-            <div className={`flex items-center justify-between ${rtl ? 'pr-5 pl-2 py-1.5 md:pr-7 md:pl-3 md:py-2' : 'pl-5 pr-2 py-1.5 md:pl-7 md:pr-3 md:py-2'}`}>
-              <Link to={home} className={`flex items-center gap-2.5 group ${rtl ? 'pr-1.5' : 'pl-1.5'}`}>
-                <img
-                  src="/icon-app-96.webp"
-                  alt=""
-                  width={96}
-                  height={96}
-                  className="w-11 h-11 md:w-12 md:h-12 rounded-[22%] ring-1 ring-white/10 shadow-lg shadow-black/30 group-hover:scale-105 transition-transform duration-300"
-                  loading="eager"
-                />
-                <span className="text-lg md:text-xl font-black text-white tracking-tight">
-                  QuranWall
-                </span>
-              </Link>
+                  <rect
+                    x={inset}
+                    y={inset}
+                    width={innerWidth}
+                    height={innerHeight}
+                    rx={r}
+                    ry={r}
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.06)"
+                    strokeWidth={strokeWidth}
+                    shapeRendering="geometricPrecision"
+                  />
 
-              <div className={`flex items-center gap-6 ${rtl ? 'mr-auto' : 'ml-auto'}`}>
-                <div className="hidden lg:flex items-center gap-1">
-                  {localized ? (
-                    localLinks.map((l) => (
-                      <Link
-                        key={l.to}
-                        to={l.to}
-                        className="text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
-                      >
-                        {l.label}
-                      </Link>
-                    ))
-                  ) : (
-                    <>
-                  <Link
-                    to="/about/karol-billik"
-                    className="text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
-                  >
-                    {t.aboutUs}
-                  </Link>
-                  <Link
-                    to="/blog"
-                    className="text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
-                  >
-                    {t.blog}
-                  </Link>
+                  <rect
+                    ref={progressRectRef}
+                    x={inset}
+                    y={inset}
+                    width={innerWidth}
+                    height={innerHeight}
+                    rx={r}
+                    ry={r}
+                    fill="none"
+                    stroke="url(#borderGradient)"
+                    strokeWidth={strokeWidth}
+                    strokeLinecap="round"
+                    // Skip the expensive Gaussian blur glow on mobile Safari.
+                    // Keep the gradient stroke; lose only the soft halo.
+                    {...(isMobileView ? {} : { filter: 'url(#glow)' })}
+                    shapeRendering="geometricPrecision"
+                    // strokeDasharray / strokeDashoffset are mutated imperatively
+                    // by the scroll handler (and the perimeter effect for resize).
+                    // Initial values: full perimeter dash, fully offset (ring empty).
+                    style={{
+                      strokeDasharray: perimeter,
+                      strokeDashoffset: perimeter,
+                    }}
+                  />
+                </svg>
+              )}
+            </div>
 
-                  {/* Guides: same CSS-only pattern as Features. The panel is always rendered (hidden with
-                      opacity/invisible), so the topic anchors are in the prerendered HTML. */}
-                  <div className="relative group">
-                    <Link
-                      to="/blog"
-                      className="inline-flex items-center gap-1 text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
-                    >
-                      {t.guides}
-                      <ChevronDown
-                        className="w-4 h-4 mt-0.5 transition-transform duration-200 group-hover:rotate-180"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                    <div className="absolute left-0 top-full min-w-[15rem] pt-3 opacity-0 invisible translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
-                      <div className="rounded-2xl border border-white/10 bg-surface-elevated/95 backdrop-blur-xl shadow-2xl shadow-black/40 p-2">
-                        {guideNav.map((g) => (
-                          <Link
-                            key={g.label}
-                            to={g.to}
-                            className="block rounded-xl px-4 py-3 text-base font-medium text-white/75 hover:text-white hover:bg-white/5 transition-colors"
-                          >
-                            {g.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
+            <div className="relative">
+              <div className={`flex items-center justify-between ${rtl ? 'pr-5 pl-2 py-1.5 md:pr-7 md:pl-3 md:py-2' : 'pl-5 pr-2 py-1.5 md:pl-7 md:pr-3 md:py-2'}`}>
+                <Link to={home} className={`flex items-center gap-2.5 group ${rtl ? 'pr-1.5' : 'pl-1.5'}`}>
+                  <img
+                    src="/icon-app-96.webp"
+                    alt=""
+                    width={96}
+                    height={96}
+                    className="w-11 h-11 md:w-12 md:h-12 rounded-[22%] ring-1 ring-white/10 shadow-lg shadow-black/30 group-hover:scale-105 transition-transform duration-300"
+                    loading="eager"
+                  />
+                  <span className="text-lg md:text-xl font-black text-white tracking-tight">
+                    QuranWall
+                  </span>
+                </Link>
+
+                <div className={`flex items-center gap-6 ${rtl ? 'mr-auto' : 'ml-auto'}`}>
+                  <div className={`${row.flex} items-center gap-1`}>
+                    {menu.map((l) => 'links' in l
+                      ? <DeskGroup key={l.id} label={l.label} links={l.links} className={deskLink} />
+                      : <Link key={l.to} to={l.to} className={deskLink}>{l.label}</Link>)}
                   </div>
 
-                  {/* Features: link to the page, reveal section deep-links on hover/focus.
-                      group-hover + group-focus-within keep it usable by mouse and keyboard
-                      with no JS; the pt-3 on the panel is a hover bridge to the trigger. */}
-                  <div className="relative group">
-                    <Link
-                      to="/features"
-                      className="inline-flex items-center gap-1 text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
-                    >
-                      {t.features}
-                      <ChevronDown
-                        className="w-4 h-4 mt-0.5 transition-transform duration-200 group-hover:rotate-180"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                    <div className="absolute left-0 top-full min-w-[15rem] pt-3 opacity-0 invisible translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
-                      <div className="rounded-2xl border border-white/10 bg-surface-elevated/95 backdrop-blur-xl shadow-2xl shadow-black/40 p-2">
-                        {featureNav.map((f) => (
-                          <Link
-                            key={f.id}
-                            to={`/features#${f.id}`}
-                            className="block rounded-xl px-4 py-3 text-base font-medium text-white/75 hover:text-white hover:bg-white/5 transition-colors"
-                          >
-                            {f.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <Link
-                    to="/support"
-                    className="text-lg font-semibold text-white hover:text-white/70 transition-colors duration-300 px-4 py-3"
+                  <a
+                    href={APP_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${row.button} items-center justify-center px-7 py-3 bg-white text-surface text-xl font-semibold rounded-full hover:bg-white/90 transition-all duration-300`}
                   >
-                    {t.support}
-                  </Link>
-                    </>
-                  )}
+                    {t.download}
+                  </a>
+
+                  <button
+                    ref={menuButtonRef}
+                    type="button"
+                    onClick={() => setIsMobileMenuOpen((o) => !o)}
+                    className={`${row.phone} -me-1 grid h-11 w-11 flex-none place-items-center text-white transition-colors duration-300 hover:text-white/70`}
+                    aria-label={t.toggleMenu}
+                    aria-expanded={isMobileMenuOpen}
+                    aria-controls="mobile-menu"
+                  >
+                    <MenuIcon open={isMobileMenuOpen} />
+                  </button>
                 </div>
-
-                <a
-                  href={APP_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden lg:inline-flex items-center justify-center px-7 py-3 bg-white text-surface text-xl font-semibold rounded-full hover:bg-white/90 transition-all duration-300"
-                >
-                  {t.download}
-                </a>
-
-                <button
-                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                  className="lg:hidden p-2 text-white hover:text-white/70 transition-colors duration-300"
-                  aria-label={t.toggleMenu}
-                  aria-expanded={isMobileMenuOpen}
-                >
-                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </button>
               </div>
             </div>
           </div>
-        </div>
-      </nav>
-
-      <div
-        className={`lg:hidden fixed inset-0 z-40 transition-opacity duration-200 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
-          }`}
-      >
-        <div
-          className="absolute inset-0 bg-black/75"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-        <div
-          className={`absolute left-4 right-4 bg-surface-elevated rounded-2xl shadow-2xl transition-[transform,opacity] duration-200 ease-out ${isMobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0'
-            }`}
-          style={{ top: 'calc(5rem + env(safe-area-inset-top, 0px) + var(--browser-top-inset, 0px))' }}
-        >
-          <div className="flex flex-col p-3 gap-2">
-            {localized ? (
-              localLinks.map((l) => (
-                <Link key={l.to} to={l.to} className={mobileLinkClass} onClick={closeMobileMenu}>
-                  {l.label}
-                </Link>
-              ))
-            ) : (
-              <>
-            <Link to="/about/karol-billik" className={mobileLinkClass} onClick={closeMobileMenu}>
-              {t.aboutUs}
-            </Link>
-            <Link to="/blog" className={mobileLinkClass} onClick={closeMobileMenu}>
-              {t.blog}
-            </Link>
-
-            {/* Guides: collapsible group of topic anchors */}
-            <div>
-              <button
-                onClick={() => setIsMobileGuidesOpen((v) => !v)}
-                className={`w-full flex items-center justify-between ${mobileLinkClass}`}
-                aria-expanded={isMobileGuidesOpen}
-                aria-controls="mobile-guides"
-              >
-                {t.guides}
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform duration-200 ${isMobileGuidesOpen ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
-              </button>
-              <div id="mobile-guides" className={`mt-1 ml-4 pl-3 border-l border-white/10 flex flex-col ${isMobileGuidesOpen ? '' : 'hidden'}`}>
-                  {guideNav.map((g) => (
-                    <Link
-                      key={g.label}
-                      to={g.to}
-                      className="px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all text-lg font-medium"
-                      onClick={closeMobileMenu}
-                    >
-                      {g.label}
-                    </Link>
-                  ))}
-                </div>
-            </div>
-
-            {/* Features: collapsible group of section deep-links */}
-            <div>
-              <button
-                onClick={() => setIsMobileFeaturesOpen((v) => !v)}
-                className={`w-full flex items-center justify-between ${mobileLinkClass}`}
-                aria-expanded={isMobileFeaturesOpen}
-                aria-controls="mobile-features"
-              >
-                {t.features}
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform duration-200 ${isMobileFeaturesOpen ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
-              </button>
-              <div id="mobile-features" className={`mt-1 ml-4 pl-3 border-l border-white/10 flex flex-col ${isMobileFeaturesOpen ? '' : 'hidden'}`}>
-                  <Link
-                    to="/features"
-                    className="px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all text-lg font-medium"
-                    onClick={closeMobileMenu}
-                  >
-                    {t.allFeatures}
-                  </Link>
-                  {featureNav.map((f) => (
-                    <Link
-                      key={f.id}
-                      to={`/features#${f.id}`}
-                      className="px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all text-lg font-medium"
-                      onClick={closeMobileMenu}
-                    >
-                      {f.label}
-                    </Link>
-                  ))}
-                </div>
-            </div>
-
-            <Link to="/support" className={mobileLinkClass} onClick={closeMobileMenu}>
-              {t.support}
-            </Link>
-              </>
-            )}
-
-            <div className="pt-2 mt-2 border-t border-surface-border">
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-full px-8 py-3.5 bg-white text-surface text-xl font-semibold rounded-full transition-colors"
-                onClick={closeMobileMenu}
-              >
-                {t.download}
-              </a>
-            </div>
-          </div>
-        </div>
+        </nav>
       </div>
+
+      <MobileMenu
+        open={isMobileMenuOpen}
+        onClose={closeMobileMenu}
+        entries={menu}
+        download={{ label: t.download, href: APP_STORE_URL }}
+        toggle={menuButtonRef}
+        className={row.phone}
+      />
     </>
   );
 }

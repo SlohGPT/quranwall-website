@@ -4,7 +4,7 @@ import fit from '../../data/appDemoFit.json';
 /** The app's own labels, ayahs and lists (src/data/appDemo.json, made from the app by scripts/app-demo-data.py). */
 export type AppLang = keyof typeof demo.langs;
 export type Feeling = keyof typeof demo.feelings;
-export type DemoAyah = { key: string; arabic: string; text?: string; ref: string; fit?: number };
+export type DemoAyah = { key: string; arabic: string; text?: string; ref: string; fit?: number; /** Set when the text is not in the page's language. */ lang?: string };
 
 export const FEELINGS: { id: Feeling; emoji: string; label: string }[] = [
   { id: 'anxious', emoji: '😟', label: "When I'm anxious" },
