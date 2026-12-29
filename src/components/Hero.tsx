@@ -51,7 +51,7 @@ const editionOf = (i: number): 'arabic' | 'translation' => (i % 2 === 0 ? 'trans
  * Nav bottom edge measured in the browser: 76px (< 768), 88px (md), 92px (lg+), plus safe-area / URL-bar inset.
  */
 const HERO_CSS = `
-.hero{--svh:1vh;--inset:calc(env(safe-area-inset-top,0px) + var(--browser-top-inset,0px));--nav:calc(4.75rem + var(--inset));--gap:clamp(.875rem,calc(var(--svh)*2.4),1.25rem)}
+.hero{--svh:1vh;--inset:env(safe-area-inset-top,0px);--nav:calc(4.75rem + var(--inset));--gap:clamp(.875rem,calc(var(--svh)*2.4),1.25rem)}
 @supports (height:1svh){.hero{--svh:1svh}}
 @media (min-width:768px){.hero{--nav:calc(5.5rem + var(--inset));--gap:clamp(1rem,calc(var(--svh)*2.4),1.5rem)}}
 @media (min-width:1024px){.hero{--nav:calc(5.75rem + var(--inset))}}

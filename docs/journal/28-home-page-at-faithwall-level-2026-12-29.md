@@ -53,6 +53,10 @@ Title, description, h1, addresses, all structured data types, every internal lin
 - Phone length 12,108 px in WebKit, FaithWall 12,414.
 - Still small: the app screens in "How it works" (they show the app at phone size) and the phone beside the colours between 1024 and 1280 px.
 
+## The bar and the pull-down at the top (own commit)
+Karol, on faithwall.app in Chrome on an iPhone, pulling the page down at the very top: "it messes up the layout like this. It doesn't feel really smooth." QuranWall had the same bar and the same script, so FaithWall's fix (its journal 114, commit 90f9b39) is carried over: the bar sits in a zero-height sticky slot, first in the page flow, instead of `fixed`; the script that read the pull as a browser bar (`--browser-top-inset`, `visualViewport`) is gone from bar, menu and hero; `scroll-margin-top` keeps keyboard focus on the bar from scrolling the page. Nothing may take a size from the scroll position or `visualViewport`, and `<Navigation />` must stay a direct child of the full-height page with no `overflow` on an ancestor.
+Checked before and after in Chrome and WebKit, ten page types at 390 and 1280 px and four anchor links: same places at rest, scrolled, back at the top, with the menu open, and with keyboard focus; short windows still scroll the bar away. Not proven again in the Simulator (same code as FaithWall), not tried in Chrome on a real iPhone.
+
 ## Checked
 Built site in headless Chrome: 390 in six languages, 360, 768 and 1440 (English, Arabic, German at 768): no sideways scrolling, no errors, no missing picture, nothing left hidden with motion on, all visible with reduced motion. On the same machine, throttled, five runs each: largest paint no later than with the build before, layout shift the same. HTML a little smaller compressed. Text contrast: body at least 6:1, muted title lines 3.5:1 (large text). Typecheck, build 70 of 70, gates 0 FAIL, engine tests 140 of 140, facts lint in all modes 0 FAIL.
 

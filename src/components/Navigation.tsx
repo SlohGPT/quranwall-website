@@ -3,7 +3,7 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { guideNav, toolNav, type NavLink } from '../data/guideNav';
 import { CAMPAIGNS } from '../lib/app-store';
-import useStaticChrome, { isPinchZoomed } from '../lib/useStaticChrome';
+import useStaticChrome from '../lib/useStaticChrome';
 import ui from '../data/i18n/en/ui.json';
 import { useAppStoreUrl, useCopy, useIsLocalized, usePagePath } from '../i18n/LangContext';
 import { useRtl } from './copyVars';
@@ -86,7 +86,7 @@ export default function Navigation() {
   const [openGroup, setOpenGroup] = useState<'guides' | 'tools' | null>(null);
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
   const [isMobileView, setIsMobileView] = useState(false);
-  // Pinch-zoomed or a short viewport: the nav sits at the document top (absolute, see .chrome-pin) and never shows the floating pill.
+  // Pinch-zoomed or a short viewport: the nav stays at the document top (relative, see .chrome-pin) and never shows the floating pill.
   const isStatic = useStaticChrome();
   const containerRef = useRef<HTMLDivElement>(null);
   // Refs for direct DOM mutation of the SVG progress ring. Updating
@@ -95,31 +95,6 @@ export default function Navigation() {
   // defs, geometry calcs) on every scroll frame.
   const progressRectRef = useRef<SVGRectElement>(null);
   const perimeterRef = useRef(0);
-
-  // iOS Chrome (and iOS 26 Safari Liquid Glass) overlay the URL bar on the
-  // layout viewport instead of reserving layout space for it. env(safe-area-inset-top)
-  // only covers the hardware notch, not the URL bar. Use the visualViewport API to
-  // measure the live URL bar overlap and expose it as --browser-top-inset so fixed
-  // top-anchored elements can clear it. On Safari iOS with reserved layout and on
-  // desktop, the delta is 0, the variable is a no-op everywhere except the broken
-  // environments.
-  useEffect(() => {
-    const vv = window.visualViewport;
-    if (!vv) return;
-    const sync = () => {
-      // Pinch zoom shrinks vv.height too (890 / 2.5 = 356 px at 2.5x), which this formula used to read as a
-      // 534 px URL bar and add to the nav's top padding: a 626 px nav covering the page. Only measure at scale 1.
-      const overlap = isPinchZoomed() ? 0 : Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-      document.documentElement.style.setProperty('--browser-top-inset', `${overlap}px`);
-    };
-    sync();
-    vv.addEventListener('resize', sync);
-    vv.addEventListener('scroll', sync);
-    return () => {
-      vv.removeEventListener('resize', sync);
-      vv.removeEventListener('scroll', sync);
-    };
-  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -207,144 +182,146 @@ export default function Navigation() {
 
   return (
     <>
-      <nav
-        className="chrome-pin fixed top-0 left-0 right-0 z-50 px-4 md:px-6 nav-safe-pt"
-        style={{ willChange: 'transform' }}
-      >
-        <div className="relative mx-auto max-w-6xl">
-          <div
-            ref={containerRef}
-            className="absolute inset-0 rounded-2xl md:rounded-[40px] overflow-visible"
-            style={{
-              // Mobile Safari composites multiple backdrop-filter layers slowly.
-              // Use a solid translucent background on mobile, keep the glass look on desktop.
-              background: pill
-                ? (isMobileView ? 'rgba(36, 24, 70, 0.96)' : 'rgba(30, 19, 56, 0.55)')
-                : 'transparent',
-              backdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
-              WebkitBackdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
-              boxShadow: pill
-                ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05) inset'
-                : 'none',
-              transition: 'background 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
-          >
-            {width > 0 && height > 0 && (
-              <svg
-                className="absolute pointer-events-none"
-                style={{
-                  top: 0,
-                  left: 0,
-                  width: width,
-                  height: height,
-                  overflow: 'visible',
-                  opacity: showIndicator ? 1 : 0,
-                  transition: 'opacity 0.4s ease',
-                }}
-                viewBox={`0 0 ${width} ${height}`}
-              >
-                <defs>
-                  <linearGradient id="borderGradient" gradientUnits="userSpaceOnUse" x1="0" y1={height} x2={width} y2="0">
-                    <stop offset="0%" stopColor="rgba(217, 185, 104, 0.15)" />
-                    <stop offset="30%" stopColor="rgba(217, 185, 104, 0.6)" />
-                    <stop offset="70%" stopColor="rgba(227, 196, 107, 0.9)" />
-                    <stop offset="100%" stopColor="rgba(227, 196, 107, 1)" />
-                  </linearGradient>
-                  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="2" result="coloredBlur" />
-                    <feMerge>
-                      <feMergeNode in="coloredBlur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                <rect
-                  x={inset}
-                  y={inset}
-                  width={innerWidth}
-                  height={innerHeight}
-                  rx={r}
-                  ry={r}
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.06)"
-                  strokeWidth={strokeWidth}
-                  shapeRendering="geometricPrecision"
-                />
-
-                <rect
-                  ref={progressRectRef}
-                  x={inset}
-                  y={inset}
-                  width={innerWidth}
-                  height={innerHeight}
-                  rx={r}
-                  ry={r}
-                  fill="none"
-                  stroke="url(#borderGradient)"
-                  strokeWidth={strokeWidth}
-                  strokeLinecap="round"
-                  // Skip the expensive Gaussian blur glow on mobile Safari.
-                  // Keep the gradient stroke; lose only the soft halo.
-                  {...(isMobileView ? {} : { filter: 'url(#glow)' })}
-                  shapeRendering="geometricPrecision"
-                  // strokeDasharray / strokeDashoffset are mutated imperatively
-                  // by the scroll handler (and the perimeter effect for resize).
-                  // Initial values: full perimeter dash, fully offset (ring empty).
+      {/* Zero-height sticky slot, first in the page flow: at the top the bar is part of the page, so an iOS pull-down (rubber
+          band) moves it together with everything under it; once scrolled it floats at the top. Its parent must be the whole
+          page and no ancestor may clip (overflow). Same as on faithwall.app. */}
+      <div className="site-bar chrome-pin sticky top-0 z-50 h-0">
+        <nav className="px-4 md:px-6 nav-safe-pt" style={{ willChange: 'transform' }}>
+          <div className="relative mx-auto max-w-6xl">
+            <div
+              ref={containerRef}
+              className="absolute inset-0 rounded-2xl md:rounded-[40px] overflow-visible"
+              style={{
+                // Mobile Safari composites multiple backdrop-filter layers slowly.
+                // Use a solid translucent background on mobile, keep the glass look on desktop.
+                background: pill
+                  ? (isMobileView ? 'rgba(36, 24, 70, 0.96)' : 'rgba(30, 19, 56, 0.55)')
+                  : 'transparent',
+                backdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
+                WebkitBackdropFilter: pill && !isMobileView ? 'blur(24px)' : 'none',
+                boxShadow: pill
+                  ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05) inset'
+                  : 'none',
+                transition: 'background 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            >
+              {width > 0 && height > 0 && (
+                <svg
+                  className="absolute pointer-events-none"
                   style={{
-                    strokeDasharray: perimeter,
-                    strokeDashoffset: perimeter,
+                    top: 0,
+                    left: 0,
+                    width: width,
+                    height: height,
+                    overflow: 'visible',
+                    opacity: showIndicator ? 1 : 0,
+                    transition: 'opacity 0.4s ease',
                   }}
-                />
-              </svg>
-            )}
-          </div>
+                  viewBox={`0 0 ${width} ${height}`}
+                >
+                  <defs>
+                    <linearGradient id="borderGradient" gradientUnits="userSpaceOnUse" x1="0" y1={height} x2={width} y2="0">
+                      <stop offset="0%" stopColor="rgba(217, 185, 104, 0.15)" />
+                      <stop offset="30%" stopColor="rgba(217, 185, 104, 0.6)" />
+                      <stop offset="70%" stopColor="rgba(227, 196, 107, 0.9)" />
+                      <stop offset="100%" stopColor="rgba(227, 196, 107, 1)" />
+                    </linearGradient>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+                      <feMerge>
+                        <feMergeNode in="coloredBlur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
 
-          <div className="relative">
-            <div className={`flex items-center justify-between ${rtl ? 'pr-5 pl-2 py-1.5 md:pr-7 md:pl-3 md:py-2' : 'pl-5 pr-2 py-1.5 md:pl-7 md:pr-3 md:py-2'}`}>
-              <Link to={home} className={`flex items-center gap-2.5 group ${rtl ? 'pr-1.5' : 'pl-1.5'}`}>
-                <img
-                  src="/icon-app-96.webp"
-                  alt=""
-                  width={96}
-                  height={96}
-                  className="w-11 h-11 md:w-12 md:h-12 rounded-[22%] ring-1 ring-white/10 shadow-lg shadow-black/30 group-hover:scale-105 transition-transform duration-300"
-                  loading="eager"
-                />
-                <span className="text-lg md:text-xl font-black text-white tracking-tight">
-                  QuranWall
-                </span>
-              </Link>
+                  <rect
+                    x={inset}
+                    y={inset}
+                    width={innerWidth}
+                    height={innerHeight}
+                    rx={r}
+                    ry={r}
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.06)"
+                    strokeWidth={strokeWidth}
+                    shapeRendering="geometricPrecision"
+                  />
 
-              <div className={`flex items-center gap-6 ${rtl ? 'mr-auto' : 'ml-auto'}`}>
-                <div className={`${row.flex} items-center gap-1`}>
-                  {menu.map((l) => 'links' in l
-                    ? <DeskGroup key={l.id} label={l.label} links={l.links} className={deskLink} />
-                    : <Link key={l.to} to={l.to} className={deskLink}>{l.label}</Link>)}
+                  <rect
+                    ref={progressRectRef}
+                    x={inset}
+                    y={inset}
+                    width={innerWidth}
+                    height={innerHeight}
+                    rx={r}
+                    ry={r}
+                    fill="none"
+                    stroke="url(#borderGradient)"
+                    strokeWidth={strokeWidth}
+                    strokeLinecap="round"
+                    // Skip the expensive Gaussian blur glow on mobile Safari.
+                    // Keep the gradient stroke; lose only the soft halo.
+                    {...(isMobileView ? {} : { filter: 'url(#glow)' })}
+                    shapeRendering="geometricPrecision"
+                    // strokeDasharray / strokeDashoffset are mutated imperatively
+                    // by the scroll handler (and the perimeter effect for resize).
+                    // Initial values: full perimeter dash, fully offset (ring empty).
+                    style={{
+                      strokeDasharray: perimeter,
+                      strokeDashoffset: perimeter,
+                    }}
+                  />
+                </svg>
+              )}
+            </div>
+
+            <div className="relative">
+              <div className={`flex items-center justify-between ${rtl ? 'pr-5 pl-2 py-1.5 md:pr-7 md:pl-3 md:py-2' : 'pl-5 pr-2 py-1.5 md:pl-7 md:pr-3 md:py-2'}`}>
+                <Link to={home} className={`flex items-center gap-2.5 group ${rtl ? 'pr-1.5' : 'pl-1.5'}`}>
+                  <img
+                    src="/icon-app-96.webp"
+                    alt=""
+                    width={96}
+                    height={96}
+                    className="w-11 h-11 md:w-12 md:h-12 rounded-[22%] ring-1 ring-white/10 shadow-lg shadow-black/30 group-hover:scale-105 transition-transform duration-300"
+                    loading="eager"
+                  />
+                  <span className="text-lg md:text-xl font-black text-white tracking-tight">
+                    QuranWall
+                  </span>
+                </Link>
+
+                <div className={`flex items-center gap-6 ${rtl ? 'mr-auto' : 'ml-auto'}`}>
+                  <div className={`${row.flex} items-center gap-1`}>
+                    {menu.map((l) => 'links' in l
+                      ? <DeskGroup key={l.id} label={l.label} links={l.links} className={deskLink} />
+                      : <Link key={l.to} to={l.to} className={deskLink}>{l.label}</Link>)}
+                  </div>
+
+                  <a
+                    href={APP_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${row.button} items-center justify-center px-7 py-3 bg-white text-surface text-xl font-semibold rounded-full hover:bg-white/90 transition-all duration-300`}
+                  >
+                    {t.download}
+                  </a>
+
+                  <button
+                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    className={`${row.phone} p-2 text-white hover:text-white/70 transition-colors duration-300`}
+                    aria-label={t.toggleMenu}
+                    aria-expanded={isMobileMenuOpen}
+                  >
+                    {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                  </button>
                 </div>
-
-                <a
-                  href={APP_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${row.button} items-center justify-center px-7 py-3 bg-white text-surface text-xl font-semibold rounded-full hover:bg-white/90 transition-all duration-300`}
-                >
-                  {t.download}
-                </a>
-
-                <button
-                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                  className={`${row.phone} p-2 text-white hover:text-white/70 transition-colors duration-300`}
-                  aria-label={t.toggleMenu}
-                  aria-expanded={isMobileMenuOpen}
-                >
-                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </button>
               </div>
             </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
 
       <div
         className={`${row.phone} fixed inset-0 z-40 transition-opacity duration-200 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
@@ -357,7 +334,7 @@ export default function Navigation() {
         <div
           className={`absolute left-4 right-4 bg-surface-elevated rounded-2xl shadow-2xl transition-[transform,opacity] duration-200 ease-out ${isMobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0'
             }`}
-          style={{ top: 'calc(5rem + env(safe-area-inset-top, 0px) + var(--browser-top-inset, 0px))' }}
+          style={{ top: 'calc(5rem + env(safe-area-inset-top, 0px))' }}
         >
           <div className="flex max-h-[calc(100dvh-6.5rem)] flex-col gap-1 overflow-y-auto overscroll-contain p-3">
             {menu.map((l) => 'links' in l

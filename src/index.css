@@ -114,6 +114,12 @@ html:not([lang='en']) .font-quran {
     scroll-padding-top: 100px;
   }
 
+  /* The bar is sticky, so without this a browser scrolls the page up to move a focused bar control out of the
+     scroll padding above. Cancels that padding for the bar's own links and buttons. */
+  .site-bar :is(a, button) {
+    scroll-margin-top: -100px;
+  }
+
   body {
     @apply antialiased bg-surface text-white font-sans;
   }
@@ -204,31 +210,27 @@ html:not([lang='en']) .font-quran {
   .animate-fade-up-d6 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
   .animate-fade-in-slide { animation: fadeInSlide 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
 
-  /* Layered top padding for the fixed nav:
-       - base 1.25rem (mobile) / 1.5rem (desktop), the design spec
-       - env(safe-area-inset-top), covers the hardware notch when viewport-fit=cover
-       - var(--browser-top-inset), covers the iOS Chrome / iOS 26 Liquid Glass
-         URL bar overlay (live-tracked via visualViewport in Navigation.tsx).
-     On environments where the browser reserves layout space for the URL bar
-     (Safari iOS classic, desktop) the var is 0 and the rule is a no-op. */
+  /* Top padding of the nav bar: 1.25rem (mobile) / 1.5rem (desktop) plus env(safe-area-inset-top) for the notch.
+     Nothing here may follow the scroll position or visualViewport: during an iOS pull-down both go negative, and a
+     value derived from them moves the bar and the hero apart. */
   .nav-safe-pt {
-    padding-top: calc(env(safe-area-inset-top, 0px) + var(--browser-top-inset, 0px) + 1.25rem);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
   }
   @media (min-width: 768px) {
     .nav-safe-pt {
-      padding-top: calc(env(safe-area-inset-top, 0px) + var(--browser-top-inset, 0px) + 1.5rem);
+      padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
     }
   }
 }
 
-/* Fixed chrome that would cover the page stops being fixed (src/lib/useStaticChrome.ts):
+/* Floating chrome that would cover the page stops floating (src/lib/useStaticChrome.ts):
    on short viewports (Cmd+ zoom 200 %+ on a 14" MacBook, phones in landscape) with no JS, and while
    pinch-zoomed via the vv-zoomed class on <html>. It then sits at the document top and scrolls away.
-   html-prefixed so it outranks Tailwind's .fixed. */
+   html-prefixed so it outranks Tailwind's .sticky. */
 @media (max-height: 480px) {
-  html .chrome-pin { position: absolute; }
+  html .chrome-pin { position: relative; }
 }
-html.vv-zoomed .chrome-pin { position: absolute; }
+html.vv-zoomed .chrome-pin { position: relative; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
