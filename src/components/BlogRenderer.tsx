@@ -236,7 +236,7 @@ export default function BlogRenderer({ sections, skipLead = false, scene, pageTy
                   ? 'text-[26px] leading-[1.25] md:text-[29px] min-[1180px]:text-[32px] min-[1180px]:leading-[1.2] !mt-14 !mb-4'
                   : 'text-[21px] leading-[1.3] md:text-[22px] min-[1180px]:text-[23px] !mt-9 !mb-2';
               return (
-                <Tag id={ids[i]} className={`${size} scroll-mt-24 font-bold tracking-tight text-white`}>
+                <Tag id={ids[i]} className={`${size} scroll-mt-3 font-bold tracking-tight text-white`}>
                   {section.text}
                 </Tag>
               );

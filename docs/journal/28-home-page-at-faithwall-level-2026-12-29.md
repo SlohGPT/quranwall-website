@@ -72,7 +72,8 @@ Karol: "Focus on details like these". The home page used like a person on an iPh
 - **Titles** with one word alone on the last line are balanced. **Distances:** "Tap the app" had twice the distance to the section above it. **Photographs** have a dark blue ground until they are there, not black.
 - Turning the phone: nothing broken. Pull-down at the top: see above.
 Phone length after all rounds: 12,329 px, FaithWall 12,414.
-Left as it is: on guides a contents link lands 196 px from the top (two offsets add up, `scroll-mt-24` in `BlogRenderer.tsx`), not part of the home page; the ayahs in the drawn app's list keep the brackets of the app's edition.
+Contents links in the guides (own commit): they landed 196 px from the top because two offsets added up. Guides, help pages and the parts of /features now stand 36 px below the bar on phones and 20 px on desktop, like the blog overview already did.
+Left as it is: the ayahs in the drawn app's list keep the brackets of the app's edition.
 
 ## Checked
 Built site in headless Chrome: 390 in six languages, 360, 768 and 1440 (English, Arabic, German at 768): no sideways scrolling, no errors, no missing picture, nothing left hidden with motion on, all visible with reduced motion. On the same machine, throttled, five runs each: largest paint no later than with the build before, layout shift the same. HTML a little smaller compressed. Text contrast: body at least 6:1, muted title lines 3.5:1 (large text). Typecheck, build 70 of 70, gates 0 FAIL, engine tests 140 of 140, facts lint in all modes 0 FAIL.

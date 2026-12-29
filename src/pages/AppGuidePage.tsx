@@ -185,7 +185,7 @@ export default function AppGuidePage({ guide }: { guide: AppGuide }) {
         {guide.sections.map((s) => (
           <section key={s.id} aria-labelledby={s.id} className="container-main py-8 md:py-10">
             <div className="mx-auto max-w-3xl">
-              <h2 id={s.id} className="scroll-mt-28 text-2xl sm:text-3xl font-bold text-white tracking-tight">{s.heading}</h2>
+              <h2 id={s.id} className="scroll-mt-3 text-2xl sm:text-3xl font-bold text-white tracking-tight">{s.heading}</h2>
               {s.blocks.map((b, i) => (
                 <BlockView key={i} block={b} />
               ))}
@@ -195,7 +195,7 @@ export default function AppGuidePage({ guide }: { guide: AppGuide }) {
 
         <section aria-labelledby="questions" className="container-main py-8 md:py-10">
           <div className="mx-auto max-w-3xl">
-            <h2 id="questions" className="scroll-mt-28 text-2xl sm:text-3xl font-bold text-white tracking-tight">Questions</h2>
+            <h2 id="questions" className="scroll-mt-3 text-2xl sm:text-3xl font-bold text-white tracking-tight">Questions</h2>
             <div className="mt-6 space-y-6">
               {guide.faq.map((f) => (
                 <div key={f.question}>
