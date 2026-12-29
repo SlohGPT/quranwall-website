@@ -6,8 +6,8 @@ Public repo: words and positions only. No Search Console clicks, impressions or 
 
 Append-only. The next number is the highest NN here plus 1. Corrections go in a new entry.
 
-## Status (2026-12-28)
-The refresh (44) found visibility up again and almost every page indexed; the wallpaper guide and the dhikr reminders post are the exceptions. The queue now puts improvements first (p72 to p77), with four new posts pending at most. The new post p49 (`/blog/surah-fatiha-in-english`) waits on `claude/local-autopilot-20261228` for the pace (two new posts in 7 days); the first day with room is 2027-01-02, and its hand review is still to do (gate 43). The last merge is p38 (gate 42).
+## Status (2026-12-29)
+The refresh (44) found visibility up again and almost every page indexed; the wallpaper guide and the dhikr reminders post are the exceptions. The queue puts improvements first. The last merge is p72 (gate 45), which gave the wallpaper guide its own measurements. The new post p49 (`/blog/surah-fatiha-in-english`) waits on `claude/local-autopilot-20261228` for the pace (two new posts in 7 days); the first day with room is 2027-01-02, and its hand review is still to do (gate 43).
 
 ## Index
 - [01 - Merge gate, 2026-11-18](01-merge-gate-2026-11-18.md): p9 comparison merged (`ed5cf7a`), all gates passed, 2:152 verified
@@ -54,3 +54,4 @@ The refresh (44) found visibility up again and almost every page indexed; the wa
 - [42 - Merge gate, 2026-12-27](42-merge-gate-2026-12-27.md): p38 new post `/blog/arabic-quran-wallpaper` merged after one gate-fix round (`d9b32c3`; an unverifiable claim about other galleries removed), all gates passed, 39:28 and 12:2 verified, mark counts and font measurements reproduced, IndexNow `--all` accepted
 - [43 - Merge gate, 2026-12-28](43-merge-gate-2026-12-28.md): p49 new post `/blog/surah-fatiha-in-english` left waiting for the pace (2 posts in 7 days, new today), automated checks passed, hand review not done, nothing merged
 - [44 - Weekly SEO refresh, 2026-12-28](44-weekly-seo-refresh-2026-12-28.md): up again, almost all indexed, ChatGPT probe run, improvements first (p72-p79), new posts cut to four pending, p39 and p52 retired
+- [45 - Merge gate, 2026-12-29](45-merge-gate-2026-12-29.md): p72 wallpaper guide depth pass merged (`0dfd178`), all gates passed, 2:255 unchanged and verified, layout measurements reproduced, Apple steps checked, IndexNow accepted; p49 still waits for the pace
