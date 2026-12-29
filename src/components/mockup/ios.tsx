@@ -59,7 +59,7 @@ export function StatusBar({ dark = false, time = true }: { dark?: boolean; time?
   return (
     <div dir="ltr" aria-hidden="true" className="pointer-events-none absolute inset-0 z-30" style={{ color: dark ? '#000' : '#fff' }}>
       {time && <span className="absolute" style={{ [start]: u(t.left), top: u(m.top + m.h / 2 - t.size / 2), fontFamily: PLAIN, fontSize: u(t.size), fontWeight: 600, lineHeight: 1, letterSpacing: 0 }}>9:41</span>}
-      <span className="absolute" style={{ [end]: u(m.right), top: u(m.top), width: u(m.w), height: u(m.h) }}>{SYMBOLS}</span>
+      <span className="absolute" style={{ [end]: u(m.right), top: u(m.top), width: u(m.w), height: u(m.h), transform: rtl ? 'scaleX(-1)' : undefined }}>{SYMBOLS}</span>
     </div>
   );
 }
