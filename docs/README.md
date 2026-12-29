@@ -3,6 +3,8 @@
 Public repo: qualitative only, never raw Search Console numbers.
 
 ## Status (2026-12-29)
+**2026-12-29 (journal 32):** all drawn iPhones come from one component with the measured values of a real iPhone 17 Pro; calmer night sky. On `site/native-phone`.
+
 **2026-12-29 (journal 31):** the believers line at the top without its pill, the number with a plus ("4,529+ believers"). On `site/believers-line`.
 
 **2026-12-29 (journal 30):** the home page says "believers" instead of "downloads", with the exact number, always odd (Karol). On `site/believers`.
@@ -118,3 +120,4 @@ Append-only, one entry per manual session; next number = highest + 1. The SEO ma
 - [29 — Soft entrances, 2026-12-29](journal/29-soft-entrances-2026-12-29.md): one movement for all three sites, what was removed, speed checks.
 - [30 — Believers, and the exact number, 2026-12-29](journal/30-believers-exact-number-2026-12-29.md): wording in six languages, where the number comes from, what the lint lets through.
 - [31 — The believers line, without the pill, 2026-12-29](journal/31-believers-line-2026-12-29.md): design, the plus in every language and on Arabic pages, lint.
+- [32 — The drawn iPhones look like real ones, 2026-12-29](journal/32-native-iphones-2026-12-29.md): one component for all phones, measured values, dates per language, night sky.

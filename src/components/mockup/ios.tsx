@@ -69,13 +69,13 @@ export function HomeBar({ color = '#fff', lock = false }: { color?: string; lock
   return <span aria-hidden="true" className="absolute left-1/2 z-30" style={{ bottom: u(lock ? onLock : bottom), width: u(w), height: u(h), marginLeft: u(-w / 2), borderRadius: u(h / 2), background: color }} />;
 }
 
-/** The glass of iOS' clock: the wallpaper shows through, most in the middle; a thin light on top, a soft shadow under it. */
+/** The white glass of iOS' clock: brightest at the top edge, a breath of the wallpaper in the middle, a soft shadow. */
 const GLASS: CSSProperties = {
   color: 'transparent',
   background: 'linear-gradient(176deg,rgba(255,255,255,.97) 8%,rgba(250,247,255,.92) 42%,rgba(246,242,255,.88) 66%,rgba(255,255,255,.95) 94%)',
   WebkitBackgroundClip: 'text',
   backgroundClip: 'text',
-  filter: `drop-shadow(0 ${u(-0.5)} 0 rgba(255,255,255,.55)) drop-shadow(0 ${u(2)} ${u(7)} rgba(16,6,44,.3))`,
+  filter: `drop-shadow(0 ${u(2)} ${u(7)} rgba(16,6,44,.3))`,
 };
 
 /** The Lock Screen's date and clock. `top`: another height for a picture without an island. */
