@@ -43,6 +43,7 @@ import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { lintI18n } from './lint-i18n.mjs';
+import { userFloorText } from './user-count.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const facts = JSON.parse(readFileSync(join(ROOT, 'src/data/facts.json'), 'utf8'));
@@ -88,6 +89,8 @@ function tokenProblem(ct, lang) {
 
 const escRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 if (!facts.downloadsFloor || !facts.downloadsAsOf) throw new Error('lint-facts: facts.json needs downloadsFloor and downloadsAsOf');
+// The number the build shows: facts.downloadsFloor, or a newer one the build read (scripts/user-count.mjs).
+const FLOOR_TEXT = userFloorText();
 
 const BRAND = String.raw`Quran ?Wall`;
 // A clause about the app, without crossing a sentence, comma, semicolon, colon, dash, bar (title separator) or bracket (keeps a
@@ -503,7 +506,7 @@ const normCount = (v) => String(v).replace(/[,\s]/g, '').toLowerCase();
  * Their allowed wording stays as it was: nothing here requires them, and any other value or label still fails.
  */
 function allowedProofStripped(s) {
-  const floor = normCount(facts.downloadsFloor);
+  const floor = normCount(FLOOR_TEXT);
   const blank = (m) => ' '.repeat(m.length);
   return s
     .replace(/\b(?:trusted by|join)\s+(\d[\d,]*\+?)\s+believers\b/gi, (m, n) => (normCount(n) === floor ? blank(m) : m))
@@ -529,7 +532,7 @@ const DL_RE_COUNT = new RegExp(String.raw`(?<![\w.,])${NOT_ORDINAL}(${QUAL})(${D
  * qualifier). A count in words ("a thousand") never matches the floor. Returns match-like arrays with .index.
  */
 function downloadHits(s) {
-  const floor = normCount(facts.downloadsFloor);
+  const floor = normCount(FLOOR_TEXT);
   const out = [];
   for (const re of [DL_RE_TIMES, DL_RE_COUNT]) {
     for (const m of s.matchAll(re)) {
@@ -597,14 +600,14 @@ function lintStat(label, joined, out) {
   // Karol's 2026-11-17 decision: these two stats stay. "Believers using QuranWall" only with the downloads floor as its value;
   // "Early users feel closer to Allah" only as 92% (real waitlist responses). Any other value or label is social proof.
   const shownValue = joined.slice(0, Math.max(0, joined.length - label.length)).trim();
-  const keptStat = (/^Believers using QuranWall$/i.test(label) && normCount(shownValue) === normCount(facts.downloadsFloor))
+  const keptStat = (/^Believers using QuranWall$/i.test(label) && normCount(shownValue) === normCount(FLOOR_TEXT))
     || (/^Early users feel closer to Allah$/i.test(label) && normCount(shownValue) === '92%');
   if (STAT_PEOPLE_LABEL.test(label) && !keptStat) out.push({ id: 'social-proof', s });
   if (STAT_SETUP_LABEL.test(label)) out.push({ id: 'setup-time', s });
   if (STAT_INSTALLS_LABEL.test(label)) out.push({ id: 'social-proof-downloads', s });
   if (STAT_DOWNLOADS_LABEL.test(label)) {
     const shown = joined.slice(0, Math.max(0, joined.length - label.length)).trim(); // "<value><suffix>"
-    if (normCount(shown) !== normCount(facts.downloadsFloor)) out.push({ id: 'social-proof-downloads', s });
+    if (normCount(shown) !== normCount(FLOOR_TEXT)) out.push({ id: 'social-proof-downloads', s });
   }
 }
 
@@ -1205,10 +1208,10 @@ const SELF_TEST = [
   ['FAIL', 'site', 'A million users worldwide.', 'social-proof'],
   ['FAIL', 'site', 'Hundreds of people already use it.', 'social-proof'],
   ['FAIL', 'site', '5,000+ downloads', 'social-proof-downloads'],
-  ['FAIL', 'site', '1,000 downloads', 'social-proof-downloads'],
+  ['FAIL', 'site', '4,500 downloads', 'social-proof-downloads'],
   ['FAIL', 'site', 'Downloaded 5,000+ times', 'social-proof-downloads'],
-  ['FAIL', 'site', 'Downloaded 1,000 times', 'social-proof-downloads'],
-  ['FAIL', 'site', 'Downloaded over 1,000+ times', 'social-proof-downloads'],
+  ['FAIL', 'site', 'Downloaded 4,500 times', 'social-proof-downloads'],
+  ['FAIL', 'site', 'Downloaded over 4,500+ times', 'social-proof-downloads'],
   ['FAIL', 'site', 'Get QuranWall+ Premium', 'premium-plan-word'],
   ['FAIL', 'site', 'Premium Plan', 'premium-plan-word'],
   ['FAIL', 'site', 'Premium Subscription', 'premium-plan-word'],
@@ -1217,8 +1220,8 @@ const SELF_TEST = [
   ['FAIL', 'stat', { value: 2, label: 'Minutes to be ready' }, 'setup-time'],
   ['FAIL', 'stat', { value: 5, label: 'Minutes up and running' }, 'setup-time'],
   ['FAIL', 'stat', { value: 5000, suffix: '+', label: 'Downloads' }, 'social-proof-downloads'],
-  ['FAIL', 'stat', { value: 1000, label: 'Downloads' }, 'social-proof-downloads'],
-  ['FAIL', 'stat', { value: 1000, suffix: '+', label: 'Downloaded by Muslims' }, 'social-proof'],
+  ['FAIL', 'stat', { value: 4500, label: 'Downloads' }, 'social-proof-downloads'],
+  ['FAIL', 'stat', { value: 4500, suffix: '+', label: 'Downloaded by Muslims' }, 'social-proof'],
   ['FAIL', 'stat', { value: 12, label: 'App downloaded' }, 'social-proof-downloads'],
   ['FAIL', 'tsx', "{ value: 5, label: 'Minutes to get started' }", 'setup-time'],
   ['FAIL', 'tsx', "{ value: 2000, suffix: '+', label: 'Downloads' }", 'social-proof-downloads'],
@@ -1249,13 +1252,13 @@ const SELF_TEST = [
   ['FAIL', 'site', '2M users', 'social-proof'],
   ['FAIL', 'stat', { value: '1K+', label: 'Installs' }, 'social-proof-downloads'],
   ['FAIL', 'stat', { value: 5000, suffix: '+', label: 'Installs' }, 'social-proof-downloads'],
-  ['FAIL', 'stat', { value: 1000, suffix: '+', label: 'Installs' }, 'social-proof-downloads'],
+  ['FAIL', 'stat', { value: 4500, suffix: '+', label: 'Installs' }, 'social-proof-downloads'],
   ['FAIL', 'tsx', "{ value: 5000, suffix: '+', label: 'Installs' }", 'social-proof-downloads'],
   ['FAIL', 'site', '5,000 installs', 'social-proof-downloads'],
   ['FAIL', 'site', 'Over 5,000 installs', 'social-proof-downloads'],
   ['FAIL', 'site', 'Installed 5,000 times', 'social-proof-downloads'],
-  ['FAIL', 'site', 'Installed 1,000+ times', 'social-proof-downloads'],
-  ['FAIL', 'site', '1,000+ installs', 'social-proof-downloads'],
+  ['FAIL', 'site', 'Installed 4,500+ times', 'social-proof-downloads'],
+  ['FAIL', 'site', '4,500+ installs', 'social-proof-downloads'],
   ['FAIL', 'site', 'Thousands of installs', 'social-proof-downloads'],
   ['FAIL', 'site', 'Join twenty thousand believers', 'social-proof'],
   ['FAIL', 'site', 'Over two hundred thousand downloads', 'social-proof-downloads'],
@@ -1310,12 +1313,12 @@ const SELF_TEST = [
   ['PASS', 'site', 'Your subscription renews automatically unless you cancel it at least 24 hours before the period ends. Free trial terms are shown in the App Store.', null, 'src/pages/TermsOfUse.tsx'],
   ['PASS', 'site', 'The price, billing period and any free trial are shown in the App Store.', null, 'src/pages/EULA.tsx'],
   ['PASS', 'prompt', ['Never mention the subscription, the paywall, a trial or a price on the site.']],
-  ['PASS', 'site', 'Downloaded 1,000+ times'],
-  ['PASS', 'site', 'Downloaded 1000+ times'],
-  ['PASS', 'site', '1,000+ downloads'],
-  ['PASS', 'stat', { value: 1000, suffix: '+', label: 'Downloads' }],
-  ['PASS', 'stat', { value: '1,000+', label: 'Downloads' }],
-  ['PASS', 'tsx', "{ value: 1000, suffix: '+', label: 'Downloads' }"],
+  ['PASS', 'site', 'Downloaded 4,500+ times'],
+  ['PASS', 'site', 'Downloaded 4500+ times'],
+  ['PASS', 'site', '4,500+ downloads'],
+  ['PASS', 'stat', { value: 4500, suffix: '+', label: 'Downloads' }],
+  ['PASS', 'stat', { value: '4,500+', label: 'Downloads' }],
+  ['PASS', 'tsx', "{ value: 4500, suffix: '+', label: 'Downloads' }"],
   ['PASS', 'site', 'QuranWall has per-ayah audio recitation by Mishary Alafasy, not a full-surah player.'],
   ['PASS', 'site', 'QuranWall has audio recitation per ayah.'],
   ['PASS', 'site', 'Never miss a verse.'],
@@ -1525,47 +1528,47 @@ const SELF_TEST = [
   ['FAIL', 'site', 'Trusted by millions', 'social-proof'],
   ['FAIL', 'site', 'Used by hundreds of thousands!', 'social-proof'],
   ['FAIL', 'site', 'Chosen by millions.', 'social-proof'],
-  ['PASS', 'site', 'Downloaded ' + facts.downloadsFloor + ' times'],
-  ['PASS', 'site', facts.downloadsFloor + ' downloads'],
+  ['PASS', 'site', 'Downloaded ' + FLOOR_TEXT + ' times'],
+  ['PASS', 'site', FLOOR_TEXT + ' downloads'],
   // Karol's 2026-11-17 decision: "Trusted by / Join <floor> believers" and the stat "<floor> Believers using QuranWall" stay,
   // only with exactly the floor (commas ignored, "+" must match). The 92% waitlist stat stays too.
-  ['PASS', 'site', 'Trusted by 1,000+ believers'],
-  ['PASS', 'site', 'Join 1,000+ believers'],
-  ['PASS', 'site', 'Trusted by ' + facts.downloadsFloor + ' believers'],
-  ['PASS', 'site', 'Join ' + facts.downloadsFloor + ' believers.'],
-  ['PASS', 'site', 'Join ' + String(facts.downloadsFloor).replace(',', '') + ' believers and set your first ayah.'],
-  ['PASS', 'tsx', '<p>Trusted by <span className="font-semibold">1,000+</span> believers</p>'],
-  ['PASS', 'tsx', '<p>Join <span className="text-gold">1,000+</span> believers</p>'],
-  ['PASS', 'tsx', "{ value: 1000, label: 'Believers using QuranWall', suffix: '+' },"],
+  ['PASS', 'site', 'Trusted by 4,500+ believers'],
+  ['PASS', 'site', 'Join 4,500+ believers'],
+  ['PASS', 'site', 'Trusted by ' + FLOOR_TEXT + ' believers'],
+  ['PASS', 'site', 'Join ' + FLOOR_TEXT + ' believers.'],
+  ['PASS', 'site', 'Join ' + FLOOR_TEXT.replace(',', '') + ' believers and set your first ayah.'],
+  ['PASS', 'tsx', '<p>Trusted by <span className="font-semibold">4,500+</span> believers</p>'],
+  ['PASS', 'tsx', '<p>Join <span className="text-gold">4,500+</span> believers</p>'],
+  ['PASS', 'tsx', "{ value: 4500, label: 'Believers using QuranWall', suffix: '+' },"],
   ['PASS', 'tsx', "{ value: 92, label: 'Early users feel closer to Allah', suffix: '%' },"],
-  ['PASS', 'stat', { value: 1000, suffix: '+', label: 'Believers using QuranWall' }],
-  ['PASS', 'stat', { value: facts.downloadsFloor, label: 'Believers using QuranWall' }],
+  ['PASS', 'stat', { value: 4500, suffix: '+', label: 'Believers using QuranWall' }],
+  ['PASS', 'stat', { value: FLOOR_TEXT, label: 'Believers using QuranWall' }],
   ['PASS', 'stat', { value: 92, suffix: '%', label: 'Early users feel closer to Allah' }],
   // Built HTML reads label first (<dt> label, <dd> value), and the stats run together.
-  ['PASS', 'site', 'Early users feel closer to Allah 92% Believers using QuranWall 1,000+ Surahs, all searchable 114'],
-  ['PASS', 'site', 'Believers using QuranWall 1,000+ Surahs, all searchable 114'],
-  ['PASS', 'site', 'Believers using QuranWall ' + facts.downloadsFloor],
+  ['PASS', 'site', 'Early users feel closer to Allah 92% Believers using QuranWall 4,500+ Surahs, all searchable 114'],
+  ['PASS', 'site', 'Believers using QuranWall 4,500+ Surahs, all searchable 114'],
+  ['PASS', 'site', 'Believers using QuranWall ' + FLOOR_TEXT],
   ['FAIL', 'site', 'Early users feel closer to Allah 92% Believers using QuranWall 2,000+ Surahs, all searchable 114', 'social-proof'],
-  ['FAIL', 'site', 'Early users feel closer to Allah 93% Believers using QuranWall 1,000+ Surahs, all searchable 114', 'social-proof'],
-  ['FAIL', 'site', 'Believers using QuranWall 1,000 Surahs, all searchable 114', 'social-proof'],
+  ['FAIL', 'site', 'Early users feel closer to Allah 93% Believers using QuranWall 4,500+ Surahs, all searchable 114', 'social-proof'],
+  ['FAIL', 'site', 'Believers using QuranWall 4,500 Surahs, all searchable 114', 'social-proof'],
   ['FAIL', 'site', 'Believers using QuranWall 10,000+', 'social-proof'],
   ['FAIL', 'site', 'Trusted by 2,000+ believers', 'social-proof'],
-  ['FAIL', 'site', 'Join 1,000 believers', 'social-proof'],
+  ['FAIL', 'site', 'Join 4,500 believers', 'social-proof'],
   ['FAIL', 'site', 'Join 10,000+ believers', 'social-proof'],
-  ['FAIL', 'site', 'Trusted by over 1,000+ believers', 'social-proof'],
-  ['FAIL', 'site', 'Join over 1,000+ believers', 'social-proof'],
-  ['FAIL', 'site', 'Trusted by 1,000+ Muslims', 'social-proof'],
-  ['FAIL', 'site', 'Join 1,000+ users', 'social-proof'],
-  ['FAIL', 'site', 'Trusted by 1,000+ believers and loved by 5,000+ users', 'social-proof'],
-  ['FAIL', 'site', 'Trusted by ' + facts.downloadsFloor.replace('+', '0+') + ' believers', 'social-proof'],
-  ['FAIL', 'site', 'Join ' + facts.downloadsFloor.replace('+', '') + ' believers', 'social-proof'],
+  ['FAIL', 'site', 'Trusted by over 4,500+ believers', 'social-proof'],
+  ['FAIL', 'site', 'Join over 4,500+ believers', 'social-proof'],
+  ['FAIL', 'site', 'Trusted by 4,500+ Muslims', 'social-proof'],
+  ['FAIL', 'site', 'Join 4,500+ users', 'social-proof'],
+  ['FAIL', 'site', 'Trusted by 4,500+ believers and loved by 5,000+ users', 'social-proof'],
+  ['FAIL', 'site', 'Trusted by ' + FLOOR_TEXT.replace('+', '0+') + ' believers', 'social-proof'],
+  ['FAIL', 'site', 'Join ' + FLOOR_TEXT.replace('+', '') + ' believers', 'social-proof'],
   ['FAIL', 'tsx', '<p>Trusted by <span className="font-semibold">2,000+</span> believers</p>', 'social-proof'],
-  ['FAIL', 'tsx', '<p>Join <span className="text-gold">1,000</span> believers</p>', 'social-proof'],
+  ['FAIL', 'tsx', '<p>Join <span className="text-gold">4,500</span> believers</p>', 'social-proof'],
   ['FAIL', 'tsx', "{ value: 2000, label: 'Believers using QuranWall', suffix: '+' },", 'social-proof'],
-  ['FAIL', 'tsx', "{ value: 1000, label: 'Believers using QuranWall' },", 'social-proof'],
-  ['FAIL', 'tsx', "{ value: 1000, label: 'Muslims using QuranWall', suffix: '+' },", 'social-proof'],
+  ['FAIL', 'tsx', "{ value: 4500, label: 'Believers using QuranWall' },", 'social-proof'],
+  ['FAIL', 'tsx', "{ value: 4500, label: 'Muslims using QuranWall', suffix: '+' },", 'social-proof'],
   ['FAIL', 'stat', { value: 5000, suffix: '+', label: 'Believers using QuranWall' }, 'social-proof'],
-  ['FAIL', 'stat', { value: 1000, label: 'Believers using QuranWall' }, 'social-proof'],
+  ['FAIL', 'stat', { value: 4500, label: 'Believers using QuranWall' }, 'social-proof'],
   ['FAIL', 'stat', { value: 93, suffix: '%', label: 'Early users feel closer to Allah' }, 'social-proof'],
   ['FAIL', 'stat', { value: 92, suffix: '%', label: 'Users feel closer to Allah' }, 'social-proof'],
   // setup-time: "<time> with QuranWall" needs a setup verb

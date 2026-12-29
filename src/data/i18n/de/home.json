@@ -15,11 +15,13 @@
     "text": "{brand} (im App Store: {storeName}) ist eine iPhone-App, die eine Aya aus dem Koran auf das Hintergrundbild deines Sperrbildschirms und in ein Widget auf dem Home-Bildschirm bringt. Durchsuche alle 114 Suren nach Sure, Aya oder Stichwort und lies die Aya auf Arabisch in Uthmani-Schrift oder in einer Übersetzung, insgesamt 12 Sprachen. Die App zeigt keine Werbung, und der Korantext funktioniert offline."
   },
   "hero": {
-    "trusted": "{downloads} Gläubige vertrauen QuranWall",
+    "proof": "{downloads} Downloads",
     "titleLine1": "Der Koran",
     "titleLine2": "auf deinem Sperrbildschirm",
-    "sub": "Mit QuranWall wählst du eine beliebige Aya, tippst auf „Zu meinem machen“, und sie wird zum Hintergrundbild deines iPhone-Sperrbildschirms. Ändere sie, wann immer du willst.",
-    "cta": "Los geht's",
+    "sub": "Wähle eine Aya in {languages} Sprachen, und QuranWall bringt sie auf deinen Sperrbildschirm. Ändere sie, wann immer du willst.",
+    "cta": "QuranWall laden",
+    "rating": "{rating} im App Store",
+    "phoneLabel": "Ein iPhone-Sperrbildschirm mit einer ganzen Aya auf Arabisch und in Übersetzung, mit Stellenangabe",
     "chips": [
       "Sperrbildschirm + Widget",
       "12 Sprachen",

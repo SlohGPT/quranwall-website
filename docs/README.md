@@ -3,6 +3,8 @@
 Public repo: qualitative only, never raw Search Console numbers.
 
 ## Status (2026-12-29)
+**2026-12-29 (journal 26):** new home hero on phones in the shape of FaithWall's, the real download floor everywhere, a rating line. On `site/app-1.6`, not yet merged or pushed: Karol looks first.
+
 **2026-12-29 (journal 25):** the three number cards are removed from the home page in all six languages, on `site/app-1.6`, not yet merged or pushed.
 
 **2026-12-29 (journal 24):** app 3.0 is live. The branch `site/app-1.6` is dated, checked and committed, **not yet merged or pushed**: publish after 12:15 (steps in journal 24).

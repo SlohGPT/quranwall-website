@@ -15,11 +15,13 @@
     "text": "{brand} (di App Store bernama {storeName}) adalah aplikasi iPhone yang menampilkan satu ayat Al-Quran di wallpaper Layar Terkunci dan widget Layar Utama Anda. Cari di seluruh 114 surah menurut surah, ayat, atau kata kunci, lalu baca ayatnya dalam bahasa Arab dengan rasm Utsmani atau terjemahan, total 12 bahasa. Aplikasi ini tidak menampilkan iklan, dan teks Al-Quran dapat dibaca secara offline."
   },
   "hero": {
-    "trusted": "Dipercaya {downloads} orang beriman",
+    "proof": "{downloads} unduhan",
     "titleLine1": "Al-Quran",
     "titleLine2": "di Layar Terkunci Anda",
-    "sub": "Dengan QuranWall, pilih ayat mana pun, ketuk Jadikan Milikku, dan ayat itu menjadi wallpaper Layar Terkunci iPhone Anda. Ganti kapan saja Anda mau.",
-    "cta": "Mulai",
+    "sub": "Pilih ayat dalam {languages} bahasa, dan QuranWall menaruhnya di Layar Terkunci Anda. Ganti kapan saja Anda mau.",
+    "cta": "Dapatkan QuranWall",
+    "rating": "{rating} di App Store",
+    "phoneLabel": "Layar Terkunci iPhone dengan satu ayat utuh dalam bahasa Arab dan terjemahan, beserta rujukannya",
     "chips": [
       "Layar Terkunci + widget",
       "12 bahasa",

@@ -15,11 +15,13 @@
     "text": "{brand} (sur l'App Store : {storeName}) est une app iPhone qui affiche un verset du Coran sur le fond d'écran de votre écran verrouillé et dans un widget de l'écran d'accueil. Cherchez dans les 114 sourates par sourate, verset ou mot-clé, et lisez le verset en arabe (graphie othmanienne) ou en traduction, 12 langues en tout. L'app n'affiche aucune publicité, et le texte du Coran fonctionne hors ligne."
   },
   "hero": {
-    "trusted": "{downloads} croyants lui font confiance",
+    "proof": "{downloads} téléchargements",
     "titleLine1": "Le Coran",
     "titleLine2": "sur votre écran verrouillé",
-    "sub": "Avec QuranWall, choisissez un verset, touchez L'adopter, et il devient le fond d'écran de l'écran verrouillé de votre iPhone. Changez-le quand vous voulez.",
-    "cta": "Commencer",
+    "sub": "Choisissez un verset en {languages} langues, et QuranWall le place sur votre écran verrouillé. Changez-le quand vous voulez.",
+    "cta": "Obtenir QuranWall",
+    "rating": "{rating} sur l'App Store",
+    "phoneLabel": "Un écran verrouillé d'iPhone avec un verset entier en arabe et en traduction, avec sa référence",
     "chips": [
       "Écran verrouillé + widget",
       "12 langues",

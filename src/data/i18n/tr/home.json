@@ -15,11 +15,13 @@
     "text": "{brand} (App Store'daki adı: {storeName}), bir Kur'an ayetini kilit ekranı duvar kağıdınıza ve ana ekran widget'ınıza koyan bir iPhone uygulamasıdır. 114 surenin tamamında sure, ayet ya da kelimeyle arama yapın; ayeti Osmani hatla Arapça ya da meal olarak okuyun, toplam 12 dil var. Reklam göstermez ve Kur'an metni çevrimdışı çalışır."
   },
   "hero": {
-    "trusted": "{downloads} mümin güveniyor",
+    "proof": "{downloads} indirme",
     "titleLine1": "Kur'an",
     "titleLine2": "Kilit Ekranınızda",
-    "sub": "QuranWall ile dilediğiniz ayeti seçin, Benim Yap'a dokunun; ayet iPhone kilit ekranı duvar kağıdınız olur. İstediğiniz zaman değiştirin.",
-    "cta": "Başlayın",
+    "sub": "{languages} dilde dilediğiniz ayeti seçin, QuranWall onu kilit ekranınıza koysun. İstediğiniz zaman değiştirin.",
+    "cta": "QuranWall'u edinin",
+    "rating": "App Store'da {rating}",
+    "phoneLabel": "Bir ayetin Arapçasını, mealini ve sure bilgisini gösteren bir iPhone kilit ekranı",
     "chips": [
       "Kilit ekranı + widget",
       "12 dil",

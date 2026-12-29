@@ -3,6 +3,7 @@
  * English pages keep exactly the values they always had (facts.json); translated pages get the language's own.
  */
 import facts from '../data/facts.json';
+import { DOWNLOADS_FLOOR } from '../data/userCount';
 import { localNumber } from '../i18n/format';
 import { useLang, useLangSite, useNumberFormat } from '../i18n/LangContext';
 
@@ -11,10 +12,11 @@ export function useRtl(): boolean {
   return useLang().dir === 'rtl';
 }
 
-/** "1,000+" (facts.downloadsFloor) written the way the page's language writes it. */
+/** The downloads floor ("4,500+", src/data/userCount.ts) written the way the page's language writes it. */
 export function useDownloads(): string {
   const numberFormat = useNumberFormat();
-  return numberFormat ? localNumber(1000, 0, numberFormat) + '+' : facts.downloadsFloor;
+  const n = numberFormat ? localNumber(DOWNLOADS_FLOOR, 0, numberFormat) : DOWNLOADS_FLOOR.toLocaleString('en-US');
+  return `${n}+`;
 }
 
 /** The values the language files fill into their {placeholders}. */
