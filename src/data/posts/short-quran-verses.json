@@ -4,7 +4,7 @@
     "description": "Short Quran verses sorted by length: the shortest ayahs in the Quran by our count, eleven short ones with their English, and a surah made only of short ayahs.",
     "date": "December 24, 2026",
     "datePublished": "2026-12-24",
-    "dateModified": "2026-12-29",
+    "dateModified": "2026-12-30",
     "readTime": "5 min read",
     "image": "/blog-thumbnails/short-quran-verses-cover.jpg",
     "keywords": [
@@ -190,6 +190,10 @@
         "**Translation only:** 112:2, 89:30 and 20:26 stay under 30 characters in English as well.",
         "**Both:** the translation sits under the Arabic on the wallpaper and the medium widget. The small widget and the Lock Screen widgets show the translation only."
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Some ayahs people look for are not short at all. Quran 2:185, the ayah that names Ramadan, has 231 characters in Arabic, and only 76 ayahs in the whole Quran are longer. For a Ramadan Lock Screen, 2:183 is the easier fit at 74. Both are in our guide to [what the Quran says about Ramadan](/blog/quran-verses-about-ramadan)."
     },
     {
       "type": "paragraph",
